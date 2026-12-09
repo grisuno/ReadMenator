@@ -1,10 +1,10 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-09T05:01:05Z",
+  "generated_at": "2026-12-09T05:11:34Z",
   "project_root": ".",
   "project_name": "ReadMenator",
-  "git_commit": "90fe062e39d2b38fc5cc34cf3d63ef2e4621dce2",
+  "git_commit": "3c28c5cdb01aff4b075c4ebeea789145d7cc7655",
   "git_branch": "main",
   "source_fingerprint": "60258210f47fd4a1554deb86c31fbf91de7a0a1b7cc30fcfdcde3683768f399b",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",

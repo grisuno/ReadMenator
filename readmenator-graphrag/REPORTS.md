@@ -113,7 +113,7 @@ Theme of 1 communities and 4 files: unassigned files (4 files, rating 0.3).
 - Hotspot `readmenator/_diagrams.py`: 98 symbols, 43 connections (score 0.36).
 - Hotspot `tests/test_agent_output.py`: 45 symbols, 37 connections (score 0.17).
 - 6 layer violations, e.g. test_layout_quality.py (testing) -> _forcegraph_page.py (presentation).
-- Taint: 5 paths reach this group via subprocess.
+- Taint: 6 paths reach this group via subprocess.
 - Surprising bridge: test_agent_injector.py <-> test_schemas.py (6 hops across communities).
 - Key entities: file:readmenator/_diagrams.py, file:tests/test_agent_injector.py, file:tests/test_agent_output.py, file:tests/test_readme_injector.py, file:readmenator/_forcegraph.py, file:tests/test_bundlegraph.py, file:tests/test_project_config.py, file:tests/test_graphlayout.py
 - Rating 2.4/10 = 7 x PageRank share 0.35 + 3 x risk 0.00. Internal imports: 54.
@@ -128,7 +128,7 @@ Theme of 1 communities and 4 files: unassigned files (4 files, rating 0.3).
 - Hotspot `readmenator/_flowcharts.py`: 54 symbols, 23 connections (score 0.20).
 - Hotspot `readmenator/_apidocs.py`: 52 symbols, 24 connections (score 0.19).
 - 3 layer violations, e.g. test_apidocs.py (testing) -> _apidocs_page.py (presentation).
-- Taint: 3 paths reach this group via subprocess.
+- Taint: 2 paths reach this group via subprocess.
 - Key entities: file:tests/test_apidocs.py, file:readmenator/_apidocs.py, sym:readmenator/_flowcharts.py::add@800, file:readmenator/_flowcharts.py, file:tests/test_uml.py, file:readmenator/_apidocs_render.py, file:tests/test_flowcharts.py, file:readmenator/_documentation.py
 - Rating 1.6/10 = 7 x PageRank share 0.23 + 3 x risk 0.00. Internal imports: 32.
 
