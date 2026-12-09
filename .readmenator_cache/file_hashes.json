@@ -156,7 +156,7 @@
   "tests/test_query.py": "ec37c419642c186f213578b3352c7006f301b9bea62be5588cf75f07cb18c8ef",
   "tests/test_ranking.py": "41275968fd70e8941ff5b00ba92d246ab3568001053f99af8d13ec04718f1e40",
   "tests/test_readme_injector.py": "b171c889a941fba367e09a9c5c01771d3c93145894d9d3c4ff0221f26108e492",
-  "tests/test_receipts.py": "3ba005a44e6dc687d0774a7d147ed56444bca8dde2ef700c8b37988f69fca7ee",
+  "tests/test_receipts.py": "ee8b7d212abb74928f94009baad5332aa30f0c4c8364a74d57549ac1e5162d09",
   "tests/test_refactorizer.py": "2f944c705565e854e5e4d01c5f88112560ed1a64ee57f695eb1b71138eb035fe",
   "tests/test_resolver.py": "d756b003b8c654abe094b8ad1308181abb02c9e77b6bf54e1f87ae30a3280624",
   "tests/test_rule_gen.py": "dae20768a68b21c02e8ae31ac698b879437a3748d69afb815f30e4df1e652720",

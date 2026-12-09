@@ -278,7 +278,7 @@ class TestUncertainty:
         edge = EdgeInfo("Platform.create_release", "GitHubCLI.create_release",
                         KIND_CANDIDATE, "cli:--platforms", 0.9)
         x = [featurize(edge, set()), featurize(edge, set())]
-        y = [1, 0]
+        y = [1, 1]
         with pytest.raises(ValueError):
             RandomForestScorer().fit(x, y)  # single class -> rejected
 

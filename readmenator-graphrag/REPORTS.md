@@ -69,7 +69,7 @@ Theme of 1 communities and 4 files: unassigned files (4 files, rating 0.3).
 - `readmenator/parsers/__init__.py` ranks 3 by PageRank, 3 importers, 2 symbols: Parser factory: maps file extensions to per-language LanguageParser classes.
 - Hotspot `readmenator/_models.py`: 23 symbols, 119 connections (score 0.12).
 - Hotspot `tests/test_parsers_property.py`: 27 symbols, 46 connections (score 0.11).
-- Taint: 4 paths reach this group via subprocess.
+- Taint: 3 paths reach this group via subprocess.
 - Surprising bridge: _cpg.py <-> test_schemas.py (5 hops across communities).
 - Key entities: file:readmenator/_models.py, sym:readmenator/_models.py::Node@37, sym:readmenator/_models.py::Symbol@18, sym:readmenator/parsers/_base.py::parse@36, sym:readmenator/_models.py::Edge@58, file:tests/test_parsers_property.py, sym:readmenator/parsers/__init__.py::create_parser@70, file:readmenator/parsers/_base.py
 - Rating 6.4/10 = 7 x PageRank share 0.92 + 3 x risk 0.00. Internal imports: 88.
@@ -84,7 +84,7 @@ Theme of 1 communities and 4 files: unassigned files (4 files, rating 0.3).
 - Hotspot `readmenator/_app.py`: 93 symbols, 107 connections (score 0.36).
 - Hotspot `tests/test_diagrams.py`: 76 symbols, 45 connections (score 0.28).
 - 1 layer violations, e.g. test_components.py (testing) -> _components.py (presentation).
-- Taint: 2 paths reach this group via subprocess.
+- Taint: 3 paths reach this group via subprocess.
 - Surprising bridge: test_agent_injector.py <-> test_schemas.py (6 hops across communities).
 - Key entities: file:readmenator/_app.py, file:tests/test_diagrams.py, file:readmenator/_mcp_server.py, file:tests/test_ranking.py, file:readmenator/_graphrag.py, file:tests/test_components.py, file:tests/test_docbranch.py, file:tests/test_graphrag.py
 - Rating 6.3/10 = 7 x PageRank share 0.91 + 3 x risk 0.00. Internal imports: 53.
