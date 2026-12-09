@@ -9,13 +9,13 @@ graph LR
     tests -- "calls into" --> readmenator
 ```
 
-## readmenator (3.1)
+## readmenator (4.1)
 
-readmenator groups 16 files (py) around _read_small, _git_dir, _packed_ref, read_git_head, is_garbage_doc. Agent-friendly output generator for ReadMenator.
+readmenator groups 17 files (py) around _read_small, _git_dir, _packed_ref, read_git_head, is_garbage_doc. Agent-friendly output generator for ReadMenator.
 
-## tests (3.2)
+## tests (4.2)
 
-tests groups 9 files (py) around _node, _edge, _big_project, TestAgentOutputBudget, test_agent_output_pages_respect_line_cap_on_large_projects. Contract tests for agent-facing output quality: budgets, purposes, freshness, noise.
+tests groups 8 files (py) around _node, _edge, _big_project, TestAgentOutputBudget, test_agent_output_pages_respect_line_cap_on_large_projects. Contract tests for agent-facing output quality: budgets, purposes, freshness, noise.
 
 **Files**:
 
@@ -23,6 +23,7 @@ tests groups 9 files (py) around _node, _edge, _big_project, TestAgentOutputBudg
 - readmenator/_analyzer.py
 - readmenator/_cache.py
 - readmenator/_components.py
+- readmenator/_docscheck.py
 - readmenator/_folder_readme.py
 - readmenator/_gh_wiki.py
 - readmenator/_gitmeta.py
@@ -37,7 +38,6 @@ tests groups 9 files (py) around _node, _edge, _big_project, TestAgentOutputBudg
 - readmenator/_wiki.py
 - tests/test_agent_friendliness.py
 - tests/test_analyzer.py
-- tests/test_cache.py
 - tests/test_folder_readme.py
 - tests/test_hebbian.py
 - tests/test_memory.py

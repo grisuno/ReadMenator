@@ -1,5 +1,15 @@
 # Subsystem: misc
 
+## readmenator/_schemas/__init__.py
+- Doc: Packaged JSON Schemas for readmenator machine-readable outputs.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `list_schemas` (function, line 18) `def list_schemas()`
+  - `load_schema` (function, line 27) `def load_schema(name)`
+  - `schema_index` (function, line 46) `def schema_index()`
+- Imported by: `readmenator/_mcp_server.py`, `tests/test_schemas.py`
+
 ## readmenator/_vendor/force-graph.min.js
 - Doc: Version 1.52.0 force-graph - https://github.com/vasturiano/force-graph
 - Layer: utility

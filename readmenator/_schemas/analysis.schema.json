@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "readmenator://schemas/analysis",
+  "title": "ReadMenator analysis.json component model",
+  "type": "object",
+  "required": ["metadata", "files", "components", "components_relations"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["source_tree_hash"],
+      "properties": {
+        "source_tree_hash": {"type": "string"},
+        "depth": {"type": "integer"},
+        "file_coverage": {"type": "number"},
+        "generated_at": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "description": {"type": "string"},
+    "files": {"type": "array", "items": {"type": "string"}},
+    "methods_index": {"type": "object", "additionalProperties": {"type": "string"}},
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["component_id", "name", "files"],
+        "properties": {
+          "component_id": {"type": "string"},
+          "name": {"type": "string"},
+          "parent_id": {"type": ["string", "null"]},
+          "files": {"type": "array", "items": {"type": "string"}},
+          "methods": {"type": "array", "items": {"type": "string"}},
+          "layer": {"type": "string"},
+          "description": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "components_relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "relation"],
+        "properties": {
+          "source": {"type": "string"},
+          "target": {"type": "string"},
+          "relation": {"type": "string"},
+          "weight": {"type": "number"},
+          "key_edges": {"type": "array", "items": {"type": "object"}}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

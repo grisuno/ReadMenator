@@ -1,92 +1,151 @@
-# Symbols (page 4 of 7)
+# Symbols (page 4 of 8)
 Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `_motion_blurred` | function | `readmenator/_video.py:1854` | `def _motion_blurred(index, lt)` |
-| `_orbit_plan` | function | `readmenator/_video.py:2427` | `def _orbit_plan(dur)` |
-| `_outgoing_frame` | function | `readmenator/_video.py:1869` | `def _outgoing_frame(index)` |
+| `_` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `_n` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `as` | class | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `as` | class | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `b` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `cr` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `e` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `e` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `e` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `f` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `h` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `h` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `i` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `i` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `l` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `n` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `n` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `n` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `n` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `o` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `r` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `s` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `s` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `t` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `u` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `wa` | class | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `xo` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `y` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `Backdrop` | class | `readmenator/_video.py:838` | `class Backdrop` |
+| `CinematicVideoRenderer` | class | `readmenator/_video.py:1066` | `class CinematicVideoRenderer` |
+| `__init__` | method | `readmenator/_video.py:841` | `def __init__(self, width, height)` |
+| `_bezier` | function | `readmenator/_video.py:2964` | `def _bezier(points, t)` |
+| `_build_dep_tree` | method | `readmenator/_video.py:1319` | `def _build_dep_tree(self, node_by_id, link_set, god_names)` |
+| `_build_growth` | method | `readmenator/_video.py:1264` | `def _build_growth(self, project_root, graph_nodes, graph_links)` |
+| `_camera_track` | function | `readmenator/_video.py:259` | `def _camera_track(keys, f)` |
+| `_caption_y` | function | `readmenator/_video.py:156` | `def _caption_y(cfg)` |
+| `_clipped` | function | `readmenator/_video.py:369` | `def _clipped(img, box, paint)` |
+| `_cloud_core` | function | `readmenator/_video.py:436` | `def _cloud_core(d, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)` |
+| `_cloud_fog` | function | `readmenator/_video.py:536` | `def _cloud_fog(data, proj, birth, lit_nodes, cfg, scale, grow)` |
+| `_code_tint` | function | `readmenator/_video.py:774` | `def _code_tint(line)` |
+| `_depth_alpha` | function | `readmenator/_video.py:235` | `def _depth_alpha(z, fade)` |
+| `_dna_boxes` | function | `readmenator/_video.py:170` | `def _dna_boxes(cfg)` |
+| `_draw_flow_edge` | function | `readmenator/_video.py:2972` | `def _draw_flow_edge(d, pts, col, a, width, upto, dashed)` |
+| `_draw_flow_node` | function | `readmenator/_video.py:2991` | `def _draw_flow_node(d, node, tf, fonts, col, a, glow, lines)` |
+| `_draw_frame` | function | `readmenator/_video.py:2016` | `def _draw_frame(fi)` |
+| `_encode_command` | method | `readmenator/_video.py:1694` | `def _encode_command(self, data, scenes, total, output_path, workdir)` |
+| `_ffmeta_escape` | function | `readmenator/_video.py:1805` | `def _ffmeta_escape(text)` |
+| `_find` | function | `readmenator/_video.py:803` | `def _find(style)` |
+| `_flow_graph` | function | `readmenator/_video.py:2956` | `def _flow_graph(kind)` |
+| `_graph_boxes` | function | `readmenator/_video.py:161` | `def _graph_boxes(cfg)` |
+| `_growth_frame` | function | `readmenator/_video.py:2642` | `def _growth_frame(data, cfg, local_t, phase_dur)` |
+| `_growth_pulse` | function | `readmenator/_video.py:574` | `def _growth_pulse(d, data, proj, cfg)` |
+| `_growth_pulse_anchor` | function | `readmenator/_video.py:2703` | `def _growth_pulse_anchor(releases, factor, rank)` |
+| `_growth_ticker` | function | `readmenator/_video.py:2728` | `def _growth_ticker(d, side, meta, releases, fonts)` |
+| `_img` | function | `readmenator/_video.py:894` | `def _img()` |
+| `_img_draw` | function | `readmenator/_video.py:3186` | `def _img_draw(img)` |
+| `_language_color` | function | `readmenator/_video.py:240` | `def _language_color(language)` |
+| `_lerp3` | function | `readmenator/_video.py:254` | `def _lerp3(a, b, t)` |
+| `_motion_blurred` | function | `readmenator/_video.py:1886` | `def _motion_blurred(index, lt)` |
+| `_orbit_plan` | function | `readmenator/_video.py:2460` | `def _orbit_plan(dur)` |
+| `_outgoing_frame` | function | `readmenator/_video.py:1901` | `def _outgoing_frame(index)` |
 | `_packet_offset` | function | `readmenator/_video.py:784` | `def _packet_offset(a, b, k)` |
-| `_paint_scene` | function | `readmenator/_video.py:1833` | `def _paint_scene(index, lt)` |
+| `_paint_scene` | function | `readmenator/_video.py:1865` | `def _paint_scene(index, lt)` |
 | `_panel` | function | `readmenator/_video.py:151` | `def _panel(cfg)` |
 | `_place_label` | function | `readmenator/_video.py:270` | `def _place_label(d, placed, x, y, text, font, col, a)` |
 | `_polyline_point` | function | `readmenator/_video.py:195` | `def _polyline_point(points, f)` |
-| `_prepare_growth` | method | `readmenator/_video.py:1559` | `def _prepare_growth(self, data)` |
-| `_prepare_layouts` | method | `readmenator/_video.py:1544` | `def _prepare_layouts(self, data)` |
-| `_render_frame_bytes` | function | `readmenator/_video.py:1817` | `def _render_frame_bytes(fi)` |
+| `_prepare_growth` | method | `readmenator/_video.py:1591` | `def _prepare_growth(self, data)` |
+| `_prepare_layouts` | method | `readmenator/_video.py:1576` | `def _prepare_layouts(self, data)` |
+| `_render_frame_bytes` | function | `readmenator/_video.py:1849` | `def _render_frame_bytes(fi)` |
 | `_scan_cursor` | function | `readmenator/_video.py:765` | `def _scan_cursor(d, box, progress, col)` |
-| `_scene_bundle` | function | `readmenator/_video.py:2339` | `def _scene_bundle(img, d, lt, gt, sc)` |
-| `_scene_card` | function | `readmenator/_video.py:2050` | `def _scene_card(img, d, lt, gt, sc)` |
-| `_scene_communities` | function | `readmenator/_video.py:2207` | `def _scene_communities(img, d, lt, gt, sc)` |
-| `_scene_dna` | function | `readmenator/_video.py:2834` | `def _scene_dna(img, d, lt, gt, sc)` |
-| `_scene_flow` | function | `readmenator/_video.py:3060` | `def _scene_flow(img, d, lt, gt, sc)` |
-| `_scene_gods` | function | `readmenator/_video.py:2089` | `def _scene_gods(img, d, lt, gt, sc)` |
-| `_scene_graph` | function | `readmenator/_video.py:2251` | `def _scene_graph(img, d, lt, gt, sc)` |
-| `_scene_growth` | function | `readmenator/_video.py:2731` | `def _scene_growth(img, d, lt, gt, sc)` |
-| `_scene_hook` | function | `readmenator/_video.py:1954` | `def _scene_hook(img, d, lt, gt, sc)` |
-| `_scene_index` | function | `readmenator/_video.py:1825` | `def _scene_index(gt)` |
-| `_scene_invite` | function | `readmenator/_video.py:2787` | `def _scene_invite(img, d, lt, gt, sc)` |
-| `_scene_layers` | function | `readmenator/_video.py:2064` | `def _scene_layers(img, d, lt, gt, sc)` |
-| `_scene_orbit` | function | `readmenator/_video.py:2432` | `def _scene_orbit(img, d, lt, gt, sc)` |
-| `_scene_outro` | function | `readmenator/_video.py:2893` | `def _scene_outro(img, d, lt, gt, sc)` |
-| `_scene_sphere` | function | `readmenator/_video.py:2548` | `def _scene_sphere(img, d, lt, gt, sc)` |
-| `_scene_tiers` | function | `readmenator/_video.py:2981` | `def _scene_tiers(img, d, lt, gt, sc)` |
-| `_scene_title` | function | `readmenator/_video.py:2015` | `def _scene_title(img, d, lt, gt, sc)` |
-| `_scene_tree` | function | `readmenator/_video.py:2132` | `def _scene_tree(img, d, lt, gt, sc)` |
+| `_scene_bundle` | function | `readmenator/_video.py:2372` | `def _scene_bundle(img, d, lt, gt, sc)` |
+| `_scene_card` | function | `readmenator/_video.py:2082` | `def _scene_card(img, d, lt, gt, sc)` |
+| `_scene_communities` | function | `readmenator/_video.py:2240` | `def _scene_communities(img, d, lt, gt, sc)` |
+| `_scene_dna` | function | `readmenator/_video.py:2867` | `def _scene_dna(img, d, lt, gt, sc)` |
+| `_scene_flow` | function | `readmenator/_video.py:3093` | `def _scene_flow(img, d, lt, gt, sc)` |
+| `_scene_gods` | function | `readmenator/_video.py:2122` | `def _scene_gods(img, d, lt, gt, sc)` |
+| `_scene_graph` | function | `readmenator/_video.py:2284` | `def _scene_graph(img, d, lt, gt, sc)` |
+| `_scene_growth` | function | `readmenator/_video.py:2764` | `def _scene_growth(img, d, lt, gt, sc)` |
+| `_scene_hook` | function | `readmenator/_video.py:1986` | `def _scene_hook(img, d, lt, gt, sc)` |
+| `_scene_index` | function | `readmenator/_video.py:1857` | `def _scene_index(gt)` |
+| `_scene_invite` | function | `readmenator/_video.py:2820` | `def _scene_invite(img, d, lt, gt, sc)` |
+| `_scene_layers` | function | `readmenator/_video.py:2097` | `def _scene_layers(img, d, lt, gt, sc)` |
+| `_scene_orbit` | function | `readmenator/_video.py:2465` | `def _scene_orbit(img, d, lt, gt, sc)` |
+| `_scene_outro` | function | `readmenator/_video.py:2926` | `def _scene_outro(img, d, lt, gt, sc)` |
+| `_scene_sphere` | function | `readmenator/_video.py:2581` | `def _scene_sphere(img, d, lt, gt, sc)` |
+| `_scene_tiers` | function | `readmenator/_video.py:3014` | `def _scene_tiers(img, d, lt, gt, sc)` |
+| `_scene_title` | function | `readmenator/_video.py:2047` | `def _scene_title(img, d, lt, gt, sc)` |
+| `_scene_tree` | function | `readmenator/_video.py:2165` | `def _scene_tree(img, d, lt, gt, sc)` |
 | `_sphere_core` | function | `readmenator/_video.py:649` | `def _sphere_core(d, data, layout, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)` |
 | `_split_boxes` | function | `readmenator/_video.py:179` | `def _split_boxes(cfg)` |
 | `_sun` | method | `readmenator/_video.py:879` | `def _sun(self, r)` |
 | `_verdict_badge` | function | `readmenator/_video.py:750` | `def _verdict_badge(d, box, text, fonts, lt, dur, col)` |
 | `alpha` | function | `readmenator/_video.py:129` | `def alpha(c, a)` |
 | `apply_glow` | function | `readmenator/_video.py:327` | `def apply_glow(img, emitters, cfg)` |
-| `audio_track` | method | `readmenator/_video.py:1698` | `def audio_track(self, data, scenes, total, workdir)` |
-| `build_scenes` | method | `readmenator/_video.py:1338` | `def build_scenes(self, data)` |
-| `bundle_groups` | method | `readmenator/_video.py:1476` | `def bundle_groups(self, data)` |
-| `bundle_layout` | method | `readmenator/_video.py:1501` | `def bundle_layout(self, data, box)` |
-| `chapter_metadata` | function | `readmenator/_video.py:1781` | `def chapter_metadata(scenes, total, cfg, project)` |
+| `audio_track` | method | `readmenator/_video.py:1730` | `def audio_track(self, data, scenes, total, workdir)` |
+| `build_scenes` | method | `readmenator/_video.py:1370` | `def build_scenes(self, data)` |
+| `bundle_groups` | method | `readmenator/_video.py:1508` | `def bundle_groups(self, data)` |
+| `bundle_layout` | method | `readmenator/_video.py:1533` | `def bundle_layout(self, data, box)` |
+| `chapter_metadata` | function | `readmenator/_video.py:1813` | `def chapter_metadata(scenes, total, cfg, project)` |
 | `chroma_text` | function | `readmenator/_video.py:980` | `def chroma_text(img, xy, text, font, col, spread, anchor)` |
-| `collect` | method | `readmenator/_video.py:1039` | `def collect(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, project_name, content_map...` |
+| `collect` | method | `readmenator/_video.py:1071` | `def collect(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, project_name, content_map...` |
 | `community_color` | function | `readmenator/_video.py:188` | `def community_color(index)` |
 | `dependencies_available` | function | `readmenator/_video.py:790` | `def dependencies_available()` |
-| `draw_caption` | function | `readmenator/_video.py:1018` | `def draw_caption(d, text, lt, dur, fonts, width, y)` |
+| `draw_caption` | function | `readmenator/_video.py:1050` | `def draw_caption(d, text, lt, dur, fonts, width, y)` |
 | `draw_cloud3d` | function | `readmenator/_video.py:392` | `def draw_cloud3d(img, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)` |
 | `draw_grid` | function | `readmenator/_video.py:901` | `def draw_grid(img, t, strength, bd)` |
-| `draw_header` | function | `readmenator/_video.py:1004` | `def draw_header(img, d, gt, total, project, act_label, fonts, width)` |
+| `draw_header` | function | `readmenator/_video.py:1036` | `def draw_header(img, d, gt, total, project, act_label, fonts, width)` |
 | `draw_orb` | function | `readmenator/_video.py:306` | `def draw_orb(d, x, y, r, col, a, glow)` |
 | `draw_sphere3d` | function | `readmenator/_video.py:608` | `def draw_sphere3d(img, data, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)` |
-| `draw_stars` | function | `readmenator/_video.py:1919` | `def draw_stars(d, box, yaw, pitch, gt, count)` |
+| `draw_stars` | function | `readmenator/_video.py:1951` | `def draw_stars(d, box, yaw, pitch, gt, count)` |
 | `draw_sun` | function | `readmenator/_video.py:921` | `def draw_sun(img, a, bd, cy)` |
 | `ease` | function | `readmenator/_video.py:108` | `def ease(x)` |
-| `emergence_frames` | method | `readmenator/_video.py:1466` | `def emergence_frames(self, data, box)` |
+| `emergence_frames` | method | `readmenator/_video.py:1498` | `def emergence_frames(self, data, box)` |
 | `emit_beam` | function | `readmenator/_video.py:300` | `def emit_beam(points, col, a, width)` |
 | `emit_orb` | function | `readmenator/_video.py:285` | `def emit_orb(x, y, r, col, a, fog)` |
-| `factor` | function | `readmenator/_video.py:2638` | `def factor(born)` |
+| `factor` | function | `readmenator/_video.py:2671` | `def factor(born)` |
 | `fmt_int` | function | `readmenator/_video.py:119` | `def fmt_int(n)` |
 | `glitch_fx` | function | `readmenator/_video.py:957` | `def glitch_fx(img, amount, seed)` |
-| `graph_positions` | method | `readmenator/_video.py:1376` | `def graph_positions(self, data, box)` |
-| `growth_release_times` | function | `readmenator/_video.py:1755` | `def growth_release_times(scenes, data, cfg)` |
+| `graph_positions` | method | `readmenator/_video.py:1408` | `def graph_positions(self, data, box)` |
+| `growth_release_times` | function | `readmenator/_video.py:1787` | `def growth_release_times(scenes, data, cfg)` |
 | `hash_color` | function | `readmenator/_video.py:134` | `def hash_color(digest)` |
-| `hook_lines` | function | `readmenator/_video.py:1722` | `def hook_lines(data)` |
-| `hud_panel` | function | `readmenator/_video.py:991` | `def hud_panel(d, box, title, fonts, col)` |
-| `impact_punch` | function | `readmenator/_video.py:1907` | `def impact_punch(img, punch, cfg)` |
+| `hook_lines` | function | `readmenator/_video.py:1754` | `def hook_lines(data)` |
+| `hud_panel` | function | `readmenator/_video.py:1023` | `def hud_panel(d, box, title, fonts, col)` |
+| `impact_punch` | function | `readmenator/_video.py:1939` | `def impact_punch(img, punch, cfg)` |
+| `kinetic_text` | function | `readmenator/_video.py:991` | `def kinetic_text(img, xy, text, font, col, spread, progress)` |
 | `mix` | function | `readmenator/_video.py:124` | `def mix(a, b, t)` |
 | `mode_color` | function | `readmenator/_video.py:245` | `def mode_color(data, nid, mode)` |
-| `orbit_positions` | method | `readmenator/_video.py:1510` | `def orbit_positions(self, data)` |
-| `orbit_stops` | method | `readmenator/_video.py:1529` | `def orbit_stops(self, data, positions)` |
-| `ordered_groups` | method | `readmenator/_video.py:1491` | `def ordered_groups(self, data)` |
+| `orbit_positions` | method | `readmenator/_video.py:1542` | `def orbit_positions(self, data)` |
+| `orbit_stops` | method | `readmenator/_video.py:1561` | `def orbit_stops(self, data, positions)` |
+| `ordered_groups` | method | `readmenator/_video.py:1523` | `def ordered_groups(self, data)` |
 | `post` | function | `readmenator/_video.py:938` | `def post(img, glitch, seed, boost)` |
 | `pr` | function | `readmenator/_video.py:678` | `def pr(p)` |
 | `project3d` | function | `readmenator/_video.py:206` | `def project3d(p, yaw, pitch, target, scale, center, perspective)` |
-| `render` | method | `readmenator/_video.py:1628` | `def render(self, data, output_path)` |
-| `render_single_frame` | method | `readmenator/_video.py:1613` | `def render_single_frame(self, data, frame_index)` |
+| `render` | method | `readmenator/_video.py:1660` | `def render(self, data, output_path)` |
+| `render_single_frame` | method | `readmenator/_video.py:1645` | `def render_single_frame(self, data, frame_index)` |
 | `resolve_fonts` | function | `readmenator/_video.py:799` | `def resolve_fonts()` |
-| `score_ping_times` | function | `readmenator/_video.py:1745` | `def score_ping_times(scenes, data, cfg)` |
-| `score_sync` | function | `readmenator/_video.py:1878` | `def score_sync(scenes, index, lt, cfg, composer)` |
+| `score_ping_times` | function | `readmenator/_video.py:1777` | `def score_ping_times(scenes, data, cfg)` |
+| `score_sync` | function | `readmenator/_video.py:1910` | `def score_sync(scenes, index, lt, cfg, composer)` |
 | `short_label` | function | `readmenator/_video.py:143` | `def short_label(text, limit)` |
-| `sphere_layout` | method | `readmenator/_video.py:1520` | `def sphere_layout(self, data)` |
-| `tf` | function | `readmenator/_video.py:3001` | `def tf(x, y)` |
-| `tf` | function | `readmenator/_video.py:3099` | `def tf(x, y)` |
-| `tree_positions` | method | `readmenator/_video.py:1423` | `def tree_positions(self, data, box)` |
+| `sphere_layout` | method | `readmenator/_video.py:1552` | `def sphere_layout(self, data)` |
+| `tf` | function | `readmenator/_video.py:3034` | `def tf(x, y)` |
+| `tf` | function | `readmenator/_video.py:3132` | `def tf(x, y)` |
+| `tree_positions` | method | `readmenator/_video.py:1455` | `def tree_positions(self, data, box)` |
 | `branding_style` | function | `readmenator/_viewer_ui.py:318` | `def branding_style(config)` |
 | `config_button_markup` | function | `readmenator/_viewer_ui.py:419` | `def config_button_markup()` |
 | `home_anchor` | function | `readmenator/_viewer_ui.py:333` | `def home_anchor(config)` |
@@ -437,64 +496,5 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `test_docstrings_plain_and_empty` | method | `tests/test_apidocs.py:237` | `def test_docstrings_plain_and_empty(self)` |
 | `test_docstrings_recover_block_and_line_comments` | method | `tests/test_apidocs.py:244` | `def test_docstrings_recover_block_and_line_comments(self)` |
 | `test_docstrings_recover_elixir_doc_heredoc` | method | `tests/test_apidocs.py:252` | `def test_docstrings_recover_elixir_doc_heredoc(self)` |
-| `test_docstrings_rest_fields_and_directives` | method | `tests/test_apidocs.py:191` | `def test_docstrings_rest_fields_and_directives(self)` |
-| `test_docstrings_rustdoc_sections` | method | `tests/test_apidocs.py:231` | `def test_docstrings_rustdoc_sections(self)` |
-| `TestBundleGraphAppContract` | class | `tests/test_bundlegraph.py:197` | `class TestBundleGraphAppContract(TestCase)` |
-| `TestBundleGraphPayloadContract` | class | `tests/test_bundlegraph.py:59` | `class TestBundleGraphPayloadContract(TestCase)` |
-| `TestBundleGraphRenderContract` | class | `tests/test_bundlegraph.py:109` | `class TestBundleGraphRenderContract(TestCase)` |
-| `_config` | method | `tests/test_bundlegraph.py:205` | `def _config(self)` |
-| `_fixture` | function | `tests/test_bundlegraph.py:25` | `def _fixture(config)` |
-| `_node` | function | `tests/test_bundlegraph.py:20` | `def _node(nid, doc)` |
-| `_project` | method | `tests/test_bundlegraph.py:200` | `def _project(self, tmp)` |
-| `_script_json` | function | `tests/test_bundlegraph.py:50` | `def _script_json(html, name)` |
-| `setUp` | method | `tests/test_bundlegraph.py:62` | `def setUp(self)` |
-| `setUp` | method | `tests/test_bundlegraph.py:112` | `def setUp(self)` |
-| `test_bundle_page_skipped_when_disabled` | method | `tests/test_bundlegraph.py:226` | `def test_bundle_page_skipped_when_disabled(self)` |
-| `test_bundlegraph_edges_are_distinct_file_pairs` | method | `tests/test_bundlegraph.py:74` | `def test_bundlegraph_edges_are_distinct_file_pairs(self)` |
-| `test_bundlegraph_empty_payload` | method | `tests/test_bundlegraph.py:96` | `def test_bundlegraph_empty_payload(self)` |
-| `test_bundlegraph_groups_follow_community_order_with_unassigned_last` | method | `tests/test_bundlegraph.py:68` | `def test_bundlegraph_groups_follow_community_order_with_unassigned_last(self)` |
-| `test_bundlegraph_hub_leads_its_arc` | method | `tests/test_bundlegraph.py:88` | `def test_bundlegraph_hub_leads_its_arc(self)` |
-| `test_bundlegraph_nodes_on_circle_and_sphere` | method | `tests/test_bundlegraph.py:82` | `def test_bundlegraph_nodes_on_circle_and_sphere(self)` |
-| `test_bundlegraph_privacy_mode_strips_docs` | method | `tests/test_bundlegraph.py:102` | `def test_bundlegraph_privacy_mode_strips_docs(self)` |
-| `test_bundlegraph_render_effects_honor_reduced_motion_and_light_theme` | method | `tests/test_bundlegraph.py:140` | `def test_bundlegraph_render_effects_honor_reduced_motion_and_light_theme(self)` |
-| `test_bundlegraph_render_escapes_untrusted_text` | method | `tests/test_bundlegraph.py:159` | `def test_bundlegraph_render_escapes_untrusted_text(self)` |
-| `test_bundlegraph_render_fills_placeholders` | method | `tests/test_bundlegraph.py:119` | `def test_bundlegraph_render_fills_placeholders(self)` |
-| `test_bundlegraph_render_has_both_views_and_controls` | method | `tests/test_bundlegraph.py:153` | `def test_bundlegraph_render_has_both_views_and_controls(self)` |
-| `test_bundlegraph_render_has_no_network_requests` | method | `tests/test_bundlegraph.py:146` | `def test_bundlegraph_render_has_no_network_requests(self)` |
-| `test_bundlegraph_render_payload_naming_a_token_stays_literal` | method | `tests/test_bundlegraph.py:170` | `def test_bundlegraph_render_payload_naming_a_token_stays_literal(self)` |
-| `test_bundlegraph_render_ships_glow_stars_and_ambient_flow` | method | `tests/test_bundlegraph.py:128` | `def test_bundlegraph_render_ships_glow_stars_and_ambient_flow(self)` |
-| `test_bundlegraph_thumbnail_is_safe_svg` | method | `tests/test_bundlegraph.py:176` | `def test_bundlegraph_thumbnail_is_safe_svg(self)` |
-| `test_bundlegraph_thumbnail_respects_node_cap` | method | `tests/test_bundlegraph.py:183` | `def test_bundlegraph_thumbnail_respects_node_cap(self)` |
-| `test_bundlegraph_write_creates_parent` | method | `tests/test_bundlegraph.py:189` | `def test_bundlegraph_write_creates_parent(self)` |
-| `test_export_bundlegraph_cli_entry` | method | `tests/test_bundlegraph.py:237` | `def test_export_bundlegraph_cli_entry(self)` |
-| `test_export_diagrams_writes_bundle_page_and_card` | method | `tests/test_bundlegraph.py:210` | `def test_export_diagrams_writes_bundle_page_and_card(self)` |
-| `test_pages_subdir_card_points_into_maps_dir` | method | `tests/test_bundlegraph.py:247` | `def test_pages_subdir_card_points_into_maps_dir(self)` |
-| `TestFileCacheContract` | class | `tests/test_cache.py:18` | `class TestFileCacheContract(TestCase)` |
-| `_write` | method | `tests/test_cache.py:30` | `def _write(self, rel_path, content)` |
-| `setUp` | method | `tests/test_cache.py:21` | `def setUp(self)` |
-| `tearDown` | method | `tests/test_cache.py:26` | `def tearDown(self)` |
-| `test_clear_analysis_all_keys` | method | `tests/test_cache.py:127` | `def test_clear_analysis_all_keys(self)` |
-| `test_clear_analysis_specific_key` | method | `tests/test_cache.py:120` | `def test_clear_analysis_specific_key(self)` |
-| `test_compute_hash_returns_hex_string` | method | `tests/test_cache.py:36` | `def test_compute_hash_returns_hex_string(self)` |
-| `test_compute_hashes_batch` | method | `tests/test_cache.py:92` | `def test_compute_hashes_batch(self)` |
-| `test_different_content_produces_different_hash` | method | `tests/test_cache.py:42` | `def test_different_content_produces_different_hash(self)` |
-| `test_find_changed_detects_modified_files` | method | `tests/test_cache.py:71` | `def test_find_changed_detects_modified_files(self)` |
-| `test_find_changed_detects_new_files` | method | `tests/test_cache.py:66` | `def test_find_changed_detects_new_files(self)` |
-| `test_find_changed_skips_unchanged_files` | method | `tests/test_cache.py:78` | `def test_find_changed_skips_unchanged_files(self)` |
-| `test_has_changed_since_last_analysis_returns_false_when_no_changes` | method | `tests/test_cache.py:139` | `def test_has_changed_since_last_analysis_returns_false_when_no_changes(self)` |
-| `test_has_changed_since_last_analysis_returns_true_on_first_run` | method | `tests/test_cache.py:134` | `def test_has_changed_since_last_analysis_returns_true_on_first_run(self)` |
-| `test_has_changed_since_last_analysis_returns_true_when_file_changed` | method | `tests/test_cache.py:147` | `def test_has_changed_since_last_analysis_returns_true_when_file_changed(self)` |
-| `test_load_missing_analysis_key_returns_none` | method | `tests/test_cache.py:116` | `def test_load_missing_analysis_key_returns_none(self)` |
-| `test_load_returns_empty_dict_when_no_cache` | method | `tests/test_cache.py:56` | `def test_load_returns_empty_dict_when_no_cache(self)` |
-| `test_nonexistent_file_returns_empty_hash` | method | `tests/test_cache.py:100` | `def test_nonexistent_file_returns_empty_hash(self)` |
-| `test_prune_deleted_removes_ghost_entries` | method | `tests/test_cache.py:85` | `def test_prune_deleted_removes_ghost_entries(self)` |
-| `test_same_content_produces_same_hash` | method | `tests/test_cache.py:49` | `def test_same_content_produces_same_hash(self)` |
-| `test_save_and_load_analysis_roundtrip` | method | `tests/test_cache.py:109` | `def test_save_and_load_analysis_roundtrip(self)` |
-| `test_save_and_load_roundtrip` | method | `tests/test_cache.py:60` | `def test_save_and_load_roundtrip(self)` |
-| `TestComponentGalleryContract` | class | `tests/test_components.py:253` | `class TestComponentGalleryContract(TestCase)` |
-| `TestComponentPageContract` | class | `tests/test_components.py:141` | `class TestComponentPageContract(TestCase)` |
-| `TestComponentRenderContract` | class | `tests/test_components.py:95` | `class TestComponentRenderContract(TestCase)` |
-| `TestComponentSchemaContract` | class | `tests/test_components.py:47` | `class TestComponentSchemaContract(TestCase)` |
-| `_config` | method | `tests/test_components.py:261` | `def _config(self)` |
 
 Next: [SYMBOLS_p5.md](SYMBOLS_p5.md)

@@ -24,6 +24,14 @@ Tools:
   readmenator.graphrag      — GraphRAG local/global context retrieval
   readmenator.memory        — project memory (rules, workflow, session log)
   readmenator.remember      — append to the preserved session log
+  readmenator.recall        — zero-inference recall over memory notes
+  readmenator.docs          — search the documentation corpus
+
+Prompts:
+  orient       — start a session: read order and next steps
+  safe-change  — plan a change with blast radius, tests, and docs
+  deploy-pages — publish the site to GitHub Pages
+  ask          — answer a question with GraphRAG context first
 
 Resources:
   readmenator://summary     — structured JSON summary
@@ -34,6 +42,7 @@ Resources:
   readmenator://analysis    — full analysis result
   readmenator://kb          — full KNOWLEDGE_BASE.md text
   readmenator://graphrag    — GraphRAG community reports
+  readmenator://schemas     — packaged JSON Schemas for machine-readable outputs
 """
 
 from __future__ import annotations
@@ -116,6 +125,30 @@ class MCPTool:
         return self.handler(**arguments)
 
 
+class MCPPrompt:
+    def __init__(self, name: str, description: str, arguments: list, handler: Callable):
+        self.name = name
+        self.description = description
+        self.arguments = arguments
+        self.handler = handler
+
+    def definition(self) -> Dict[str, Any]:
+        return {
+            "name": self.name,
+            "description": self.description,
+            "arguments": self.arguments,
+        }
+
+    def render(self, arguments: Dict[str, Any]) -> Dict[str, Any]:
+        text = self.handler(**(arguments or {}))
+        return {
+            "description": self.description,
+            "messages": [
+                {"role": "user", "content": {"type": "text", "text": text}},
+            ],
+        }
+
+
 class MCPResource:
     def __init__(
         self,
@@ -149,6 +182,7 @@ class MCPServer:
         self._target_dir = target_dir
         self._tools: Dict[str, MCPTool] = {}
         self._resources: Dict[str, MCPResource] = {}
+        self._prompts: Dict[str, MCPPrompt] = {}
         self._initialized = False
         self._kb_cache: Optional[str] = None
 
@@ -157,6 +191,9 @@ class MCPServer:
 
     def register_resource(self, resource: MCPResource) -> None:
         self._resources[resource.uri] = resource
+
+    def register_prompt(self, prompt: MCPPrompt) -> None:
+        self._prompts[prompt.name] = prompt
 
     def _ensure_kb(self) -> str:
         root = Path(self._target_dir).resolve()
@@ -181,6 +218,7 @@ class MCPServer:
             "capabilities": {
                 "tools": {},
                 "resources": {},
+                "prompts": {},
             },
         })
 
@@ -215,6 +253,19 @@ class MCPServer:
         return req.response({
             "resources": [r.definition() for r in self._resources.values()],
         })
+
+    def _handle_list_prompts(self, req: MCPRequest) -> Dict[str, Any]:
+        return req.response({"prompts": [p.definition() for p in self._prompts.values()]})
+
+    def _handle_get_prompt(self, req: MCPRequest) -> Dict[str, Any]:
+        name = req.params.get("name", "")
+        prompt = self._prompts.get(name)
+        if not prompt:
+            return req.error(METHOD_NOT_FOUND, f"Prompt not found: {name}")
+        try:
+            return req.response(prompt.render(req.params.get("arguments") or {}))
+        except (TypeError, ValueError) as e:
+            return req.error(INVALID_PARAMS, f"Invalid prompt arguments: {e}")
 
     def _handle_read_resource(self, req: MCPRequest) -> Dict[str, Any]:
         uri = req.params.get("uri", "")
@@ -252,6 +303,8 @@ class MCPServer:
             "tools/call": self._handle_call_tool,
             "resources/list": self._handle_list_resources,
             "resources/read": self._handle_read_resource,
+            "prompts/list": self._handle_list_prompts,
+            "prompts/get": self._handle_get_prompt,
         }
         handler = handlers.get(method)
         if handler:
@@ -586,6 +639,28 @@ class MCPServer:
             "text/markdown",
             self._tool_memory,
         ))
+        self.register_tool(MCPTool(
+            "readmenator.docs",
+            "Search the documentation corpus (handbook, agent docs, wiki, GraphRAG, "
+            "API reference) by substring. Returns path:line and the matching text, "
+            "so an agent can locate the page before opening it.",
+            self._tool_docs,
+            {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "Case-insensitive substring"},
+                    "limit": {"type": "integer", "description": "Max matching lines (default 20)"},
+                },
+                "required": ["query"],
+            },
+        ))
+        self.register_resource(MCPResource(
+            "readmenator://schemas",
+            "Output Schemas",
+            "Packaged JSON Schemas for MANIFEST, analysis, GraphRAG, viewer config and MCP tools",
+            "application/json",
+            self._resource_schemas,
+        ))
         self.register_resource(MCPResource(
             "readmenator://graphrag",
             "GraphRAG Community Reports",
@@ -600,6 +675,75 @@ class MCPServer:
             "application/json",
             self._resource_analytics,
         ))
+        self.register_prompt(MCPPrompt(
+            "orient",
+            "Start a session in this repository: what to read, in which order, and why.",
+            [], self._prompt_orient,
+        ))
+        self.register_prompt(MCPPrompt(
+            "safe-change",
+            "Plan a change with blast radius, tests, and docs before editing.",
+            [{"name": "target", "description": "File or subsystem you plan to change", "required": True}],
+            self._prompt_safe_change,
+        ))
+        self.register_prompt(MCPPrompt(
+            "deploy-pages",
+            "Publish the generated site to GitHub Pages, with gh when available.",
+            [], self._prompt_deploy_pages,
+        ))
+        self.register_prompt(MCPPrompt(
+            "ask",
+            "Answer a question about the codebase with GraphRAG context first.",
+            [{"name": "question", "description": "Natural-language question", "required": True}],
+            self._prompt_ask,
+        ))
+
+    # ------------------------------------------------------------------
+    # Prompt handlers
+    # ------------------------------------------------------------------
+
+    def _prompt_orient(self) -> str:
+        """Render the orientation prompt."""
+        return (
+            "Orient in this repository before doing anything.\n"
+            "1. Read readmenator-agent/MEMORY.md.\n"
+            "2. Read readmenator-wiki/index.md for the big picture.\n"
+            "3. Read handbook/README.md for authored documentation.\n"
+            "4. Use readmenator.docs or readmenator.query to locate a file.\n"
+            "5. Use readmenator.graphrag for a question that spans files.\n"
+            "Report what you learned and which files you would touch next."
+        )
+
+    def _prompt_safe_change(self, target: str) -> str:
+        """Render the safe-change prompt for a target path."""
+        return (
+            f"Plan a change to {target} with the readmenator MCP tools.\n"
+            f"1. readmenator.docs with query '{target}' to find its docs.\n"
+            "2. readmenator.explain for its symbols and relationships.\n"
+            "3. readmenator.hotspots and readmenator.cycles for risk.\n"
+            "4. Read GOTCHAS.md and SECURITY.md entries for the file.\n"
+            "5. Propose the smallest change, the tests it needs, and the docs to update."
+        )
+
+    def _prompt_deploy_pages(self) -> str:
+        """Render the Pages deployment prompt."""
+        return (
+            "Publish the generated documentation site to GitHub Pages.\n"
+            "1. Run `readmenator . pages` to build docs/.\n"
+            "2. Run `readmenator . pages-gh --dry-run` and review the gh commands.\n"
+            "3. Run `readmenator . pages-gh --enable --watch` with gh authenticated.\n"
+            "4. Without gh: `readmenator . doc-branch` and point Pages at the docs branch.\n"
+            "Never commit secrets; report the final Pages URL."
+        )
+
+    def _prompt_ask(self, question: str) -> str:
+        """Render the question prompt."""
+        return (
+            f"Question: {question}\n"
+            "Use readmenator.graphrag with mode auto first. Cite file paths and line "
+            "numbers from the returned context. Say when the evidence is ambiguous "
+            "instead of guessing."
+        )
 
     # ------------------------------------------------------------------
     # Tool handlers
@@ -947,6 +1091,13 @@ class MCPServer:
             return "No notes matched. Record context with readmenator.remember (sem seeds help)."
         return "\n".join(hit.line() for hit in hits)
 
+    def _tool_docs(self, query: str, limit: int = 20) -> str:
+        """Search the documentation corpus by substring."""
+        hits = self._app.search_docs(self._target_dir, query, max(1, int(limit or 20)))
+        if not hits:
+            return f"No documentation matched '{query}'. Try `docs-check` to list the corpus."
+        return "\n".join(f"{path}:{line}: {text}" for path, line, text in hits)
+
     def _tool_graphrag(self, query: str, mode: str = "auto", budget_tokens: int = 0) -> str:
         """Return a GraphRAG context for a question."""
         if mode not in ("auto", "local", "global"):
@@ -1076,6 +1227,20 @@ class MCPServer:
         nodes, edges, resolved = self._scan()
         layers = LayerDetector().detect(nodes, edges)
         return self._app._factory.forcegraph.build_payload(nodes, edges, resolved, None, layers)
+
+    def _resource_schemas(self) -> dict:
+        """Return the packaged schema index with titles."""
+        from readmenator._schemas import list_schemas, load_schema
+
+        entries = []
+        for name in list_schemas():
+            schema = load_schema(name)
+            entries.append({
+                "name": name,
+                "title": schema.get("title", ""),
+                "$id": schema.get("$id", ""),
+            })
+        return {"schemas": entries}
 
     def _resource_graphrag(self) -> str:
         """Return the GraphRAG community report hierarchy as Markdown."""

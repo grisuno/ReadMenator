@@ -1,8 +1,12 @@
-# Symbols (page 2 of 7)
+# Symbols (page 2 of 8)
 Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `write` | method | `readmenator/_diagrams.py:1649` | `def write(self, system_map, output_path)` |
+| `write` | method | `readmenator/_diagrams.py:2375` | `def write(self, system_map, output_path)` |
+| `DocsBranchPublisher` | class | `readmenator/_docbranch.py:72` | `class DocsBranchPublisher` |
+| `DocsBranchResult` | class | `readmenator/_docbranch.py:48` | `class DocsBranchResult` |
 | `__init__` | method | `readmenator/_docbranch.py:75` | `def __init__(self, config, runner)` |
 | `_call` | method | `readmenator/_docbranch.py:198` | `def _call(self, command, cwd)` |
 | `_gitattributes_block` | method | `readmenator/_docbranch.py:98` | `def _gitattributes_block(self)` |
@@ -13,6 +17,23 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `origin` | method | `readmenator/_docbranch.py:162` | `def origin(self, project_root)` |
 | `pages_url` | method | `readmenator/_docbranch.py:170` | `def pages_url(self, project_root)` |
 | `publish` | method | `readmenator/_docbranch.py:229` | `def publish(self, project_root, push, dry_run)` |
+| `DocsIssue` | class | `readmenator/_docscheck.py:44` | `class DocsIssue` |
+| `DocsManifest` | class | `readmenator/_docscheck.py:72` | `class DocsManifest` |
+| `DocsQualityChecker` | class | `readmenator/_docscheck.py:99` | `class DocsQualityChecker` |
+| `__init__` | method | `readmenator/_docscheck.py:102` | `def __init__(self, config)` |
+| `_anchors` | method | `readmenator/_docscheck.py:247` | `def _anchors(lines)` |
+| `_check_file` | method | `readmenator/_docscheck.py:185` | `def _check_file(self, path, base)` |
+| `_check_link` | method | `readmenator/_docscheck.py:215` | `def _check_link(self, target, path, rel, line, anchors_cache)` |
+| `_check_llms` | method | `readmenator/_docscheck.py:283` | `def _check_llms(self, base)` |
+| `_check_staleness` | method | `readmenator/_docscheck.py:266` | `def _check_staleness(self, base)` |
+| `_rel` | method | `readmenator/_docscheck.py:405` | `def _rel(path, base)` |
+| `build_manifest` | method | `readmenator/_docscheck.py:317` | `def build_manifest(self, project_root)` |
+| `check` | method | `readmenator/_docscheck.py:159` | `def check(self, project_root, include_generated, include_site)` |
+| `line_text` | method | `readmenator/_docscheck.py:61` | `def line_text(self)` |
+| `roots` | method | `readmenator/_docscheck.py:110` | `def roots(self, project_root, include_generated, include_site)` |
+| `search` | method | `readmenator/_docscheck.py:376` | `def search(self, project_root, query, limit)` |
+| `to_dict` | method | `readmenator/_docscheck.py:85` | `def to_dict(self)` |
+| `write_manifest` | method | `readmenator/_docscheck.py:351` | `def write_manifest(self, project_root)` |
 | `DocComment` | class | `readmenator/_docstrings.py:161` | `class DocComment` |
 | `DocField` | class | `readmenator/_docstrings.py:135` | `class DocField` |
 | `_apply_section` | function | `readmenator/_docstrings.py:336` | `def _apply_section(doc, key, body, item_mode)` |
@@ -194,9 +215,9 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `measure` | function | `readmenator/_flowlayout.py:195` | `def measure(node, metrics)` |
 | `node` | method | `readmenator/_flowlayout.py:117` | `def node(self, node_id)` |
 | `to_dict` | method | `readmenator/_flowlayout.py:124` | `def to_dict(self)` |
-| `flow_thumbnail_svg` | function | `readmenator/_flowpage.py:264` | `def flow_thumbnail_svg(graph, width, height)` |
-| `flows_payload_json` | function | `readmenator/_flowpage.py:225` | `def flows_payload_json(graphs, api_href)` |
-| `render_flows_page` | function | `readmenator/_flowpage.py:231` | `def render_flows_page(graphs, project_name, api_href, config)` |
+| `flow_thumbnail_svg` | function | `readmenator/_flowpage.py:272` | `def flow_thumbnail_svg(graph, width, height)` |
+| `flows_payload_json` | function | `readmenator/_flowpage.py:233` | `def flows_payload_json(graphs, api_href)` |
+| `render_flows_page` | function | `readmenator/_flowpage.py:239` | `def render_flows_page(graphs, project_name, api_href, config)` |
 | `FolderReadmeWriter` | class | `readmenator/_folder_readme.py:65` | `class FolderReadmeWriter` |
 | `FolderSpec` | class | `readmenator/_folder_readme.py:27` | `class FolderSpec` |
 | `__init__` | method | `readmenator/_folder_readme.py:68` | `def __init__(self, config)` |
@@ -206,16 +227,16 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `write_all` | method | `readmenator/_folder_readme.py:328` | `def write_all(self, project_root)` |
 | `ForceGraphRenderer` | class | `readmenator/_forcegraph.py:82` | `class ForceGraphRenderer` |
 | `__init__` | method | `readmenator/_forcegraph.py:85` | `def __init__(self, config)` |
-| `_family_color` | method | `readmenator/_forcegraph.py:553` | `def _family_color(self, name)` |
-| `_file_color` | method | `readmenator/_forcegraph.py:682` | `def _file_color(self, node_id, family, layer, palette)` |
-| `_node_doc` | method | `readmenator/_forcegraph.py:663` | `def _node_doc(self, node)` |
+| `_family_color` | method | `readmenator/_forcegraph.py:563` | `def _family_color(self, name)` |
+| `_file_color` | method | `readmenator/_forcegraph.py:692` | `def _file_color(self, node_id, family, layer, palette)` |
+| `_node_doc` | method | `readmenator/_forcegraph.py:673` | `def _node_doc(self, node)` |
 | `_seed_positions` | method | `readmenator/_forcegraph.py:316` | `def _seed_positions(self, payload)` |
-| `_symbol_list` | method | `readmenator/_forcegraph.py:669` | `def _symbol_list(self, node)` |
+| `_symbol_list` | method | `readmenator/_forcegraph.py:679` | `def _symbol_list(self, node)` |
 | `add_node` | function | `readmenator/_forcegraph.py:204` | `def add_node(node_id, label, node_type)` |
 | `build_payload` | method | `readmenator/_forcegraph.py:114` | `def build_payload(self, nodes, edges, resolved_edges, analysis, layers, findings, content_map)` |
-| `copy_vendor` | method | `readmenator/_forcegraph.py:644` | `def copy_vendor(self, dest_dir)` |
+| `copy_vendor` | method | `readmenator/_forcegraph.py:654` | `def copy_vendor(self, dest_dir)` |
 | `edge_palette` | method | `readmenator/_forcegraph.py:97` | `def edge_palette(self)` |
-| `family_color` | method | `readmenator/_forcegraph.py:542` | `def family_color(self, name)` |
+| `family_color` | method | `readmenator/_forcegraph.py:552` | `def family_color(self, name)` |
 | `family_color_from_name` | function | `readmenator/_forcegraph.py:41` | `def family_color_from_name(name, sat_base, sat_span, light_base, light_span)` |
 | `file_of` | function | `readmenator/_forcegraph.py:150` | `def file_of(edge_id)` |
 | `group_colors` | method | `readmenator/_forcegraph.py:413` | `def group_colors(self, payload)` |
@@ -223,10 +244,10 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `node_value` | function | `readmenator/_forcegraph.py:69` | `def node_value(symbols, degree)` |
 | `page_settings` | method | `readmenator/_forcegraph.py:436` | `def page_settings(self, payload, live_api)` |
 | `render` | method | `readmenator/_forcegraph.py:359` | `def render(self, payload, analytics, title, home_href, live_api)` |
-| `thumbnail_svg` | method | `readmenator/_forcegraph.py:570` | `def thumbnail_svg(self, payload)` |
+| `thumbnail_svg` | method | `readmenator/_forcegraph.py:580` | `def thumbnail_svg(self, payload)` |
 | `vendor_href` | method | `readmenator/_forcegraph.py:109` | `def vendor_href(self)` |
 | `vendor_source` | method | `readmenator/_forcegraph.py:101` | `def vendor_source(self)` |
-| `write` | method | `readmenator/_forcegraph.py:617` | `def write(self, output_path, payload, analytics, title, home_href)` |
+| `write` | method | `readmenator/_forcegraph.py:627` | `def write(self, output_path, payload, analytics, title, home_href)` |
 | `GitHubWikiPublisher` | class | `readmenator/_gh_wiki.py:60` | `class GitHubWikiPublisher` |
 | `WikiPublishResult` | class | `readmenator/_gh_wiki.py:40` | `class WikiPublishResult` |
 | `__init__` | method | `readmenator/_gh_wiki.py:63` | `def __init__(self, config, runner)` |
@@ -404,97 +425,76 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `_check_unresolved_calls` | method | `readmenator/_linter.py:195` | `def _check_unresolved_calls(self, nodes, edges, resolved_edges, content_map)` |
 | `_dfs` | function | `readmenator/_linter.py:153` | `def _dfs(current)` |
 | `lint` | method | `readmenator/_linter.py:37` | `def lint(self, nodes, edges, resolved_edges, layers, content_map)` |
-| `MCPError` | class | `readmenator/_mcp_server.py:58` | `class MCPError(Exception)` |
-| `MCPRequest` | class | `readmenator/_mcp_server.py:71` | `class MCPRequest` |
-| `MCPResource` | class | `readmenator/_mcp_server.py:119` | `class MCPResource` |
-| `MCPServer` | class | `readmenator/_mcp_server.py:146` | `class MCPServer` |
-| `MCPTool` | class | `readmenator/_mcp_server.py:92` | `class MCPTool` |
-| `__init__` | method | `readmenator/_mcp_server.py:59` | `def __init__(self, code, message, data)` |
-| `__init__` | method | `readmenator/_mcp_server.py:72` | `def __init__(self, msg)` |
-| `__init__` | method | `readmenator/_mcp_server.py:93` | `def __init__(self, name, description, handler, input_schema)` |
-| `__init__` | method | `readmenator/_mcp_server.py:120` | `def __init__(self, uri, name, description, mime_type, handler)` |
-| `__init__` | method | `readmenator/_mcp_server.py:147` | `def __init__(self, app, target_dir)` |
-| `_ensure_kb` | method | `readmenator/_mcp_server.py:161` | `def _ensure_kb(self)` |
-| `_get_query_engine` | method | `readmenator/_mcp_server.py:1094` | `def _get_query_engine(self, nodes, edges, resolved)` |
-| `_handle_call_tool` | method | `readmenator/_mcp_server.py:192` | `def _handle_call_tool(self, req)` |
-| `_handle_initialize` | method | `readmenator/_mcp_server.py:173` | `def _handle_initialize(self, req)` |
-| `_handle_list_resources` | method | `readmenator/_mcp_server.py:214` | `def _handle_list_resources(self, req)` |
-| `_handle_list_tools` | method | `readmenator/_mcp_server.py:187` | `def _handle_list_tools(self, req)` |
-| `_handle_read_resource` | method | `readmenator/_mcp_server.py:219` | `def _handle_read_resource(self, req)` |
-| `_register_all` | method | `readmenator/_mcp_server.py:285` | `def _register_all(self)` |
-| `_resource_analysis` | method | `readmenator/_mcp_server.py:1013` | `def _resource_analysis(self)` |
-| `_resource_analytics` | method | `readmenator/_mcp_server.py:1088` | `def _resource_analytics(self)` |
-| `_resource_concepts` | method | `readmenator/_mcp_server.py:1047` | `def _resource_concepts(self)` |
-| `_resource_findings` | method | `readmenator/_mcp_server.py:997` | `def _resource_findings(self)` |
-| `_resource_forcegraph` | method | `readmenator/_mcp_server.py:1074` | `def _resource_forcegraph(self)` |
-| `_resource_graph` | method | `readmenator/_mcp_server.py:978` | `def _resource_graph(self)` |
-| `_resource_graphrag` | method | `readmenator/_mcp_server.py:1080` | `def _resource_graphrag(self)` |
-| `_resource_kb` | method | `readmenator/_mcp_server.py:1043` | `def _resource_kb(self)` |
-| `_resource_summary` | method | `readmenator/_mcp_server.py:961` | `def _resource_summary(self)` |
-| `_scan` | method | `readmenator/_mcp_server.py:608` | `def _scan(self)` |
-| `_scan_deep` | method | `readmenator/_mcp_server.py:614` | `def _scan_deep(self)` |
-| `_tool_analytics` | method | `readmenator/_mcp_server.py:868` | `def _tool_analytics(self)` |
-| `_tool_communities` | method | `readmenator/_mcp_server.py:771` | `def _tool_communities(self)` |
-| `_tool_concepts` | method | `readmenator/_mcp_server.py:842` | `def _tool_concepts(self)` |
-| `_tool_cycles` | method | `readmenator/_mcp_server.py:760` | `def _tool_cycles(self)` |
-| `_tool_explain` | method | `readmenator/_mcp_server.py:665` | `def _tool_explain(self, name)` |
-| `_tool_export_json` | method | `readmenator/_mcp_server.py:838` | `def _tool_export_json(self)` |
-| `_tool_findings` | method | `readmenator/_mcp_server.py:688` | `def _tool_findings(self, min_severity)` |
-| `_tool_forcegraph` | method | `readmenator/_mcp_server.py:918` | `def _tool_forcegraph(self)` |
-| `_tool_graphrag` | method | `readmenator/_mcp_server.py:950` | `def _tool_graphrag(self, query, mode, budget_tokens)` |
-| `_tool_hotspots` | method | `readmenator/_mcp_server.py:744` | `def _tool_hotspots(self, top_n)` |
-| `_tool_layer_violations` | method | `readmenator/_mcp_server.py:804` | `def _tool_layer_violations(self)` |
-| `_tool_layers` | method | `readmenator/_mcp_server.py:786` | `def _tool_layers(self)` |
-| `_tool_memory` | method | `readmenator/_mcp_server.py:932` | `def _tool_memory(self)` |
-| `_tool_near` | method | `readmenator/_mcp_server.py:888` | `def _tool_near(self, query, top_k)` |
-| `_tool_path` | method | `readmenator/_mcp_server.py:677` | `def _tool_path(self, symbol_a, symbol_b)` |
-| `_tool_provenance` | method | `readmenator/_mcp_server.py:905` | `def _tool_provenance(self)` |
-| `_tool_query` | method | `readmenator/_mcp_server.py:660` | `def _tool_query(self, text)` |
-| `_tool_rebuild` | method | `readmenator/_mcp_server.py:820` | `def _tool_rebuild(self)` |
-| `_tool_recall` | method | `readmenator/_mcp_server.py:943` | `def _tool_recall(self, query, top_k)` |
-| `_tool_remember` | method | `readmenator/_mcp_server.py:936` | `def _tool_remember(self, note, kind, sem)` |
-| `_tool_security_summary` | method | `readmenator/_mcp_server.py:718` | `def _tool_security_summary(self)` |
-| `_tool_summary` | method | `readmenator/_mcp_server.py:622` | `def _tool_summary(self)` |
-| `_tool_taint` | method | `readmenator/_mcp_server.py:723` | `def _tool_taint(self)` |
-| `_tool_update` | method | `readmenator/_mcp_server.py:830` | `def _tool_update(self)` |
-| `call` | method | `readmenator/_mcp_server.py:115` | `def call(self, arguments)` |
-| `definition` | method | `readmenator/_mcp_server.py:108` | `def definition(self)` |
-| `definition` | method | `readmenator/_mcp_server.py:134` | `def definition(self)` |
-| `dispatch` | method | `readmenator/_mcp_server.py:241` | `def dispatch(self, req)` |
-| `error` | method | `readmenator/_mcp_server.py:85` | `def error(self, code, message, data)` |
-| `is_notification` | method | `readmenator/_mcp_server.py:79` | `def is_notification(self)` |
-| `main` | function | `readmenator/_mcp_server.py:1099` | `def main()` |
-| `read` | method | `readmenator/_mcp_server.py:142` | `def read(self)` |
-| `register_resource` | method | `readmenator/_mcp_server.py:158` | `def register_resource(self, resource)` |
-| `register_tool` | method | `readmenator/_mcp_server.py:155` | `def register_tool(self, tool)` |
-| `response` | method | `readmenator/_mcp_server.py:82` | `def response(self, result)` |
-| `run` | method | `readmenator/_mcp_server.py:261` | `def run(self)` |
-| `DeclaredRule` | class | `readmenator/_memory.py:54` | `class DeclaredRule` |
-| `MemoryNote` | class | `readmenator/_memory.py:71` | `class MemoryNote` |
-| `ProjectMemory` | class | `readmenator/_memory.py:120` | `class ProjectMemory` |
-| `__init__` | method | `readmenator/_memory.py:123` | `def __init__(self, config)` |
-| `_categorise` | method | `readmenator/_memory.py:394` | `def _categorise(heading, keywords)` |
-| `_count_severe` | method | `readmenator/_memory.py:640` | `def _count_severe(findings)` |
-| `_declared_section` | method | `readmenator/_memory.py:546` | `def _declared_section(title, rules, category, measured)` |
-| `_deliverable_baselines` | method | `readmenator/_memory.py:593` | `def _deliverable_baselines(self, root, nodes, findings, analysis_v2)` |
-| `_is_test` | method | `readmenator/_memory.py:517` | `def _is_test(file_id)` |
-| `_log_section` | method | `readmenator/_memory.py:223` | `def _log_section(self, block)` |
-| `_notes_block` | method | `readmenator/_memory.py:160` | `def _notes_block(text)` |
-| `_pct` | method | `readmenator/_memory.py:635` | `def _pct(part, whole)` |
-| `_purpose_section` | method | `readmenator/_memory.py:402` | `def _purpose_section(self, root, nodes, analysis, concept_graph)` |
-| `_readme_lead` | method | `readmenator/_memory.py:434` | `def _readme_lead(self, root)` |
-| `_risk_section` | method | `readmenator/_memory.py:613` | `def _risk_section(self, analysis, analysis_v2)` |
-| `_safe_read` | method | `readmenator/_memory.py:507` | `def _safe_read(self, path)` |
-| `_skeleton` | method | `readmenator/_memory.py:215` | `def _skeleton(self)` |
-| `_splice` | method | `readmenator/_memory.py:235` | `def _splice(self, document, block)` |
-| `_style_baselines` | method | `readmenator/_memory.py:558` | `def _style_baselines(self, nodes, content_map)` |
-| `_workflow_section` | method | `readmenator/_memory.py:526` | `def _workflow_section(self, root, nodes)` |
-| `_write` | method | `readmenator/_memory.py:243` | `def _write(self, project_root, text)` |
-| `build` | method | `readmenator/_memory.py:265` | `def build(self, project_root, nodes, analysis, analysis_v2, findings, concept_graph, content_map)` |
-| `detect_commands` | method | `readmenator/_memory.py:453` | `def detect_commands(self, root, nodes)` |
-| `extract_rules` | method | `readmenator/_memory.py:325` | `def extract_rules(self, project_root)` |
-| `notes` | method | `readmenator/_memory.py:142` | `def notes(self, project_root)` |
-| `path` | method | `readmenator/_memory.py:131` | `def path(self, project_root)` |
-| `read` | method | `readmenator/_memory.py:135` | `def read(self, project_root)` |
+| `MCPError` | class | `readmenator/_mcp_server.py:67` | `class MCPError(Exception)` |
+| `MCPPrompt` | class | `readmenator/_mcp_server.py:128` | `class MCPPrompt` |
+| `MCPRequest` | class | `readmenator/_mcp_server.py:80` | `class MCPRequest` |
+| `MCPResource` | class | `readmenator/_mcp_server.py:152` | `class MCPResource` |
+| `MCPServer` | class | `readmenator/_mcp_server.py:179` | `class MCPServer` |
+| `MCPTool` | class | `readmenator/_mcp_server.py:101` | `class MCPTool` |
+| `__init__` | method | `readmenator/_mcp_server.py:68` | `def __init__(self, code, message, data)` |
+| `__init__` | method | `readmenator/_mcp_server.py:81` | `def __init__(self, msg)` |
+| `__init__` | method | `readmenator/_mcp_server.py:102` | `def __init__(self, name, description, handler, input_schema)` |
+| `__init__` | method | `readmenator/_mcp_server.py:129` | `def __init__(self, name, description, arguments, handler)` |
+| `__init__` | method | `readmenator/_mcp_server.py:153` | `def __init__(self, uri, name, description, mime_type, handler)` |
+| `__init__` | method | `readmenator/_mcp_server.py:180` | `def __init__(self, app, target_dir)` |
+| `_ensure_kb` | method | `readmenator/_mcp_server.py:198` | `def _ensure_kb(self)` |
+| `_get_query_engine` | method | `readmenator/_mcp_server.py:1259` | `def _get_query_engine(self, nodes, edges, resolved)` |
+| `_handle_call_tool` | method | `readmenator/_mcp_server.py:230` | `def _handle_call_tool(self, req)` |
+| `_handle_get_prompt` | method | `readmenator/_mcp_server.py:260` | `def _handle_get_prompt(self, req)` |
+| `_handle_initialize` | method | `readmenator/_mcp_server.py:210` | `def _handle_initialize(self, req)` |
+| `_handle_list_prompts` | method | `readmenator/_mcp_server.py:257` | `def _handle_list_prompts(self, req)` |
+| `_handle_list_resources` | method | `readmenator/_mcp_server.py:252` | `def _handle_list_resources(self, req)` |
+| `_handle_list_tools` | method | `readmenator/_mcp_server.py:225` | `def _handle_list_tools(self, req)` |
+| `_handle_read_resource` | method | `readmenator/_mcp_server.py:270` | `def _handle_read_resource(self, req)` |
+| `_prompt_ask` | method | `readmenator/_mcp_server.py:739` | `def _prompt_ask(self, question)` |
+| `_prompt_deploy_pages` | method | `readmenator/_mcp_server.py:728` | `def _prompt_deploy_pages(self)` |
+| `_prompt_orient` | method | `readmenator/_mcp_server.py:705` | `def _prompt_orient(self)` |
+| `_prompt_safe_change` | method | `readmenator/_mcp_server.py:717` | `def _prompt_safe_change(self, target)` |
+| `_register_all` | method | `readmenator/_mcp_server.py:338` | `def _register_all(self)` |
+| `_resource_analysis` | method | `readmenator/_mcp_server.py:1164` | `def _resource_analysis(self)` |
+| `_resource_analytics` | method | `readmenator/_mcp_server.py:1253` | `def _resource_analytics(self)` |
+| `_resource_concepts` | method | `readmenator/_mcp_server.py:1198` | `def _resource_concepts(self)` |
+| `_resource_findings` | method | `readmenator/_mcp_server.py:1148` | `def _resource_findings(self)` |
+| `_resource_forcegraph` | method | `readmenator/_mcp_server.py:1225` | `def _resource_forcegraph(self)` |
+| `_resource_graph` | method | `readmenator/_mcp_server.py:1129` | `def _resource_graph(self)` |
+| `_resource_graphrag` | method | `readmenator/_mcp_server.py:1245` | `def _resource_graphrag(self)` |
+| `_resource_kb` | method | `readmenator/_mcp_server.py:1194` | `def _resource_kb(self)` |
+| `_resource_schemas` | method | `readmenator/_mcp_server.py:1231` | `def _resource_schemas(self)` |
+| `_resource_summary` | method | `readmenator/_mcp_server.py:1112` | `def _resource_summary(self)` |
+| `_scan` | method | `readmenator/_mcp_server.py:752` | `def _scan(self)` |
+| `_scan_deep` | method | `readmenator/_mcp_server.py:758` | `def _scan_deep(self)` |
+| `_tool_analytics` | method | `readmenator/_mcp_server.py:1012` | `def _tool_analytics(self)` |
+| `_tool_communities` | method | `readmenator/_mcp_server.py:915` | `def _tool_communities(self)` |
+| `_tool_concepts` | method | `readmenator/_mcp_server.py:986` | `def _tool_concepts(self)` |
+| `_tool_cycles` | method | `readmenator/_mcp_server.py:904` | `def _tool_cycles(self)` |
+| `_tool_docs` | method | `readmenator/_mcp_server.py:1094` | `def _tool_docs(self, query, limit)` |
+| `_tool_explain` | method | `readmenator/_mcp_server.py:809` | `def _tool_explain(self, name)` |
+| `_tool_export_json` | method | `readmenator/_mcp_server.py:982` | `def _tool_export_json(self)` |
+| `_tool_findings` | method | `readmenator/_mcp_server.py:832` | `def _tool_findings(self, min_severity)` |
+| `_tool_forcegraph` | method | `readmenator/_mcp_server.py:1062` | `def _tool_forcegraph(self)` |
+| `_tool_graphrag` | method | `readmenator/_mcp_server.py:1101` | `def _tool_graphrag(self, query, mode, budget_tokens)` |
+| `_tool_hotspots` | method | `readmenator/_mcp_server.py:888` | `def _tool_hotspots(self, top_n)` |
+| `_tool_layer_violations` | method | `readmenator/_mcp_server.py:948` | `def _tool_layer_violations(self)` |
+| `_tool_layers` | method | `readmenator/_mcp_server.py:930` | `def _tool_layers(self)` |
+| `_tool_memory` | method | `readmenator/_mcp_server.py:1076` | `def _tool_memory(self)` |
+| `_tool_near` | method | `readmenator/_mcp_server.py:1032` | `def _tool_near(self, query, top_k)` |
+| `_tool_path` | method | `readmenator/_mcp_server.py:821` | `def _tool_path(self, symbol_a, symbol_b)` |
+| `_tool_provenance` | method | `readmenator/_mcp_server.py:1049` | `def _tool_provenance(self)` |
+| `_tool_query` | method | `readmenator/_mcp_server.py:804` | `def _tool_query(self, text)` |
+| `_tool_rebuild` | method | `readmenator/_mcp_server.py:964` | `def _tool_rebuild(self)` |
+| `_tool_recall` | method | `readmenator/_mcp_server.py:1087` | `def _tool_recall(self, query, top_k)` |
+| `_tool_remember` | method | `readmenator/_mcp_server.py:1080` | `def _tool_remember(self, note, kind, sem)` |
+| `_tool_security_summary` | method | `readmenator/_mcp_server.py:862` | `def _tool_security_summary(self)` |
+| `_tool_summary` | method | `readmenator/_mcp_server.py:766` | `def _tool_summary(self)` |
+| `_tool_taint` | method | `readmenator/_mcp_server.py:867` | `def _tool_taint(self)` |
+| `_tool_update` | method | `readmenator/_mcp_server.py:974` | `def _tool_update(self)` |
+| `call` | method | `readmenator/_mcp_server.py:124` | `def call(self, arguments)` |
+| `definition` | method | `readmenator/_mcp_server.py:117` | `def definition(self)` |
+| `definition` | method | `readmenator/_mcp_server.py:135` | `def definition(self)` |
+| `definition` | method | `readmenator/_mcp_server.py:167` | `def definition(self)` |
+| `dispatch` | method | `readmenator/_mcp_server.py:292` | `def dispatch(self, req)` |
+| `error` | method | `readmenator/_mcp_server.py:94` | `def error(self, code, message, data)` |
+| `is_notification` | method | `readmenator/_mcp_server.py:88` | `def is_notification(self)` |
+| `main` | function | `readmenator/_mcp_server.py:1264` | `def main()` |
 
 Next: [SYMBOLS_p3.md](SYMBOLS_p3.md)

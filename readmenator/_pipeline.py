@@ -24,6 +24,8 @@ from readmenator._dataflow import DataflowAnalyzer
 from readmenator._bundlegraph import BundleGraphRenderer
 from readmenator._diagrams import DocsSitePublisher, InteractiveMapRenderer, SystemMapBuilder, SystemMapValidator, VisNetworkRenderer
 from readmenator._docbranch import DocsBranchPublisher
+from readmenator._docscheck import DocsQualityChecker
+from readmenator._pages import PagesPublisher
 from readmenator._documentation import DocumentationGenerator
 from readmenator._embed import Embedder
 from readmenator._exclusions import ExclusionList
@@ -114,6 +116,8 @@ class AnalyzerFactory:
         self._memory: ProjectMemory | None = None
         self._hebbian: HebbianMemory | None = None
         self._docbranch: DocsBranchPublisher | None = None
+        self._pages: PagesPublisher | None = None
+        self._docscheck: DocsQualityChecker | None = None
         self._skills: SkillInstaller | None = None
         self._sourceview: SourceViewBuilder | None = None
         self._symindex: SymbolIndex | None = None
@@ -408,6 +412,20 @@ class AnalyzerFactory:
         if self._docbranch is None:
             self._docbranch = DocsBranchPublisher(self._config)
         return self._docbranch
+
+    @property
+    def pages(self) -> PagesPublisher:
+        """Return the lazily initialised GitHub Pages publisher."""
+        if self._pages is None:
+            self._pages = PagesPublisher(self._config)
+        return self._pages
+
+    @property
+    def docscheck(self) -> DocsQualityChecker:
+        """Return the lazily initialised documentation quality checker."""
+        if self._docscheck is None:
+            self._docscheck = DocsQualityChecker(self._config)
+        return self._docscheck
 
     @property
     def skills(self) -> SkillInstaller:

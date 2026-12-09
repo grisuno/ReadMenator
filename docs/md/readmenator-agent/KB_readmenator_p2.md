@@ -93,7 +93,7 @@ Previous: [KB_readmenator.md](KB_readmenator.md)
   - `SystemMapBuilder` (class, line 456) `class SystemMapBuilder`
   - `InteractiveMapRenderer` (class, line 1522) `class InteractiveMapRenderer`
   - `VisNetworkRenderer` (class, line 2233) `class VisNetworkRenderer`
-  - `DocsSitePublisher` (class, line 3225) `class DocsSitePublisher`
+  - `DocsSitePublisher` (class, line 3236) `class DocsSitePublisher`
   - `__init__` (method, line 235) `def __init__(self, config)`
   - `_effective_canvas` (method, line 243) `def _effective_canvas(self, system_map)`
   - `validate` (method, line 264) `def validate(self, system_map)`
@@ -145,36 +145,37 @@ Previous: [KB_readmenator.md](KB_readmenator.md)
   - `write` (method, line 2375) `def write(self, system_map, output_path)`
   - `_tooltip` (method, line 2392) `def _tooltip(self, node)`
   - `_template` (method, line 2423) `def _template(self)`
-  - `__init__` (method, line 3242) `def __init__(self, config)`
-  - `description_for` (method, line 3252) `def description_for(self, kind)`
-  - `publish` (method, line 3266) `def publish(self, maps, project_name, output_dir, stats, renderer, project_root, video_rel, doc_entries, extra_cards)`
-  - `collect_doc_sources` (method, line 3360) `def collect_doc_sources(self, project_root)`
-  - `publish_assets` (method, line 3386) `def publish_assets(self, project_root, output_dir)`
-  - `_render_poster` (method, line 3455) `def _render_poster(self, video, site_root)`
-  - `_doc_title` (method, line 3493) `def _doc_title(text)`
-  - `_doc_preview` (method, line 3502) `def _doc_preview(self, text)`
-  - `_prune_stale_docs` (method, line 3538) `def _prune_stale_docs(docs_root, keep)`
-  - `render_llms_txt` (method, line 3555) `def render_llms_txt(self, project_name, maps, stats, href_prefix, doc_entries)`
-  - `render_index` (method, line 3634) `def render_index(self, project_name, maps, stats, href_prefix, video_rel, doc_entries, poster_rel, extra_cards)`
-  - `_brand_block` (method, line 3712) `def _brand_block(self)`
-  - `_project_pills` (method, line 3739) `def _project_pills(self)`
-  - `_footer` (method, line 3768) `def _footer(self)`
-  - `_stat_tiles` (method, line 3832) `def _stat_tiles(self, stats)`
-  - `_start_here` (method, line 3852) `def _start_here(self, entries, video_rel)`
-  - `_video_section` (method, line 3892) `def _video_section(self, video_rel, poster_rel)`
-  - `_doc_group` (method, line 3919) `def _doc_group(self, name)`
-  - `_docs_section` (method, line 3931) `def _docs_section(self, doc_entries)`
-  - `_href_prefix` (method, line 4013) `def _href_prefix(self)`
-  - `_viewer_modal` (method, line 4024) `def _viewer_modal(self)`
-  - `_viewer_script` (method, line 4030) `def _viewer_script(self)`
-  - `_viewer_css` (method, line 4043) `def _viewer_css(self)`
-  - `_glyph` (method, line 4069) `def _glyph(self, kind)`
-  - `_card` (method, line 4087) `def _card(self, kind, system_map, href_prefix)`
-  - `_extra_card` (method, line 4128) `def _extra_card(self, entry)`
-  - `_stats_line` (method, line 4159) `def _stats_line(self, stats)`
-  - `_escape` (method, line 4173) `def _escape(self, value)`
-  - `order` (function, line 3606) `def order(entry)`
-  - `doc_order` (function, line 3957) `def doc_order(base)`
+  - `__init__` (method, line 3253) `def __init__(self, config)`
+  - `description_for` (method, line 3263) `def description_for(self, kind)`
+  - `publish` (method, line 3277) `def publish(self, maps, project_name, output_dir, stats, renderer, project_root, video_rel, doc_entries, extra_cards)`
+  - `collect_doc_sources` (method, line 3378) `def collect_doc_sources(self, project_root)`
+  - `publish_assets` (method, line 3405) `def publish_assets(self, project_root, output_dir)`
+  - `_render_poster` (method, line 3474) `def _render_poster(self, video, site_root)`
+  - `_doc_title` (method, line 3512) `def _doc_title(text)`
+  - `_doc_preview` (method, line 3521) `def _doc_preview(self, text)`
+  - `_prune_stale_docs` (method, line 3557) `def _prune_stale_docs(docs_root, keep)`
+  - `render_llms_txt` (method, line 3574) `def render_llms_txt(self, project_name, maps, stats, href_prefix, doc_entries)`
+  - `render_llms_full_txt` (method, line 3653) `def render_llms_full_txt(self, project_name, doc_entries, site_root)`
+  - `render_index` (method, line 3710) `def render_index(self, project_name, maps, stats, href_prefix, video_rel, doc_entries, poster_rel, extra_cards)`
+  - `_brand_block` (method, line 3788) `def _brand_block(self)`
+  - `_project_pills` (method, line 3815) `def _project_pills(self)`
+  - `_footer` (method, line 3844) `def _footer(self)`
+  - `_stat_tiles` (method, line 3908) `def _stat_tiles(self, stats)`
+  - `_start_here` (method, line 3928) `def _start_here(self, entries, video_rel)`
+  - `_video_section` (method, line 3968) `def _video_section(self, video_rel, poster_rel)`
+  - `_doc_group` (method, line 3995) `def _doc_group(self, name)`
+  - `_docs_section` (method, line 4007) `def _docs_section(self, doc_entries)`
+  - `_href_prefix` (method, line 4089) `def _href_prefix(self)`
+  - `_viewer_modal` (method, line 4100) `def _viewer_modal(self)`
+  - `_viewer_script` (method, line 4106) `def _viewer_script(self)`
+  - `_viewer_css` (method, line 4119) `def _viewer_css(self)`
+  - `_glyph` (method, line 4145) `def _glyph(self, kind)`
+  - `_card` (method, line 4163) `def _card(self, kind, system_map, href_prefix)`
+  - `_extra_card` (method, line 4204) `def _extra_card(self, entry)`
+  - `_stats_line` (method, line 4235) `def _stats_line(self, stats)`
+  - `_escape` (method, line 4249) `def _escape(self, value)`
+  - `order` (function, line 3625) `def order(entry)`
+  - `doc_order` (function, line 4033) `def doc_order(base)`
 - Depends on: `readmenator/_config.py`, `readmenator/_folder_readme.py`, `readmenator/_htmlpack.py`, `readmenator/_models.py`, `readmenator/_project_config.py`, `readmenator/_viewer_ui.py`
 - Imported by: `readmenator/__init__.py`, `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_agent_friendliness.py`, `tests/test_components.py`, `tests/test_diagrams.py`, `tests/test_folder_readme.py`, `tests/test_interactive_graph.py`, `tests/test_project_config.py`
 
@@ -197,6 +198,31 @@ Previous: [KB_readmenator.md](KB_readmenator.md)
   - `publish` (method, line 229) `def publish(self, project_root, push, dry_run)`
 - Depends on: `readmenator/_config.py`, `readmenator/_gitmeta.py`
 - Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_docbranch.py`
+
+## readmenator/_docscheck.py
+- Doc: Documentation quality checks for humans and agents.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `DocsIssue` (class, line 44) `class DocsIssue`
+  - `DocsManifest` (class, line 72) `class DocsManifest`
+  - `DocsQualityChecker` (class, line 99) `class DocsQualityChecker`
+  - `line_text` (method, line 61) `def line_text(self)`
+  - `to_dict` (method, line 85) `def to_dict(self)`
+  - `__init__` (method, line 102) `def __init__(self, config)`
+  - `roots` (method, line 110) `def roots(self, project_root, include_generated, include_site)`
+  - `check` (method, line 159) `def check(self, project_root, include_generated, include_site)`
+  - `_check_file` (method, line 185) `def _check_file(self, path, base)`
+  - `_check_link` (method, line 215) `def _check_link(self, target, path, rel, line, anchors_cache)`
+  - `_anchors` (method, line 247) `def _anchors(lines)`
+  - `_check_staleness` (method, line 266) `def _check_staleness(self, base)`
+  - `_check_llms` (method, line 283) `def _check_llms(self, base)`
+  - `build_manifest` (method, line 317) `def build_manifest(self, project_root)`
+  - `write_manifest` (method, line 351) `def write_manifest(self, project_root)`
+  - `search` (method, line 376) `def search(self, project_root, query, limit)`
+  - `_rel` (method, line 405) `def _rel(path, base)`
+- Depends on: `readmenator/_config.py`, `readmenator/_folder_readme.py`, `readmenator/_gitmeta.py`
+- Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_docscheck.py`
 
 ## readmenator/_docstrings.py
 - Doc: Multi-style docstring parser for the deterministic API reference.
@@ -454,26 +480,11 @@ Previous: [KB_readmenator.md](KB_readmenator.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `flows_payload_json` (function, line 225) `def flows_payload_json(graphs, api_href)`
-  - `render_flows_page` (function, line 231) `def render_flows_page(graphs, project_name, api_href, config)`
-  - `flow_thumbnail_svg` (function, line 264) `def flow_thumbnail_svg(graph, width, height)`
+  - `flows_payload_json` (function, line 233) `def flows_payload_json(graphs, api_href)`
+  - `render_flows_page` (function, line 239) `def render_flows_page(graphs, project_name, api_href, config)`
+  - `flow_thumbnail_svg` (function, line 272) `def flow_thumbnail_svg(graph, width, height)`
 - Depends on: `readmenator/_config.py`, `readmenator/_flowlayout.py`, `readmenator/_htmlpack.py`, `readmenator/_project_config.py`, `readmenator/_viewer_ui.py`
 - Imported by: `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `tests/test_flowcharts.py`, `tests/test_project_config.py`
-
-## readmenator/_folder_readme.py
-- Doc: Per-folder README.md files for every generated readmenator-* directory.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `FolderSpec` (class, line 27) `class FolderSpec`
-  - `is_generated_folder_readme` (function, line 45) `def is_generated_folder_readme(path, config)`
-  - `FolderReadmeWriter` (class, line 65) `class FolderReadmeWriter`
-  - `__init__` (method, line 68) `def __init__(self, config)`
-  - `specs` (method, line 76) `def specs(self)`
-  - `render` (method, line 290) `def render(self, spec, folder)`
-  - `write_all` (method, line 328) `def write_all(self, project_root)`
-- Depends on: `readmenator/_config.py`
-- Imported by: `readmenator/_agent_output.py`, `readmenator/_diagrams.py`, `readmenator/_gh_wiki.py`, `readmenator/_pipeline.py`, `tests/test_folder_readme.py`, `tests/test_project_config.py`
 
 
 Next: [KB_readmenator_p3.md](KB_readmenator_p3.md)

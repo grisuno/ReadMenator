@@ -1,6 +1,6 @@
 # `readmenator._pipeline`
 
-> Source: [readmenator/_pipeline.py:1](../../readmenator/_pipeline.py#L1) | language `py` | coverage 60.7% | [API index](../index.md)
+> Source: [readmenator/_pipeline.py:1](../../readmenator/_pipeline.py#L1) | language `py` | coverage 62.1% | [API index](../index.md)
 
 AnalyzerFactory (lazy component construction) and DeepAnalysisRunner.
 
@@ -132,7 +132,7 @@ flowchart LR
 
 ### `AnalyzerFactory`
 
-`class` | [readmenator/_pipeline.py:69](../../readmenator/_pipeline.py#L69)
+`class` | [readmenator/_pipeline.py:71](../../readmenator/_pipeline.py#L71)
 
 ```python
 class AnalyzerFactory
@@ -187,6 +187,8 @@ on first access and cached for the lifetime of the factory.
 | [`memory`](#analyzerfactory-memory) | property | Return the lazily initialised project memory. |
 | [`hebbian`](#analyzerfactory-hebbian) | property | Return the lazily initialised zero-inference recall engine. |
 | [`docbranch`](#analyzerfactory-docbranch) | property | Return the lazily initialised documentation branch publisher. |
+| [`pages`](#analyzerfactory-pages) | property | Return the lazily initialised GitHub Pages publisher. |
+| [`docscheck`](#analyzerfactory-docscheck) | property | Return the lazily initialised documentation quality checker. |
 | [`skills`](#analyzerfactory-skills) | property | Return the lazily initialised agent skill installer. |
 | [`sourceview`](#analyzerfactory-sourceview) | property | Return the lazily initialised source viewer builder. |
 | [`symindex`](#analyzerfactory-symindex) | property | Return the lazily initialised symbol index. |
@@ -204,7 +206,7 @@ on first access and cached for the lifetime of the factory.
 
 #### `AnalyzerFactory.__init__`
 
-`constructor` | [readmenator/_pipeline.py:77](../../readmenator/_pipeline.py#L77)
+`constructor` | [readmenator/_pipeline.py:79](../../readmenator/_pipeline.py#L79)
 
 ```python
 def __init__(self, config: Config) -> None
@@ -222,7 +224,7 @@ def __init__(self, config: Config) -> None
 
 #### `AnalyzerFactory.scanner`
 
-`property` | [readmenator/_pipeline.py:129](../../readmenator/_pipeline.py#L129)
+`property` | [readmenator/_pipeline.py:133](../../readmenator/_pipeline.py#L133)
 
 Decorators: `@property`
 
@@ -238,7 +240,7 @@ def scanner(self) -> PolyglotScanner
 
 #### `AnalyzerFactory.generator`
 
-`property` | [readmenator/_pipeline.py:135](../../readmenator/_pipeline.py#L135)
+`property` | [readmenator/_pipeline.py:139](../../readmenator/_pipeline.py#L139)
 
 Decorators: `@property`
 
@@ -256,7 +258,7 @@ def generator(self) -> DocumentationGenerator
 
 #### `AnalyzerFactory.analyzer`
 
-`property` | [readmenator/_pipeline.py:141](../../readmenator/_pipeline.py#L141)
+`property` | [readmenator/_pipeline.py:145](../../readmenator/_pipeline.py#L145)
 
 Decorators: `@property`
 
@@ -272,7 +274,7 @@ def analyzer(self) -> GraphAnalyzer
 
 #### `AnalyzerFactory.security`
 
-`property` | [readmenator/_pipeline.py:147](../../readmenator/_pipeline.py#L147)
+`property` | [readmenator/_pipeline.py:151](../../readmenator/_pipeline.py#L151)
 
 Decorators: `@property`
 
@@ -288,7 +290,7 @@ def security(self) -> SecurityAnalyzer
 
 #### `AnalyzerFactory.exporter`
 
-`property` | [readmenator/_pipeline.py:153](../../readmenator/_pipeline.py#L153)
+`property` | [readmenator/_pipeline.py:157](../../readmenator/_pipeline.py#L157)
 
 Decorators: `@property`
 
@@ -304,7 +306,7 @@ def exporter(self) -> GraphExporter
 
 #### `AnalyzerFactory.taint`
 
-`property` | [readmenator/_pipeline.py:159](../../readmenator/_pipeline.py#L159)
+`property` | [readmenator/_pipeline.py:163](../../readmenator/_pipeline.py#L163)
 
 Decorators: `@property`
 
@@ -320,7 +322,7 @@ def taint(self) -> TaintAnalyzer
 
 #### `AnalyzerFactory.dataflow`
 
-`property` | [readmenator/_pipeline.py:165](../../readmenator/_pipeline.py#L165)
+`property` | [readmenator/_pipeline.py:169](../../readmenator/_pipeline.py#L169)
 
 Decorators: `@property`
 
@@ -338,7 +340,7 @@ Return the lazily initialised dataflow analyzer.
 
 #### `AnalyzerFactory.hotspots`
 
-`property` | [readmenator/_pipeline.py:172](../../readmenator/_pipeline.py#L172)
+`property` | [readmenator/_pipeline.py:176](../../readmenator/_pipeline.py#L176)
 
 Decorators: `@property`
 
@@ -354,7 +356,7 @@ def hotspots(self) -> HotspotAnalyzer
 
 #### `AnalyzerFactory.layer_rules`
 
-`property` | [readmenator/_pipeline.py:178](../../readmenator/_pipeline.py#L178)
+`property` | [readmenator/_pipeline.py:182](../../readmenator/_pipeline.py#L182)
 
 Decorators: `@property`
 
@@ -370,7 +372,7 @@ def layer_rules(self) -> LayerRuleEngine
 
 #### `AnalyzerFactory.rule_gen`
 
-`property` | [readmenator/_pipeline.py:184](../../readmenator/_pipeline.py#L184)
+`property` | [readmenator/_pipeline.py:188](../../readmenator/_pipeline.py#L188)
 
 Decorators: `@property`
 
@@ -386,7 +388,7 @@ def rule_gen(self) -> RuleGenerator
 
 #### `AnalyzerFactory.sarif`
 
-`property` | [readmenator/_pipeline.py:190](../../readmenator/_pipeline.py#L190)
+`property` | [readmenator/_pipeline.py:194](../../readmenator/_pipeline.py#L194)
 
 Decorators: `@property`
 
@@ -402,7 +404,7 @@ def sarif(self) -> SarifExporter
 
 #### `AnalyzerFactory.cpg`
 
-`property` | [readmenator/_pipeline.py:196](../../readmenator/_pipeline.py#L196)
+`property` | [readmenator/_pipeline.py:200](../../readmenator/_pipeline.py#L200)
 
 Decorators: `@property`
 
@@ -418,7 +420,7 @@ def cpg(self) -> CodePropertyGraph
 
 #### `AnalyzerFactory.layer_detector`
 
-`property` | [readmenator/_pipeline.py:205](../../readmenator/_pipeline.py#L205)
+`property` | [readmenator/_pipeline.py:209](../../readmenator/_pipeline.py#L209)
 
 Decorators: `@property`
 
@@ -434,7 +436,7 @@ def layer_detector(self) -> LayerDetector
 
 #### `AnalyzerFactory.uml`
 
-`property` | [readmenator/_pipeline.py:211](../../readmenator/_pipeline.py#L211)
+`property` | [readmenator/_pipeline.py:215](../../readmenator/_pipeline.py#L215)
 
 Decorators: `@property`
 
@@ -450,7 +452,7 @@ def uml(self) -> UmlGenerator
 
 #### `AnalyzerFactory.wiki`
 
-`property` | [readmenator/_pipeline.py:217](../../readmenator/_pipeline.py#L217)
+`property` | [readmenator/_pipeline.py:221](../../readmenator/_pipeline.py#L221)
 
 Decorators: `@property`
 
@@ -468,7 +470,7 @@ Return the lazily initialised agent wiki generator.
 
 #### `AnalyzerFactory.readme_injector`
 
-`property` | [readmenator/_pipeline.py:224](../../readmenator/_pipeline.py#L224)
+`property` | [readmenator/_pipeline.py:228](../../readmenator/_pipeline.py#L228)
 
 Decorators: `@property`
 
@@ -484,7 +486,7 @@ def readme_injector(self) -> ReadmeInjector
 
 #### `AnalyzerFactory.agent_injector`
 
-`property` | [readmenator/_pipeline.py:254](../../readmenator/_pipeline.py#L254)
+`property` | [readmenator/_pipeline.py:258](../../readmenator/_pipeline.py#L258)
 
 Decorators: `@property`
 
@@ -500,7 +502,7 @@ def agent_injector(self) -> AgentInjector
 
 #### `AnalyzerFactory.gh_wiki`
 
-`property` | [readmenator/_pipeline.py:267](../../readmenator/_pipeline.py#L267)
+`property` | [readmenator/_pipeline.py:271](../../readmenator/_pipeline.py#L271)
 
 Decorators: `@property`
 
@@ -518,7 +520,7 @@ Return the lazily initialised GitHub wiki publisher.
 
 #### `AnalyzerFactory.agent_output`
 
-`property` | [readmenator/_pipeline.py:274](../../readmenator/_pipeline.py#L274)
+`property` | [readmenator/_pipeline.py:278](../../readmenator/_pipeline.py#L278)
 
 Decorators: `@property`
 
@@ -534,7 +536,7 @@ def agent_output(self) -> AgentOutputGenerator
 
 #### `AnalyzerFactory.diagram_builder`
 
-`property` | [readmenator/_pipeline.py:280](../../readmenator/_pipeline.py#L280)
+`property` | [readmenator/_pipeline.py:284](../../readmenator/_pipeline.py#L284)
 
 Decorators: `@property`
 
@@ -552,7 +554,7 @@ Return the lazily initialised system map builder.
 
 #### `AnalyzerFactory.diagram_renderer`
 
-`property` | [readmenator/_pipeline.py:287](../../readmenator/_pipeline.py#L287)
+`property` | [readmenator/_pipeline.py:291](../../readmenator/_pipeline.py#L291)
 
 Decorators: `@property`
 
@@ -570,7 +572,7 @@ Return the lazily initialised interactive map renderer.
 
 #### `AnalyzerFactory.diagram_validator`
 
-`property` | [readmenator/_pipeline.py:294](../../readmenator/_pipeline.py#L294)
+`property` | [readmenator/_pipeline.py:298](../../readmenator/_pipeline.py#L298)
 
 Decorators: `@property`
 
@@ -588,7 +590,7 @@ Return the lazily initialised system map validator.
 
 #### `AnalyzerFactory.diagram_publisher`
 
-`property` | [readmenator/_pipeline.py:301](../../readmenator/_pipeline.py#L301)
+`property` | [readmenator/_pipeline.py:305](../../readmenator/_pipeline.py#L305)
 
 Decorators: `@property`
 
@@ -606,7 +608,7 @@ Return the lazily initialised documentation site publisher.
 
 #### `AnalyzerFactory.vis_renderer`
 
-`property` | [readmenator/_pipeline.py:308](../../readmenator/_pipeline.py#L308)
+`property` | [readmenator/_pipeline.py:312](../../readmenator/_pipeline.py#L312)
 
 Decorators: `@property`
 
@@ -624,7 +626,7 @@ Return the lazily initialised vis.js network renderer.
 
 #### `AnalyzerFactory.video`
 
-`property` | [readmenator/_pipeline.py:315](../../readmenator/_pipeline.py#L315)
+`property` | [readmenator/_pipeline.py:319](../../readmenator/_pipeline.py#L319)
 
 Decorators: `@property`
 
@@ -642,7 +644,7 @@ Return the lazily initialised cinematic video renderer.
 
 #### `AnalyzerFactory.concepts`
 
-`property` | [readmenator/_pipeline.py:322](../../readmenator/_pipeline.py#L322)
+`property` | [readmenator/_pipeline.py:326](../../readmenator/_pipeline.py#L326)
 
 Decorators: `@property`
 
@@ -660,7 +662,7 @@ Return the lazily initialised semantic concept extractor.
 
 #### `AnalyzerFactory.forcegraph`
 
-`property` | [readmenator/_pipeline.py:329](../../readmenator/_pipeline.py#L329)
+`property` | [readmenator/_pipeline.py:333](../../readmenator/_pipeline.py#L333)
 
 Decorators: `@property`
 
@@ -678,7 +680,7 @@ Return the lazily initialised force-graph renderer.
 
 #### `AnalyzerFactory.bundlegraph`
 
-`property` | [readmenator/_pipeline.py:336](../../readmenator/_pipeline.py#L336)
+`property` | [readmenator/_pipeline.py:340](../../readmenator/_pipeline.py#L340)
 
 Decorators: `@property`
 
@@ -696,7 +698,7 @@ Return the lazily initialised edge bundle explorer renderer.
 
 #### `AnalyzerFactory.analytics`
 
-`property` | [readmenator/_pipeline.py:343](../../readmenator/_pipeline.py#L343)
+`property` | [readmenator/_pipeline.py:347](../../readmenator/_pipeline.py#L347)
 
 Decorators: `@property`
 
@@ -714,7 +716,7 @@ Return the lazily initialised corpus analytics builder.
 
 #### `AnalyzerFactory.scantext`
 
-`property` | [readmenator/_pipeline.py:350](../../readmenator/_pipeline.py#L350)
+`property` | [readmenator/_pipeline.py:354](../../readmenator/_pipeline.py#L354)
 
 Decorators: `@property`
 
@@ -732,7 +734,7 @@ Return the lazily initialised scan-text builder.
 
 #### `AnalyzerFactory.provenance`
 
-`property` | [readmenator/_pipeline.py:357](../../readmenator/_pipeline.py#L357)
+`property` | [readmenator/_pipeline.py:361](../../readmenator/_pipeline.py#L361)
 
 Decorators: `@property`
 
@@ -750,7 +752,7 @@ Return the lazily initialised provenance auditor.
 
 #### `AnalyzerFactory.exclusions`
 
-`property` | [readmenator/_pipeline.py:364](../../readmenator/_pipeline.py#L364)
+`property` | [readmenator/_pipeline.py:368](../../readmenator/_pipeline.py#L368)
 
 Decorators: `@property`
 
@@ -768,7 +770,7 @@ Return the lazily initialised FP exclusion list.
 
 #### `AnalyzerFactory.embedder`
 
-`property` | [readmenator/_pipeline.py:371](../../readmenator/_pipeline.py#L371)
+`property` | [readmenator/_pipeline.py:375](../../readmenator/_pipeline.py#L375)
 
 Decorators: `@property`
 
@@ -786,7 +788,7 @@ Return the lazily initialised semantic embedder.
 
 #### `AnalyzerFactory.graphrag`
 
-`property` | [readmenator/_pipeline.py:378](../../readmenator/_pipeline.py#L378)
+`property` | [readmenator/_pipeline.py:382](../../readmenator/_pipeline.py#L382)
 
 Decorators: `@property`
 
@@ -804,7 +806,7 @@ Return the lazily initialised GraphRAG index builder.
 
 #### `AnalyzerFactory.graphrag_store`
 
-`property` | [readmenator/_pipeline.py:385](../../readmenator/_pipeline.py#L385)
+`property` | [readmenator/_pipeline.py:389](../../readmenator/_pipeline.py#L389)
 
 Decorators: `@property`
 
@@ -822,7 +824,7 @@ Return the lazily initialised GraphRAG index store.
 
 #### `AnalyzerFactory.memory`
 
-`property` | [readmenator/_pipeline.py:392](../../readmenator/_pipeline.py#L392)
+`property` | [readmenator/_pipeline.py:396](../../readmenator/_pipeline.py#L396)
 
 Decorators: `@property`
 
@@ -840,7 +842,7 @@ Return the lazily initialised project memory.
 
 #### `AnalyzerFactory.hebbian`
 
-`property` | [readmenator/_pipeline.py:399](../../readmenator/_pipeline.py#L399)
+`property` | [readmenator/_pipeline.py:403](../../readmenator/_pipeline.py#L403)
 
 Decorators: `@property`
 
@@ -858,7 +860,7 @@ Return the lazily initialised zero-inference recall engine.
 
 #### `AnalyzerFactory.docbranch`
 
-`property` | [readmenator/_pipeline.py:406](../../readmenator/_pipeline.py#L406)
+`property` | [readmenator/_pipeline.py:410](../../readmenator/_pipeline.py#L410)
 
 Decorators: `@property`
 
@@ -872,11 +874,47 @@ Return the lazily initialised documentation branch publisher.
 
 *Calls:* [`DocsBranchPublisher.__init__`](readmenator._docbranch.py.md#docsbranchpublisher-__init__)
 
+<a id="analyzerfactory-pages"></a>
+
+#### `AnalyzerFactory.pages`
+
+`property` | [readmenator/_pipeline.py:417](../../readmenator/_pipeline.py#L417)
+
+Decorators: `@property`
+
+```python
+def pages(self) -> PagesPublisher
+```
+
+Return the lazily initialised GitHub Pages publisher.
+
+**Returns:** `PagesPublisher`
+
+*Calls:* [`PagesPublisher.__init__`](readmenator._pages.py.md#pagespublisher-__init__)
+
+<a id="analyzerfactory-docscheck"></a>
+
+#### `AnalyzerFactory.docscheck`
+
+`property` | [readmenator/_pipeline.py:424](../../readmenator/_pipeline.py#L424)
+
+Decorators: `@property`
+
+```python
+def docscheck(self) -> DocsQualityChecker
+```
+
+Return the lazily initialised documentation quality checker.
+
+**Returns:** `DocsQualityChecker`
+
+*Calls:* [`DocsQualityChecker.__init__`](readmenator._docscheck.py.md#docsqualitychecker-__init__)
+
 <a id="analyzerfactory-skills"></a>
 
 #### `AnalyzerFactory.skills`
 
-`property` | [readmenator/_pipeline.py:413](../../readmenator/_pipeline.py#L413)
+`property` | [readmenator/_pipeline.py:431](../../readmenator/_pipeline.py#L431)
 
 Decorators: `@property`
 
@@ -894,7 +932,7 @@ Return the lazily initialised agent skill installer.
 
 #### `AnalyzerFactory.sourceview`
 
-`property` | [readmenator/_pipeline.py:420](../../readmenator/_pipeline.py#L420)
+`property` | [readmenator/_pipeline.py:438](../../readmenator/_pipeline.py#L438)
 
 Decorators: `@property`
 
@@ -912,7 +950,7 @@ Return the lazily initialised source viewer builder.
 
 #### `AnalyzerFactory.symindex`
 
-`property` | [readmenator/_pipeline.py:427](../../readmenator/_pipeline.py#L427)
+`property` | [readmenator/_pipeline.py:445](../../readmenator/_pipeline.py#L445)
 
 Decorators: `@property`
 
@@ -930,7 +968,7 @@ Return the lazily initialised symbol index.
 
 #### `AnalyzerFactory.components`
 
-`property` | [readmenator/_pipeline.py:434](../../readmenator/_pipeline.py#L434)
+`property` | [readmenator/_pipeline.py:452](../../readmenator/_pipeline.py#L452)
 
 Decorators: `@property`
 
@@ -948,7 +986,7 @@ Return the lazily initialised component diagram builder.
 
 #### `AnalyzerFactory.folder_readme`
 
-`property` | [readmenator/_pipeline.py:441](../../readmenator/_pipeline.py#L441)
+`property` | [readmenator/_pipeline.py:459](../../readmenator/_pipeline.py#L459)
 
 Decorators: `@property`
 
@@ -966,7 +1004,7 @@ Return the lazily initialised per-folder README writer.
 
 #### `AnalyzerFactory.apidocs`
 
-`property` | [readmenator/_pipeline.py:448](../../readmenator/_pipeline.py#L448)
+`property` | [readmenator/_pipeline.py:466](../../readmenator/_pipeline.py#L466)
 
 Decorators: `@property`
 
@@ -984,7 +1022,7 @@ Return the lazily initialised API reference builder.
 
 #### `AnalyzerFactory.apidocs_writer`
 
-`property` | [readmenator/_pipeline.py:455](../../readmenator/_pipeline.py#L455)
+`property` | [readmenator/_pipeline.py:473](../../readmenator/_pipeline.py#L473)
 
 Decorators: `@property`
 
@@ -1002,7 +1040,7 @@ Return the lazily initialised API reference writer.
 
 #### `AnalyzerFactory.ollama`
 
-`property` | [readmenator/_pipeline.py:462](../../readmenator/_pipeline.py#L462)
+`property` | [readmenator/_pipeline.py:480](../../readmenator/_pipeline.py#L480)
 
 Decorators: `@property`
 
@@ -1020,7 +1058,7 @@ Return the lazily initialised local Ollama client.
 
 #### `AnalyzerFactory.build_typed_graph`
 
-`method` | [readmenator/_pipeline.py:468](../../readmenator/_pipeline.py#L468)
+`method` | [readmenator/_pipeline.py:486](../../readmenator/_pipeline.py#L486)
 
 ```python
 def build_typed_graph(self, nodes: List[Node], edges: List[Edge], resolved_edges: Optional[List[Edge]] = None) -> Category
@@ -1044,7 +1082,7 @@ def build_typed_graph(self, nodes: List[Node], edges: List[Edge], resolved_edges
 
 #### `AnalyzerFactory.make_ranker`
 
-`method` | [readmenator/_pipeline.py:478](../../readmenator/_pipeline.py#L478)
+`method` | [readmenator/_pipeline.py:496](../../readmenator/_pipeline.py#L496)
 
 ```python
 def make_ranker(self, typed_graph: TypedGraph) -> CompositeRanker
@@ -1068,7 +1106,7 @@ Create a CompositeRanker for the given typed graph.
 
 #### `AnalyzerFactory.last_category`
 
-`property` | [readmenator/_pipeline.py:495](../../readmenator/_pipeline.py#L495)
+`property` | [readmenator/_pipeline.py:513](../../readmenator/_pipeline.py#L513)
 
 Decorators: `@property`
 
@@ -1082,7 +1120,7 @@ def last_category(self) -> Optional[Category]
 
 #### `AnalyzerFactory.last_typed_graph`
 
-`property` | [readmenator/_pipeline.py:499](../../readmenator/_pipeline.py#L499)
+`property` | [readmenator/_pipeline.py:517](../../readmenator/_pipeline.py#L517)
 
 Decorators: `@property`
 
@@ -1098,7 +1136,7 @@ def last_typed_graph(self) -> Optional[TypedGraph]
 
 ### `DeepAnalysisRunner`
 
-`class` | [readmenator/_pipeline.py:503](../../readmenator/_pipeline.py#L503)
+`class` | [readmenator/_pipeline.py:521](../../readmenator/_pipeline.py#L521)
 
 ```python
 class DeepAnalysisRunner
@@ -1122,7 +1160,7 @@ coupling in the primary orchestration layer.
 
 #### `DeepAnalysisRunner.__init__`
 
-`constructor` | [readmenator/_pipeline.py:512](../../readmenator/_pipeline.py#L512)
+`constructor` | [readmenator/_pipeline.py:530](../../readmenator/_pipeline.py#L530)
 
 ```python
 def __init__(self, factory: AnalyzerFactory) -> None
@@ -1140,7 +1178,7 @@ def __init__(self, factory: AnalyzerFactory) -> None
 
 #### `DeepAnalysisRunner.run`
 
-`method` | [readmenator/_pipeline.py:515](../../readmenator/_pipeline.py#L515)
+`method` | [readmenator/_pipeline.py:533](../../readmenator/_pipeline.py#L533)
 
 ```python
 def run(self, nodes: List[Node], edges: List[Edge], resolved_edges: Optional[List[Edge]] = None, layers: Optional[Dict[str, str]] = None, content_map: Optional[Dict[str, str]] = None) -> AnalysisResultV2

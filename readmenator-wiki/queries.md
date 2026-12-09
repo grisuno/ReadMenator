@@ -4,7 +4,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does _config.py depend on, and what depends on it? (110 connections)
+### Q: What does _config.py depend on, and what depends on it? (114 connections)
 
 - Status: unanswered
 
@@ -12,15 +12,15 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: What does _app.py depend on, and what depends on it? (47 connections)
+### Q: What does _app.py depend on, and what depends on it? (49 connections)
 
 - Status: unanswered
 
-### Q: How are the 46 files in 'readmenator: _app' related to each other?
+### Q: How are the 35 files in 'readmenator: _dataflow' related to each other?
 
 - Status: unanswered
 
-### Q: Why are _docstrings.py and test_graphlayout.py connected through 5 hops across 3 communities?
+### Q: Why are test_agent_injector.py and test_schemas.py connected through 6 hops across 3 communities?
 
 - Status: unanswered
 

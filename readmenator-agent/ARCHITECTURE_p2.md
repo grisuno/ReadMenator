@@ -2,8 +2,21 @@
 Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Internal Dependencies (continued)
+- `tests/test_mcp_server.py` -> `readmenator/_app.py`
+- `tests/test_mcp_server.py` -> `readmenator/_config.py`
+- `tests/test_mcp_server.py` -> `readmenator/_mcp_server.py`
+- `tests/test_memory.py` -> `readmenator/_config.py`
+- `tests/test_memory.py` -> `readmenator/_graphrag.py`
+- `tests/test_memory.py` -> `readmenator/_memory.py`
+- `tests/test_memory.py` -> `readmenator/_models.py`
+- `tests/test_memory.py` -> `readmenator/_skill_installer.py`
+- `tests/test_mermaid.py` -> `readmenator/_mermaid.py`
+- `tests/test_mermaid.py` -> `readmenator/_models.py`
+- `tests/test_models.py` -> `readmenator/_models.py`
 - `tests/test_ollama.py` -> `readmenator/_config.py`
 - `tests/test_ollama.py` -> `readmenator/_ollama.py`
+- `tests/test_pages.py` -> `readmenator/_config.py`
+- `tests/test_pages.py` -> `readmenator/_pages.py`
 - `tests/test_parsers.py` -> `readmenator/_config.py`
 - `tests/test_parsers.py` -> `readmenator/parsers/__init__.py`
 - `tests/test_parsers_new.py` -> `readmenator/_config.py`
@@ -64,6 +77,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_scanner.py` -> `readmenator/_config.py`
 - `tests/test_scanner.py` -> `readmenator/_models.py`
 - `tests/test_scanner.py` -> `readmenator/_scanner.py`
+- `tests/test_schemas.py` -> `readmenator/_schemas/__init__.py`
 - `tests/test_security.py` -> `readmenator/_config.py`
 - `tests/test_security.py` -> `readmenator/_models.py`
 - `tests/test_security.py` -> `readmenator/_security.py`
@@ -123,6 +137,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_dead_code.py` -> __future__, collections, typing
 - `readmenator/_diagrams.py` -> __future__, dataclasses, html, json, pathlib, re, shutil, subprocess, typing
 - `readmenator/_docbranch.py` -> __future__, dataclasses, logging, pathlib, re, shutil, subprocess, tempfile, typing
+- `readmenator/_docscheck.py` -> __future__, dataclasses, hashlib, json, logging, pathlib, re, typing
 - `readmenator/_docstrings.py` -> __future__, dataclasses, re, typing
 - `readmenator/_documentation.py` -> __future__, collections, subprocess, typing
 - `readmenator/_embed.py` -> __future__, collections, math, re, sentence_transformers, typing
@@ -153,6 +168,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_mermaid.py` -> __future__, re, typing
 - `readmenator/_models.py` -> __future__, dataclasses, typing
 - `readmenator/_ollama.py` -> __future__, json, re, typing, urllib.request
+- `readmenator/_pages.py` -> __future__, dataclasses, json, logging, pathlib, re, subprocess, typing
 - `readmenator/_pipeline.py` -> __future__, typing
 - `readmenator/_project_config.py` -> __future__, dataclasses, json, logging, pathlib, re, time, tomli, tomllib, typing
 - `readmenator/_projections.py` -> __future__, typing
@@ -169,6 +185,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_sarif.py` -> __future__, json, typing
 - `readmenator/_scanner.py` -> __future__, logging, pathlib, re, typing
 - `readmenator/_scantext.py` -> __future__, typing
+- `readmenator/_schemas/__init__.py` -> __future__, json, pathlib, typing
 - `readmenator/_security.py` -> __future__, dataclasses, pathlib, re, typing
 - `readmenator/_skill_installer.py` -> __future__, logging, pathlib, typing
 - `readmenator/_soundtrack.py` -> __future__, array, dataclasses, io, math, pathlib, random, sys, typing, wave
@@ -220,6 +237,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_dead_code.py` -> __future__, unittest
 - `tests/test_diagrams.py` -> __future__, dataclasses, json, pathlib, re, tempfile, unittest
 - `tests/test_docbranch.py` -> __future__, dataclasses, pathlib, subprocess, tempfile, typing, unittest
+- `tests/test_docscheck.py` -> __future__, json, pathlib, tempfile, unittest
 - `tests/test_documentation.py` -> __future__, unittest
 - `tests/test_exporter.py` -> __future__, json, unittest
 - `tests/test_flowcharts.py` -> __future__, dataclasses, json, re, unittest
@@ -241,6 +259,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_mermaid.py` -> unittest
 - `tests/test_models.py` -> unittest
 - `tests/test_ollama.py` -> __future__, unittest
+- `tests/test_pages.py` -> __future__, pathlib, subprocess, tempfile, typing, unittest
 - `tests/test_parsers.py` -> unittest, warnings
 - `tests/test_parsers_new.py` -> __future__, unittest
 - `tests/test_parsers_property.py` -> __future__, hypothesis, pathlib, sys, typing, unittest
@@ -254,6 +273,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_rule_gen.py` -> __future__, pathlib, tempfile, unittest
 - `tests/test_sarif.py` -> __future__, json, unittest
 - `tests/test_scanner.py` -> os, pathlib, re, shutil, tempfile, unittest
+- `tests/test_schemas.py` -> __future__, json, pathlib, unittest
 - `tests/test_security.py` -> __future__, os, pathlib, tempfile, unittest
 - `tests/test_soundtrack.py` -> PIL, array, dataclasses, io, math, os, tempfile, unittest, wave
 - `tests/test_sourceview.py` -> __future__, pathlib, re, tempfile, unittest
@@ -261,6 +281,6 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_taint.py` -> __future__, unittest
 - `tests/test_taint_bdd.py` -> __future__, pathlib, pytest_bdd, tempfile, typing, unittest
 - `tests/test_uml.py` -> __future__, unittest
-- `tests/test_video.py` -> hashlib, math, pathlib, shutil, subprocess, tempfile, unittest
+- `tests/test_video.py` -> PIL, hashlib, math, pathlib, shutil, subprocess, tempfile, unittest
 - `tests/test_wiki.py` -> dataclasses, json, os, pathlib, tempfile, unittest
 

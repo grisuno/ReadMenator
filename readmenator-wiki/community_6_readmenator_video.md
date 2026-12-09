@@ -4,7 +4,7 @@
 
 ## Definition
 
-This community groups 13 file(s) rooted at `tests` with dominant language py (cohesion 0.29). Central symbols: `AudioCue`, `Backdrop`, `CinematicVideoRenderer`, `GitHistoryReader`, `HistoryRelease`, `ImportResolver`, `PolyglotScanner`, `SoundtrackComposer`. Core file: `readmenator/_video.py` (114 symbols). Documented purpose: Git history replay: read release snapshots from a repository.  The video needs the growth story of a project, not only its final shape. This module walks the gi.
+This community groups 13 file(s) rooted at `tests` with dominant language py (cohesion 0.29). Central symbols: `AudioCue`, `Backdrop`, `CinematicVideoRenderer`, `GitHistoryReader`, `HistoryRelease`, `ImportResolver`, `PolyglotScanner`, `SoundtrackComposer`. Core file: `readmenator/_video.py` (115 symbols). Documented purpose: Git history replay: read release snapshots from a repository.  The video needs the growth story of a project, not only its final shape. This module walks the gi.
 
 ## Files
 
@@ -15,14 +15,14 @@ This community groups 13 file(s) rooted at `tests` with dominant language py (co
 | `readmenator/_scanner.py` | py | utility | 16 | yes |
 | `readmenator/_soundtrack.py` | py | utility | 27 | yes |
 | `readmenator/_taint.py` | py | utility | 6 | yes |
-| `readmenator/_video.py` | py | utility | 114 | yes |
+| `readmenator/_video.py` | py | utility | 115 | yes |
 | `tests/test_githistory.py` | py | testing | 22 | yes |
 | `tests/test_resolver.py` | py | testing | 22 | yes |
 | `tests/test_scanner.py` | py | testing | 21 | no |
 | `tests/test_soundtrack.py` | py | testing | 51 | yes |
 | `tests/test_taint.py` | py | testing | 10 | no |
 | `tests/test_taint_bdd.py` | py | testing | 26 | yes |
-| `tests/test_video.py` | py | testing | 30 | yes |
+| `tests/test_video.py` | py | testing | 31 | yes |
 
 ## Key Symbols
 
@@ -64,11 +64,11 @@ This community groups 13 file(s) rooted at `tests` with dominant language py (co
 
 ## Connections
 
-- [EXTRACTED] depends_on community 2 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_agent_output.py imports readmenator/_resolver.py.
-- [EXTRACTED] depends_on community 0 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_app.py imports readmenator/_resolver.py.
-- [EXTRACTED] depends_on community 3 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_forcegraph.py imports readmenator/_resolver.py.
-- [EXTRACTED] depends_on community 4 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_graphrag.py imports readmenator/_resolver.py.
-- [EXTRACTED] depends_on community 6 <-> 1 (strength 0.9): Extracted import edge crosses communities: readmenator/_scanner.py imports readmenator/_models.py.
+- [EXTRACTED] depends_on community 3 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_agent_output.py imports readmenator/_resolver.py.
+- [EXTRACTED] depends_on community 1 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_app.py imports readmenator/_resolver.py.
+- [EXTRACTED] depends_on community 4 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_forcegraph.py imports readmenator/_resolver.py.
+- [EXTRACTED] depends_on community 6 <-> 0 (strength 0.9): Extracted import edge crosses communities: readmenator/_githistory.py imports readmenator/_config.py.
+- [EXTRACTED] depends_on community 6 <-> 2 (strength 0.9): Extracted import edge crosses communities: readmenator/_scanner.py imports readmenator/_models.py.
 
 ## Risks
 

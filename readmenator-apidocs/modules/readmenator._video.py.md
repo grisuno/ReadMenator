@@ -19,7 +19,7 @@ warning instead of failing the rebuild.
 ## Contents
 
 - **Classes:** [`Backdrop`](#backdrop), [`CinematicVideoRenderer`](#cinematicvideorenderer)
-- **Functions:** [`ease`](#ease), [`fmt_int`](#fmt_int), [`mix`](#mix), [`alpha`](#alpha), [`hash_color`](#hash_color), [`short_label`](#short_label), [`community_color`](#community_color), [`project3d`](#project3d), [`mode_color`](#mode_color), [`emit_orb`](#emit_orb), [`emit_beam`](#emit_beam), [`draw_orb`](#draw_orb), [`apply_glow`](#apply_glow), [`draw_cloud3d`](#draw_cloud3d), [`draw_sphere3d`](#draw_sphere3d), [`dependencies_available`](#dependencies_available), [`resolve_fonts`](#resolve_fonts), [`draw_grid`](#draw_grid), [`draw_sun`](#draw_sun), [`post`](#post), [`glitch_fx`](#glitch_fx), [`chroma_text`](#chroma_text), [`hud_panel`](#hud_panel), [`draw_header`](#draw_header), [`draw_caption`](#draw_caption), [`hook_lines`](#hook_lines), [`score_ping_times`](#score_ping_times), [`growth_release_times`](#growth_release_times), [`chapter_metadata`](#chapter_metadata), [`score_sync`](#score_sync), [`impact_punch`](#impact_punch), [`draw_stars`](#draw_stars)
+- **Functions:** [`ease`](#ease), [`fmt_int`](#fmt_int), [`mix`](#mix), [`alpha`](#alpha), [`hash_color`](#hash_color), [`short_label`](#short_label), [`community_color`](#community_color), [`project3d`](#project3d), [`mode_color`](#mode_color), [`emit_orb`](#emit_orb), [`emit_beam`](#emit_beam), [`draw_orb`](#draw_orb), [`apply_glow`](#apply_glow), [`draw_cloud3d`](#draw_cloud3d), [`draw_sphere3d`](#draw_sphere3d), [`dependencies_available`](#dependencies_available), [`resolve_fonts`](#resolve_fonts), [`draw_grid`](#draw_grid), [`draw_sun`](#draw_sun), [`post`](#post), [`glitch_fx`](#glitch_fx), [`chroma_text`](#chroma_text), [`kinetic_text`](#kinetic_text), [`hud_panel`](#hud_panel), [`draw_header`](#draw_header), [`draw_caption`](#draw_caption), [`hook_lines`](#hook_lines), [`score_ping_times`](#score_ping_times), [`growth_release_times`](#growth_release_times), [`chapter_metadata`](#chapter_metadata), [`score_sync`](#score_sync), [`impact_punch`](#impact_punch), [`draw_stars`](#draw_stars)
 - **Constants:** [`BG_TOP`](#bg_top), [`BG_HORIZON`](#bg_horizon), [`PANEL_FILL`](#panel_fill), [`PANEL_HEAD`](#panel_head), [`TXT`](#txt), [`DIM`](#dim), [`FAINT`](#faint), [`MAGENTA`](#magenta), [`CYAN`](#cyan), [`YELLOW`](#yellow), [`GREEN`](#green), [`ORANGE`](#orange), [`VIOLET`](#violet), [`RED`](#red), [`COMMUNITY_PALETTE`](#community_palette), [`LAYER_COLORS`](#layer_colors), [`ACT_CARDS`](#act_cards), [`COLOR_MODES`](#color_modes)
 
 ## Type Diagram
@@ -156,7 +156,7 @@ Build the gradient sky, star field, sun and CRT mask.
 
 ### `CinematicVideoRenderer`
 
-`class` `dataclass` | [readmenator/_video.py:1034](../../readmenator/_video.py#L1034)
+`class` `dataclass` | [readmenator/_video.py:1066](../../readmenator/_video.py#L1066)
 
 Decorators: `@dataclass`
 
@@ -195,7 +195,7 @@ Builds and renders the general-purpose codebase overview video.
 
 #### `CinematicVideoRenderer.collect`
 
-`method` | [readmenator/_video.py:1039](../../readmenator/_video.py#L1039)
+`method` | [readmenator/_video.py:1071](../../readmenator/_video.py#L1071)
 
 ```python
 def collect(self, nodes: List[Node], edges: List[Edge], resolved_edges: Optional[List[Edge]], analysis: Optional[AnalysisResult], layers: Optional[Dict[str, str]], findings: Optional[List[SecurityFinding]], analysis_v2: Optional[AnalysisResultV2], project_name: str, content_map: Optional[Dict[str, str]] = None, concept_graph: Optional[Any] = None, project_root: str = '') -> Dict[str, Any]
@@ -227,7 +227,7 @@ Collect every number each scene draws, from real scan data.
 
 #### `CinematicVideoRenderer.build_scenes`
 
-`method` | [readmenator/_video.py:1338](../../readmenator/_video.py#L1338)
+`method` | [readmenator/_video.py:1370](../../readmenator/_video.py#L1370)
 
 ```python
 def build_scenes(self, data: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], float]
@@ -253,7 +253,7 @@ Acts with a non-positive duration are skipped together with their card.
 
 #### `CinematicVideoRenderer.graph_positions`
 
-`method` | [readmenator/_video.py:1376](../../readmenator/_video.py#L1376)
+`method` | [readmenator/_video.py:1408](../../readmenator/_video.py#L1408)
 
 ```python
 def graph_positions(self, data: Dict[str, Any], box: Tuple[int, int, int, int]) -> Dict[str, Tuple[float, float]]
@@ -274,7 +274,7 @@ Compute deterministic positions for graph nodes inside a box.
 
 #### `CinematicVideoRenderer.tree_positions`
 
-`method` | [readmenator/_video.py:1423](../../readmenator/_video.py#L1423)
+`method` | [readmenator/_video.py:1455](../../readmenator/_video.py#L1455)
 
 ```python
 def tree_positions(self, data: Dict[str, Any], box: Tuple[int, int, int, int]) -> Dict[str, Tuple[float, float]]
@@ -298,7 +298,7 @@ leaves, so every dependent fits on screen without truncation.
 
 #### `CinematicVideoRenderer.emergence_frames`
 
-`method` | [readmenator/_video.py:1466](../../readmenator/_video.py#L1466)
+`method` | [readmenator/_video.py:1498](../../readmenator/_video.py#L1498)
 
 ```python
 def emergence_frames(self, data: Dict[str, Any], box: Tuple[int, int, int, int]) -> List[Dict[str, Tuple[float, float]]]
@@ -321,7 +321,7 @@ ForceAtlas2 snapshots of the resolved import graph fitted to a pixel box.
 
 #### `CinematicVideoRenderer.bundle_groups`
 
-`method` | [readmenator/_video.py:1476](../../readmenator/_video.py#L1476)
+`method` | [readmenator/_video.py:1508](../../readmenator/_video.py#L1508)
 
 ```python
 def bundle_groups(self, data: Dict[str, Any]) -> Dict[str, List[str]]
@@ -343,7 +343,7 @@ Group graph files by community (hubs first), unassigned files last.
 
 #### `CinematicVideoRenderer.ordered_groups`
 
-`method` | [readmenator/_video.py:1491](../../readmenator/_video.py#L1491)
+`method` | [readmenator/_video.py:1523](../../readmenator/_video.py#L1523)
 
 ```python
 def ordered_groups(self, data: Dict[str, Any]) -> Dict[str, List[str]]
@@ -367,7 +367,7 @@ Bundle groups reordered to shorten bundled edges (same optimizer as the explorer
 
 #### `CinematicVideoRenderer.bundle_layout`
 
-`method` | [readmenator/_video.py:1501](../../readmenator/_video.py#L1501)
+`method` | [readmenator/_video.py:1533](../../readmenator/_video.py#L1533)
 
 ```python
 def bundle_layout(self, data: Dict[str, Any], box: Tuple[int, int, int, int]) -> BundleLayout
@@ -390,7 +390,7 @@ Hierarchical edge bundling of resolved imports grouped by community.
 
 #### `CinematicVideoRenderer.orbit_positions`
 
-`method` | [readmenator/_video.py:1510](../../readmenator/_video.py#L1510)
+`method` | [readmenator/_video.py:1542](../../readmenator/_video.py#L1542)
 
 ```python
 def orbit_positions(self, data: Dict[str, Any]) -> Dict[str, Tuple[float, float, float]]
@@ -412,7 +412,7 @@ def orbit_positions(self, data: Dict[str, Any]) -> Dict[str, Tuple[float, float,
 
 #### `CinematicVideoRenderer.sphere_layout`
 
-`method` | [readmenator/_video.py:1520](../../readmenator/_video.py#L1520)
+`method` | [readmenator/_video.py:1552](../../readmenator/_video.py#L1552)
 
 ```python
 def sphere_layout(self, data: Dict[str, Any]) -> SphereBundleLayout
@@ -434,7 +434,7 @@ Spherical edge bundling of resolved imports on community caps.
 
 #### `CinematicVideoRenderer.orbit_stops`
 
-`method` | [readmenator/_video.py:1529](../../readmenator/_video.py#L1529)
+`method` | [readmenator/_video.py:1561](../../readmenator/_video.py#L1561)
 
 ```python
 def orbit_stops(self, data: Dict[str, Any], positions: Dict[str, Tuple[float, float, float]]) -> List[Dict[str, Any]]
@@ -455,7 +455,7 @@ Camera tour stops: the largest communities with their 3D centroid.
 
 #### `CinematicVideoRenderer.render_single_frame`
 
-`method` | [readmenator/_video.py:1613](../../readmenator/_video.py#L1613)
+`method` | [readmenator/_video.py:1645](../../readmenator/_video.py#L1645)
 
 ```python
 def render_single_frame(self, data: Dict[str, Any], frame_index: int) -> bytes
@@ -478,7 +478,7 @@ Render one frame to raw RGB bytes without touching ffmpeg.
 
 #### `CinematicVideoRenderer.render`
 
-`method` | [readmenator/_video.py:1628](../../readmenator/_video.py#L1628)
+`method` | [readmenator/_video.py:1660](../../readmenator/_video.py#L1660)
 
 ```python
 def render(self, data: Dict[str, Any], output_path: str) -> str
@@ -505,7 +505,7 @@ Render all frames and encode to mp4, muxing music if configured.
 
 #### `CinematicVideoRenderer.audio_track`
 
-`method` | [readmenator/_video.py:1698](../../readmenator/_video.py#L1698)
+`method` | [readmenator/_video.py:1730](../../readmenator/_video.py#L1730)
 
 ```python
 def audio_track(self, data: Dict[str, Any], scenes: List[Dict[str, Any]], total: float, workdir: str) -> str
@@ -1109,11 +1109,37 @@ Draw text with red/cyan CRT chromatic aberration.
 
 ---
 
+<a id="kinetic_text"></a>
+
+### `kinetic_text`
+
+`function` | [readmenator/_video.py:991](../../readmenator/_video.py#L991)
+
+```python
+def kinetic_text(img: Any, xy: Tuple[float, float], text: str, font: Any, col: Tuple[int, ...], spread: int = 3, progress: float = 1.0) -> None
+```
+
+Draw centred text revealed character by character with chromatic edges.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `img` | `Any` |  | RGB image being composed. |
+| `xy` | `Tuple[float, float]` |  | Centre point of the text baseline. |
+| `text` | `str` |  | Text to reveal. |
+| `font` | `Any` |  | PIL font used for every glyph. |
+| `col` | `Tuple[int, ...]` |  | Fill colour, with an optional alpha channel. |
+| `spread` | `int` | `3` | Horizontal offset of the red and cyan ghosts. |
+| `progress` | `float` | `1.0` | Reveal fraction in [0, 1]; 0 draws nothing. |
+
+---
+
 <a id="hud_panel"></a>
 
 ### `hud_panel`
 
-`function` | [readmenator/_video.py:991](../../readmenator/_video.py#L991)
+`function` | [readmenator/_video.py:1023](../../readmenator/_video.py#L1023)
 
 ```python
 def hud_panel(d: Any, box: Tuple[int, int, int, int], title: str, fonts: Dict[str, Any], col: Tuple[int, int, int] = CYAN) -> None
@@ -1139,7 +1165,7 @@ Draw a translucent HUD panel with neon edge and corner brackets.
 
 ### `draw_header`
 
-`function` | [readmenator/_video.py:1004](../../readmenator/_video.py#L1004)
+`function` | [readmenator/_video.py:1036](../../readmenator/_video.py#L1036)
 
 ```python
 def draw_header(img: Any, d: Any, gt: float, total: float, project: str, act_label: str, fonts: Dict[str, Any], width: int) -> None
@@ -1168,7 +1194,7 @@ Draw the top strip with project title, act label and progress.
 
 ### `draw_caption`
 
-`function` | [readmenator/_video.py:1018](../../readmenator/_video.py#L1018)
+`function` | [readmenator/_video.py:1050](../../readmenator/_video.py#L1050)
 
 ```python
 def draw_caption(d: Any, text: str, lt: float, dur: float, fonts: Dict[str, Any], width: int, y: int) -> None
@@ -1196,7 +1222,7 @@ Draw the lower-third narration line with typing effect.
 
 ### `hook_lines`
 
-`function` | [readmenator/_video.py:1722](../../readmenator/_video.py#L1722)
+`function` | [readmenator/_video.py:1754](../../readmenator/_video.py#L1754)
 
 ```python
 def hook_lines(data: Dict[str, Any]) -> List[str]
@@ -1226,7 +1252,7 @@ empty project yields no lines, which skips the cold open.
 
 ### `score_ping_times`
 
-`function` | [readmenator/_video.py:1745](../../readmenator/_video.py#L1745)
+`function` | [readmenator/_video.py:1777](../../readmenator/_video.py#L1777)
 
 ```python
 def score_ping_times(scenes: List[Dict[str, Any]], data: Dict[str, Any], cfg: Config) -> List[float]
@@ -1254,7 +1280,7 @@ Video-clock seconds of every pinged moment: cold-open lines, then releases.
 
 ### `growth_release_times`
 
-`function` | [readmenator/_video.py:1755](../../readmenator/_video.py#L1755)
+`function` | [readmenator/_video.py:1787](../../readmenator/_video.py#L1787)
 
 ```python
 def growth_release_times(scenes: List[Dict[str, Any]], data: Dict[str, Any], cfg: Config) -> List[float]
@@ -1283,7 +1309,7 @@ evenly over the growing phase, the first one at the scene start.
 
 ### `chapter_metadata`
 
-`function` | [readmenator/_video.py:1781](../../readmenator/_video.py#L1781)
+`function` | [readmenator/_video.py:1813](../../readmenator/_video.py#L1813)
 
 ```python
 def chapter_metadata(scenes: List[Dict[str, Any]], total: float, cfg: Config, project: str = '') -> str
@@ -1308,7 +1334,7 @@ Render ffmetadata chapters, one per act, starting at its title card.
 
 ### `score_sync`
 
-`function` | [readmenator/_video.py:1878](../../readmenator/_video.py#L1878)
+`function` | [readmenator/_video.py:1910](../../readmenator/_video.py#L1910)
 
 ```python
 def score_sync(scenes: List[Dict[str, Any]], index: int, lt: float, cfg: Config, composer: Optional[SoundtrackComposer]) -> Tuple[float, float]
@@ -1342,7 +1368,7 @@ scene that receives an audio impact. Both are zero without a score.
 
 ### `impact_punch`
 
-`function` | [readmenator/_video.py:1907](../../readmenator/_video.py#L1907)
+`function` | [readmenator/_video.py:1939](../../readmenator/_video.py#L1939)
 
 ```python
 def impact_punch(img: Any, punch: float, cfg: Config) -> Any
@@ -1366,7 +1392,7 @@ Zoom-punch and flash a frame on a cut (punch in [0, 1]).
 
 ### `draw_stars`
 
-`function` | [readmenator/_video.py:1919](../../readmenator/_video.py#L1919)
+`function` | [readmenator/_video.py:1951](../../readmenator/_video.py#L1951)
 
 ```python
 def draw_stars(d: Any, box: Tuple[int, int, int, int], yaw: float, pitch: float, gt: float, count: int) -> None

@@ -12,10 +12,14 @@ ReadMenator builds production-grade codebase knowledge graphs and architectural 
 
 https://github.com/user-attachments/assets/af357bca-fd48-4ef7-a1bb-43b39c51af58
 
+Free software (AGPL-3.0): use it, study it, change it, share it back.
+
 - [https://pypi.org/project/readmenator/](https://pypi.org/project/readmenator/)
 - [https://grisuno.github.io/ReadMenator/](https://grisuno.github.io/ReadMenator/)
+- [Handbook](handbook/README.md) -- hand-written docs for humans and agents.
+- [AGENTS.md](AGENTS.md) -- the canonical entry point for AI agents.
 
-## Supported Languages (19)
+## Supported Languages (21)
 
 C, C++, Python, Go, Rust, JavaScript, TypeScript, Java, C#, Shell, PHP, Dart, GDScript, Nim, Assembly, Ruby, Swift, Kotlin, Scala, Lua, Elixir.
 
@@ -28,15 +32,15 @@ C, C++, Python, Go, Rust, JavaScript, TypeScript, Java, C#, Shell, PHP, Dart, GD
 | Call graph edges | No | Yes (intra-file calls) |
 | Inheritance edges | No | Yes (class, interface) |
 | Architectural layers | No | Yes (5-layer detection) |
-| Community detection | Leiden/Louvain | Label propagation |
+| Community detection | Leiden/Louvain | Deterministic Louvain modularity optimisation |
 | God nodes | Yes | Yes |
 | Surprising connections | Yes | Yes |
 | Suggested questions | Yes | Yes |
 | Edge types | 1 (imports) | 4 (imports, calls, inherits, resolved_imports) |
-| Export formats | JSON, HTML, SVG, GraphML, Obsidian, Cypher/Neo4j | JSON, HTML, SVG, GraphML, Obsidian |
+| Export formats | JSON, HTML, SVG, GraphML, Obsidian, Cypher/Neo4j | JSON, HTML, SVG, GraphML, Obsidian, Cypher, SARIF, Mermaid, UML |
 | Watch mode | Yes | Yes (polling) |
-| Incremental updates | Cache-based | SHA256 cache |
-| Confidence-tagged edges | EXTRACTED/INFERRED/AMBIGUOUS | EXTRACTED |
+| Incremental updates | Cache-based | SHA256 content cache |
+| Confidence-tagged edges | EXTRACTED/INFERRED/AMBIGUOUS | EXTRACTED/INFERRED/AMBIGUOUS |
 | Cost | Token-based | Zero |
 | Speed | Minutes | Seconds |
 
@@ -442,6 +446,16 @@ readmenator . doc-branch        # stage docs/ into the docs git branch and push 
 readmenator . doc-branch --dry-run   # review the staged site locally first
 ```
 
+Prefer GitHub Actions and the `gh` CLI? One command writes the marked workflow,
+adds `.nojekyll`, `robots.txt`, a styled `404.html` and `sitemap.xml`, enables
+Pages through the API, and watches the run:
+
+```bash
+readmenator . pages
+readmenator . pages-gh --enable --watch
+readmenator . pages-gh --dry-run     # print the gh commands, touch nothing
+```
+
 `doc-branch` also writes an idempotent `.gitattributes` block marking every
 generated output `linguist-generated=true`, infers the GitHub Pages URL from
 the origin remote (overridable via `DOC_PAGES_URL` in `readmenator.toml`), and
@@ -463,6 +477,13 @@ branch") once and every rebuild publishes with one command.
   (blast radius at a glance).
 - `API.md` lists one line per public function, and `GOTCHAS.md` ranks blast
   radius without counting tests.
+- `DOCS.json` is the machine-readable corpus manifest (path, title, lines,
+  approximate tokens, sha256) written by `readmenator . docs-check --manifest`.
+  `docs-check` validates links, anchors, staleness, placeholders, and llms.txt
+  coverage; `--authored` limits it to hand-written docs, `--site` also lints
+  the derived site mirror.
+- Packaged JSON Schemas for `MANIFEST.json`, `analysis.json`, the GraphRAG
+  index, viewer config, and MCP tools are exposed as `readmenator://schemas`.
 - readmenator never rescans its own generated output.
 
 ### GitHub Wiki
@@ -519,7 +540,7 @@ Supported target languages (12): C++, Java, C#, Python, Go, Rust, PHP, Kotlin, S
 |----------|------|----------------|
 | Config | `_config.py` | Immutable centralized configuration |
 | Models | `_models.py` | Symbol, Node, Edge, AnalysisResult |
-| Parsers | `parsers/` package | 19 language parsers + factory (Strategy pattern) |
+| Parsers | `parsers/` package | 21 language parsers + factory (Strategy pattern) |
 | Scanner | `_scanner.py` | Secure directory walking, file-level docs, progress |
 | Resolver | `_resolver.py` | Import path resolution |
 | Mermaid | `_mermaid.py` | Mermaid graph with internal edges and community subgraphs |
@@ -544,8 +565,19 @@ Supported target languages (12): C++, Java, C#, Python, Go, Rust, PHP, Kotlin, S
 | Local Ollama | `_ollama.py` | Optional localhost LLM client for prose only (bounded, never fatal) |
 | Memory | `_memory.py` | MEMORY.md: declared rules, measured baselines, preserved session log |
 | Skills | `_skill_installer.py` | Installs packaged agent skills from `_skills/` |
+| Pages | `_pages.py` | gh-driven Pages workflow, site files, enable/deploy/watch |
+| Docs quality | `_docscheck.py` | Link, anchor, staleness, placeholder lint + `DOCS.json` |
+| Schemas | `_schemas/` | Packaged JSON Schemas for machine-readable outputs |
 | Application | `_app.py` | Application orchestrator |
 | CLI | `__main__.py` | CLI entry point and argument dispatch |
+
+### Engineering principles
+
+- Offline first: no network call in analysis, layout, or export.
+- Zero LLM tokens: structure comes from AST + regex, insight from graph algorithms.
+- Deterministic: sorted traversal, seeded layout, content-hash cache, no wall-clock in machine manifests.
+- Bounded and safe: symlinks refused, size and depth limits, escaped boundaries, argument-list subprocesses with timeouts.
+- Standard library only at runtime; every tuneable in `Config`; one module per contract and one contract test per module.
 
 ## Security
 
@@ -609,7 +641,7 @@ a zero-token polyglot static analysis tool. Regenerate with
   `yara_rules.yar` (YARA-lite) + `exclusions.yaml` (false-positive blocklist)
 - **[readmenator.mp4](./readmenator.mp4)** -- Cinematic synthwave overview video
 - **[.cursorrules](./.cursorrules)** -- Generated AI assistant rules
-- **[readmenator_audit.sarif](./readmenator_audit.sarif)** -- SARIF v2.1.0 audit (when security scan is on)
+- **`readmenator_audit.sarif`** -- SARIF v2.1.0 audit (written when the security scan is on)
 
 Cache (`.readmenator_cache/`), packaged agent skills (`.claude/skills/`), and the
 GitHub wiki mirror are also produced on `run`/`--rebuild`.

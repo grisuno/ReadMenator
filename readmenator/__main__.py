@@ -71,6 +71,8 @@ def build_parser() -> argparse.ArgumentParser:
             "  remember \"<note>\"       Append to the MEMORY.md session log (--kind decision|business|... --sem \"syn1, syn2\")\n"
             "  recall \"<query>\"        Zero-inference recall over MEMORY.md notes (sem seeds + Hebbian co-activation)\n"
             "  doc-branch              Stage docs/ into the docs git branch for GitHub Pages (--dry-run, --no-push)\n"
+            "  pages-gh                Deploy docs/ to GitHub Pages with gh (--enable, --watch, --domain D, --dry-run)\n"
+            "  docs-check              Lint documentation links, anchors, staleness, placeholders (--authored, --site, --manifest, --strict)\n"
             "  skills [--target DIR]   Install agent skills (default .claude/skills)\n"
             "  ask \"<question>\"        GraphRAG context for agents (--local, --global, --budget N)\n"
             "\n"
@@ -460,6 +462,37 @@ def main() -> None:
             push = "--no-push" not in sys.argv
             result = app.publish_doc_branch(target, push=push, dry_run=dry_run)
             print(result.message)
+            return
+        elif command == "pages-gh":
+            domain = ""
+            if "--domain" in sys.argv:
+                position = sys.argv.index("--domain")
+                if position + 1 < len(sys.argv):
+                    domain = sys.argv[position + 1]
+            result = app.publish_pages(
+                target,
+                enable="--enable" in sys.argv,
+                watch="--watch" in sys.argv,
+                domain=domain,
+                dry_run="--dry-run" in sys.argv,
+            )
+            for command_line in result.commands:
+                print(f"$ {command_line}")
+            print(result.message)
+            return
+        elif command == "docs-check":
+            issues = app.check_docs(
+                target,
+                include_generated="--authored" not in sys.argv,
+                write_manifest="--manifest" in sys.argv,
+                include_site="--site" in sys.argv,
+            )
+            for issue in issues:
+                print(issue.line_text())
+            errors = sum(1 for issue in issues if issue.severity == "error")
+            print(f"{len(issues)} findings ({errors} errors)")
+            if errors or ("--strict" in sys.argv and issues):
+                sys.exit(1)
             return
         elif command == "skills":
             dest = None

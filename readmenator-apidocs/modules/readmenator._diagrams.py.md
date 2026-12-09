@@ -93,6 +93,7 @@ classDiagram
     DocsSitePublisher : collect_doc_sources()
     DocsSitePublisher : publish_assets()
     DocsSitePublisher : render_llms_txt()
+    DocsSitePublisher : render_llms_full_txt()
     DocsSitePublisher : render_index()
 ```
 
@@ -121,6 +122,7 @@ flowchart LR
     n_readmenator__diagrams_py__DocsSitePublisher_publish(["DocsSitePublisher.publish"])
     n_readmenator__diagrams_py__DocsSitePublisher_publish_assets(["DocsSitePublisher.publish_assets"])
     n_readmenator__diagrams_py__DocsSitePublisher_render_index(["DocsSitePublisher.render_index"])
+    n_readmenator__diagrams_py__DocsSitePublisher_render_llms_full_txt(["DocsSitePublisher.render_llms_full_txt"])
     n_readmenator__diagrams_py__DocsSitePublisher_render_llms_txt(["DocsSitePublisher.render_llms_txt"])
     n_readmenator__diagrams_py__SystemMap(["SystemMap"])
     n_readmenator__diagrams_py__DocsSitePublisher_collect_doc_sources(["DocsSitePublisher.collect_doc_sources"])
@@ -141,6 +143,7 @@ flowchart LR
     n_readmenator__diagrams_py__DocsSitePublisher___init__ --> n_readmenator__diagrams_py__SystemMapValidator___init__
     n_readmenator__diagrams_py__DocsSitePublisher_publish --> n_readmenator__diagrams_py__DocsSitePublisher_publish_assets
     n_readmenator__diagrams_py__DocsSitePublisher_publish --> n_readmenator__diagrams_py__DocsSitePublisher_render_index
+    n_readmenator__diagrams_py__DocsSitePublisher_publish --> n_readmenator__diagrams_py__DocsSitePublisher_render_llms_full_txt
     n_readmenator__diagrams_py__DocsSitePublisher_publish --> n_readmenator__diagrams_py__DocsSitePublisher_render_llms_txt
     n_readmenator__diagrams_py__DocsSitePublisher_publish --> n_readmenator__diagrams_py__SystemMap
     n_readmenator__diagrams_py__DocsSitePublisher_publish --> n_readmenator__diagrams_py__SystemMapValidator_validate
@@ -737,7 +740,7 @@ Render a vis.js map and write it to a relative output path.
 
 ### `DocsSitePublisher`
 
-`class` | [readmenator/_diagrams.py:3225](../../readmenator/_diagrams.py#L3225)
+`class` | [readmenator/_diagrams.py:3236](../../readmenator/_diagrams.py#L3236)
 
 ```python
 class DocsSitePublisher
@@ -760,13 +763,14 @@ requests and relative links only.
 | [`collect_doc_sources`](#docssitepublisher-collect_doc_sources) | method | Collect generated markdown sources for the static site. |
 | [`publish_assets`](#docssitepublisher-publish_assets) | method | Copy overview video and markdown docs into the static site. |
 | [`render_llms_txt`](#docssitepublisher-render_llms_txt) | method | Render an llms.txt entry point so agents can navigate the site as text. |
+| [`render_llms_full_txt`](#docssitepublisher-render_llms_full_txt) | method | Concatenate every published document into one budgeted agent file. |
 | [`render_index`](#docssitepublisher-render_index) | method | Render the gallery index page for published maps. |
 
 <a id="docssitepublisher-__init__"></a>
 
 #### `DocsSitePublisher.__init__`
 
-`constructor` | [readmenator/_diagrams.py:3242](../../readmenator/_diagrams.py#L3242)
+`constructor` | [readmenator/_diagrams.py:3253](../../readmenator/_diagrams.py#L3253)
 
 ```python
 def __init__(self, config: Config) -> None
@@ -788,7 +792,7 @@ Initialise the publisher with application configuration.
 
 #### `DocsSitePublisher.description_for`
 
-`method` | [readmenator/_diagrams.py:3252](../../readmenator/_diagrams.py#L3252)
+`method` | [readmenator/_diagrams.py:3263](../../readmenator/_diagrams.py#L3263)
 
 ```python
 def description_for(self, kind: str) -> str
@@ -810,7 +814,7 @@ Return the gallery description for a diagram kind.
 
 #### `DocsSitePublisher.publish`
 
-`method` | [readmenator/_diagrams.py:3266](../../readmenator/_diagrams.py#L3266)
+`method` | [readmenator/_diagrams.py:3277](../../readmenator/_diagrams.py#L3277)
 
 ```python
 def publish(self, maps: Dict[str, SystemMap], project_name: str, output_dir: str, stats: Optional[Dict[str, int]] = None, renderer: Optional[object] = None, project_root: Optional[str] = None, video_rel: Optional[str] = None, doc_entries: Optional[List[Dict[str, str]]] = None, extra_cards: Optional[List[Dict[str, str]]] = None) -> Dict[str, str]
@@ -834,7 +838,7 @@ Publish maps and a gallery index into a documentation directory.
 
 **Returns:** `Dict[str, str]` - Mapping of published page identifier to written file path.
 
-*Calls:* [`DocsSitePublisher.publish_assets`](#docssitepublisher-publish_assets), [`DocsSitePublisher.render_index`](#docssitepublisher-render_index), [`DocsSitePublisher.render_llms_txt`](#docssitepublisher-render_llms_txt), [`SystemMap`](#systemmap), [`SystemMapValidator.validate`](#systemmapvalidator-validate)
+*Calls:* [`DocsSitePublisher.publish_assets`](#docssitepublisher-publish_assets), [`DocsSitePublisher.render_index`](#docssitepublisher-render_index), [`DocsSitePublisher.render_llms_full_txt`](#docssitepublisher-render_llms_full_txt), [`DocsSitePublisher.render_llms_txt`](#docssitepublisher-render_llms_txt), [`SystemMap`](#systemmap), [`SystemMapValidator.validate`](#systemmapvalidator-validate)
 
 *Called by:* [`readmenatorApplication.export_diagrams`](readmenator._app.py.md#readmenatorapplication-export_diagrams)
 
@@ -842,7 +846,7 @@ Publish maps and a gallery index into a documentation directory.
 
 #### `DocsSitePublisher.collect_doc_sources`
 
-`method` | [readmenator/_diagrams.py:3360](../../readmenator/_diagrams.py#L3360)
+`method` | [readmenator/_diagrams.py:3378](../../readmenator/_diagrams.py#L3378)
 
 ```python
 def collect_doc_sources(self, project_root: str) -> List[Path]
@@ -866,7 +870,7 @@ Collect generated markdown sources for the static site.
 
 #### `DocsSitePublisher.publish_assets`
 
-`method` | [readmenator/_diagrams.py:3386](../../readmenator/_diagrams.py#L3386)
+`method` | [readmenator/_diagrams.py:3405](../../readmenator/_diagrams.py#L3405)
 
 ```python
 def publish_assets(self, project_root: str, output_dir: str) -> Dict[str, object]
@@ -891,7 +895,7 @@ Copy overview video and markdown docs into the static site.
 
 #### `DocsSitePublisher.render_llms_txt`
 
-`method` | [readmenator/_diagrams.py:3555](../../readmenator/_diagrams.py#L3555)
+`method` | [readmenator/_diagrams.py:3574](../../readmenator/_diagrams.py#L3574)
 
 ```python
 def render_llms_txt(self, project_name: str, maps: Dict[str, SystemMap], stats: Dict[str, int], href_prefix: str, doc_entries: Optional[List[Dict[str, str]]] = None) -> str
@@ -919,11 +923,39 @@ first because it is cheaper to read than the HTML maps.
 
 *Called by:* [`DocsSitePublisher.publish`](#docssitepublisher-publish)
 
+<a id="docssitepublisher-render_llms_full_txt"></a>
+
+#### `DocsSitePublisher.render_llms_full_txt`
+
+`method` | [readmenator/_diagrams.py:3653](../../readmenator/_diagrams.py#L3653)
+
+```python
+def render_llms_full_txt(self, project_name: str, doc_entries: Optional[List[Dict[str, str]]], site_root: Path) -> str
+```
+
+Concatenate every published document into one budgeted agent file.
+
+llms.txt is the table of contents; llms-full.txt is the whole book in
+one request, capped by `[`SITE_LLMS_FULL_MAX_CHARS`](readmenator._config.py.md#config-site_llms_full_max_chars)` so an agent never
+downloads an unbounded corpus.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `project_name` | `str` |  | Display name used for the title. |
+| `doc_entries` | `Optional[List[Dict[str, str]]]` |  | Published markdown docs with name and href. |
+| `site_root` | `Path` |  | Site directory the docs were copied into. |
+
+**Returns:** `str` - Plain markdown with one section per document.
+
+*Called by:* [`DocsSitePublisher.publish`](#docssitepublisher-publish)
+
 <a id="docssitepublisher-render_index"></a>
 
 #### `DocsSitePublisher.render_index`
 
-`method` | [readmenator/_diagrams.py:3634](../../readmenator/_diagrams.py#L3634)
+`method` | [readmenator/_diagrams.py:3710](../../readmenator/_diagrams.py#L3710)
 
 ```python
 def render_index(self, project_name: str, maps: Dict[str, SystemMap], stats: Dict[str, int], href_prefix: Optional[str] = None, video_rel: Optional[str] = None, doc_entries: Optional[List[Dict[str, str]]] = None, poster_rel: Optional[str] = None, extra_cards: Optional[List[Dict[str, str]]] = None) -> str

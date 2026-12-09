@@ -569,6 +569,35 @@ class TestForceGraphExplorerInteraction(unittest.TestCase):
         self.assertIn("fly=reduced?0:SETTINGS.tourFlyMs", self.html)
         self.assertIn("c.autoRotate=on?!reduced:S.orbit", self.html)
 
+    def test_explorer_ships_minimap_layout_morph_and_tour_chips(self) -> None:
+        """The minimap, force morph, weighted particle speed and stop chips are config driven."""
+        for token in (
+            'id="minimap"', "function drawMinimap", "screen2GraphCoords", "g2.centerAt",
+            "let layoutCharge=SETTINGS.charge", "layoutRaf=requestAnimationFrame(step)",
+            "function particleSpeed", "linkDirectionalParticleSpeed(particleSpeed)",
+            "function tourChips", 'id="tour-chips"', 'id="btn-share"',
+        ):
+            self.assertIn(token, self.html)
+        settings = _const_json(self.html, "SETTINGS")
+        self.assertTrue(settings["minimap"])
+        self.assertEqual(settings["minimapW"], self.config.FORCEGRAPH_MINIMAP_WIDTH)
+        self.assertEqual(settings["minimapMaxNodes"], self.config.FORCEGRAPH_MINIMAP_MAX_NODES)
+        self.assertEqual(settings["layoutMorphMs"], self.config.FORCEGRAPH_LAYOUT_MORPH_MS)
+        self.assertEqual(settings["particleSpeed"], self.config.FORCEGRAPH_PARTICLE_SPEED)
+        self.assertTrue(settings["tourChips"])
+        off = ForceGraphRenderer(dataclasses.replace(
+            self.config, FORCEGRAPH_MINIMAP_ENABLED=False, FORCEGRAPH_TOUR_CHIPS=False,
+        )).page_settings(self.payload)
+        self.assertFalse(off["minimap"])
+        self.assertFalse(off["tourChips"])
+
+    def test_explorer_motion_preference_is_live_and_persisted(self) -> None:
+        """The viewer Config can turn motion off at runtime without a reload."""
+        self.assertIn("let reduced=mediaReduced||SETTINGS.motionEnabled===false", self.html)
+        self.assertIn('motion_enabled:"motionEnabled"', self.html)
+        self.assertIn('"motionEnabled"]', self.html)
+        self.assertIn("reduced=mediaReduced||SETTINGS.motionEnabled===false;fly=reduced?0:SETTINGS.flyMs", self.html)
+
     def test_explorer_ships_cinema_mode(self) -> None:
         """Cinema mode wires glowing nodes, the CDN bloom pass, stars, key, deep link and API."""
         for token in ('id="btn-cinema"', "function setCinema", "function applyCinema", "function paintStars", "import(SETTINGS.cinemaBloomCdn)", "postProcessingComposer().addPass(pass)", "removePass(CIN.pass)", 'k==="k"', 'p.set("cinema","1")', 'p.get("cinema")==="1"', "cinema:setCinema", "#stage.cinema::after"):

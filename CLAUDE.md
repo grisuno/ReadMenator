@@ -14,7 +14,7 @@ readmenator/
     _c.py, _python.py, _go.py, _rust.py, _javascript.py, _java.py,
     _csharp.py, _shell.py, _php.py, _dart.py, _gdscript.py, _nim.py,
     _assembly.py, _ruby.py, _swift.py, _kotlin.py, _scala.py, _lua.py,
-    _elixir.py      - 19 per-language parsers
+    _elixir.py      - 21 per-language parsers
   _scanner.py       - Secure directory traversal, file-level docs, call/inherit edges, gitignore, privacy mode
   _resolver.py      - Import path resolver (raw import strings -> project file paths)
   _mermaid.py       - Mermaid graph renderer with community subgraphs and internal edges
@@ -67,6 +67,9 @@ readmenator/
   _memory.py        - MEMORY.md: declared rules (file:line), measured baselines, preserved session log
   _hebbian.py       - Zero-inference recall: | sem: seeding + Hebbian co-activation over MEMORY.md
   _docbranch.py     - Docs branch publisher (GitHub Pages from a branch) + linguist .gitattributes
+  _pages.py         - gh-driven GitHub Pages publisher (workflow, site files, enable, deploy, watch)
+  _docscheck.py     - Documentation quality linter (links, anchors, staleness, placeholders) + DOCS.json
+  _schemas/         - Packaged JSON Schemas for MANIFEST, analysis, GraphRAG, viewer config, MCP tools
   _skill_installer.py - Installs packaged agent skills (readmenator/_skills/*/SKILL.md)
   _sourceview.py      - Bounded per-file source texts for the explorer View drawer (caps, privacy)
   _symindex.py        - Deterministic symbol index: spans, call sites with lines, definition resolver
@@ -554,6 +557,23 @@ tests/
 - ensure_gitattributes(project_root) writes an idempotent `# readmenator:gitattributes:begin/end` block into .gitattributes marking every generated output dir plus the video/poster as `linguist-generated=true`, so committing artifacts no longer flips GitHub language stats (a C project stops showing as "HTML"); refuses symlinked targets, preserves user entries, refreshes stale blocks in place
 - infer_pages_url(remote): github.com/user/repo -> https://user.github.io/repo/, gitlab.com -> user.gitlab.io; DOC_PAGES_URL overrides; injectable runner, argument lists only, DOC_BRANCH_TIMEOUT_S
 - app.publish_doc_branch re-injects the README with the resolved site URL (ReadmeInjector.inject(project_root, docs_site_url)), adding the leading "Docs site" bullet so README links lead to the deployed site; CLI `doc-branch [--dry-run] [--no-push]`; AnalyzerFactory exposes docbranch (lazy init); Config: DOC_BRANCH_ENABLED/NAME/TIMEOUT_S/COMMIT_MESSAGE, DOC_PAGES_URL, DOC_DRY_RUN_DIR, GITATTRIBUTES_ENABLED/FILENAME
+
+### Pages Publisher Contract (gh-driven GitHub Pages)
+- PagesPublisher (readmenator/_pages.py): publish(project_root, enable, watch, domain, dry_run) prepares `.github/workflows/PAGES_WORKFLOW_FILENAME` from a marked template (never overwrites a user-owned workflow, refuses symlinks, idempotent), writes `.nojekyll`, `robots.txt`, a styled `404.html`, `sitemap.xml` (only with a base URL), and optional `CNAME` into `PAGES_PATH`, enables/updates Pages through `gh api` with `build_type=workflow`, triggers the workflow, and optionally watches the latest run
+- gh is optional: repo_slug falls back to the origin remote, and every failure returns an actionable message instead of raising; commands are argument lists with PAGES_TIMEOUT_S and an injectable runner
+- CLI `pages-gh [--enable] [--watch] [--domain D] [--dry-run]`; app.publish_pages; AnalyzerFactory exposes pages (lazy init); export_pages adds the site files to docs/
+- Config: PAGES_ENABLED, PAGES_WORKFLOW_DIR/FILENAME/NAME, PAGES_BRANCH, PAGES_PATH, PAGES_TIMEOUT_S, PAGES_CUSTOM_DOMAIN, PAGES_ARTIFACT_RETENTION_DAYS, PAGES_NOJEKYLL/ROBOTS/SITEMAP/404/CNAME filenames
+
+### Documentation Quality Contract
+- DocsQualityChecker (readmenator/_docscheck.py): check(project_root, include_generated) returns sorted DocsIssue(code, severity, path, line, message); codes DOCX000 unreadable, 001 broken relative link, 002 missing anchor, 003 stale generated commit, 004 llms.txt target missing, 005 oversized doc, 006 unrendered placeholder, 007 published doc not listed in llms.txt
+- Links inside fenced code are ignored; http(s)/mailto/#anchor-only and site-absolute `/...` links are not file-checked; generated folder READMEs are skipped
+- build_manifest/write_manifest produce deterministic `readmenator-agent/DOCS.json` (path, title, lines, chars, approx_tokens, sha256) with no timestamps; search(project_root, query, limit) powers the MCP docs tool
+- The static site's markdown mirror duplicates sources and rewrites their relative links, so it is linted only with `--site` (or DOCS_CHECK_LINT_SITE_MIRROR=true); llms.txt coverage is checked either way
+- CLI `docs-check [--authored] [--site] [--manifest] [--strict]`; app.check_docs/search_docs; AnalyzerFactory exposes docscheck; Config: DOCS_CHECK_HANDBOOK_DIR, DOCS_CHECK_MAX_LINES, DOCS_CHECK_LINT_SITE_MIRROR, DOCS_MANIFEST_FILENAME
+
+### Packaged Schemas Contract
+- readmenator/_schemas/*.schema.json are draft 2020-12 documents with readmenator://schemas/<name> $ids; list_schemas/load_schema/schema_index read them from the installed package (no network, no symlinks)
+- MCP resource readmenator://schemas lists them; agents validate MANIFEST.json, analysis.json, GraphRAG index, viewer config, and tool definitions before trusting them
 
 ### Agent Skills Contract
 - readmenator/_skills/<readmenator-*>/SKILL.md with name + description frontmatter (orient, ask, change, memory)

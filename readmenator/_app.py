@@ -21,6 +21,8 @@ from readmenator._cursorrules_generator import CursorRulesGenerator
 from readmenator._dead_code import DeadCodeStripper
 from readmenator._diagrams import DocsSitePublisher
 from readmenator._docbranch import DocsBranchResult
+from readmenator._docscheck import DocsIssue
+from readmenator._pages import PagesResult
 from readmenator._explorer import build_state
 from readmenator._flowcharts import build_flow_graphs, render_architecture_section, render_flows_section
 from readmenator._flowlayout import FlowGraph
@@ -1619,6 +1621,14 @@ class readmenatorApplication:
             maps, root.name, str(dest), stats, self._live_renderer(),
             project_root=str(root), extra_cards=extra_cards,
         )
+        base_url = (
+            self._config.PROJECT_PAGES_URL.strip()
+            or self._config.DOC_PAGES_URL.strip()
+        )
+        for name in self._factory.pages.write_site_files(
+            str(dest), base_url, self._config.PAGES_CUSTOM_DOMAIN,
+        ):
+            written["pages:" + name] = str(dest / name)
         logger.info("Documentation site published: %d pages in %s", len(written), dest)
         return written
 
@@ -1945,6 +1955,70 @@ class readmenatorApplication:
             except Exception:
                 logger.debug("README docs-site link refresh skipped", exc_info=True)
         return result
+
+    def publish_pages(
+        self,
+        target_dir: str,
+        enable: bool = False,
+        watch: bool = False,
+        domain: str = "",
+        dry_run: bool = False,
+    ) -> PagesResult:
+        """Prepare and deploy the documentation site on GitHub Pages via gh.
+
+        Args:
+            target_dir: Project root directory.
+            enable: Turn Pages on (or update it) through the API first.
+            watch: Wait for the deployment run.
+            domain: Optional custom domain.
+            dry_run: Only report the commands; no writes and no gh calls.
+
+        Returns:
+            PagesResult describing every step.
+        """
+        return self._factory.pages.publish(
+            str(Path(target_dir).resolve()), enable=enable, watch=watch,
+            domain=domain, dry_run=dry_run,
+        )
+
+    def check_docs(
+        self,
+        target_dir: str,
+        include_generated: bool = True,
+        write_manifest: bool = False,
+        include_site: bool = False,
+    ) -> List[DocsIssue]:
+        """Lint the documentation corpus and optionally refresh DOCS.json.
+
+        Args:
+            target_dir: Project root directory.
+            include_generated: Include generated output directories.
+            write_manifest: Write the machine-readable corpus manifest.
+            include_site: Also lint the static site's markdown mirror.
+
+        Returns:
+            Findings sorted by severity, path, line, and code.
+        """
+        root = str(Path(target_dir).resolve())
+        issues = self._factory.docscheck.check(
+            root, include_generated=include_generated, include_site=include_site,
+        )
+        if write_manifest:
+            self._factory.docscheck.write_manifest(root)
+        return issues
+
+    def search_docs(self, target_dir: str, query: str, limit: int = 20) -> List[Tuple[str, int, str]]:
+        """Search the documentation corpus by substring.
+
+        Args:
+            target_dir: Project root directory.
+            query: Case-insensitive substring.
+            limit: Maximum matching lines.
+
+        Returns:
+            ``(path, line, text)`` matches.
+        """
+        return self._factory.docscheck.search(str(Path(target_dir).resolve()), query, limit)
 
     def install_skills(self, target_dir: str, target: Optional[str] = None) -> List[Path]:
         """Install the packaged agent skills into the project.

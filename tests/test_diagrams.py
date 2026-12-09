@@ -516,6 +516,51 @@ class TestDocsSitePublisherContract(unittest.TestCase):
             index = Path(written["index"]).read_text(encoding="utf-8")
             self.assertIn("How to read", index)
 
+    def test_publish_index_ships_progressive_motion_and_print(self) -> None:
+        """Gallery index adds social meta, print styles, reveal, and view transitions."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            written = self.publisher.publish(self._maps(), "Demo", tmp, {})
+            index = Path(written["index"]).read_text(encoding="utf-8")
+            for token in ('property="og:title"', 'name="twitter:card"', "@media print",
+                          "IntersectionObserver", "card.reveal", "startViewTransition",
+                          "::view-transition"):
+                self.assertIn(token, index)
+
+    def test_collect_doc_sources_includes_handbook_and_root_guides(self) -> None:
+        """Authored handbook pages and root agent guides are published too."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "handbook").mkdir()
+            (root / "handbook" / "a.md").write_text("# A\n", encoding="utf-8")
+            (root / "AGENTS.md").write_text("# Agents\n", encoding="utf-8")
+            (root / "readmenator-agent").mkdir()
+            (root / "readmenator-agent" / "INDEX.md").write_text("# Index\n", encoding="utf-8")
+            rel = [p.relative_to(root).as_posix() for p in self.publisher.collect_doc_sources(tmp)]
+            self.assertIn("handbook/a.md", rel)
+            self.assertIn("AGENTS.md", rel)
+            self.assertIn("readmenator-agent/INDEX.md", rel)
+
+    def test_llms_full_concatenates_with_budget(self) -> None:
+        """llms-full.txt joins the published docs and respects the char budget."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            (site / "md").mkdir()
+            (site / "md" / "a.md").write_text("# Alpha\n", encoding="utf-8")
+            (site / "md" / "b.md").write_text("# Beta\n", encoding="utf-8")
+            entries = [{"name": "a.md", "href": "md/a.md"}, {"name": "b.md", "href": "md/b.md"}]
+            text = self.publisher.render_llms_full_txt("Demo", entries, site)
+            self.assertIn("## a.md", text)
+            self.assertIn("# Beta", text)
+            self.assertLess(text.index("## a.md"), text.index("## b.md"))
+            capped = DocsSitePublisher(Config(SITE_LLMS_FULL_MAX_CHARS=20)).render_llms_full_txt(
+                "Demo", entries, site)
+            self.assertIn("Truncated", capped)
+            missing = self.publisher.render_llms_full_txt("Demo", [{"name": "x", "href": "md/x.md"}], site)
+            self.assertNotIn("## x", missing)
+
     def test_publish_card_reports_primary_scope(self) -> None:
         """Gallery cards state shown files against the project total."""
         import tempfile

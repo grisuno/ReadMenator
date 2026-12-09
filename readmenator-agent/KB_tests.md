@@ -253,7 +253,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md), [KB_tests_p
   - `_script_json` (function, line 50) `def _script_json(html, name)`
   - `TestBundleGraphPayloadContract` (class, line 59) `class TestBundleGraphPayloadContract(TestCase)`
   - `TestBundleGraphRenderContract` (class, line 109) `class TestBundleGraphRenderContract(TestCase)`
-  - `TestBundleGraphAppContract` (class, line 197) `class TestBundleGraphAppContract(TestCase)`
+  - `TestBundleGraphAppContract` (class, line 210) `class TestBundleGraphAppContract(TestCase)`
   - `setUp` (method, line 62) `def setUp(self)`
   - `test_bundlegraph_groups_follow_community_order_with_unassigned_last` (method, line 68) `def test_bundlegraph_groups_follow_community_order_with_unassigned_last(self)`
   - `test_bundlegraph_edges_are_distinct_file_pairs` (method, line 74) `def test_bundlegraph_edges_are_distinct_file_pairs(self)`
@@ -265,19 +265,20 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md), [KB_tests_p
   - `test_bundlegraph_render_fills_placeholders` (method, line 119) `def test_bundlegraph_render_fills_placeholders(self)`
   - `test_bundlegraph_render_ships_glow_stars_and_ambient_flow` (method, line 128) `def test_bundlegraph_render_ships_glow_stars_and_ambient_flow(self)`
   - `test_bundlegraph_render_effects_honor_reduced_motion_and_light_theme` (method, line 140) `def test_bundlegraph_render_effects_honor_reduced_motion_and_light_theme(self)`
-  - `test_bundlegraph_render_has_no_network_requests` (method, line 146) `def test_bundlegraph_render_has_no_network_requests(self)`
-  - `test_bundlegraph_render_has_both_views_and_controls` (method, line 153) `def test_bundlegraph_render_has_both_views_and_controls(self)`
-  - `test_bundlegraph_render_escapes_untrusted_text` (method, line 159) `def test_bundlegraph_render_escapes_untrusted_text(self)`
-  - `test_bundlegraph_render_payload_naming_a_token_stays_literal` (method, line 170) `def test_bundlegraph_render_payload_naming_a_token_stays_literal(self)`
-  - `test_bundlegraph_thumbnail_is_safe_svg` (method, line 176) `def test_bundlegraph_thumbnail_is_safe_svg(self)`
-  - `test_bundlegraph_thumbnail_respects_node_cap` (method, line 183) `def test_bundlegraph_thumbnail_respects_node_cap(self)`
-  - `test_bundlegraph_write_creates_parent` (method, line 189) `def test_bundlegraph_write_creates_parent(self)`
-  - `_project` (method, line 200) `def _project(self, tmp)`
-  - `_config` (method, line 205) `def _config(self)`
-  - `test_export_diagrams_writes_bundle_page_and_card` (method, line 210) `def test_export_diagrams_writes_bundle_page_and_card(self)`
-  - `test_bundle_page_skipped_when_disabled` (method, line 226) `def test_bundle_page_skipped_when_disabled(self)`
-  - `test_export_bundlegraph_cli_entry` (method, line 237) `def test_export_bundlegraph_cli_entry(self)`
-  - `test_pages_subdir_card_points_into_maps_dir` (method, line 247) `def test_pages_subdir_card_points_into_maps_dir(self)`
+  - `test_bundlegraph_render_ships_focus_pulse_and_motion_preference` (method, line 146) `def test_bundlegraph_render_ships_focus_pulse_and_motion_preference(self)`
+  - `test_bundlegraph_render_has_no_network_requests` (method, line 159) `def test_bundlegraph_render_has_no_network_requests(self)`
+  - `test_bundlegraph_render_has_both_views_and_controls` (method, line 166) `def test_bundlegraph_render_has_both_views_and_controls(self)`
+  - `test_bundlegraph_render_escapes_untrusted_text` (method, line 172) `def test_bundlegraph_render_escapes_untrusted_text(self)`
+  - `test_bundlegraph_render_payload_naming_a_token_stays_literal` (method, line 183) `def test_bundlegraph_render_payload_naming_a_token_stays_literal(self)`
+  - `test_bundlegraph_thumbnail_is_safe_svg` (method, line 189) `def test_bundlegraph_thumbnail_is_safe_svg(self)`
+  - `test_bundlegraph_thumbnail_respects_node_cap` (method, line 196) `def test_bundlegraph_thumbnail_respects_node_cap(self)`
+  - `test_bundlegraph_write_creates_parent` (method, line 202) `def test_bundlegraph_write_creates_parent(self)`
+  - `_project` (method, line 213) `def _project(self, tmp)`
+  - `_config` (method, line 218) `def _config(self)`
+  - `test_export_diagrams_writes_bundle_page_and_card` (method, line 223) `def test_export_diagrams_writes_bundle_page_and_card(self)`
+  - `test_bundle_page_skipped_when_disabled` (method, line 239) `def test_bundle_page_skipped_when_disabled(self)`
+  - `test_export_bundlegraph_cli_entry` (method, line 250) `def test_export_bundlegraph_cli_entry(self)`
+  - `test_pages_subdir_card_points_into_maps_dir` (method, line 260) `def test_pages_subdir_card_points_into_maps_dir(self)`
 - Depends on: `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_config.py`, `readmenator/_forcegraph.py`, `readmenator/_htmlpack.py`, `readmenator/_models.py`
 
 ## tests/test_cache.py

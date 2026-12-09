@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://grisuno.github.io/ReadMenator/
+    about: Handbook, CLI reference, and the generated knowledge base.
+  - name: Security report
+    url: https://github.com/grisuno/ReadMenator/security/advisories/new
+    about: Report a vulnerability privately instead of opening a public issue.

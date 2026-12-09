@@ -212,7 +212,7 @@ Return True when path is a README written by FolderReadmeWriter.
 
 **Returns:** `bool` - True for a regular file named FOLDER_README_FILENAME whose head holds the marker.
 
-*Called by:* [`DocsSitePublisher.collect_doc_sources`](readmenator._diagrams.py.md#docssitepublisher-collect_doc_sources), [`FolderReadmeWriter.write_all`](#folderreadmewriter-write_all), [`GitHubWikiPublisher.collect_sources`](readmenator._gh_wiki.py.md#githubwikipublisher-collect_sources)
+*Called by:* [`DocsSitePublisher.collect_doc_sources`](readmenator._diagrams.py.md#docssitepublisher-collect_doc_sources), [`DocsQualityChecker.roots`](readmenator._docscheck.py.md#docsqualitychecker-roots), [`FolderReadmeWriter.write_all`](#folderreadmewriter-write_all), [`GitHubWikiPublisher.collect_sources`](readmenator._gh_wiki.py.md#githubwikipublisher-collect_sources)
 
 ---
 

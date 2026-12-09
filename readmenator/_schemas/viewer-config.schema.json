@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "readmenator://schemas/viewer-config",
+  "title": "ReadMenator maps viewer config.json",
+  "type": "object",
+  "properties": {
+    "viewer": {"type": "object", "additionalProperties": true},
+    "branding": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "author": {"type": "string"},
+        "description": {"type": "string"},
+        "github_url": {"type": "string"},
+        "pages_url": {"type": "string"},
+        "home_url": {"type": "string"},
+        "logo_url": {"type": "string"},
+        "accent": {"type": "string"},
+        "accent2": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "maps": {"type": "object", "additionalProperties": true},
+    "messages": {"type": "object", "additionalProperties": {"type": "string"}},
+    "_meta": {
+      "type": "object",
+      "properties": {
+        "generated_by": {"type": "string"},
+        "schema_version": {"type": "integer"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

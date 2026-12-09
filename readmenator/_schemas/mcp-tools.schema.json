@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "readmenator://schemas/mcp-tools",
+  "title": "ReadMenator MCP tool catalogue",
+  "type": "object",
+  "required": ["tools"],
+  "properties": {
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "inputSchema"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^readmenator\\."},
+          "description": {"type": "string"},
+          "inputSchema": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {"const": "object"},
+              "properties": {"type": "object"},
+              "required": {"type": "array", "items": {"type": "string"}}
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,32 @@
+name: Feature request
+description: Propose a capability or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or missing today? Who feels it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The smallest useful change. Mention contracts, config fields, and docs.
+    validations:
+      required: true
+  - type: dropdown
+    id: spirit
+    attributes:
+      label: Project spirit
+      description: Every feature must keep the core offline, zero-token, deterministic, and dependency-free.
+      options:
+        - Keeps the core offline and zero-token
+        - Needs discussion
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

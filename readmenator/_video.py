@@ -988,6 +988,38 @@ def chroma_text(img: Any, xy: Tuple[float, float], text: str, font: Any, col: Tu
     d.text((x, y), text, font=font, fill=col, anchor=anchor)
 
 
+def kinetic_text(img: Any, xy: Tuple[float, float], text: str, font: Any, col: Tuple[int, ...],
+                 spread: int = 3, progress: float = 1.0) -> None:
+    """Draw centred text revealed character by character with chromatic edges.
+
+    Args:
+        img: RGB image being composed.
+        xy: Centre point of the text baseline.
+        text: Text to reveal.
+        font: PIL font used for every glyph.
+        col: Fill colour, with an optional alpha channel.
+        spread: Horizontal offset of the red and cyan ghosts.
+        progress: Reveal fraction in [0, 1]; 0 draws nothing.
+    """
+    from PIL import ImageDraw
+
+    p = max(0.0, min(1.0, float(progress)))
+    if p <= 0 or not text:
+        return
+    d = ImageDraw.Draw(img, "RGBA")
+    widths = [font.getlength(char) for char in text]
+    x = xy[0] - sum(widths) / 2
+    base_alpha = col[3] if len(col) > 3 else 255
+    for index, char in enumerate(text):
+        local = max(0.0, min(1.0, p * len(text) - index))
+        if local > 0:
+            d.text((x - spread, xy[1]), char, font=font, fill=(255, 30, 90, int(150 * local)), anchor="lm")
+            d.text((x + spread, xy[1]), char, font=font, fill=(0, 220, 255, int(150 * local)), anchor="lm")
+            d.text((x, xy[1]), char, font=font,
+                   fill=(col[0], col[1], col[2], int(base_alpha * local)), anchor="lm")
+        x += widths[index]
+
+
 def hud_panel(d: Any, box: Tuple[int, int, int, int], title: str, fonts: Dict[str, Any], col: Tuple[int, int, int] = CYAN) -> None:
     """Draw a translucent HUD panel with neon edge and corner brackets."""
     x0, y0, x1, y1 = box
@@ -2057,7 +2089,8 @@ def _scene_card(img: Any, d: Any, lt: float, gt: float, sc: Dict[str, Any]) -> N
     draw_sun(img, 0.35 * a, _RENDER_BD, _RENDER_BD.horizon - 30)
     draw_grid(img, gt, 0.8, _RENDER_BD)
     d.text((w / 2, h * 0.38), tag, font=fonts["mid"], fill=alpha(MAGENTA, a), anchor="mm")
-    chroma_text(img, (w / 2, h * 0.50), title, fonts["big"], alpha(TXT, a), spread=4, anchor="mm")
+    kinetic_text(img, (w / 2, h * 0.50), title, fonts["big"], alpha(TXT, a), spread=4,
+                 progress=lt / max(0.01, cfg.VIDEO_KINETIC_REVEAL_S))
     d.text((w / 2, h * 0.62), sub, font=fonts["cap"], fill=alpha(CYAN, a), anchor="mm")
 
 

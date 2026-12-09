@@ -2,42 +2,42 @@
  "schema_version": 1,
  "format": "jsonl",
  "meta": {
-  "modules": 106,
-  "entities": 2258,
+  "modules": 109,
+  "entities": 2348,
   "languages": {
-   "py": 105,
+   "py": 108,
    "sh": 1
   },
   "kinds": {
-   "attribute": 1203,
-   "class": 189,
+   "attribute": 1249,
+   "class": 195,
    "classmethod": 3,
-   "constant": 104,
-   "constructor": 85,
+   "constant": 105,
+   "constructor": 88,
    "enum": 1,
    "exception": 1,
-   "function": 145,
-   "method": 350,
-   "module": 106,
-   "property": 64,
+   "function": 149,
+   "method": 375,
+   "module": 109,
+   "property": 66,
    "protocol": 1,
    "staticmethod": 6
   },
   "truncated": false,
-  "skipped_files": 61,
+  "skipped_files": 64,
   "privacy_mode": false
  },
  "coverage": {
   "overall": {
-   "documented": 781,
-   "total": 951,
-   "percent": 82.1
+   "documented": 819,
+   "total": 994,
+   "percent": 82.4
   },
   "by_kind": {
    "class": {
-    "documented": 175,
-    "total": 189,
-    "percent": 92.6
+    "documented": 180,
+    "total": 195,
+    "percent": 92.3
    },
    "classmethod": {
     "documented": 1,
@@ -45,9 +45,9 @@
     "percent": 33.3
    },
    "constructor": {
-    "documented": 50,
-    "total": 85,
-    "percent": 58.8
+    "documented": 52,
+    "total": 88,
+    "percent": 59.1
    },
    "enum": {
     "documented": 1,
@@ -60,24 +60,24 @@
     "percent": 0.0
    },
    "function": {
-    "documented": 140,
-    "total": 145,
+    "documented": 144,
+    "total": 149,
     "percent": 96.6
    },
    "method": {
-    "documented": 263,
-    "total": 350,
-    "percent": 75.1
+    "documented": 285,
+    "total": 375,
+    "percent": 76.0
    },
    "module": {
-    "documented": 105,
-    "total": 106,
+    "documented": 108,
+    "total": 109,
     "percent": 99.1
    },
    "property": {
-    "documented": 40,
-    "total": 64,
-    "percent": 62.5
+    "documented": 42,
+    "total": 66,
+    "percent": 63.6
    },
    "protocol": {
     "documented": 1,
@@ -147,9 +147,9 @@
     "percent": 100.0
    },
    "readmenator/_app.py": {
-    "documented": 31,
-    "total": 59,
-    "percent": 52.5
+    "documented": 34,
+    "total": 62,
+    "percent": 54.8
    },
    "readmenator/_bundlegraph.py": {
     "documented": 8,
@@ -207,13 +207,18 @@
     "percent": 75.0
    },
    "readmenator/_diagrams.py": {
-    "documented": 33,
-    "total": 33,
+    "documented": 34,
+    "total": 34,
     "percent": 100.0
    },
    "readmenator/_docbranch.py": {
     "documented": 10,
     "total": 10,
+    "percent": 100.0
+   },
+   "readmenator/_docscheck.py": {
+    "documented": 12,
+    "total": 12,
     "percent": 100.0
    },
    "readmenator/_docstrings.py": {
@@ -343,8 +348,8 @@
    },
    "readmenator/_mcp_server.py": {
     "documented": 2,
-    "total": 23,
-    "percent": 8.7
+    "total": 28,
+    "percent": 7.1
    },
    "readmenator/_memory.py": {
     "documented": 15,
@@ -366,10 +371,15 @@
     "total": 8,
     "percent": 100.0
    },
+   "readmenator/_pages.py": {
+    "documented": 15,
+    "total": 15,
+    "percent": 100.0
+   },
    "readmenator/_pipeline.py": {
-    "documented": 34,
-    "total": 56,
-    "percent": 60.7
+    "documented": 36,
+    "total": 58,
+    "percent": 62.1
    },
    "readmenator/_project_config.py": {
     "documented": 12,
@@ -446,6 +456,11 @@
     "total": 5,
     "percent": 100.0
    },
+   "readmenator/_schemas/__init__.py": {
+    "documented": 4,
+    "total": 4,
+    "percent": 100.0
+   },
    "readmenator/_security.py": {
     "documented": 4,
     "total": 7,
@@ -487,8 +502,8 @@
     "percent": 41.7
    },
    "readmenator/_video.py": {
-    "documented": 50,
-    "total": 50,
+    "documented": 51,
+    "total": 51,
     "percent": 100.0
    },
    "readmenator/_viewer_ui.py": {
@@ -682,7 +697,7 @@
   {
    "uid": "readmenator/_app.py",
    "path": "modules/readmenator._app.py.jsonl",
-   "entities": 59
+   "entities": 62
   },
   {
    "uid": "readmenator/_bundlegraph.py",
@@ -717,7 +732,7 @@
   {
    "uid": "readmenator/_config.py",
    "path": "modules/readmenator._config.py.jsonl",
-   "entities": 658
+   "entities": 691
   },
   {
    "uid": "readmenator/_cpg.py",
@@ -742,12 +757,17 @@
   {
    "uid": "readmenator/_diagrams.py",
    "path": "modules/readmenator._diagrams.py.jsonl",
-   "entities": 74
+   "entities": 75
   },
   {
    "uid": "readmenator/_docbranch.py",
    "path": "modules/readmenator._docbranch.py.jsonl",
    "entities": 18
+  },
+  {
+   "uid": "readmenator/_docscheck.py",
+   "path": "modules/readmenator._docscheck.py.jsonl",
+   "entities": 20
   },
   {
    "uid": "readmenator/_docstrings.py",
@@ -877,7 +897,7 @@
   {
    "uid": "readmenator/_mcp_server.py",
    "path": "modules/readmenator._mcp_server.py.jsonl",
-   "entities": 27
+   "entities": 32
   },
   {
    "uid": "readmenator/_memory.py",
@@ -900,9 +920,14 @@
    "entities": 8
   },
   {
+   "uid": "readmenator/_pages.py",
+   "path": "modules/readmenator._pages.py.jsonl",
+   "entities": 20
+  },
+  {
    "uid": "readmenator/_pipeline.py",
    "path": "modules/readmenator._pipeline.py.jsonl",
-   "entities": 56
+   "entities": 58
   },
   {
    "uid": "readmenator/_project_config.py",
@@ -980,6 +1005,11 @@
    "entities": 5
   },
   {
+   "uid": "readmenator/_schemas/__init__.py",
+   "path": "modules/readmenator._schemas.__init__.py.jsonl",
+   "entities": 5
+  },
+  {
    "uid": "readmenator/_security.py",
    "path": "modules/readmenator._security.py.jsonl",
    "entities": 14
@@ -1022,7 +1052,7 @@
   {
    "uid": "readmenator/_video.py",
    "path": "modules/readmenator._video.py.jsonl",
-   "entities": 69
+   "entities": 70
   },
   {
    "uid": "readmenator/_viewer_ui.py",
@@ -1157,7 +1187,7 @@
  ],
  "warnings": {
   "path": "warnings.jsonl",
-  "total": 150
+  "total": 155
  },
  "usage": [
   "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",

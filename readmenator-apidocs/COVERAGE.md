@@ -1,6 +1,6 @@
 # Documentation Coverage
 
-Overall: **82.1%** (781 of 951 public modules, types, and callables). Data members are excluded from the ratio.
+Overall: **82.4%** (819 of 994 public modules, types, and callables). Data members are excluded from the ratio.
 
 [Back to index](index.md)
 
@@ -8,15 +8,15 @@ Overall: **82.1%** (781 of 951 public modules, types, and callables). Data membe
 
 | Kind | Documented | Total | Coverage |
 |---|---|---|---|
-| class | 175 | 189 | 92.6% |
+| class | 180 | 195 | 92.3% |
 | classmethod | 1 | 3 | 33.3% |
-| constructor | 50 | 85 | 58.8% |
+| constructor | 52 | 88 | 59.1% |
 | enum | 1 | 1 | 100.0% |
 | exception | 0 | 1 | 0.0% |
-| function | 140 | 145 | 96.6% |
-| method | 263 | 350 | 75.1% |
-| module | 105 | 106 | 99.1% |
-| property | 40 | 64 | 62.5% |
+| function | 144 | 149 | 96.6% |
+| method | 285 | 375 | 76.0% |
+| module | 108 | 109 | 99.1% |
+| property | 42 | 66 | 63.6% |
 | protocol | 1 | 1 | 100.0% |
 | staticmethod | 5 | 6 | 83.3% |
 
@@ -25,7 +25,7 @@ Overall: **82.1%** (781 of 951 public modules, types, and callables). Data membe
 | Module | Documented | Total | Coverage |
 |---|---|---|---|
 | [`readmenator_orchestrator`](modules/readmenator_orchestrator.py.md) | 1 | 26 | 3.8% |
-| [`readmenator._mcp_server`](modules/readmenator._mcp_server.py.md) | 2 | 23 | 8.7% |
+| [`readmenator._mcp_server`](modules/readmenator._mcp_server.py.md) | 2 | 28 | 7.1% |
 | [`readmenator._uml`](modules/readmenator._uml.py.md) | 1 | 5 | 20.0% |
 | [`readmenator._hypotheses`](modules/readmenator._hypotheses.py.md) | 3 | 10 | 30.0% |
 | [`readmenator.__main__`](modules/readmenator.__main__.py.md) | 1 | 3 | 33.3% |
@@ -34,10 +34,10 @@ Overall: **82.1%** (781 of 951 public modules, types, and callables). Data membe
 | [`readmenator._cache`](modules/readmenator._cache.py.md) | 7 | 14 | 50.0% |
 | [`readmenator._category`](modules/readmenator._category.py.md) | 11 | 22 | 50.0% |
 | [`readmenator._projections`](modules/readmenator._projections.py.md) | 8 | 16 | 50.0% |
-| [`readmenator._app`](modules/readmenator._app.py.md) | 31 | 59 | 52.5% |
+| [`readmenator._app`](modules/readmenator._app.py.md) | 34 | 62 | 54.8% |
 | [`readmenator._security`](modules/readmenator._security.py.md) | 4 | 7 | 57.1% |
 | [`readmenator._refactorizer`](modules/readmenator._refactorizer.py.md) | 3 | 5 | 60.0% |
-| [`readmenator._pipeline`](modules/readmenator._pipeline.py.md) | 34 | 56 | 60.7% |
+| [`readmenator._pipeline`](modules/readmenator._pipeline.py.md) | 36 | 58 | 62.1% |
 | [`readmenator._cpg`](modules/readmenator._cpg.py.md) | 3 | 4 | 75.0% |
 | [`readmenator._cursorrules_generator`](modules/readmenator._cursorrules_generator.py.md) | 3 | 4 | 75.0% |
 | [`readmenator._dead_code`](modules/readmenator._dead_code.py.md) | 3 | 4 | 75.0% |
@@ -65,8 +65,9 @@ Overall: **82.1%** (781 of 951 public modules, types, and callables). Data membe
 | [`readmenator._concepts`](modules/readmenator._concepts.py.md) | 5 | 5 | 100.0% |
 | [`readmenator._config`](modules/readmenator._config.py.md) | 2 | 2 | 100.0% |
 | [`readmenator._dataflow`](modules/readmenator._dataflow.py.md) | 4 | 4 | 100.0% |
-| [`readmenator._diagrams`](modules/readmenator._diagrams.py.md) | 33 | 33 | 100.0% |
+| [`readmenator._diagrams`](modules/readmenator._diagrams.py.md) | 34 | 34 | 100.0% |
 | [`readmenator._docbranch`](modules/readmenator._docbranch.py.md) | 10 | 10 | 100.0% |
+| [`readmenator._docscheck`](modules/readmenator._docscheck.py.md) | 12 | 12 | 100.0% |
 | [`readmenator._docstrings`](modules/readmenator._docstrings.py.md) | 12 | 12 | 100.0% |
 | [`readmenator._embed`](modules/readmenator._embed.py.md) | 8 | 8 | 100.0% |
 | [`readmenator._exclusions`](modules/readmenator._exclusions.py.md) | 10 | 10 | 100.0% |
@@ -91,6 +92,7 @@ Overall: **82.1%** (781 of 951 public modules, types, and callables). Data membe
 | [`readmenator._mermaid`](modules/readmenator._mermaid.py.md) | 4 | 4 | 100.0% |
 | [`readmenator._models`](modules/readmenator._models.py.md) | 24 | 24 | 100.0% |
 | [`readmenator._ollama`](modules/readmenator._ollama.py.md) | 8 | 8 | 100.0% |
+| [`readmenator._pages`](modules/readmenator._pages.py.md) | 15 | 15 | 100.0% |
 | [`readmenator._project_config`](modules/readmenator._project_config.py.md) | 12 | 12 | 100.0% |
 | [`readmenator._provenance`](modules/readmenator._provenance.py.md) | 8 | 8 | 100.0% |
 | [`readmenator._purpose`](modules/readmenator._purpose.py.md) | 7 | 7 | 100.0% |
@@ -100,11 +102,12 @@ Overall: **82.1%** (781 of 951 public modules, types, and callables). Data membe
 | [`readmenator._resolver`](modules/readmenator._resolver.py.md) | 5 | 5 | 100.0% |
 | [`readmenator._scanner`](modules/readmenator._scanner.py.md) | 7 | 7 | 100.0% |
 | [`readmenator._scantext`](modules/readmenator._scantext.py.md) | 5 | 5 | 100.0% |
+| [`readmenator._schemas`](modules/readmenator._schemas.__init__.py.md) | 4 | 4 | 100.0% |
 | [`readmenator._skill_installer`](modules/readmenator._skill_installer.py.md) | 8 | 8 | 100.0% |
 | [`readmenator._soundtrack`](modules/readmenator._soundtrack.py.md) | 10 | 10 | 100.0% |
 | [`readmenator._sourceview`](modules/readmenator._sourceview.py.md) | 8 | 8 | 100.0% |
 | [`readmenator._symindex`](modules/readmenator._symindex.py.md) | 10 | 10 | 100.0% |
-| [`readmenator._video`](modules/readmenator._video.py.md) | 50 | 50 | 100.0% |
+| [`readmenator._video`](modules/readmenator._video.py.md) | 51 | 51 | 100.0% |
 | [`readmenator._viewer_ui`](modules/readmenator._viewer_ui.py.md) | 8 | 8 | 100.0% |
 | [`readmenator._watcher`](modules/readmenator._watcher.py.md) | 5 | 5 | 100.0% |
 | [`readmenator._wiki`](modules/readmenator._wiki.py.md) | 6 | 6 | 100.0% |
@@ -135,40 +138,40 @@ Overall: **82.1%** (781 of 951 public modules, types, and callables). Data membe
 
 DOC001 undocumented public item, DOC002 parameter not documented, DOC003 documented parameter missing from the signature (stale doc), DOC004 return value not documented, DOC005 raised exception not documented.
 
-DOC001: 145, DOC002: 3, DOC004: 1, DOC005: 1
+DOC001: 150, DOC002: 3, DOC004: 1, DOC005: 1
 
 - DOC001 `readmenator/__main__.py:18` function build_parser is not documented
-- DOC001 `readmenator/__main__.py:155` function main is not documented
+- DOC001 `readmenator/__main__.py:157` function main is not documented
 - DOC004 `readmenator/_apidocs.py:759` return value of is_vendored_path is not documented
 - DOC005 `readmenator/_apidocs_render.py:835` ApiDocsWriter.write raises OSError but does not document it
-- DOC001 `readmenator/_app.py:56` class readmenatorApplication is not documented
-- DOC001 `readmenator/_app.py:57` constructor readmenatorApplication.__init__ is not documented
-- DOC001 `readmenator/_app.py:181` method readmenatorApplication.run is not documented
-- DOC001 `readmenator/_app.py:471` method readmenatorApplication.generate_uml_code is not documented
-- DOC001 `readmenator/_app.py:538` method readmenatorApplication.update is not documented
-- DOC001 `readmenator/_app.py:672` method readmenatorApplication.query is not documented
-- DOC001 `readmenator/_app.py:677` method readmenatorApplication.explain is not documented
-- DOC001 `readmenator/_app.py:689` method readmenatorApplication.find_path is not documented
-- DOC001 `readmenator/_app.py:702` method readmenatorApplication.summary is not documented
-- DOC001 `readmenator/_app.py:737` method readmenatorApplication.rebuild is not documented
-- DOC001 `readmenator/_app.py:740` method readmenatorApplication.analyze is not documented
-- DOC001 `readmenator/_app.py:744` method readmenatorApplication.export_json is not documented
-- DOC001 `readmenator/_app.py:761` method readmenatorApplication.export_html is not documented
-- DOC001 `readmenator/_app.py:772` method readmenatorApplication.export_svg is not documented
-- DOC001 `readmenator/_app.py:783` method readmenatorApplication.export is not documented
-- DOC001 `readmenator/_app.py:1389` method readmenatorApplication.export_graphml is not documented
-- DOC001 `readmenator/_app.py:1400` method readmenatorApplication.export_cypher is not documented
-- DOC001 `readmenator/_app.py:1416` method readmenatorApplication.export_obsidian is not documented
-- DOC001 `readmenator/_app.py:2006` method readmenatorApplication.watch is not documented
-- DOC001 `readmenator/_app.py:2016` method readmenatorApplication.audit is not documented
-- DOC001 `readmenator/_app.py:2023` method readmenatorApplication.audit_deep is not documented
-- DOC001 `readmenator/_app.py:2043` method readmenatorApplication.export_sarif is not documented
-- DOC001 `readmenator/_app.py:2053` method readmenatorApplication.export_rules is not documented
-- DOC001 `readmenator/_app.py:2064` method readmenatorApplication.detect_layers is not documented
-- DOC001 `readmenator/_app.py:2074` method readmenatorApplication.lint is not documented
-- DOC001 `readmenator/_app.py:2087` method readmenatorApplication.strip_dead_code is not documented
-- DOC001 `readmenator/_app.py:2097` method readmenatorApplication.generate_cursorrules is not documented
-- DOC001 `readmenator/_app.py:2112` method readmenatorApplication.refactor_monolith is not documented
+- DOC001 `readmenator/_app.py:58` class readmenatorApplication is not documented
+- DOC001 `readmenator/_app.py:59` constructor readmenatorApplication.__init__ is not documented
+- DOC001 `readmenator/_app.py:183` method readmenatorApplication.run is not documented
+- DOC001 `readmenator/_app.py:473` method readmenatorApplication.generate_uml_code is not documented
+- DOC001 `readmenator/_app.py:540` method readmenatorApplication.update is not documented
+- DOC001 `readmenator/_app.py:674` method readmenatorApplication.query is not documented
+- DOC001 `readmenator/_app.py:679` method readmenatorApplication.explain is not documented
+- DOC001 `readmenator/_app.py:691` method readmenatorApplication.find_path is not documented
+- DOC001 `readmenator/_app.py:704` method readmenatorApplication.summary is not documented
+- DOC001 `readmenator/_app.py:739` method readmenatorApplication.rebuild is not documented
+- DOC001 `readmenator/_app.py:742` method readmenatorApplication.analyze is not documented
+- DOC001 `readmenator/_app.py:746` method readmenatorApplication.export_json is not documented
+- DOC001 `readmenator/_app.py:763` method readmenatorApplication.export_html is not documented
+- DOC001 `readmenator/_app.py:774` method readmenatorApplication.export_svg is not documented
+- DOC001 `readmenator/_app.py:785` method readmenatorApplication.export is not documented
+- DOC001 `readmenator/_app.py:1391` method readmenatorApplication.export_graphml is not documented
+- DOC001 `readmenator/_app.py:1402` method readmenatorApplication.export_cypher is not documented
+- DOC001 `readmenator/_app.py:1418` method readmenatorApplication.export_obsidian is not documented
+- DOC001 `readmenator/_app.py:2080` method readmenatorApplication.watch is not documented
+- DOC001 `readmenator/_app.py:2090` method readmenatorApplication.audit is not documented
+- DOC001 `readmenator/_app.py:2097` method readmenatorApplication.audit_deep is not documented
+- DOC001 `readmenator/_app.py:2117` method readmenatorApplication.export_sarif is not documented
+- DOC001 `readmenator/_app.py:2127` method readmenatorApplication.export_rules is not documented
+- DOC001 `readmenator/_app.py:2138` method readmenatorApplication.detect_layers is not documented
+- DOC001 `readmenator/_app.py:2148` method readmenatorApplication.lint is not documented
+- DOC001 `readmenator/_app.py:2161` method readmenatorApplication.strip_dead_code is not documented
+- DOC001 `readmenator/_app.py:2171` method readmenatorApplication.generate_cursorrules is not documented
+- DOC001 `readmenator/_app.py:2186` method readmenatorApplication.refactor_monolith is not documented
 - DOC001 `readmenator/_cache.py:38` method FileCache.load is not documented
 - DOC001 `readmenator/_cache.py:49` method FileCache.save is not documented
 - DOC001 `readmenator/_cache.py:55` method FileCache.compute_hash is not documented
@@ -193,47 +196,52 @@ DOC001: 145, DOC002: 3, DOC004: 1, DOC005: 1
 - DOC001 `readmenator/_hypotheses.py:58` class HypothesisVerdict is not documented
 - DOC001 `readmenator/_hypotheses.py:64` method HypothesisVerdict.to_dict is not documented
 - DOC001 `readmenator/_hypotheses.py:92` method HypothesisValidator.validate is not documented
-- DOC001 `readmenator/_mcp_server.py:58` exception MCPError is not documented
-- DOC001 `readmenator/_mcp_server.py:59` constructor MCPError.__init__ is not documented
-- DOC001 `readmenator/_mcp_server.py:71` class MCPRequest is not documented
-- DOC001 `readmenator/_mcp_server.py:72` constructor MCPRequest.__init__ is not documented
-- DOC001 `readmenator/_mcp_server.py:79` property MCPRequest.is_notification is not documented
-- DOC001 `readmenator/_mcp_server.py:82` method MCPRequest.response is not documented
-- DOC001 `readmenator/_mcp_server.py:85` method MCPRequest.error is not documented
-- DOC001 `readmenator/_mcp_server.py:92` class MCPTool is not documented
-- DOC001 `readmenator/_mcp_server.py:93` constructor MCPTool.__init__ is not documented
-- DOC001 `readmenator/_mcp_server.py:108` method MCPTool.definition is not documented
-- DOC001 `readmenator/_mcp_server.py:115` method MCPTool.call is not documented
-- DOC001 `readmenator/_mcp_server.py:119` class MCPResource is not documented
-- DOC001 `readmenator/_mcp_server.py:120` constructor MCPResource.__init__ is not documented
-- DOC001 `readmenator/_mcp_server.py:134` method MCPResource.definition is not documented
-- DOC001 `readmenator/_mcp_server.py:142` method MCPResource.read is not documented
-- DOC001 `readmenator/_mcp_server.py:146` class MCPServer is not documented
-- DOC001 `readmenator/_mcp_server.py:147` constructor MCPServer.__init__ is not documented
-- DOC001 `readmenator/_mcp_server.py:155` method MCPServer.register_tool is not documented
-- DOC001 `readmenator/_mcp_server.py:158` method MCPServer.register_resource is not documented
-- DOC001 `readmenator/_mcp_server.py:241` method MCPServer.dispatch is not documented
-- DOC001 `readmenator/_mcp_server.py:261` method MCPServer.run is not documented
-- DOC001 `readmenator/_pipeline.py:129` property AnalyzerFactory.scanner is not documented
-- DOC001 `readmenator/_pipeline.py:135` property AnalyzerFactory.generator is not documented
-- DOC001 `readmenator/_pipeline.py:141` property AnalyzerFactory.analyzer is not documented
-- DOC001 `readmenator/_pipeline.py:147` property AnalyzerFactory.security is not documented
-- DOC001 `readmenator/_pipeline.py:153` property AnalyzerFactory.exporter is not documented
-- DOC001 `readmenator/_pipeline.py:159` property AnalyzerFactory.taint is not documented
-- DOC001 `readmenator/_pipeline.py:172` property AnalyzerFactory.hotspots is not documented
-- DOC001 `readmenator/_pipeline.py:178` property AnalyzerFactory.layer_rules is not documented
-- DOC001 `readmenator/_pipeline.py:184` property AnalyzerFactory.rule_gen is not documented
-- DOC001 `readmenator/_pipeline.py:190` property AnalyzerFactory.sarif is not documented
-- DOC001 `readmenator/_pipeline.py:196` property AnalyzerFactory.cpg is not documented
-- DOC001 `readmenator/_pipeline.py:205` property AnalyzerFactory.layer_detector is not documented
-- DOC001 `readmenator/_pipeline.py:211` property AnalyzerFactory.uml is not documented
-- DOC001 `readmenator/_pipeline.py:224` property AnalyzerFactory.readme_injector is not documented
-- DOC001 `readmenator/_pipeline.py:254` property AnalyzerFactory.agent_injector is not documented
-- DOC001 `readmenator/_pipeline.py:274` property AnalyzerFactory.agent_output is not documented
-- DOC001 `readmenator/_pipeline.py:468` method AnalyzerFactory.build_typed_graph is not documented
-- DOC001 `readmenator/_pipeline.py:495` property AnalyzerFactory.last_category is not documented
-- DOC001 `readmenator/_pipeline.py:499` property AnalyzerFactory.last_typed_graph is not documented
-- DOC001 `readmenator/_pipeline.py:515` method DeepAnalysisRunner.run is not documented
+- DOC001 `readmenator/_mcp_server.py:67` exception MCPError is not documented
+- DOC001 `readmenator/_mcp_server.py:68` constructor MCPError.__init__ is not documented
+- DOC001 `readmenator/_mcp_server.py:80` class MCPRequest is not documented
+- DOC001 `readmenator/_mcp_server.py:81` constructor MCPRequest.__init__ is not documented
+- DOC001 `readmenator/_mcp_server.py:88` property MCPRequest.is_notification is not documented
+- DOC001 `readmenator/_mcp_server.py:91` method MCPRequest.response is not documented
+- DOC001 `readmenator/_mcp_server.py:94` method MCPRequest.error is not documented
+- DOC001 `readmenator/_mcp_server.py:101` class MCPTool is not documented
+- DOC001 `readmenator/_mcp_server.py:102` constructor MCPTool.__init__ is not documented
+- DOC001 `readmenator/_mcp_server.py:117` method MCPTool.definition is not documented
+- DOC001 `readmenator/_mcp_server.py:124` method MCPTool.call is not documented
+- DOC001 `readmenator/_mcp_server.py:128` class MCPPrompt is not documented
+- DOC001 `readmenator/_mcp_server.py:129` constructor MCPPrompt.__init__ is not documented
+- DOC001 `readmenator/_mcp_server.py:135` method MCPPrompt.definition is not documented
+- DOC001 `readmenator/_mcp_server.py:142` method MCPPrompt.render is not documented
+- DOC001 `readmenator/_mcp_server.py:152` class MCPResource is not documented
+- DOC001 `readmenator/_mcp_server.py:153` constructor MCPResource.__init__ is not documented
+- DOC001 `readmenator/_mcp_server.py:167` method MCPResource.definition is not documented
+- DOC001 `readmenator/_mcp_server.py:175` method MCPResource.read is not documented
+- DOC001 `readmenator/_mcp_server.py:179` class MCPServer is not documented
+- DOC001 `readmenator/_mcp_server.py:180` constructor MCPServer.__init__ is not documented
+- DOC001 `readmenator/_mcp_server.py:189` method MCPServer.register_tool is not documented
+- DOC001 `readmenator/_mcp_server.py:192` method MCPServer.register_resource is not documented
+- DOC001 `readmenator/_mcp_server.py:195` method MCPServer.register_prompt is not documented
+- DOC001 `readmenator/_mcp_server.py:292` method MCPServer.dispatch is not documented
+- DOC001 `readmenator/_mcp_server.py:314` method MCPServer.run is not documented
+- DOC001 `readmenator/_pipeline.py:133` property AnalyzerFactory.scanner is not documented
+- DOC001 `readmenator/_pipeline.py:139` property AnalyzerFactory.generator is not documented
+- DOC001 `readmenator/_pipeline.py:145` property AnalyzerFactory.analyzer is not documented
+- DOC001 `readmenator/_pipeline.py:151` property AnalyzerFactory.security is not documented
+- DOC001 `readmenator/_pipeline.py:157` property AnalyzerFactory.exporter is not documented
+- DOC001 `readmenator/_pipeline.py:163` property AnalyzerFactory.taint is not documented
+- DOC001 `readmenator/_pipeline.py:176` property AnalyzerFactory.hotspots is not documented
+- DOC001 `readmenator/_pipeline.py:182` property AnalyzerFactory.layer_rules is not documented
+- DOC001 `readmenator/_pipeline.py:188` property AnalyzerFactory.rule_gen is not documented
+- DOC001 `readmenator/_pipeline.py:194` property AnalyzerFactory.sarif is not documented
+- DOC001 `readmenator/_pipeline.py:200` property AnalyzerFactory.cpg is not documented
+- DOC001 `readmenator/_pipeline.py:209` property AnalyzerFactory.layer_detector is not documented
+- DOC001 `readmenator/_pipeline.py:215` property AnalyzerFactory.uml is not documented
+- DOC001 `readmenator/_pipeline.py:228` property AnalyzerFactory.readme_injector is not documented
+- DOC001 `readmenator/_pipeline.py:258` property AnalyzerFactory.agent_injector is not documented
+- DOC001 `readmenator/_pipeline.py:278` property AnalyzerFactory.agent_output is not documented
+- DOC001 `readmenator/_pipeline.py:486` method AnalyzerFactory.build_typed_graph is not documented
+- DOC001 `readmenator/_pipeline.py:513` property AnalyzerFactory.last_category is not documented
+- DOC001 `readmenator/_pipeline.py:517` property AnalyzerFactory.last_typed_graph is not documented
+- DOC001 `readmenator/_pipeline.py:533` method DeepAnalysisRunner.run is not documented
 - DOC001 `readmenator/_projections.py:35` method IdentityProjection.map_node is not documented
 - DOC001 `readmenator/_projections.py:38` method IdentityProjection.map_morphism is not documented
 - DOC001 `readmenator/_projections.py:52` method DocProjection.map_node is not documented

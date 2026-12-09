@@ -9,11 +9,11 @@ graph LR
     tests -- "calls into" --> readmenator
 ```
 
-## readmenator (2.1)
+## readmenator (3.1)
 
 readmenator groups 25 files (py) around Symbol, Node, Edge, SecurityFinding, pluralize_symbol_kind. Code Property Graph (CPG) generator emitting JSON-LD for AI agents.
 
-## tests (2.2)
+## tests (3.2)
 
 tests groups 5 files (py) around TestCodePropertyGraphContract, setUp, _make_node, _make_sym, test_generate_returns_valid_json. TestCodePropertyGraphContract: Contract: CodePropertyGraph generates valid JSON-LD CPG...
 

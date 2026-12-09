@@ -1,6 +1,21 @@
 # Subsystem: readmenator (page 3 of 5)
 Previous: [KB_readmenator_p2.md](KB_readmenator_p2.md)
 
+## readmenator/_folder_readme.py
+- Doc: Per-folder README.md files for every generated readmenator-* directory.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `FolderSpec` (class, line 27) `class FolderSpec`
+  - `is_generated_folder_readme` (function, line 45) `def is_generated_folder_readme(path, config)`
+  - `FolderReadmeWriter` (class, line 65) `class FolderReadmeWriter`
+  - `__init__` (method, line 68) `def __init__(self, config)`
+  - `specs` (method, line 76) `def specs(self)`
+  - `render` (method, line 290) `def render(self, spec, folder)`
+  - `write_all` (method, line 328) `def write_all(self, project_root)`
+- Depends on: `readmenator/_config.py`
+- Imported by: `readmenator/_agent_output.py`, `readmenator/_diagrams.py`, `readmenator/_docscheck.py`, `readmenator/_gh_wiki.py`, `readmenator/_pipeline.py`, `tests/test_folder_readme.py`, `tests/test_project_config.py`
+
 ## readmenator/_forcegraph.py
 - Doc: Force-graph explorer for the readmenator knowledge graph.
 - Layer: utility
@@ -19,14 +34,14 @@ Previous: [KB_readmenator_p2.md](KB_readmenator_p2.md)
   - `render` (method, line 359) `def render(self, payload, analytics, title, home_href, live_api)`
   - `group_colors` (method, line 413) `def group_colors(self, payload)`
   - `page_settings` (method, line 436) `def page_settings(self, payload, live_api)`
-  - `family_color` (method, line 542) `def family_color(self, name)`
-  - `_family_color` (method, line 553) `def _family_color(self, name)`
-  - `thumbnail_svg` (method, line 570) `def thumbnail_svg(self, payload)`
-  - `write` (method, line 617) `def write(self, output_path, payload, analytics, title, home_href)`
-  - `copy_vendor` (method, line 644) `def copy_vendor(self, dest_dir)`
-  - `_node_doc` (method, line 663) `def _node_doc(self, node)`
-  - `_symbol_list` (method, line 669) `def _symbol_list(self, node)`
-  - `_file_color` (method, line 682) `def _file_color(self, node_id, family, layer, palette)`
+  - `family_color` (method, line 552) `def family_color(self, name)`
+  - `_family_color` (method, line 563) `def _family_color(self, name)`
+  - `thumbnail_svg` (method, line 580) `def thumbnail_svg(self, payload)`
+  - `write` (method, line 627) `def write(self, output_path, payload, analytics, title, home_href)`
+  - `copy_vendor` (method, line 654) `def copy_vendor(self, dest_dir)`
+  - `_node_doc` (method, line 673) `def _node_doc(self, node)`
+  - `_symbol_list` (method, line 679) `def _symbol_list(self, node)`
+  - `_file_color` (method, line 692) `def _file_color(self, node_id, family, layer, palette)`
   - `file_of` (function, line 150) `def file_of(edge_id)`
   - `add_node` (function, line 204) `def add_node(node_id, label, node_type)`
 - Depends on: `readmenator/_config.py`, `readmenator/_forcegraph_page.py`, `readmenator/_graphlayout.py`, `readmenator/_htmlpack.py`, `readmenator/_models.py`, `readmenator/_project_config.py`, `readmenator/_purpose.py`, `readmenator/_rank.py`, `readmenator/_resolver.py`, `readmenator/_sourceview.py`, `readmenator/_viewer_ui.py`
@@ -104,7 +119,7 @@ Previous: [KB_readmenator_p2.md](KB_readmenator_p2.md)
   - `_git_dir` (function, line 38) `def _git_dir(root)`
   - `_packed_ref` (function, line 59) `def _packed_ref(git_dir, ref)`
   - `read_git_head` (function, line 84) `def read_git_head(project_root)`
-- Imported by: `readmenator/_agent_output.py`, `readmenator/_app.py`, `readmenator/_docbranch.py`, `readmenator/_gh_wiki.py`, `readmenator/_memory.py`, `tests/test_agent_friendliness.py`
+- Imported by: `readmenator/_agent_output.py`, `readmenator/_app.py`, `readmenator/_docbranch.py`, `readmenator/_docscheck.py`, `readmenator/_gh_wiki.py`, `readmenator/_memory.py`, `tests/test_agent_friendliness.py`
 
 ## readmenator/_graphlayout.py
 - Doc: Deterministic graph layout algorithms for animated renders.
@@ -314,72 +329,85 @@ Previous: [KB_readmenator_p2.md](KB_readmenator_p2.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `MCPError` (class, line 58) `class MCPError(Exception)`
-  - `MCPRequest` (class, line 71) `class MCPRequest`
-  - `MCPTool` (class, line 92) `class MCPTool`
-  - `MCPResource` (class, line 119) `class MCPResource`
-  - `MCPServer` (class, line 146) `class MCPServer`
-  - `main` (function, line 1099) `def main()`
-  - `__init__` (method, line 59) `def __init__(self, code, message, data)`
-  - `__init__` (method, line 72) `def __init__(self, msg)`
-  - `is_notification` (method, line 79) `def is_notification(self)`
-  - `response` (method, line 82) `def response(self, result)`
-  - `error` (method, line 85) `def error(self, code, message, data)`
-  - `__init__` (method, line 93) `def __init__(self, name, description, handler, input_schema)`
-  - `definition` (method, line 108) `def definition(self)`
-  - `call` (method, line 115) `def call(self, arguments)`
-  - `__init__` (method, line 120) `def __init__(self, uri, name, description, mime_type, handler)`
-  - `definition` (method, line 134) `def definition(self)`
-  - `read` (method, line 142) `def read(self)`
-  - `__init__` (method, line 147) `def __init__(self, app, target_dir)`
-  - `register_tool` (method, line 155) `def register_tool(self, tool)`
-  - `register_resource` (method, line 158) `def register_resource(self, resource)`
-  - `_ensure_kb` (method, line 161) `def _ensure_kb(self)`
-  - `_handle_initialize` (method, line 173) `def _handle_initialize(self, req)`
-  - `_handle_list_tools` (method, line 187) `def _handle_list_tools(self, req)`
-  - `_handle_call_tool` (method, line 192) `def _handle_call_tool(self, req)`
-  - `_handle_list_resources` (method, line 214) `def _handle_list_resources(self, req)`
-  - `_handle_read_resource` (method, line 219) `def _handle_read_resource(self, req)`
-  - `dispatch` (method, line 241) `def dispatch(self, req)`
-  - `run` (method, line 261) `def run(self)`
-  - `_register_all` (method, line 285) `def _register_all(self)`
-  - `_scan` (method, line 608) `def _scan(self)`
-  - `_scan_deep` (method, line 614) `def _scan_deep(self)`
-  - `_tool_summary` (method, line 622) `def _tool_summary(self)`
-  - `_tool_query` (method, line 660) `def _tool_query(self, text)`
-  - `_tool_explain` (method, line 665) `def _tool_explain(self, name)`
-  - `_tool_path` (method, line 677) `def _tool_path(self, symbol_a, symbol_b)`
-  - `_tool_findings` (method, line 688) `def _tool_findings(self, min_severity)`
-  - `_tool_security_summary` (method, line 718) `def _tool_security_summary(self)`
-  - `_tool_taint` (method, line 723) `def _tool_taint(self)`
-  - `_tool_hotspots` (method, line 744) `def _tool_hotspots(self, top_n)`
-  - `_tool_cycles` (method, line 760) `def _tool_cycles(self)`
-  - `_tool_communities` (method, line 771) `def _tool_communities(self)`
-  - `_tool_layers` (method, line 786) `def _tool_layers(self)`
-  - `_tool_layer_violations` (method, line 804) `def _tool_layer_violations(self)`
-  - `_tool_rebuild` (method, line 820) `def _tool_rebuild(self)`
-  - `_tool_update` (method, line 830) `def _tool_update(self)`
-  - `_tool_export_json` (method, line 838) `def _tool_export_json(self)`
-  - `_tool_concepts` (method, line 842) `def _tool_concepts(self)`
-  - `_tool_analytics` (method, line 868) `def _tool_analytics(self)`
-  - `_tool_near` (method, line 888) `def _tool_near(self, query, top_k)`
-  - `_tool_provenance` (method, line 905) `def _tool_provenance(self)`
-  - `_tool_forcegraph` (method, line 918) `def _tool_forcegraph(self)`
-  - `_tool_memory` (method, line 932) `def _tool_memory(self)`
-  - `_tool_remember` (method, line 936) `def _tool_remember(self, note, kind, sem)`
-  - `_tool_recall` (method, line 943) `def _tool_recall(self, query, top_k)`
-  - `_tool_graphrag` (method, line 950) `def _tool_graphrag(self, query, mode, budget_tokens)`
-  - `_resource_summary` (method, line 961) `def _resource_summary(self)`
-  - `_resource_graph` (method, line 978) `def _resource_graph(self)`
-  - `_resource_findings` (method, line 997) `def _resource_findings(self)`
-  - `_resource_analysis` (method, line 1013) `def _resource_analysis(self)`
-  - `_resource_kb` (method, line 1043) `def _resource_kb(self)`
-  - `_resource_concepts` (method, line 1047) `def _resource_concepts(self)`
-  - `_resource_forcegraph` (method, line 1074) `def _resource_forcegraph(self)`
-  - `_resource_graphrag` (method, line 1080) `def _resource_graphrag(self)`
-  - `_resource_analytics` (method, line 1088) `def _resource_analytics(self)`
-  - `_get_query_engine` (method, line 1094) `def _get_query_engine(self, nodes, edges, resolved)`
-- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_layers.py`, `readmenator/_query.py`
+  - `MCPError` (class, line 67) `class MCPError(Exception)`
+  - `MCPRequest` (class, line 80) `class MCPRequest`
+  - `MCPTool` (class, line 101) `class MCPTool`
+  - `MCPPrompt` (class, line 128) `class MCPPrompt`
+  - `MCPResource` (class, line 152) `class MCPResource`
+  - `MCPServer` (class, line 179) `class MCPServer`
+  - `main` (function, line 1264) `def main()`
+  - `__init__` (method, line 68) `def __init__(self, code, message, data)`
+  - `__init__` (method, line 81) `def __init__(self, msg)`
+  - `is_notification` (method, line 88) `def is_notification(self)`
+  - `response` (method, line 91) `def response(self, result)`
+  - `error` (method, line 94) `def error(self, code, message, data)`
+  - `__init__` (method, line 102) `def __init__(self, name, description, handler, input_schema)`
+  - `definition` (method, line 117) `def definition(self)`
+  - `call` (method, line 124) `def call(self, arguments)`
+  - `__init__` (method, line 129) `def __init__(self, name, description, arguments, handler)`
+  - `definition` (method, line 135) `def definition(self)`
+  - `render` (method, line 142) `def render(self, arguments)`
+  - `__init__` (method, line 153) `def __init__(self, uri, name, description, mime_type, handler)`
+  - `definition` (method, line 167) `def definition(self)`
+  - `read` (method, line 175) `def read(self)`
+  - `__init__` (method, line 180) `def __init__(self, app, target_dir)`
+  - `register_tool` (method, line 189) `def register_tool(self, tool)`
+  - `register_resource` (method, line 192) `def register_resource(self, resource)`
+  - `register_prompt` (method, line 195) `def register_prompt(self, prompt)`
+  - `_ensure_kb` (method, line 198) `def _ensure_kb(self)`
+  - `_handle_initialize` (method, line 210) `def _handle_initialize(self, req)`
+  - `_handle_list_tools` (method, line 225) `def _handle_list_tools(self, req)`
+  - `_handle_call_tool` (method, line 230) `def _handle_call_tool(self, req)`
+  - `_handle_list_resources` (method, line 252) `def _handle_list_resources(self, req)`
+  - `_handle_list_prompts` (method, line 257) `def _handle_list_prompts(self, req)`
+  - `_handle_get_prompt` (method, line 260) `def _handle_get_prompt(self, req)`
+  - `_handle_read_resource` (method, line 270) `def _handle_read_resource(self, req)`
+  - `dispatch` (method, line 292) `def dispatch(self, req)`
+  - `run` (method, line 314) `def run(self)`
+  - `_register_all` (method, line 338) `def _register_all(self)`
+  - `_prompt_orient` (method, line 705) `def _prompt_orient(self)`
+  - `_prompt_safe_change` (method, line 717) `def _prompt_safe_change(self, target)`
+  - `_prompt_deploy_pages` (method, line 728) `def _prompt_deploy_pages(self)`
+  - `_prompt_ask` (method, line 739) `def _prompt_ask(self, question)`
+  - `_scan` (method, line 752) `def _scan(self)`
+  - `_scan_deep` (method, line 758) `def _scan_deep(self)`
+  - `_tool_summary` (method, line 766) `def _tool_summary(self)`
+  - `_tool_query` (method, line 804) `def _tool_query(self, text)`
+  - `_tool_explain` (method, line 809) `def _tool_explain(self, name)`
+  - `_tool_path` (method, line 821) `def _tool_path(self, symbol_a, symbol_b)`
+  - `_tool_findings` (method, line 832) `def _tool_findings(self, min_severity)`
+  - `_tool_security_summary` (method, line 862) `def _tool_security_summary(self)`
+  - `_tool_taint` (method, line 867) `def _tool_taint(self)`
+  - `_tool_hotspots` (method, line 888) `def _tool_hotspots(self, top_n)`
+  - `_tool_cycles` (method, line 904) `def _tool_cycles(self)`
+  - `_tool_communities` (method, line 915) `def _tool_communities(self)`
+  - `_tool_layers` (method, line 930) `def _tool_layers(self)`
+  - `_tool_layer_violations` (method, line 948) `def _tool_layer_violations(self)`
+  - `_tool_rebuild` (method, line 964) `def _tool_rebuild(self)`
+  - `_tool_update` (method, line 974) `def _tool_update(self)`
+  - `_tool_export_json` (method, line 982) `def _tool_export_json(self)`
+  - `_tool_concepts` (method, line 986) `def _tool_concepts(self)`
+  - `_tool_analytics` (method, line 1012) `def _tool_analytics(self)`
+  - `_tool_near` (method, line 1032) `def _tool_near(self, query, top_k)`
+  - `_tool_provenance` (method, line 1049) `def _tool_provenance(self)`
+  - `_tool_forcegraph` (method, line 1062) `def _tool_forcegraph(self)`
+  - `_tool_memory` (method, line 1076) `def _tool_memory(self)`
+  - `_tool_remember` (method, line 1080) `def _tool_remember(self, note, kind, sem)`
+  - `_tool_recall` (method, line 1087) `def _tool_recall(self, query, top_k)`
+  - `_tool_docs` (method, line 1094) `def _tool_docs(self, query, limit)`
+  - `_tool_graphrag` (method, line 1101) `def _tool_graphrag(self, query, mode, budget_tokens)`
+  - `_resource_summary` (method, line 1112) `def _resource_summary(self)`
+  - `_resource_graph` (method, line 1129) `def _resource_graph(self)`
+  - `_resource_findings` (method, line 1148) `def _resource_findings(self)`
+  - `_resource_analysis` (method, line 1164) `def _resource_analysis(self)`
+  - `_resource_kb` (method, line 1194) `def _resource_kb(self)`
+  - `_resource_concepts` (method, line 1198) `def _resource_concepts(self)`
+  - `_resource_forcegraph` (method, line 1225) `def _resource_forcegraph(self)`
+  - `_resource_schemas` (method, line 1231) `def _resource_schemas(self)`
+  - `_resource_graphrag` (method, line 1245) `def _resource_graphrag(self)`
+  - `_resource_analytics` (method, line 1253) `def _resource_analytics(self)`
+  - `_get_query_engine` (method, line 1259) `def _get_query_engine(self, nodes, edges, resolved)`
+- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_layers.py`, `readmenator/_query.py`, `readmenator/_schemas/__init__.py`
 - Imported by: `readmenator/__init__.py`, `readmenator/__main__.py`, `tests/test_mcp_server.py`
 
 ## readmenator/_memory.py
@@ -463,21 +491,6 @@ Previous: [KB_readmenator_p2.md](KB_readmenator_p2.md)
   - `ConceptGraph` (class, line 442) `class ConceptGraph`
 - Depends on: `readmenator/_category.py`
 - Imported by: `readmenator/__init__.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_app.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_cpg.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_dataflow.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`, `readmenator/_documentation.py`, `readmenator/_explorer.py`, `readmenator/_exporter.py`, `readmenator/_flowcharts.py`, `readmenator/_forcegraph.py`, `readmenator/_graphrag.py`, `readmenator/_hotspots.py`, `readmenator/_layer_rules.py`, `readmenator/_layers.py`, `readmenator/_linter.py`, `readmenator/_memory.py`, `readmenator/_mermaid.py`, `readmenator/_pipeline.py`, `readmenator/_projections.py`, `readmenator/_provenance.py`, `readmenator/_purpose.py`, `readmenator/_query.py`, `readmenator/_refactorizer.py`, `readmenator/_rule_gen.py`, `readmenator/_sarif.py`, `readmenator/_scanner.py`, `readmenator/_scantext.py`, `readmenator/_security.py`, `readmenator/_sourceview.py`, `readmenator/_symindex.py`, `readmenator/_taint.py`, `readmenator/_uml.py`, `readmenator/_video.py`, `readmenator/_wiki.py`, `readmenator/parsers/_assembly.py`, `readmenator/parsers/_base.py`, `readmenator/parsers/_c.py`, `readmenator/parsers/_csharp.py`, `readmenator/parsers/_dart.py`, `readmenator/parsers/_elixir.py`, `readmenator/parsers/_gdscript.py`, `readmenator/parsers/_go.py`, `readmenator/parsers/_java.py`, `readmenator/parsers/_javascript.py`, `readmenator/parsers/_kotlin.py`, `readmenator/parsers/_lua.py`, `readmenator/parsers/_nim.py`, `readmenator/parsers/_php.py`, `readmenator/parsers/_python.py`, `readmenator/parsers/_ruby.py`, `readmenator/parsers/_rust.py`, `readmenator/parsers/_scala.py`, `readmenator/parsers/_shell.py`, `readmenator/parsers/_swift.py`, `tests/test_agent_friendliness.py`, `tests/test_agent_output.py`, `tests/test_analyzer.py`, `tests/test_apidocs.py`, `tests/test_bundlegraph.py`, `tests/test_components.py`, `tests/test_concepts.py`, `tests/test_cpg.py`, `tests/test_cursorrules.py`, `tests/test_dataflow.py`, `tests/test_dead_code.py`, `tests/test_diagrams.py`, `tests/test_documentation.py`, `tests/test_exporter.py`, `tests/test_flowcharts.py`, `tests/test_graphrag.py`, `tests/test_hotspots.py`, `tests/test_interactive_graph.py`, `tests/test_layer_rules.py`, `tests/test_layout_quality.py`, `tests/test_linter.py`, `tests/test_memory.py`, `tests/test_mermaid.py`, `tests/test_models.py`, `tests/test_parsers_property.py`, `tests/test_query.py`, `tests/test_ranking.py`, `tests/test_refactorizer.py`, `tests/test_rule_gen.py`, `tests/test_sarif.py`, `tests/test_scanner.py`, `tests/test_security.py`, `tests/test_sourceview.py`, `tests/test_symindex.py`, `tests/test_taint.py`, `tests/test_taint_bdd.py`, `tests/test_uml.py`, `tests/test_video.py`, `tests/test_wiki.py`
-
-## readmenator/_ollama.py
-- Doc: Local Ollama client for optional LLM enrichment.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `strip_thinking` (function, line 21) `def strip_thinking(text)`
-  - `OllamaClient` (class, line 33) `class OllamaClient`
-  - `__init__` (method, line 36) `def __init__(self, config)`
-  - `enabled` (method, line 44) `def enabled(self)`
-  - `available` (method, line 48) `def available(self, timeout)`
-  - `generate` (method, line 69) `def generate(self, prompt, system)`
-  - `describe_component` (method, line 104) `def describe_component(self, name, files, symbols, imports)`
-- Depends on: `readmenator/_config.py`
-- Imported by: `readmenator/__init__.py`, `readmenator/_components.py`, `readmenator/_pipeline.py`, `tests/test_ollama.py`
 
 
 Next: [KB_readmenator_p4.md](KB_readmenator_p4.md)

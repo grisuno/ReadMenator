@@ -53,6 +53,9 @@ Project types nested under the project types they derive from. External bases ar
 - [`DocProjection`](modules/readmenator._projections.py.md#docprojection) class in `readmenator._projections`
 - [`DocsBranchPublisher`](modules/readmenator._docbranch.py.md#docsbranchpublisher) class in `readmenator._docbranch`
 - [`DocsBranchResult`](modules/readmenator._docbranch.py.md#docsbranchresult) class in `readmenator._docbranch`
+- [`DocsIssue`](modules/readmenator._docscheck.py.md#docsissue) class in `readmenator._docscheck`
+- [`DocsManifest`](modules/readmenator._docscheck.py.md#docsmanifest) class in `readmenator._docscheck`
+- [`DocsQualityChecker`](modules/readmenator._docscheck.py.md#docsqualitychecker) class in `readmenator._docscheck`
 - [`DocsSitePublisher`](modules/readmenator._diagrams.py.md#docssitepublisher) class in `readmenator._diagrams`
 - [`DocumentationGenerator`](modules/readmenator._documentation.py.md#documentationgenerator) class in `readmenator._documentation`
 - [`DocWarning`](modules/readmenator._apidocs.py.md#docwarning) class in `readmenator._apidocs`
@@ -126,6 +129,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`MapReceipt`](modules/readmenator._diagrams.py.md#mapreceipt) class in `readmenator._diagrams`
 - [`MapView`](modules/readmenator._diagrams.py.md#mapview) class in `readmenator._diagrams`
 - [`MCPError`](modules/readmenator._mcp_server.py.md#mcperror) exception in `readmenator._mcp_server`(Exception)
+- [`MCPPrompt`](modules/readmenator._mcp_server.py.md#mcpprompt) class in `readmenator._mcp_server`
 - [`MCPRequest`](modules/readmenator._mcp_server.py.md#mcprequest) class in `readmenator._mcp_server`
 - [`MCPResource`](modules/readmenator._mcp_server.py.md#mcpresource) class in `readmenator._mcp_server`
 - [`MCPServer`](modules/readmenator._mcp_server.py.md#mcpserver) class in `readmenator._mcp_server`
@@ -137,6 +141,8 @@ Project types nested under the project types they derive from. External bases ar
 - [`Node`](modules/readmenator._models.py.md#node) class in `readmenator._models`
 - [`OllamaClient`](modules/readmenator._ollama.py.md#ollamaclient) class in `readmenator._ollama`
 - [`Orchestrator`](modules/readmenator_orchestrator.py.md#orchestrator) class in `readmenator_orchestrator`
+- [`PagesPublisher`](modules/readmenator._pages.py.md#pagespublisher) class in `readmenator._pages`
+- [`PagesResult`](modules/readmenator._pages.py.md#pagesresult) class in `readmenator._pages`
 - [`PolyglotScanner`](modules/readmenator._scanner.py.md#polyglotscanner) class in `readmenator._scanner`
 - [`Projection`](modules/readmenator._projections.py.md#projection) protocol in `readmenator._projections`(Protocol)
 - [`ProjectMemory`](modules/readmenator._memory.py.md#projectmemory) class in `readmenator._memory`

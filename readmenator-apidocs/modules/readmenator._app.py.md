@@ -1,6 +1,6 @@
 # `readmenator._app`
 
-> Source: [readmenator/_app.py:1](../../readmenator/_app.py#L1) | language `py` | coverage 52.5% | [API index](../index.md)
+> Source: [readmenator/_app.py:1](../../readmenator/_app.py#L1) | language `py` | coverage 54.8% | [API index](../index.md)
 
 Application orchestrator: scan, resolve, analyze, and write every output.
 
@@ -81,7 +81,7 @@ flowchart LR
 
 ### `readmenatorApplication`
 
-`class` | [readmenator/_app.py:56](../../readmenator/_app.py#L56)
+`class` | [readmenator/_app.py:58](../../readmenator/_app.py#L58)
 
 ```python
 class readmenatorApplication
@@ -135,6 +135,9 @@ class readmenatorApplication
 | [`remember`](#readmenatorapplication-remember) | method | Append a note to the preserved MEMORY.md session log. |
 | [`recall`](#readmenatorapplication-recall) | method | Zero-inference recall over the preserved session log. |
 | [`publish_doc_branch`](#readmenatorapplication-publish_doc_branch) | method | Stage the static site into the dedicated docs branch. |
+| [`publish_pages`](#readmenatorapplication-publish_pages) | method | Prepare and deploy the documentation site on GitHub Pages via gh. |
+| [`check_docs`](#readmenatorapplication-check_docs) | method | Lint the documentation corpus and optionally refresh DOCS.json. |
+| [`search_docs`](#readmenatorapplication-search_docs) | method | Search the documentation corpus by substring. |
 | [`install_skills`](#readmenatorapplication-install_skills) | method | Install the packaged agent skills into the project. |
 | [`build_graphrag`](#readmenatorapplication-build_graphrag) | method | Scan, analyse, and write the GraphRAG index for a project. |
 | [`graphrag_search`](#readmenatorapplication-graphrag_search) | method | Answer a question with GraphRAG retrieval over the persisted index. |
@@ -153,7 +156,7 @@ class readmenatorApplication
 
 #### `readmenatorApplication.__init__`
 
-`constructor` | [readmenator/_app.py:57](../../readmenator/_app.py#L57)
+`constructor` | [readmenator/_app.py:59](../../readmenator/_app.py#L59)
 
 ```python
 def __init__(self, config: Optional[Config] = None)
@@ -173,7 +176,7 @@ def __init__(self, config: Optional[Config] = None)
 
 #### `readmenatorApplication.ingest_receipts`
 
-`method` | [readmenator/_app.py:66](../../readmenator/_app.py#L66)
+`method` | [readmenator/_app.py:68](../../readmenator/_app.py#L68)
 
 ```python
 def ingest_receipts(self, target_dir: str, receipts_dir: str = '') -> str
@@ -205,7 +208,7 @@ output directory.
 
 #### `readmenatorApplication.run`
 
-`method` | [readmenator/_app.py:181](../../readmenator/_app.py#L181)
+`method` | [readmenator/_app.py:183](../../readmenator/_app.py#L183)
 
 ```python
 def run(self, target_dir: str, resolve_imports: bool = True, run_analysis: bool = True, run_security: Optional[bool] = None, run_v2_analysis: Optional[bool] = None) -> None
@@ -229,7 +232,7 @@ def run(self, target_dir: str, resolve_imports: bool = True, run_analysis: bool 
 
 #### `readmenatorApplication.check_freshness`
 
-`method` | [readmenator/_app.py:335](../../readmenator/_app.py#L335)
+`method` | [readmenator/_app.py:337](../../readmenator/_app.py#L337)
 
 ```python
 def check_freshness(self, target_dir: str) -> Tuple[bool, str]
@@ -253,7 +256,7 @@ Compare the MANIFEST source fingerprint against the current sources.
 
 #### `readmenatorApplication.publish_github_wiki`
 
-`method` | [readmenator/_app.py:398](../../readmenator/_app.py#L398)
+`method` | [readmenator/_app.py:400](../../readmenator/_app.py#L400)
 
 ```python
 def publish_github_wiki(self, target_dir: str, dry_run: bool = False) -> WikiPublishResult
@@ -276,7 +279,7 @@ Mirror the generated wiki, agent docs, and knowledge base to the GitHub wiki.
 
 #### `readmenatorApplication.generate_uml_code`
 
-`method` | [readmenator/_app.py:471](../../readmenator/_app.py#L471)
+`method` | [readmenator/_app.py:473](../../readmenator/_app.py#L473)
 
 ```python
 def generate_uml_code(self, target_dir: str, language: str, output_path: Optional[str] = None) -> str
@@ -298,7 +301,7 @@ def generate_uml_code(self, target_dir: str, language: str, output_path: Optiona
 
 #### `readmenatorApplication.update`
 
-`method` | [readmenator/_app.py:538](../../readmenator/_app.py#L538)
+`method` | [readmenator/_app.py:540](../../readmenator/_app.py#L540)
 
 ```python
 def update(self, target_dir: str, run_security: Optional[bool] = None) -> None
@@ -319,7 +322,7 @@ def update(self, target_dir: str, run_security: Optional[bool] = None) -> None
 
 #### `readmenatorApplication.query`
 
-`method` | [readmenator/_app.py:672](../../readmenator/_app.py#L672)
+`method` | [readmenator/_app.py:674](../../readmenator/_app.py#L674)
 
 ```python
 def query(self, target_dir: str, question: str) -> str
@@ -342,7 +345,7 @@ def query(self, target_dir: str, question: str) -> str
 
 #### `readmenatorApplication.explain`
 
-`method` | [readmenator/_app.py:677](../../readmenator/_app.py#L677)
+`method` | [readmenator/_app.py:679](../../readmenator/_app.py#L679)
 
 ```python
 def explain(self, target_dir: str, symbol_name: str) -> str
@@ -365,7 +368,7 @@ def explain(self, target_dir: str, symbol_name: str) -> str
 
 #### `readmenatorApplication.find_path`
 
-`method` | [readmenator/_app.py:689](../../readmenator/_app.py#L689)
+`method` | [readmenator/_app.py:691](../../readmenator/_app.py#L691)
 
 ```python
 def find_path(self, target_dir: str, symbol_a: str, symbol_b: str) -> str
@@ -389,7 +392,7 @@ def find_path(self, target_dir: str, symbol_a: str, symbol_b: str) -> str
 
 #### `readmenatorApplication.summary`
 
-`method` | [readmenator/_app.py:702](../../readmenator/_app.py#L702)
+`method` | [readmenator/_app.py:704](../../readmenator/_app.py#L704)
 
 ```python
 def summary(self, target_dir: str) -> str
@@ -411,7 +414,7 @@ def summary(self, target_dir: str) -> str
 
 #### `readmenatorApplication.rank_query`
 
-`method` | [readmenator/_app.py:707](../../readmenator/_app.py#L707)
+`method` | [readmenator/_app.py:709](../../readmenator/_app.py#L709)
 
 ```python
 def rank_query(self, target_dir: str, query: str, top_n: Optional[int] = None) -> RankedResult
@@ -438,7 +441,7 @@ a relevance-ranked list of files with score decomposition.
 
 #### `readmenatorApplication.rebuild`
 
-`method` | [readmenator/_app.py:737](../../readmenator/_app.py#L737)
+`method` | [readmenator/_app.py:739](../../readmenator/_app.py#L739)
 
 ```python
 def rebuild(self, target_dir: str, run_security: Optional[bool] = None) -> None
@@ -459,7 +462,7 @@ def rebuild(self, target_dir: str, run_security: Optional[bool] = None) -> None
 
 #### `readmenatorApplication.analyze`
 
-`method` | [readmenator/_app.py:740](../../readmenator/_app.py#L740)
+`method` | [readmenator/_app.py:742](../../readmenator/_app.py#L742)
 
 ```python
 def analyze(self, target_dir: str) -> AnalysisResult
@@ -479,7 +482,7 @@ def analyze(self, target_dir: str) -> AnalysisResult
 
 #### `readmenatorApplication.export_json`
 
-`method` | [readmenator/_app.py:744](../../readmenator/_app.py#L744)
+`method` | [readmenator/_app.py:746](../../readmenator/_app.py#L746)
 
 ```python
 def export_json(self, target_dir: str, output_path: Optional[str] = None) -> str
@@ -500,7 +503,7 @@ def export_json(self, target_dir: str, output_path: Optional[str] = None) -> str
 
 #### `readmenatorApplication.export_html`
 
-`method` | [readmenator/_app.py:761](../../readmenator/_app.py#L761)
+`method` | [readmenator/_app.py:763](../../readmenator/_app.py#L763)
 
 ```python
 def export_html(self, target_dir: str, output_path: Optional[str] = None) -> str
@@ -521,7 +524,7 @@ def export_html(self, target_dir: str, output_path: Optional[str] = None) -> str
 
 #### `readmenatorApplication.export_svg`
 
-`method` | [readmenator/_app.py:772](../../readmenator/_app.py#L772)
+`method` | [readmenator/_app.py:774](../../readmenator/_app.py#L774)
 
 ```python
 def export_svg(self, target_dir: str, output_path: Optional[str] = None) -> str
@@ -542,7 +545,7 @@ def export_svg(self, target_dir: str, output_path: Optional[str] = None) -> str
 
 #### `readmenatorApplication.export`
 
-`method` | [readmenator/_app.py:783](../../readmenator/_app.py#L783)
+`method` | [readmenator/_app.py:785](../../readmenator/_app.py#L785)
 
 ```python
 def export(self, target_dir: str) -> None
@@ -562,7 +565,7 @@ def export(self, target_dir: str) -> None
 
 #### `readmenatorApplication.export_forcegraph`
 
-`method` | [readmenator/_app.py:1048](../../readmenator/_app.py#L1048)
+`method` | [readmenator/_app.py:1050](../../readmenator/_app.py#L1050)
 
 ```python
 def export_forcegraph(self, target_dir: str, output_path: Optional[str] = None) -> str
@@ -587,7 +590,7 @@ Export the force-graph explorer HTML document.
 
 #### `readmenatorApplication.export_bundlegraph`
 
-`method` | [readmenator/_app.py:1067](../../readmenator/_app.py#L1067)
+`method` | [readmenator/_app.py:1069](../../readmenator/_app.py#L1069)
 
 ```python
 def export_bundlegraph(self, target_dir: str, output_path: Optional[str] = None) -> str
@@ -612,7 +615,7 @@ Export the edge bundle explorer HTML document (circle and sphere views).
 
 #### `readmenatorApplication.export_components`
 
-`method` | [readmenator/_app.py:1093](../../readmenator/_app.py#L1093)
+`method` | [readmenator/_app.py:1095](../../readmenator/_app.py#L1095)
 
 ```python
 def export_components(self, target_dir: str, output_dir: Optional[str] = None) -> Dict[str, str]
@@ -635,7 +638,7 @@ Export component diagrams (analysis.json + graph LR markdown + index.html).
 
 #### `readmenatorApplication.build_api_reference`
 
-`method` | [readmenator/_app.py:1229](../../readmenator/_app.py#L1229)
+`method` | [readmenator/_app.py:1231](../../readmenator/_app.py#L1231)
 
 ```python
 def build_api_reference(self, target_dir: str) -> ApiReference
@@ -657,7 +660,7 @@ Scan *target_dir* and build its API reference without writing it.
 
 #### `readmenatorApplication.export_apidocs`
 
-`method` | [readmenator/_app.py:1241](../../readmenator/_app.py#L1241)
+`method` | [readmenator/_app.py:1243](../../readmenator/_app.py#L1243)
 
 ```python
 def export_apidocs(self, target_dir: str) -> Dict[str, str]
@@ -679,7 +682,7 @@ Generate the API reference tree (Markdown, api.json, index.html).
 
 #### `readmenatorApplication.export_flows`
 
-`method` | [readmenator/_app.py:1263](../../readmenator/_app.py#L1263)
+`method` | [readmenator/_app.py:1265](../../readmenator/_app.py#L1265)
 
 ```python
 def export_flows(self, target_dir: str) -> str
@@ -701,7 +704,7 @@ Write the standalone interactive architecture and flow page into the maps direct
 
 #### `readmenatorApplication.explorer_state`
 
-`method` | [readmenator/_app.py:1280](../../readmenator/_app.py#L1280)
+`method` | [readmenator/_app.py:1282](../../readmenator/_app.py#L1282)
 
 ```python
 def explorer_state(self, target_dir: str)
@@ -725,7 +728,7 @@ Build explorer state for the local HTTP server.
 
 #### `readmenatorApplication.serve_explorer`
 
-`method` | [readmenator/_app.py:1296](../../readmenator/_app.py#L1296)
+`method` | [readmenator/_app.py:1298](../../readmenator/_app.py#L1298)
 
 ```python
 def serve_explorer(self, target_dir: str, open_browser: bool = False) -> str
@@ -750,7 +753,7 @@ Serve the local explorer UI until interrupted.
 
 #### `readmenatorApplication.analytics`
 
-`method` | [readmenator/_app.py:1309](../../readmenator/_app.py#L1309)
+`method` | [readmenator/_app.py:1311](../../readmenator/_app.py#L1311)
 
 ```python
 def analytics(self, target_dir: str) -> dict
@@ -774,7 +777,7 @@ Compute the corpus analytics payload.
 
 #### `readmenatorApplication.scan_texts`
 
-`method` | [readmenator/_app.py:1326](../../readmenator/_app.py#L1326)
+`method` | [readmenator/_app.py:1328](../../readmenator/_app.py#L1328)
 
 ```python
 def scan_texts(self, target_dir: str) -> dict
@@ -796,7 +799,7 @@ Build scan-text blobs for every file in the project.
 
 #### `readmenatorApplication.near`
 
-`method` | [readmenator/_app.py:1338](../../readmenator/_app.py#L1338)
+`method` | [readmenator/_app.py:1340](../../readmenator/_app.py#L1340)
 
 ```python
 def near(self, target_dir: str, query: str, top_k: int = 0) -> list
@@ -822,7 +825,7 @@ Find semantically similar files for a query file or text.
 
 #### `readmenatorApplication.audit_provenance`
 
-`method` | [readmenator/_app.py:1352](../../readmenator/_app.py#L1352)
+`method` | [readmenator/_app.py:1354](../../readmenator/_app.py#L1354)
 
 ```python
 def audit_provenance(self, target_dir: str) -> list
@@ -844,7 +847,7 @@ Audit security findings by evidence provenance.
 
 #### `readmenatorApplication.validate_yaralite`
 
-`method` | [readmenator/_app.py:1375](../../readmenator/_app.py#L1375)
+`method` | [readmenator/_app.py:1377](../../readmenator/_app.py#L1377)
 
 ```python
 def validate_yaralite(self, target_dir: str) -> dict
@@ -868,7 +871,7 @@ Validate the project YARA-lite rules file.
 
 #### `readmenatorApplication.export_graphml`
 
-`method` | [readmenator/_app.py:1389](../../readmenator/_app.py#L1389)
+`method` | [readmenator/_app.py:1391](../../readmenator/_app.py#L1391)
 
 ```python
 def export_graphml(self, target_dir: str, output_path: Optional[str] = None) -> str
@@ -889,7 +892,7 @@ def export_graphml(self, target_dir: str, output_path: Optional[str] = None) -> 
 
 #### `readmenatorApplication.export_cypher`
 
-`method` | [readmenator/_app.py:1400](../../readmenator/_app.py#L1400)
+`method` | [readmenator/_app.py:1402](../../readmenator/_app.py#L1402)
 
 ```python
 def export_cypher(self, target_dir: str, output_path: Optional[str] = None) -> str
@@ -910,7 +913,7 @@ def export_cypher(self, target_dir: str, output_path: Optional[str] = None) -> s
 
 #### `readmenatorApplication.export_obsidian`
 
-`method` | [readmenator/_app.py:1416](../../readmenator/_app.py#L1416)
+`method` | [readmenator/_app.py:1418](../../readmenator/_app.py#L1418)
 
 ```python
 def export_obsidian(self, target_dir: str, output_dir: Optional[str] = None) -> int
@@ -931,7 +934,7 @@ def export_obsidian(self, target_dir: str, output_dir: Optional[str] = None) -> 
 
 #### `readmenatorApplication.export_wiki`
 
-`method` | [readmenator/_app.py:1431](../../readmenator/_app.py#L1431)
+`method` | [readmenator/_app.py:1433](../../readmenator/_app.py#L1433)
 
 ```python
 def export_wiki(self, target_dir: str, output_dir: Optional[str] = None) -> str
@@ -956,7 +959,7 @@ Generate the navigable agent wiki for the target project.
 
 #### `readmenatorApplication.lint_wiki`
 
-`method` | [readmenator/_app.py:1455](../../readmenator/_app.py#L1455)
+`method` | [readmenator/_app.py:1457](../../readmenator/_app.py#L1457)
 
 ```python
 def lint_wiki(self, target_dir: str) -> List[str]
@@ -978,7 +981,7 @@ Check wiki health and log reported issues.
 
 #### `readmenatorApplication.export_diagrams`
 
-`method` | [readmenator/_app.py:1473](../../readmenator/_app.py#L1473)
+`method` | [readmenator/_app.py:1475](../../readmenator/_app.py#L1475)
 
 ```python
 def export_diagrams(self, target_dir: str, output_dir: Optional[str] = None, full: bool = False) -> Dict[str, str]
@@ -1004,7 +1007,7 @@ Export all five interactive system maps plus a gallery index.
 
 #### `readmenatorApplication.export_diagram`
 
-`method` | [readmenator/_app.py:1542](../../readmenator/_app.py#L1542)
+`method` | [readmenator/_app.py:1544](../../readmenator/_app.py#L1544)
 
 ```python
 def export_diagram(self, target_dir: str, kind: str, output_path: Optional[str] = None, full: bool = False) -> str
@@ -1031,7 +1034,7 @@ Export a single interactive system map as standalone HTML.
 
 #### `readmenatorApplication.export_pages`
 
-`method` | [readmenator/_app.py:1581](../../readmenator/_app.py#L1581)
+`method` | [readmenator/_app.py:1583](../../readmenator/_app.py#L1583)
 
 ```python
 def export_pages(self, target_dir: str, output_dir: Optional[str] = None, full: bool = False) -> Dict[str, str]
@@ -1057,7 +1060,7 @@ Publish all system maps plus a gallery index as a static site.
 
 #### `readmenatorApplication.export_video`
 
-`method` | [readmenator/_app.py:1626](../../readmenator/_app.py#L1626)
+`method` | [readmenator/_app.py:1636](../../readmenator/_app.py#L1636)
 
 ```python
 def export_video(self, target_dir: str, output_path: Optional[str] = None) -> Optional[str]
@@ -1082,7 +1085,7 @@ Render the cinematic overview video for the target project.
 
 #### `readmenatorApplication.memory`
 
-`method` | [readmenator/_app.py:1861](../../readmenator/_app.py#L1861)
+`method` | [readmenator/_app.py:1871](../../readmenator/_app.py#L1871)
 
 ```python
 def memory(self, target_dir: str) -> str
@@ -1106,7 +1109,7 @@ Return MEMORY.md, generating it first when missing.
 
 #### `readmenatorApplication.remember`
 
-`method` | [readmenator/_app.py:1884](../../readmenator/_app.py#L1884)
+`method` | [readmenator/_app.py:1894](../../readmenator/_app.py#L1894)
 
 ```python
 def remember(self, target_dir: str, note: str, kind: str = 'note', sem: str = '') -> str
@@ -1131,7 +1134,7 @@ Append a note to the preserved MEMORY.md session log.
 
 #### `readmenatorApplication.recall`
 
-`method` | [readmenator/_app.py:1902](../../readmenator/_app.py#L1902)
+`method` | [readmenator/_app.py:1912](../../readmenator/_app.py#L1912)
 
 ```python
 def recall(self, target_dir: str, query: str, top_k: int = 0, reinforce_winners: bool = True) -> List[RecallHit]
@@ -1162,7 +1165,7 @@ winners strengthen the co-activation graph for next time.
 
 #### `readmenatorApplication.publish_doc_branch`
 
-`method` | [readmenator/_app.py:1923](../../readmenator/_app.py#L1923)
+`method` | [readmenator/_app.py:1933](../../readmenator/_app.py#L1933)
 
 ```python
 def publish_doc_branch(self, target_dir: str, push: bool = True, dry_run: bool = False) -> DocsBranchResult
@@ -1187,11 +1190,84 @@ inferred from the origin remote for this call only).
 
 *Called by:* [`main`](readmenator.__main__.py.md#main)
 
+<a id="readmenatorapplication-publish_pages"></a>
+
+#### `readmenatorApplication.publish_pages`
+
+`method` | [readmenator/_app.py:1959](../../readmenator/_app.py#L1959)
+
+```python
+def publish_pages(self, target_dir: str, enable: bool = False, watch: bool = False, domain: str = '', dry_run: bool = False) -> PagesResult
+```
+
+Prepare and deploy the documentation site on GitHub Pages via gh.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `target_dir` | `str` |  | Project root directory. |
+| `enable` | `bool` | `False` | Turn Pages on (or update it) through the API first. |
+| `watch` | `bool` | `False` | Wait for the deployment run. |
+| `domain` | `str` | `''` | Optional custom domain. |
+| `dry_run` | `bool` | `False` | Only report the commands; no writes and no gh calls. |
+
+**Returns:** `PagesResult` - PagesResult describing every step.
+
+*Called by:* [`main`](readmenator.__main__.py.md#main)
+
+<a id="readmenatorapplication-check_docs"></a>
+
+#### `readmenatorApplication.check_docs`
+
+`method` | [readmenator/_app.py:1984](../../readmenator/_app.py#L1984)
+
+```python
+def check_docs(self, target_dir: str, include_generated: bool = True, write_manifest: bool = False, include_site: bool = False) -> List[DocsIssue]
+```
+
+Lint the documentation corpus and optionally refresh DOCS.json.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `target_dir` | `str` |  | Project root directory. |
+| `include_generated` | `bool` | `True` | Include generated output directories. |
+| `write_manifest` | `bool` | `False` | Write the machine-readable corpus manifest. |
+| `include_site` | `bool` | `False` | Also lint the static site's markdown mirror. |
+
+**Returns:** `List[DocsIssue]` - Findings sorted by severity, path, line, and code.
+
+*Called by:* [`main`](readmenator.__main__.py.md#main)
+
+<a id="readmenatorapplication-search_docs"></a>
+
+#### `readmenatorApplication.search_docs`
+
+`method` | [readmenator/_app.py:2010](../../readmenator/_app.py#L2010)
+
+```python
+def search_docs(self, target_dir: str, query: str, limit: int = 20) -> List[Tuple[str, int, str]]
+```
+
+Search the documentation corpus by substring.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `target_dir` | `str` |  | Project root directory. |
+| `query` | `str` |  | Case-insensitive substring. |
+| `limit` | `int` | `20` | Maximum matching lines. |
+
+**Returns:** `List[Tuple[str, int, str]]` - ``(path, line, text)`` matches.
+
 <a id="readmenatorapplication-install_skills"></a>
 
 #### `readmenatorApplication.install_skills`
 
-`method` | [readmenator/_app.py:1949](../../readmenator/_app.py#L1949)
+`method` | [readmenator/_app.py:2023](../../readmenator/_app.py#L2023)
 
 ```python
 def install_skills(self, target_dir: str, target: Optional[str] = None) -> List[Path]
@@ -1214,7 +1290,7 @@ Install the packaged agent skills into the project.
 
 #### `readmenatorApplication.build_graphrag`
 
-`method` | [readmenator/_app.py:1961](../../readmenator/_app.py#L1961)
+`method` | [readmenator/_app.py:2035](../../readmenator/_app.py#L2035)
 
 ```python
 def build_graphrag(self, target_dir: str) -> GraphRagIndex
@@ -1238,7 +1314,7 @@ Scan, analyse, and write the GraphRAG index for a project.
 
 #### `readmenatorApplication.graphrag_search`
 
-`method` | [readmenator/_app.py:1985](../../readmenator/_app.py#L1985)
+`method` | [readmenator/_app.py:2059](../../readmenator/_app.py#L2059)
 
 ```python
 def graphrag_search(self, target_dir: str, query: str, mode: str = 'auto', budget_tokens: int = 0) -> RagContext
@@ -1267,7 +1343,7 @@ Loads GRAPHRAG_OUTPUT_DIR/index.json and builds it first when missing.
 
 #### `readmenatorApplication.watch`
 
-`method` | [readmenator/_app.py:2006](../../readmenator/_app.py#L2006)
+`method` | [readmenator/_app.py:2080](../../readmenator/_app.py#L2080)
 
 ```python
 def watch(self, target_dir: str) -> None
@@ -1287,7 +1363,7 @@ def watch(self, target_dir: str) -> None
 
 #### `readmenatorApplication.audit`
 
-`method` | [readmenator/_app.py:2016](../../readmenator/_app.py#L2016)
+`method` | [readmenator/_app.py:2090](../../readmenator/_app.py#L2090)
 
 ```python
 def audit(self, target_dir: str) -> List[SecurityFinding]
@@ -1307,7 +1383,7 @@ def audit(self, target_dir: str) -> List[SecurityFinding]
 
 #### `readmenatorApplication.audit_deep`
 
-`method` | [readmenator/_app.py:2023](../../readmenator/_app.py#L2023)
+`method` | [readmenator/_app.py:2097](../../readmenator/_app.py#L2097)
 
 ```python
 def audit_deep(self, target_dir: str) -> AnalysisResultV2
@@ -1329,7 +1405,7 @@ def audit_deep(self, target_dir: str) -> AnalysisResultV2
 
 #### `readmenatorApplication.export_sarif`
 
-`method` | [readmenator/_app.py:2043](../../readmenator/_app.py#L2043)
+`method` | [readmenator/_app.py:2117](../../readmenator/_app.py#L2117)
 
 ```python
 def export_sarif(self, target_dir: str, output_path: Optional[str] = None) -> str
@@ -1350,7 +1426,7 @@ def export_sarif(self, target_dir: str, output_path: Optional[str] = None) -> st
 
 #### `readmenatorApplication.export_rules`
 
-`method` | [readmenator/_app.py:2053](../../readmenator/_app.py#L2053)
+`method` | [readmenator/_app.py:2127](../../readmenator/_app.py#L2127)
 
 ```python
 def export_rules(self, target_dir: str, output_dir: Optional[str] = None) -> int
@@ -1371,7 +1447,7 @@ def export_rules(self, target_dir: str, output_dir: Optional[str] = None) -> int
 
 #### `readmenatorApplication.detect_layers`
 
-`method` | [readmenator/_app.py:2064](../../readmenator/_app.py#L2064)
+`method` | [readmenator/_app.py:2138](../../readmenator/_app.py#L2138)
 
 ```python
 def detect_layers(self, target_dir: str) -> dict
@@ -1393,7 +1469,7 @@ def detect_layers(self, target_dir: str) -> dict
 
 #### `readmenatorApplication.lint`
 
-`method` | [readmenator/_app.py:2074](../../readmenator/_app.py#L2074)
+`method` | [readmenator/_app.py:2148](../../readmenator/_app.py#L2148)
 
 ```python
 def lint(self, target_dir: str) -> List[LinterViolation]
@@ -1415,7 +1491,7 @@ def lint(self, target_dir: str) -> List[LinterViolation]
 
 #### `readmenatorApplication.strip_dead_code`
 
-`method` | [readmenator/_app.py:2087](../../readmenator/_app.py#L2087)
+`method` | [readmenator/_app.py:2161](../../readmenator/_app.py#L2161)
 
 ```python
 def strip_dead_code(self, target_dir: str) -> List[DeadCodeReport]
@@ -1437,7 +1513,7 @@ def strip_dead_code(self, target_dir: str) -> List[DeadCodeReport]
 
 #### `readmenatorApplication.generate_cursorrules`
 
-`method` | [readmenator/_app.py:2097](../../readmenator/_app.py#L2097)
+`method` | [readmenator/_app.py:2171](../../readmenator/_app.py#L2171)
 
 ```python
 def generate_cursorrules(self, target_dir: str) -> str
@@ -1459,7 +1535,7 @@ def generate_cursorrules(self, target_dir: str) -> str
 
 #### `readmenatorApplication.refactor_monolith`
 
-`method` | [readmenator/_app.py:2112](../../readmenator/_app.py#L2112)
+`method` | [readmenator/_app.py:2186](../../readmenator/_app.py#L2186)
 
 ```python
 def refactor_monolith(self, target_dir: str) -> List[RefactoringPlan]

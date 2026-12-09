@@ -342,6 +342,16 @@ class TestFlowLayoutAndViewer(unittest.TestCase):
         self.assertNotRegex(page, r'<script[^>]+src=|<link[^>]+href=|https://|fetch\(')
         self.assertIn("window.ReadmenatorFlows", page)
 
+    def test_flowpage_ships_motion_with_reduced_motion_fallback(self) -> None:
+        """Edges fade in, sequence packets travel, zoom eases, and reduced motion disables it."""
+        page = render_flows_page(self.graphs, "Demo", "index.html")
+        for token in (
+            "var MOTION=!", "prefers-reduced-motion: reduce", "@keyframes fv-in",
+            'repeatCount:"indefinite"', "animateMotion", "apply(true)",
+            'g.addEventListener("keydown"', 'ev.key==="Enter"',
+        ):
+            self.assertIn(token, page)
+
     def test_flowpage_thumbnail(self) -> None:
         thumb = flow_thumbnail_svg(self.graphs[0], 320, 180)
         self.assertTrue(thumb.startswith('<svg class="thumb"'))

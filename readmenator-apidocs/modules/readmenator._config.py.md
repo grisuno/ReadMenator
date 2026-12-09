@@ -77,6 +77,9 @@ defined here and consumed by reference elsewhere.
 | [`SITE_VIDEO_POSTER_QUALITY`](#config-site_video_poster_quality) | `int` | `3` |  |
 | [`SITE_VIDEO_POSTER_TIMEOUT_S`](#config-site_video_poster_timeout_s) | `int` | `60` |  |
 | [`SITE_LLMS_TXT_ENABLED`](#config-site_llms_txt_enabled) | `bool` | `True` |  |
+| [`SITE_LLMS_FULL_ENABLED`](#config-site_llms_full_enabled) | `bool` | `True` |  |
+| [`SITE_LLMS_FULL_FILENAME`](#config-site_llms_full_filename) | `str` | `'llms-full.txt'` |  |
+| [`SITE_LLMS_FULL_MAX_CHARS`](#config-site_llms_full_max_chars) | `int` | `2000000` |  |
 | [`SITE_REFRESH_ON_REBUILD`](#config-site_refresh_on_rebuild) | `bool` | `True` |  |
 | [`SITE_LLMS_TXT_FILENAME`](#config-site_llms_txt_filename) | `str` | `'llms.txt'` |  |
 | [`SITE_GITHUB_URL`](#config-site_github_url) | `str` | `'https://github.com/grisuno/ReadMenator'` |  |
@@ -391,6 +394,7 @@ defined here and consumed by reference elsewhere.
 | [`VIDEO_FLOW_VIEW_WIDTH`](#config-video_flow_view_width) | `int` | `1100` |  |
 | [`VIDEO_TRANSITION_S`](#config-video_transition_s) | `float` | `0.45` |  |
 | [`VIDEO_TRANSITION_GLITCH`](#config-video_transition_glitch) | `float` | `0.35` |  |
+| [`VIDEO_KINETIC_REVEAL_S`](#config-video_kinetic_reveal_s) | `float` | `0.8` |  |
 | [`VIDEO_MOTION_BLUR_SAMPLES`](#config-video_motion_blur_samples) | `int` | `3` |  |
 | [`VIDEO_MOTION_BLUR_SHUTTER`](#config-video_motion_blur_shutter) | `float` | `0.5` |  |
 | [`VIDEO_MOTION_BLUR_ACTS`](#config-video_motion_blur_acts) | `Tuple[str, ...]` | `('orbit', 'sphere', 'growth', 'invite')` |  |
@@ -483,6 +487,8 @@ defined here and consumed by reference elsewhere.
 | [`BUNDLEGRAPH_ORDER_SWEEPS`](#config-bundlegraph_order_sweeps) | `int` | `6` |  |
 | [`BUNDLEGRAPH_ORDER_PASSES`](#config-bundlegraph_order_passes) | `int` | `8` |  |
 | [`BUNDLEGRAPH_SPHERE_REFINE_SWEEPS`](#config-bundlegraph_sphere_refine_sweeps) | `int` | `4` |  |
+| [`BUNDLEGRAPH_FOCUS_PULSE_MS`](#config-bundlegraph_focus_pulse_ms) | `int` | `900` |  |
+| [`BUNDLEGRAPH_RING_DASH`](#config-bundlegraph_ring_dash) | `bool` | `True` |  |
 | [`FORCEGRAPH_THUMB_WIDTH`](#config-forcegraph_thumb_width) | `int` | `320` |  |
 | [`FORCEGRAPH_THUMB_HEIGHT`](#config-forcegraph_thumb_height) | `int` | `150` |  |
 | [`FORCEGRAPH_THUMB_ITERATIONS`](#config-forcegraph_thumb_iterations) | `int` | `150` |  |
@@ -548,6 +554,15 @@ defined here and consumed by reference elsewhere.
 | [`FORCEGRAPH_TOUR_COMMUNITIES`](#config-forcegraph_tour_communities) | `int` | `3` |  |
 | [`FORCEGRAPH_TOUR_PATH_CANDIDATES`](#config-forcegraph_tour_path_candidates) | `int` | `24` |  |
 | [`FORCEGRAPH_TOUR_ORBIT_SPEED`](#config-forcegraph_tour_orbit_speed) | `float` | `1.2` |  |
+| [`FORCEGRAPH_TOUR_CHIPS`](#config-forcegraph_tour_chips) | `bool` | `True` |  |
+| [`FORCEGRAPH_LAYOUT_MORPH_MS`](#config-forcegraph_layout_morph_ms) | `int` | `650` |  |
+| [`FORCEGRAPH_MINIMAP_ENABLED`](#config-forcegraph_minimap_enabled) | `bool` | `True` |  |
+| [`FORCEGRAPH_MINIMAP_WIDTH`](#config-forcegraph_minimap_width) | `int` | `160` |  |
+| [`FORCEGRAPH_MINIMAP_HEIGHT`](#config-forcegraph_minimap_height) | `int` | `110` |  |
+| [`FORCEGRAPH_MINIMAP_PAD`](#config-forcegraph_minimap_pad) | `int` | `6` |  |
+| [`FORCEGRAPH_MINIMAP_MAX_NODES`](#config-forcegraph_minimap_max_nodes) | `int` | `4000` |  |
+| [`FORCEGRAPH_PARTICLE_SPEED`](#config-forcegraph_particle_speed) | `float` | `0.006` |  |
+| [`FORCEGRAPH_PARTICLE_SPEED_WEIGHT`](#config-forcegraph_particle_speed_weight) | `float` | `0.004` |  |
 | [`FORCEGRAPH_3D_FLY_DISTANCE`](#config-forcegraph_3d_fly_distance) | `int` | `320` |  |
 | [`MEMORY_ENABLED`](#config-memory_enabled) | `bool` | `True` |  |
 | [`MEMORY_FILENAME`](#config-memory_filename) | `str` | `'MEMORY.md'` |  |
@@ -693,5 +708,23 @@ defined here and consumed by reference elsewhere.
 | [`DOC_DRY_RUN_DIR`](#config-doc_dry_run_dir) | `str` | `'readmenator-doc-branch'` |  |
 | [`GITATTRIBUTES_ENABLED`](#config-gitattributes_enabled) | `bool` | `True` |  |
 | [`GITATTRIBUTES_FILENAME`](#config-gitattributes_filename) | `str` | `'.gitattributes'` |  |
+| [`PAGES_ENABLED`](#config-pages_enabled) | `bool` | `True` |  |
+| [`PAGES_WORKFLOW_DIR`](#config-pages_workflow_dir) | `str` | `'.github/workflows'` |  |
+| [`PAGES_WORKFLOW_FILENAME`](#config-pages_workflow_filename) | `str` | `'pages.yml'` |  |
+| [`PAGES_NOJEKYLL_FILENAME`](#config-pages_nojekyll_filename) | `str` | `'.nojekyll'` |  |
+| [`PAGES_WORKFLOW_NAME`](#config-pages_workflow_name) | `str` | `'Deploy documentation to Pages'` |  |
+| [`PAGES_BRANCH`](#config-pages_branch) | `str` | `'main'` |  |
+| [`PAGES_PATH`](#config-pages_path) | `str` | `'docs'` |  |
+| [`PAGES_TIMEOUT_S`](#config-pages_timeout_s) | `int` | `180` |  |
+| [`PAGES_CUSTOM_DOMAIN`](#config-pages_custom_domain) | `str` | `''` |  |
+| [`PAGES_ARTIFACT_RETENTION_DAYS`](#config-pages_artifact_retention_days) | `int` | `14` |  |
+| [`PAGES_ROBOTS_FILENAME`](#config-pages_robots_filename) | `str` | `'robots.txt'` |  |
+| [`PAGES_SITEMAP_FILENAME`](#config-pages_sitemap_filename) | `str` | `'sitemap.xml'` |  |
+| [`PAGES_404_FILENAME`](#config-pages_404_filename) | `str` | `'404.html'` |  |
+| [`PAGES_CNAME_FILENAME`](#config-pages_cname_filename) | `str` | `'CNAME'` |  |
+| [`DOCS_CHECK_HANDBOOK_DIR`](#config-docs_check_handbook_dir) | `str` | `'handbook'` |  |
+| [`DOCS_CHECK_MAX_LINES`](#config-docs_check_max_lines) | `int` | `2500` |  |
+| [`DOCS_CHECK_LINT_SITE_MIRROR`](#config-docs_check_lint_site_mirror) | `bool` | `False` |  |
+| [`DOCS_MANIFEST_FILENAME`](#config-docs_manifest_filename) | `str` | `'DOCS.json'` |  |
 
 ---

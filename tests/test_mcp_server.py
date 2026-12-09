@@ -183,6 +183,28 @@ class TestMCPProtocol(unittest.TestCase):
             self.assertIn("name", r_def)
             self.assertIn("mimeType", r_def)
 
+    def test_prompts_list_and_get(self) -> None:
+        """Prompts are advertised and rendered with their arguments."""
+        self._call(self._make_request("initialize", {}))
+        self.server._register_all()
+        listing = self._call(self._make_request("prompts/list"))
+        names = [p["name"] for p in listing["result"]["prompts"]]
+        self.assertIn("orient", names)
+        self.assertIn("safe-change", names)
+        self.assertIn("deploy-pages", names)
+        self.assertIn("ask", names)
+        rendered = self._call(self._make_request("prompts/get", {
+            "name": "safe-change", "arguments": {"target": "readmenator/_pages.py"},
+        }))
+        text = rendered["result"]["messages"][0]["content"]["text"]
+        self.assertIn("readmenator/_pages.py", text)
+        missing = self._call(self._make_request("prompts/get", {
+            "name": "safe-change", "arguments": {},
+        }))
+        self.assertEqual(-32602, missing["error"]["code"])
+        unknown = self._call(self._make_request("prompts/get", {"name": "nope"}))
+        self.assertEqual(-32601, unknown["error"]["code"])
+
     def test_read_resource_summary_returns_json(self) -> None:
         self._call(self._make_request("initialize", {}))
         self.server._register_all()
@@ -235,6 +257,23 @@ class TestMCPProtocol(unittest.TestCase):
         path_tool = self._get_tool_def("readmenator.path")
         self.assertIn("symbol_a", path_tool["inputSchema"]["required"])
         self.assertIn("symbol_b", path_tool["inputSchema"]["required"])
+
+    def test_docs_tool_requires_query(self) -> None:
+        """The corpus search tool is advertised with a required query."""
+        docs_tool = self._get_tool_def("readmenator.docs")
+        self.assertIn("query", docs_tool["inputSchema"]["required"])
+        self.assertIn("limit", docs_tool["inputSchema"]["properties"])
+
+    def test_schemas_resource_lists_packaged_schemas(self) -> None:
+        """readmenator://schemas exposes every packaged schema with its title."""
+        self._call(self._make_request("initialize", {}))
+        self.server._register_all()
+        resp = self._call(self._make_request("resources/read", {
+            "uri": "readmenator://schemas",
+        }))
+        text = resp["result"]["contents"][0]["text"]
+        self.assertIn("manifest.schema.json", text)
+        self.assertIn("readmenator://schemas/manifest", text)
 
     # ------------------------------------------------------------------
     # Error handling

@@ -4,9 +4,9 @@
 
 ## Architecture Overview
 
-8 components stacked in 7 dependency tiers (weighted Eades-Lin-Smyth ordering: arrows point from dependent to dependency, top to bottom). Labels are import counts, thick arrows the top quartile; 14 transitively implied edges are omitted. Dashed red arrows are upward dependencies: the smallest set of imports that closes every cycle and breaks the layering. Cyan components hold entry points. Interactive version: `readmenator-apidocs/index.html#/flows`.
+8 components stacked in 6 dependency tiers (weighted Eades-Lin-Smyth ordering: arrows point from dependent to dependency, top to bottom). Labels are import counts, thick arrows the top quartile; 13 transitively implied edges are omitted. Dashed red arrows are upward dependencies: the smallest set of imports that closes every cycle and breaks the layering. Cyan components hold entry points. Interactive version: `readmenator-apidocs/index.html#/flows`.
 
-Upward dependencies to fix first: `readmenator: _app` -> `readmenator: _pipeline` (9 imports); `readmenator: _diagrams` -> `readmenator: _app` (6 imports); `readmenator: _video` -> `readmenator: _app` (6 imports); `readmenator: _app` -> `readmenator: _flowcharts` (5 imports); `readmenator: _mcp_server` -> `readmenator: _pipeline` (5 imports); `readmenator: _app` -> `readmenator: _mcp_server` (3 imports); `readmenator/parsers` -> `readmenator: _app` (2 imports); `readmenator: _diagrams` -> `readmenator: _pipeline` (2 imports); `readmenator/parsers` -> `readmenator: _mcp_server` (1 imports); `readmenator: _diagrams` -> `readmenator: _mcp_server` (1 imports); `readmenator: _mcp_server` -> `readmenator: _flowcharts` (1 imports); `readmenator: _video` -> `readmenator: _diagrams` (1 imports); `readmenator: _video` -> `readmenator: _mcp_server` (1 imports); `readmenator: _video` -> `readmenator: _flowcharts` (1 imports)
+Upward dependencies to fix first: `readmenator: _diagrams` -> `readmenator: _dataflow` (6 imports); `readmenator: _pipeline` -> `readmenator: _app` (5 imports); `readmenator: _dataflow` -> `readmenator: _pipeline` (2 imports); `readmenator/parsers` -> `readmenator: _dataflow` (2 imports); `readmenator: _diagrams` -> `readmenator: _pipeline` (2 imports); `readmenator: _dataflow` -> `readmenator: _flowcharts` (1 imports); `readmenator/parsers` -> `readmenator: _app` (1 imports); `readmenator: _diagrams` -> `readmenator: _app` (1 imports); `readmenator: _diagrams` -> `readmenator: _video` (1 imports); `readmenator: _flowcharts` -> `readmenator: _app` (1 imports); `readmenator: _video` -> `readmenator: _app` (1 imports); `readmenator: _video` -> `readmenator: _flowcharts` (1 imports)
 
 ```mermaid
 flowchart TB
@@ -15,60 +15,55 @@ flowchart TB
     classDef entry fill:#0e7490,stroke:#22d3ee,color:#ecfeff,stroke-width:2px;
     subgraph lane_0["Tier 1 - entry / orchestration"]
         direction LR
-        n_c2["readmenator: _pipeline<br/>16 files, 314 symbols<br/>Core / utility"]:::cycle
+        n_c1["readmenator: _app<br/>18 files, 394 symbols<br/>Core / utility"]:::entry
         n_d__root_["(root)<br/>2 files, 38 symbols<br/>Core / utility"]:::default
     end
     subgraph lane_1["Tier 2"]
         direction LR
-        n_c5["readmenator: _flowcharts<br/>10 files, 266 symbols<br/>Core / utility"]:::cycle
+        n_c3["readmenator: _pipeline<br/>17 files, 333 symbols<br/>Core / utility"]:::cycle
     end
     subgraph lane_2["Tier 3"]
         direction LR
-        n_c4["readmenator: _mcp_server<br/>11 files, 225 symbols<br/>Core / utility"]:::entry
+        n_c5["readmenator: _flowcharts<br/>11 files, 291 symbols<br/>Core / utility"]:::cycle
+        n_c6["readmenator: _video<br/>6 files, 204 symbols<br/>Core / utility"]:::cycle
     end
     subgraph lane_3["Tier 4"]
         direction LR
-        n_c0["readmenator: _app<br/>24 files, 330 symbols<br/>Core / utility"]:::cycle
+        n_c0["readmenator: _dataflow<br/>18 files, 174 symbols<br/>Core / utility"]:::cycle
     end
     subgraph lane_4["Tier 5"]
         direction LR
-        n_c3["readmenator: _diagrams<br/>12 files, 215 symbols<br/>Core / utility"]:::cycle
+        n_c4["readmenator: _diagrams<br/>12 files, 216 symbols<br/>Core / utility"]:::cycle
     end
-    subgraph lane_5["Tier 6"]
+    subgraph lane_5["Tier 6 - foundation"]
         direction LR
-        n_c6["readmenator: _video<br/>6 files, 203 symbols<br/>Core / utility"]:::cycle
+        n_c2["readmenator/parsers<br/>25 files, 85 symbols<br/>Core / utility"]:::cycle
     end
-    subgraph lane_6["Tier 7 - foundation"]
-        direction LR
-        n_c1["readmenator/parsers<br/>25 files, 85 symbols<br/>Core / utility"]:::cycle
-    end
-    n_c0 ==>|"9"| n_c3
-    n_c2 ==>|"5"| n_c5
-    n_c3 -->|"1"| n_c6
-    n_c4 ==>|"9"| n_c0
-    n_c5 -->|"2"| n_c4
-    n_c6 -->|"4"| n_c1
-    n_c2 <-.-|"9 upward"| n_c0
-    n_c4 <-.-|"3 upward"| n_c0
-    n_c5 <-.-|"5 upward"| n_c0
-    n_c0 <-.-|"2 upward"| n_c1
-    n_c4 <-.-|"1 upward"| n_c1
-    n_c0 <-.-|"6 upward"| n_c3
-    n_c2 <-.-|"2 upward"| n_c3
-    n_c4 <-.-|"1 upward"| n_c3
-    n_c2 <-.-|"5 upward"| n_c4
-    n_c5 <-.-|"1 upward"| n_c4
-    n_c0 <-.-|"6 upward"| n_c6
-    n_c3 <-.-|"1 upward"| n_c6
-    n_c4 <-.-|"1 upward"| n_c6
+    n_c0 -->|"3"| n_c4
+    n_c1 ==>|"13"| n_c3
+    n_c3 ==>|"6"| n_c5
+    n_c3 -->|"4"| n_c6
+    n_c4 -->|"3"| n_c2
+    n_c5 ==>|"9"| n_c0
+    n_c6 ==>|"6"| n_c0
+    n_c3 <-.-|"2 upward"| n_c0
+    n_c5 <-.-|"1 upward"| n_c0
+    n_c0 <-.-|"2 upward"| n_c2
+    n_c1 <-.-|"1 upward"| n_c2
+    n_c1 <-.-|"5 upward"| n_c3
+    n_c0 <-.-|"6 upward"| n_c4
+    n_c1 <-.-|"1 upward"| n_c4
+    n_c3 <-.-|"2 upward"| n_c4
+    n_c6 <-.-|"1 upward"| n_c4
+    n_c1 <-.-|"1 upward"| n_c5
+    n_c1 <-.-|"1 upward"| n_c6
     n_c5 <-.-|"1 upward"| n_c6
-    linkStyle 6,7,8,9,10,11,12,13,14,15,16,17,18,19 stroke:#f87171,stroke-width:2px;
-    n_c2 ~~~ n_c5
-    n_c5 ~~~ n_c4
-    n_c4 ~~~ n_c0
-    n_c0 ~~~ n_c3
-    n_c3 ~~~ n_c6
-    n_c6 ~~~ n_c1
+    linkStyle 7,8,9,10,11,12,13,14,15,16,17,18 stroke:#f87171,stroke-width:2px;
+    n_c1 ~~~ n_c3
+    n_c3 ~~~ n_c5
+    n_c5 ~~~ n_c0
+    n_c0 ~~~ n_c4
+    n_c4 ~~~ n_c2
 ```
 
 ---
@@ -79,7 +74,7 @@ Entry points are scored from `__main__` guards, `main` functions, entry-style na
 
 ### `__main__.main`
 
-`readmenator/__main__.py:155`, score 9: entry-style name `main`; defined in entry file `__main__.py`; called from the `__main__` guard.
+`readmenator/__main__.py:157`, score 9: entry-style name `main`; defined in entry file `__main__.py`; called from the `__main__` guard.
 
 Control flow:
 
@@ -236,19 +231,19 @@ flowchart TB
     n_s145(["return"]):::entry
     n_s146{"command == 'doc-branch'?"}:::decision
     n_s147(["return after publish_doc_branch()<br/>Stage the static site into the dedicated docs..."]):::entry
-    n_s148{"command == 'skills'?"}:::decision
-    n_s149{"'--target' in sys.argv?"}:::decision
+    n_s148{"command == 'pages-gh'?"}:::decision
+    n_s149{"'--domain' in sys.argv?"}:::decision
     n_s150{"position + 1 #lt; len(sys.argv)?"}:::decision
-    n_s151["install_skills()<br/>Install the packaged agent skills into the pr..."]:::default
-    n_s152{{"for path in written"}}:::decision
-    n_s153(["return after available()"]):::entry
-    n_s154{"command == 'provenance'?"}:::decision
-    n_s155{{"for item in app.audit_provenance(target)"}}:::decision
-    n_s156(["return"]):::entry
-    n_s157{"command == 'receipts'?"}:::decision
-    n_s158(["return after ingest_receipts()<br/>Ingest deploynator release receipts into the..."]):::entry
-    n_s159{"command == '--rebuild'?"}:::decision
-    n_s160{"'--no-video' in argset?"}:::decision
+    n_s151["publish_pages()<br/>Prepare and deploy the documentation site on..."]:::default
+    n_s152{{"for command_line in result.commands"}}:::decision
+    n_s153(["return"]):::entry
+    n_s154{"command == 'docs-check'?"}:::decision
+    n_s155["check_docs()<br/>Lint the documentation corpus and optionally..."]:::default
+    n_s156{{"for issue in issues"}}:::decision
+    n_s157["line_text()<br/>Render one grep-friendly line."]:::default
+    n_s158{"errors or ('--strict' in sys.argv and issues)?"}:::decision
+    n_s159(["return"]):::entry
+    n_s160{"command == 'skills'?"}:::decision
     n_s161(["end"]):::entry
     n_s162["truncated at FLOW_CFG_MAX_NODES=160"]:::muted
     n_s1 --> n_s2
@@ -434,20 +429,20 @@ flowchart TB
     n_s152 -->|"done"| n_s153
     n_s148 -->|"no"| n_s154
     n_s154 -->|"yes"| n_s155
-    n_s155 -.->|"each"| n_s155
-    n_s155 -->|"done"| n_s156
-    n_s154 -->|"no"| n_s157
-    n_s157 -->|"yes"| n_s158
-    n_s157 -->|"no"| n_s159
-    n_s159 -->|"yes"| n_s160
+    n_s155 --> n_s156
+    n_s156 -->|"each"| n_s157
+    n_s157 -.->|"next"| n_s156
+    n_s156 -->|"done"| n_s158
+    n_s158 -->|"yes"| n_s159
+    n_s158 -->|"no"| n_s159
+    n_s154 -->|"no"| n_s160
     n_s83 --> n_s161
     n_s106 -->|"done"| n_s161
     n_s160 -->|"yes"| n_s161
     n_s160 -->|"no"| n_s161
-    n_s159 -->|"no"| n_s161
     n_s9 -->|"no"| n_s161
     n_s1 -.-> n_s162
-    linkStyle 5,39,61,69,70,75,82,109,118,122,131,168,179,183 stroke:#f87171,stroke-width:2px;
+    linkStyle 5,39,61,69,70,75,82,109,118,122,131,168,179,185 stroke:#f87171,stroke-width:2px;
 ```
 
 Call tree:
@@ -457,31 +452,31 @@ flowchart LR
     classDef default fill:#111827,stroke:#38bdf8,color:#e5e7eb;
     classDef entry fill:#0e7490,stroke:#22d3ee,color:#ecfeff,stroke-width:2px;
     classDef external fill:#1a1530,stroke:#a78bfa,color:#ede9fe;
-    n_readmenator___main___py__main["__main__.main<br/>__main__.py:155"]:::entry
-    n_readmenator___main___py___run_tests["__main__._run_tests<br/>__main__.py:140"]:::default
+    n_readmenator___main___py__main["__main__.main<br/>__main__.py:157"]:::entry
+    n_readmenator___main___py___run_tests["__main__._run_tests<br/>__main__.py:142"]:::default
     n_readmenator___main___py__build_parser["__main__.build_parser<br/>__main__.py:18"]:::default
-    n_readmenator__app_py__readmenatorApplication["_app.readmenatorApplication<br/>_app.py:56"]:::external
-    n_readmenator__app_py__generate_uml_code["_app.readmenatorApplication.generate_uml_code<br/>_app.py:471"]:::external
-    n_readmenator__app_py___scan["_app.readmenatorApplication._scan<br/>_app.py:95"]:::external
-    n_readmenator__app_py___resolve_imports["_app.readmenatorApplication._resolve_imports<br/>_app.py:113"]:::external
+    n_readmenator__app_py__readmenatorApplication["_app.readmenatorApplication<br/>_app.py:58"]:::external
+    n_readmenator__app_py__generate_uml_code["_app.readmenatorApplication.generate_uml_code<br/>_app.py:473"]:::external
+    n_readmenator__app_py___scan["_app.readmenatorApplication._scan<br/>_app.py:97"]:::external
+    n_readmenator__app_py___resolve_imports["_app.readmenatorApplication._resolve_imports<br/>_app.py:115"]:::external
     n_readmenator__resolver_py__ImportResolver["_resolver.ImportResolver<br/>Resolves raw import strings to project file p...<br/>_resolver.py:18"]:::external
     n_readmenator__resolver_py__resolve["_resolver.ImportResolver.resolve<br/>Resolve an import string to a concrete projec...<br/>_resolver.py:110"]:::external
     n_readmenator__models_py__Edge["_models.Edge<br/>A directed relationship between two nodes in...<br/>_models.py:58"]:::external
-    n_readmenator__app_py__query["_app.readmenatorApplication.query<br/>_app.py:672"]:::external
+    n_readmenator__app_py__query["_app.readmenatorApplication.query<br/>_app.py:674"]:::external
     n_readmenator__query_py__QueryEngine["_query.QueryEngine<br/>In-memory query engine over the scanned knowl...<br/>_query.py:25"]:::external
     n_readmenator__query_py__query["_query.QueryEngine.query<br/>Free-text search over symbols and file paths.<br/>_query.py:355"]:::external
-    n_readmenator__app_py__explain["_app.readmenatorApplication.explain<br/>_app.py:677"]:::external
+    n_readmenator__app_py__explain["_app.readmenatorApplication.explain<br/>_app.py:679"]:::external
     n_readmenator__query_py__explain["_query.QueryEngine.explain<br/>Return a detailed multi-line explanation of *...<br/>_query.py:238"]:::external
     n_readmenator__query_py__find_symbol["_query.QueryEngine.find_symbol<br/>Look up *name* by exact match, then by substr...<br/>_query.py:220"]:::external
     n_readmenator__query_py___find_incoming_imports["_query.QueryEngine._find_incoming_imports<br/>List all node IDs that import *target*.<br/>_query.py:277"]:::external
-    n_readmenator__app_py__find_path["_app.readmenatorApplication.find_path<br/>_app.py:689"]:::external
+    n_readmenator__app_py__find_path["_app.readmenatorApplication.find_path<br/>_app.py:691"]:::external
     n_readmenator__query_py__find_path["_query.QueryEngine.find_path<br/>Find the shortest import path from *symbol_a*...<br/>_query.py:285"]:::external
     n_readmenator__query_py___make_bidirectional["_query.QueryEngine._make_bidirectional<br/>Convert a directed graph to a bidirectional one.<br/>_query.py:315"]:::external
     n_readmenator__query_py___bfs_shortest_path["_query.QueryEngine._bfs_shortest_path<br/>Run BFS to find the shortest path from *start...<br/>_query.py:331"]:::external
-    n_readmenator__app_py__summary["_app.readmenatorApplication.summary<br/>_app.py:702"]:::external
+    n_readmenator__app_py__summary["_app.readmenatorApplication.summary<br/>_app.py:704"]:::external
     n_readmenator__query_py__summary["_query.QueryEngine.summary<br/>Return a concise overview of the loaded knowl...<br/>_query.py:411"]:::external
-    n_readmenator__app_py__update["_app.readmenatorApplication.update<br/>_app.py:538"]:::external
-    n_readmenator__app_py___apply_project_config["_app.readmenatorApplication._apply_project_config<br/>Ensure readmenator.toml exists and adopt it a...<br/>_app.py:132"]:::external
+    n_readmenator__app_py__update["_app.readmenatorApplication.update<br/>_app.py:540"]:::external
+    n_readmenator__app_py___apply_project_config["_app.readmenatorApplication._apply_project_config<br/>Ensure readmenator.toml exists and adopt it a...<br/>_app.py:134"]:::external
     n_readmenator__project_config_py__ensure_project_config["_project_config.ensure_project_config<br/>Create #96;#96;readmenator.toml#96;#96; from the template...<br/>_project_config.py:314"]:::external
     n_readmenator__config_py__Config["_config.Config<br/>Single source of truth for all readmenator se...<br/>_config.py:15"]:::external
     n_readmenator__project_config_py__config_path["_project_config.config_path<br/>Return the readmenator.toml path for a projec...<br/>_project_config.py:300"]:::external
@@ -565,7 +560,7 @@ sequenceDiagram
 
 ### `_mcp_server (__main__)`
 
-`readmenator/_mcp_server.py:1115`, score 8: `if __name__ == "__main__"` guard.
+`readmenator/_mcp_server.py:1280`, score 8: `if __name__ == "__main__"` guard.
 
 Call tree:
 
@@ -575,16 +570,16 @@ flowchart LR
     classDef entry fill:#0e7490,stroke:#22d3ee,color:#ecfeff,stroke-width:2px;
     classDef external fill:#1a1530,stroke:#a78bfa,color:#ede9fe;
     n_readmenator__mcp_server_py___main_["_mcp_server (__main__)<br/>_mcp_server.py"]:::entry
-    n_readmenator__mcp_server_py__main["_mcp_server.main<br/>CLI entry point for #96;readmenator serve #lt;path#gt;#96;.<br/>_mcp_server.py:1099"]:::default
+    n_readmenator__mcp_server_py__main["_mcp_server.main<br/>CLI entry point for #96;readmenator serve #lt;path#gt;#96;.<br/>_mcp_server.py:1264"]:::default
     n_readmenator__config_py__Config["_config.Config<br/>Single source of truth for all readmenator se...<br/>_config.py:15"]:::external
-    n_readmenator__app_py__readmenatorApplication["_app.readmenatorApplication<br/>_app.py:56"]:::external
-    n_readmenator__app_py__run["_app.readmenatorApplication.run<br/>_app.py:181"]:::external
-    n_readmenator__app_py___apply_project_config["_app.readmenatorApplication._apply_project_config<br/>Ensure readmenator.toml exists and adopt it a...<br/>_app.py:132"]:::external
+    n_readmenator__app_py__readmenatorApplication["_app.readmenatorApplication<br/>_app.py:58"]:::external
+    n_readmenator__app_py__run["_app.readmenatorApplication.run<br/>_app.py:183"]:::external
+    n_readmenator__app_py___apply_project_config["_app.readmenatorApplication._apply_project_config<br/>Ensure readmenator.toml exists and adopt it a...<br/>_app.py:134"]:::external
     n_readmenator__project_config_py__ensure_project_config["_project_config.ensure_project_config<br/>Create #96;#96;readmenator.toml#96;#96; from the template...<br/>_project_config.py:314"]:::external
     n_readmenator__project_config_py__load_project_config["_project_config.load_project_config<br/>Load #96;#96;readmenator.toml#96;#96; over a base Config...<br/>_project_config.py:558"]:::external
-    n_readmenator__pipeline_py__AnalyzerFactory["_pipeline.AnalyzerFactory<br/>Lazy factory for all readmenator analyzer and...<br/>_pipeline.py:69"]:::external
-    n_readmenator__pipeline_py__DeepAnalysisRunner["_pipeline.DeepAnalysisRunner<br/>Orchestrates the extended V2 analysis pipeline.<br/>_pipeline.py:503"]:::external
-    n_readmenator__app_py___resolve_imports["_app.readmenatorApplication._resolve_imports<br/>_app.py:113"]:::external
+    n_readmenator__pipeline_py__AnalyzerFactory["_pipeline.AnalyzerFactory<br/>Lazy factory for all readmenator analyzer and...<br/>_pipeline.py:71"]:::external
+    n_readmenator__pipeline_py__DeepAnalysisRunner["_pipeline.DeepAnalysisRunner<br/>Orchestrates the extended V2 analysis pipeline.<br/>_pipeline.py:521"]:::external
+    n_readmenator__app_py___resolve_imports["_app.readmenatorApplication._resolve_imports<br/>_app.py:115"]:::external
     n_readmenator__resolver_py__ImportResolver["_resolver.ImportResolver<br/>Resolves raw import strings to project file p...<br/>_resolver.py:18"]:::external
     n_readmenator__resolver_py__resolve["_resolver.ImportResolver.resolve<br/>Resolve an import string to a concrete projec...<br/>_resolver.py:110"]:::external
     n_readmenator__models_py__Edge["_models.Edge<br/>A directed relationship between two nodes in...<br/>_models.py:58"]:::external
@@ -592,12 +587,12 @@ flowchart LR
     n_readmenator__layers_py__detect["_layers.LayerDetector.detect<br/>Assign each file node to an architectural layer.<br/>_layers.py:83"]:::external
     n_readmenator__layers_py___classify_file["_layers.LayerDetector._classify_file<br/>Classify a single file into an architectural...<br/>_layers.py:138"]:::external
     n_readmenator__layers_py__layer_summary["_layers.LayerDetector.layer_summary<br/>Count files per layer.<br/>_layers.py:189"]:::external
-    n_readmenator__pipeline_py__run["_pipeline.DeepAnalysisRunner.run<br/>_pipeline.py:515"]:::external
+    n_readmenator__pipeline_py__run["_pipeline.DeepAnalysisRunner.run<br/>_pipeline.py:533"]:::external
     n_readmenator__models_py__AnalysisResultV2["_models.AnalysisResultV2<br/>Extended analysis result combining all new an...<br/>_models.py:284"]:::external
-    n_readmenator__pipeline_py__build_typed_graph["_pipeline.AnalyzerFactory.build_typed_graph<br/>_pipeline.py:468"]:::external
+    n_readmenator__pipeline_py__build_typed_graph["_pipeline.AnalyzerFactory.build_typed_graph<br/>_pipeline.py:486"]:::external
     n_readmenator__category_py__build_category_from_edges["_category.build_category_from_edges<br/>Build a Category from lists of Edge objects.<br/>_category.py:236"]:::external
     n_readmenator__category_py__TypedGraph["_category.TypedGraph<br/>Weighted directed graph for PageRank computat...<br/>_category.py:181"]:::external
-    n_readmenator__pipeline_py__make_ranker["_pipeline.AnalyzerFactory.make_ranker<br/>Create a CompositeRanker for the given typed...<br/>_pipeline.py:478"]:::external
+    n_readmenator__pipeline_py__make_ranker["_pipeline.AnalyzerFactory.make_ranker<br/>Create a CompositeRanker for the given typed...<br/>_pipeline.py:496"]:::external
     n_readmenator__rank_py__RankConfig["_rank.RankConfig<br/>Tuneable parameters for the ranking system.<br/>_rank.py:32"]:::external
     n_readmenator__rank_py__CompositeRanker["_rank.CompositeRanker<br/>Combines PPR, authority, test/doc coverage, a...<br/>_rank.py:411"]:::external
     n_readmenator__query_py__QueryEngine["_query.QueryEngine<br/>In-memory query engine over the scanned knowl...<br/>_query.py:25"]:::external
@@ -612,8 +607,8 @@ flowchart LR
     n_readmenator__cache_py__compute_hash["_cache.FileCache.compute_hash<br/>_cache.py:55"]:::external
     n_readmenator__cache_py__save["_cache.FileCache.save<br/>_cache.py:49"]:::external
     n_readmenator__cache_py__save_analysis["_cache.FileCache.save_analysis<br/>Save an analysis result to the semantic cache.<br/>_cache.py:95"]:::external
-    n_readmenator__app_py___write_sidecar_outputs["_app.readmenatorApplication._write_sidecar_outputs<br/>_app.py:414"]:::external
-    n_readmenator__app_py___maybe_write_memory["_app.readmenatorApplication._maybe_write_memory<br/>Regenerate MEMORY.md (preserving the session...<br/>_app.py:1835"]:::external
+    n_readmenator__app_py___write_sidecar_outputs["_app.readmenatorApplication._write_sidecar_outputs<br/>_app.py:416"]:::external
+    n_readmenator__app_py___maybe_write_memory["_app.readmenatorApplication._maybe_write_memory<br/>Regenerate MEMORY.md (preserving the session...<br/>_app.py:1845"]:::external
     n_readmenator__mcp_server_py___main_ -->|"1"| n_readmenator__mcp_server_py__main
     n_readmenator__mcp_server_py__main -->|"1"| n_readmenator__config_py__Config
     n_readmenator__mcp_server_py__main -->|"2"| n_readmenator__app_py__readmenatorApplication

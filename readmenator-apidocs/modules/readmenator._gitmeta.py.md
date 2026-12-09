@@ -35,6 +35,6 @@ Return the current commit and branch of a project, when available.
 **Returns:** `Dict[str, str]` - Mapping with ``commit`` and ``branch`` keys (empty strings when
 unknown or not a git repository).
 
-*Called by:* [`DocsBranchPublisher.publish`](readmenator._docbranch.py.md#docsbranchpublisher-publish), [`GitHubWikiPublisher.publish`](readmenator._gh_wiki.py.md#githubwikipublisher-publish), [`GitHubWikiPublisher.render`](readmenator._gh_wiki.py.md#githubwikipublisher-render), [`ProjectMemory.build`](readmenator._memory.py.md#projectmemory-build)
+*Called by:* [`DocsBranchPublisher.publish`](readmenator._docbranch.py.md#docsbranchpublisher-publish), [`DocsQualityChecker.build_manifest`](readmenator._docscheck.py.md#docsqualitychecker-build_manifest), [`GitHubWikiPublisher.publish`](readmenator._gh_wiki.py.md#githubwikipublisher-publish), [`GitHubWikiPublisher.render`](readmenator._gh_wiki.py.md#githubwikipublisher-render), [`ProjectMemory.build`](readmenator._memory.py.md#projectmemory-build)
 
 ---

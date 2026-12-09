@@ -143,6 +143,19 @@ class TestBundleGraphRenderContract(unittest.TestCase):
         self.assertIn("if(!fs&&!reduce&&CFG.ambientParticles>0&&S.reveal>=1)", self.html)
         self.assertIn("#stage::before{animation:none}", self.html)
 
+    def test_bundlegraph_render_ships_focus_pulse_and_motion_preference(self) -> None:
+        """Focus pulses, dashed rings, eased reveal, and the live motion toggle are wired."""
+        for token in ("mediaReduce", "S.focusAt=performance.now()", "CFG.focusPulseMs",
+                      "CFG.ringDash", "S.reveal=u*u*(3-2*u)", "patch.motion_enabled"):
+            self.assertIn(token, self.html)
+        settings = _script_json(self.html, "CFG")
+        self.assertEqual(settings["focusPulseMs"], self.config.BUNDLEGRAPH_FOCUS_PULSE_MS)
+        self.assertTrue(settings["ringDash"])
+        self.assertTrue(settings["motionEnabled"])
+        off = BundleGraphRenderer(dataclasses.replace(self.config, DIAGRAM_MOTION_ENABLED=False))
+        html = off.render(self.force, title="demo", explorer_href="graph-force.html")
+        self.assertFalse(_script_json(html, "CFG")["motionEnabled"])
+
     def test_bundlegraph_render_has_no_network_requests(self) -> None:
         """The page loads no script, stylesheet, or font from the network."""
         self.assertNotIn("<script src", self.html)
@@ -255,6 +268,8 @@ class TestBundleGraphAppContract(unittest.TestCase):
             subdir = Config.DIAGRAM_MAPS_SUBDIR.strip("/")
             self.assertTrue((out / subdir / Config.BUNDLEGRAPH_OUTPUT).is_file())
             self.assertIn(f'href="{subdir}/graph-bundle.html"', (out / "index.html").read_text(encoding="utf-8"))
+            self.assertTrue((out / "404.html").is_file())
+            self.assertTrue((out / "robots.txt").is_file())
 
 
 if __name__ == "__main__":

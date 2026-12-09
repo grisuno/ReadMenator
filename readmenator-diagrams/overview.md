@@ -1,81 +1,96 @@
 ```mermaid
 graph LR
+    readmenator__dataflow["readmenator: _dataflow"]
     readmenator__app["readmenator: _app"]
     readmenator_parsers["readmenator/parsers"]
     readmenator__pipeline["readmenator: _pipeline"]
     readmenator__diagrams["readmenator: _diagrams"]
-    readmenator__mcp_server["readmenator: _mcp_server"]
     readmenator__flowcharts["readmenator: _flowcharts"]
     readmenator__video["readmenator: _video"]
+    readmenator__dataflow -- "calls into" --> readmenator__app
+    readmenator__dataflow -- "calls into" --> readmenator_parsers
+    readmenator__dataflow -- "calls into" --> readmenator__pipeline
+    readmenator__dataflow -- "calls into" --> readmenator__diagrams
+    readmenator__dataflow -- "calls into" --> readmenator__flowcharts
+    readmenator__dataflow -- "calls into" --> readmenator__video
+    readmenator__app -- "calls into" --> readmenator__dataflow
     readmenator__app -- "calls into" --> readmenator_parsers
     readmenator__app -- "calls into" --> readmenator__pipeline
     readmenator__app -- "calls into" --> readmenator__diagrams
-    readmenator__app -- "calls into" --> readmenator__mcp_server
     readmenator__app -- "calls into" --> readmenator__flowcharts
     readmenator__app -- "calls into" --> readmenator__video
+    readmenator_parsers -- "calls into" --> readmenator__dataflow
     readmenator_parsers -- "calls into" --> readmenator__app
-    readmenator_parsers -- "calls into" --> readmenator__mcp_server
     readmenator_parsers -- "calls into" --> readmenator__flowcharts
     readmenator_parsers -- "calls into" --> readmenator__video
+    readmenator__pipeline -- "calls into" --> readmenator__dataflow
     readmenator__pipeline -- "calls into" --> readmenator__app
     readmenator__pipeline -- "calls into" --> readmenator_parsers
     readmenator__pipeline -- "calls into" --> readmenator__diagrams
-    readmenator__pipeline -- "calls into" --> readmenator__mcp_server
     readmenator__pipeline -- "calls into" --> readmenator__flowcharts
     readmenator__pipeline -- "calls into" --> readmenator__video
+    readmenator__diagrams -- "calls into" --> readmenator__dataflow
     readmenator__diagrams -- "calls into" --> readmenator__app
     readmenator__diagrams -- "calls into" --> readmenator_parsers
     readmenator__diagrams -- "calls into" --> readmenator__pipeline
-    readmenator__diagrams -- "calls into" --> readmenator__mcp_server
     readmenator__diagrams -- "calls into" --> readmenator__flowcharts
     readmenator__diagrams -- "calls into" --> readmenator__video
-    readmenator__mcp_server -- "calls into" --> readmenator__app
-    readmenator__mcp_server -- "calls into" --> readmenator_parsers
-    readmenator__mcp_server -- "calls into" --> readmenator__pipeline
-    readmenator__mcp_server -- "depends on" --> readmenator__diagrams
-    readmenator__mcp_server -- "calls into" --> readmenator__flowcharts
-    readmenator__mcp_server -- "calls into" --> readmenator__video
+    readmenator__flowcharts -- "calls into" --> readmenator__dataflow
     readmenator__flowcharts -- "calls into" --> readmenator__app
     readmenator__flowcharts -- "calls into" --> readmenator_parsers
     readmenator__flowcharts -- "calls into" --> readmenator__pipeline
     readmenator__flowcharts -- "calls into" --> readmenator__diagrams
-    readmenator__flowcharts -- "calls into" --> readmenator__mcp_server
     readmenator__flowcharts -- "calls into" --> readmenator__video
+    readmenator__video -- "calls into" --> readmenator__dataflow
     readmenator__video -- "calls into" --> readmenator__app
     readmenator__video -- "calls into" --> readmenator_parsers
     readmenator__video -- "calls into" --> readmenator__pipeline
     readmenator__video -- "calls into" --> readmenator__diagrams
-    readmenator__video -- "calls into" --> readmenator__mcp_server
     readmenator__video -- "calls into" --> readmenator__flowcharts
+    click readmenator__dataflow href "./readmenator__dataflow.md" "Details"
     click readmenator__app href "./readmenator__app.md" "Details"
     click readmenator_parsers href "./readmenator_parsers.md" "Details"
     click readmenator__pipeline href "./readmenator__pipeline.md" "Details"
     click readmenator__diagrams href "./readmenator__diagrams.md" "Details"
-    click readmenator__mcp_server href "./readmenator__mcp_server.md" "Details"
     click readmenator__flowcharts href "./readmenator__flowcharts.md" "Details"
     click readmenator__video href "./readmenator__video.md" "Details"
 ```
 
 ## Details
 
-Static architecture map of 167 files (js, py, sh) in 7 components: readmenator: _app, readmenator/parsers, readmenator: _pipeline, readmenator: _diagrams, readmenator: _mcp_server, readmenator: _flowcharts, readmenator: _video. Structure is extracted statically without LLM calls; component prose may be enriched locally.
+Static architecture map of 173 files (js, py, sh) in 7 components: readmenator: _dataflow, readmenator: _app, readmenator/parsers, readmenator: _pipeline, readmenator: _diagrams, readmenator: _flowcharts, readmenator: _video. Structure is extracted statically without LLM calls; component prose may be enriched locally.
 
-### readmenator: _app (1)
+### readmenator: _dataflow (1)
 
-readmenator: _app groups 46 files (py) around Config, readmenatorApplication, __init__, ingest_receipts, _scan. Corpus analytics aggregations for the readmenator knowledge graph.
+readmenator: _dataflow groups 35 files (py) around Config, AnalyticsBuilder, __init__, build, _layer_distribution. Corpus analytics aggregations for the readmenator knowledge graph.
 
 **Related Classes/Methods**:
 
-- <a href="../readmenator/_config.py#L15-L1494">readmenator/_config.py::Config</a>
-- <a href="../readmenator/_app.py">readmenator/_app.py::readmenatorApplication</a>
-- <a href="../readmenator/_app.py#L57-L65">readmenator/_app.py::__init__</a>
-- <a href="../readmenator/_app.py#L66-L94">readmenator/_app.py::ingest_receipts</a>
-- <a href="../readmenator/_app.py#L95-L102">readmenator/_app.py::_scan</a>
-- <a href="../readmenator/_app.py#L103-L112">readmenator/_app.py::_scan_with_content</a>
-- <a href="../readmenator/_app.py#L113-L131">readmenator/_app.py::_resolve_imports</a>
-- <a href="../readmenator/_app.py#L132-L162">readmenator/_app.py::_apply_project_config</a>
+- <a href="../readmenator/_config.py#L15-L1560">readmenator/_config.py::Config</a>
+- <a href="../readmenator/_analytics.py#L25-L27">readmenator/_analytics.py::AnalyticsBuilder</a>
+- <a href="../readmenator/_analytics.py#L28-L35">readmenator/_analytics.py::__init__</a>
+- <a href="../readmenator/_analytics.py#L36-L99">readmenator/_analytics.py::build</a>
+- <a href="../readmenator/_analytics.py#L100-L111">readmenator/_analytics.py::_layer_distribution</a>
+- <a href="../readmenator/_analytics.py#L112-L119">readmenator/_analytics.py::_language_distribution</a>
+- <a href="../readmenator/_analytics.py#L120-L151">readmenator/_analytics.py::_hotspot_ranking</a>
+- <a href="../readmenator/_analytics.py#L152-L163">readmenator/_analytics.py::_rule_yield</a>
 
-### readmenator/parsers (2)
+### readmenator: _app (2)
+
+readmenator: _app groups 30 files (py) around EdgeKind, __str__, Morphism, weight, Category. Launcher shim that runs the readmenator CLI from a source checkout.
+
+**Related Classes/Methods**:
+
+- <a href="../readmenator/_category.py#L24-L37">readmenator/_category.py::EdgeKind</a>
+- <a href="../readmenator/_category.py#L38-L56">readmenator/_category.py::__str__</a>
+- <a href="../readmenator/_category.py#L57-L72">readmenator/_category.py::Morphism</a>
+- <a href="../readmenator/_category.py#L73-L77">readmenator/_category.py::weight</a>
+- <a href="../readmenator/_category.py#L78-L85">readmenator/_category.py::Category</a>
+- <a href="../readmenator/_category.py#L86-L91">readmenator/_category.py::__init__</a>
+- <a href="../readmenator/_category.py#L92-L94">readmenator/_category.py::add_object</a>
+- <a href="../readmenator/_category.py#L95-L102">readmenator/_category.py::add_morphism</a>
+
+### readmenator/parsers (3)
 
 readmenator/parsers groups 30 files (py) around Symbol, Node, Edge, SecurityFinding, pluralize_symbol_kind. Code Property Graph (CPG) generator emitting JSON-LD for AI agents.
 
@@ -90,7 +105,7 @@ readmenator/parsers groups 30 files (py) around Symbol, Node, Edge, SecurityFind
 - <a href="../readmenator/_models.py#L130-L150">readmenator/_models.py::AnalysisResult</a>
 - <a href="../readmenator/_models.py#L151-L171">readmenator/_models.py::TaintPath</a>
 
-### readmenator: _pipeline (3)
+### readmenator: _pipeline (4)
 
 readmenator: _pipeline groups 25 files (py) around _read_small, _git_dir, _packed_ref, read_git_head, is_garbage_doc. Agent-friendly output generator for ReadMenator.
 
@@ -105,7 +120,7 @@ readmenator: _pipeline groups 25 files (py) around _read_small, _git_dir, _packe
 - <a href="../readmenator/_purpose.py#L66-L77">readmenator/_purpose.py::escape_cell</a>
 - <a href="../readmenator/_purpose.py#L78-L97">readmenator/_purpose.py::truncate_words</a>
 
-### readmenator: _diagrams (4)
+### readmenator: _diagrams (5)
 
 readmenator: _diagrams groups 20 files (py) around _toml_str, _toml_value, template_text, config_path, ensure_project_config. Injects KNOWLEDGE_BASE.md references into AI agent instruction files.
 
@@ -120,24 +135,9 @@ readmenator: _diagrams groups 20 files (py) around _toml_str, _toml_value, templ
 - <a href="../readmenator/_project_config.py#L381-L408">readmenator/_project_config.py::_strip_toml_comment</a>
 - <a href="../readmenator/_project_config.py#L409-L463">readmenator/_project_config.py::_mini_toml_value</a>
 
-### readmenator: _mcp_server (5)
-
-readmenator: _mcp_server groups 15 files (py) around EdgeKind, __str__, Morphism, weight, Category. Launcher shim that runs the readmenator CLI from a source checkout.
-
-**Related Classes/Methods**:
-
-- <a href="../readmenator/_category.py#L24-L37">readmenator/_category.py::EdgeKind</a>
-- <a href="../readmenator/_category.py#L38-L56">readmenator/_category.py::__str__</a>
-- <a href="../readmenator/_category.py#L57-L72">readmenator/_category.py::Morphism</a>
-- <a href="../readmenator/_category.py#L73-L77">readmenator/_category.py::weight</a>
-- <a href="../readmenator/_category.py#L78-L85">readmenator/_category.py::Category</a>
-- <a href="../readmenator/_category.py#L86-L91">readmenator/_category.py::__init__</a>
-- <a href="../readmenator/_category.py#L92-L94">readmenator/_category.py::add_object</a>
-- <a href="../readmenator/_category.py#L95-L102">readmenator/_category.py::add_morphism</a>
-
 ### readmenator: _flowcharts (6)
 
-readmenator: _flowcharts groups 14 files (py) around _receiver_text, SymbolDef, CallSite, ResolvedCall, _kind_to_node_type. Deterministic API reference model: extraction, cross-references, coverage.
+readmenator: _flowcharts groups 16 files (py) around _receiver_text, SymbolDef, CallSite, ResolvedCall, _kind_to_node_type. Deterministic API reference model: extraction, cross-references, coverage.
 
 **Related Classes/Methods**:
 

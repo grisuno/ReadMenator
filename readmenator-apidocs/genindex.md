@@ -155,6 +155,7 @@
 - [`build_flow_graphs`](modules/readmenator._flowcharts.py.md#build_flow_graphs) function in `readmenator._flowcharts`
 - [`build_for_node`](modules/readmenator._scantext.py.md#scantextbuilder-build_for_node) method of `ScanTextBuilder` in `readmenator._scantext`
 - [`build_graphrag`](modules/readmenator._app.py.md#readmenatorapplication-build_graphrag) method of `readmenatorApplication` in `readmenator._app`
+- [`build_manifest`](modules/readmenator._docscheck.py.md#docsqualitychecker-build_manifest) method of `DocsQualityChecker` in `readmenator._docscheck`
 - [`build_parser`](modules/readmenator.__main__.py.md#build_parser) function in `readmenator.__main__`
 - [`build_payload`](modules/readmenator._bundlegraph.py.md#bundlegraphrenderer-build_payload) method of `BundleGraphRenderer` in `readmenator._bundlegraph`
 - [`build_payload`](modules/readmenator._forcegraph.py.md#forcegraphrenderer-build_payload) method of `ForceGraphRenderer` in `readmenator._forcegraph`
@@ -177,6 +178,7 @@
 - [`BUNDLEGRAPH_EDGE_ALPHA`](modules/readmenator._config.py.md#config-bundlegraph_edge_alpha) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_ENABLED`](modules/readmenator._config.py.md#config-bundlegraph_enabled) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_FLOW_TOP_N`](modules/readmenator._config.py.md#config-bundlegraph_flow_top_n) attribute of `Config` in `readmenator._config`
+- [`BUNDLEGRAPH_FOCUS_PULSE_MS`](modules/readmenator._config.py.md#config-bundlegraph_focus_pulse_ms) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_GLOW_ALPHA`](modules/readmenator._config.py.md#config-bundlegraph_glow_alpha) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_GLOW_CURVES`](modules/readmenator._config.py.md#config-bundlegraph_glow_curves) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_GLOW_ENABLED`](modules/readmenator._config.py.md#config-bundlegraph_glow_enabled) attribute of `Config` in `readmenator._config`
@@ -200,6 +202,7 @@
 - [`BUNDLEGRAPH_PARTICLES`](modules/readmenator._config.py.md#config-bundlegraph_particles) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_PERSPECTIVE`](modules/readmenator._config.py.md#config-bundlegraph_perspective) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_REVEAL_MS`](modules/readmenator._config.py.md#config-bundlegraph_reveal_ms) attribute of `Config` in `readmenator._config`
+- [`BUNDLEGRAPH_RING_DASH`](modules/readmenator._config.py.md#config-bundlegraph_ring_dash) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_ROTATE_SPEED`](modules/readmenator._config.py.md#config-bundlegraph_rotate_speed) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_SAMPLES`](modules/readmenator._config.py.md#config-bundlegraph_samples) attribute of `Config` in `readmenator._config`
 - [`BUNDLEGRAPH_SPHERE_REFINE_SWEEPS`](modules/readmenator._config.py.md#config-bundlegraph_sphere_refine_sweeps) attribute of `Config` in `readmenator._config`
@@ -248,6 +251,8 @@
 - [`CHANNELS`](modules/readmenator._soundtrack.py.md#channels) constant in `readmenator._soundtrack`
 - [`chapter_metadata`](modules/readmenator._video.py.md#chapter_metadata) function in `readmenator._video`
 - [`char_w`](modules/readmenator._flowlayout.py.md#layoutmetrics-char_w) attribute of `LayoutMetrics` in `readmenator._flowlayout`
+- [`check`](modules/readmenator._docscheck.py.md#docsqualitychecker-check) method of `DocsQualityChecker` in `readmenator._docscheck`
+- [`check_docs`](modules/readmenator._app.py.md#readmenatorapplication-check_docs) method of `readmenatorApplication` in `readmenator._app`
 - [`check_freshness`](modules/readmenator._app.py.md#readmenatorapplication-check_freshness) method of `readmenatorApplication` in `readmenator._app`
 - [`checks`](modules/readmenator._diagrams.py.md#mapreceipt-checks) attribute of `MapReceipt` in `readmenator._diagrams`
 - [`children`](modules/readmenator._apidocs.py.md#apireference-children) method of `ApiReference` in `readmenator._apidocs`
@@ -263,6 +268,7 @@
 - [`close_existing_prs`](modules/readmenator_orchestrator.py.md#githubclient-close_existing_prs) method of `GitHubClient` in `readmenator_orchestrator`
 - [`cluster_jaccard`](modules/readmenator._embed.py.md#embedder-cluster_jaccard) method of `Embedder` in `readmenator._embed`
 - [`code`](modules/readmenator._apidocs.py.md#docwarning-code) attribute of `DocWarning` in `readmenator._apidocs`
+- [`code`](modules/readmenator._docscheck.py.md#docsissue-code) attribute of `DocsIssue` in `readmenator._docscheck`
 - [`CodePropertyGraph`](modules/readmenator._cpg.py.md#codepropertygraph) class in `readmenator._cpg`
 - [`cohesion`](modules/readmenator._models.py.md#communityresult-cohesion) attribute of `CommunityResult` in `readmenator._models`
 - [`collect`](modules/readmenator._video.py.md#cinematicvideorenderer-collect) method of `CinematicVideoRenderer` in `readmenator._video`
@@ -271,6 +277,7 @@
 - [`COLOR_MODES`](modules/readmenator._video.py.md#color_modes) constant in `readmenator._video`
 - [`column`](modules/readmenator._symindex.py.md#callsite-column) attribute of `CallSite` in `readmenator._symindex`
 - [`combined_score`](modules/readmenator._models.py.md#hotspotresult-combined_score) attribute of `HotspotResult` in `readmenator._models`
+- [`commands`](modules/readmenator._pages.py.md#pagesresult-commands) attribute of `PagesResult` in `readmenator._pages`
 - [`commands`](modules/readmenator._receipts.py.md#releasereceiptrecord-commands) attribute of `ReleaseReceiptRecord` in `readmenator._receipts`
 - [`COMMENT_RE`](modules/readmenator._yaralite.py.md#comment_re) constant in `readmenator._yaralite`
 - [`commit`](modules/readmenator._docbranch.py.md#docsbranchresult-commit) attribute of `DocsBranchResult` in `readmenator._docbranch`
@@ -418,6 +425,7 @@
 - [`default`](modules/readmenator._apidocs.py.md#apiparam-default) attribute of `ApiParam` in `readmenator._apidocs`
 - [`default`](modules/readmenator._docstrings.py.md#docfield-default) attribute of `DocField` in `readmenator._docstrings`
 - [`DEFINES`](modules/readmenator._category.py.md#edgekind-defines) attribute of `EdgeKind` in `readmenator._category`
+- [`definition`](modules/readmenator._mcp_server.py.md#mcpprompt-definition) method of `MCPPrompt` in `readmenator._mcp_server`
 - [`definition`](modules/readmenator._mcp_server.py.md#mcpresource-definition) method of `MCPResource` in `readmenator._mcp_server`
 - [`definition`](modules/readmenator._mcp_server.py.md#mcptool-definition) method of `MCPTool` in `readmenator._mcp_server`
 - [`degree`](modules/readmenator._graphrag.py.md#ragentity-degree) attribute of `RagEntity` in `readmenator._graphrag`
@@ -426,6 +434,7 @@
 - [`dependencies_available`](modules/readmenator._video.py.md#dependencies_available) function in `readmenator._video`
 - [`DependencyCycle`](modules/readmenator._models.py.md#dependencycycle) class in `readmenator._models`
 - [`DEPENDS_ON`](modules/readmenator._category.py.md#edgekind-depends_on) attribute of `EdgeKind` in `readmenator._category`
+- [`deploy`](modules/readmenator._pages.py.md#pagespublisher-deploy) method of `PagesPublisher` in `readmenator._pages`
 - [`deprecated`](modules/readmenator._docstrings.py.md#doccomment-deprecated) attribute of `DocComment` in `readmenator._docstrings`
 - [`depth`](modules/readmenator._flowcharts.py.md#flowstep-depth) attribute of `FlowStep` in `readmenator._flowcharts`
 - [`describe_component`](modules/readmenator._ollama.py.md#ollamaclient-describe_component) method of `OllamaClient` in `readmenator._ollama`
@@ -527,9 +536,17 @@
 - [`DocComment`](modules/readmenator._docstrings.py.md#doccomment) class in `readmenator._docstrings`
 - [`DocField`](modules/readmenator._docstrings.py.md#docfield) class in `readmenator._docstrings`
 - [`DocProjection`](modules/readmenator._projections.py.md#docprojection) class in `readmenator._projections`
+- [`DOCS_CHECK_HANDBOOK_DIR`](modules/readmenator._config.py.md#config-docs_check_handbook_dir) attribute of `Config` in `readmenator._config`
+- [`DOCS_CHECK_LINT_SITE_MIRROR`](modules/readmenator._config.py.md#config-docs_check_lint_site_mirror) attribute of `Config` in `readmenator._config`
+- [`DOCS_CHECK_MAX_LINES`](modules/readmenator._config.py.md#config-docs_check_max_lines) attribute of `Config` in `readmenator._config`
+- [`DOCS_MANIFEST_FILENAME`](modules/readmenator._config.py.md#config-docs_manifest_filename) attribute of `Config` in `readmenator._config`
 - [`docs_subdir`](modules/readmenator_orchestrator.py.md#config-docs_subdir) attribute of `Config` in `readmenator_orchestrator`
 - [`DocsBranchPublisher`](modules/readmenator._docbranch.py.md#docsbranchpublisher) class in `readmenator._docbranch`
 - [`DocsBranchResult`](modules/readmenator._docbranch.py.md#docsbranchresult) class in `readmenator._docbranch`
+- [`docscheck`](modules/readmenator._pipeline.py.md#analyzerfactory-docscheck) property of `AnalyzerFactory` in `readmenator._pipeline`
+- [`DocsIssue`](modules/readmenator._docscheck.py.md#docsissue) class in `readmenator._docscheck`
+- [`DocsManifest`](modules/readmenator._docscheck.py.md#docsmanifest) class in `readmenator._docscheck`
+- [`DocsQualityChecker`](modules/readmenator._docscheck.py.md#docsqualitychecker) class in `readmenator._docscheck`
 - [`DocsSitePublisher`](modules/readmenator._diagrams.py.md#docssitepublisher) class in `readmenator._diagrams`
 - [`DOCSTRING_LOOKBACK_LINES`](modules/readmenator._config.py.md#config-docstring_lookback_lines) attribute of `Config` in `readmenator._config`
 - [`DocumentationGenerator`](modules/readmenator._documentation.py.md#documentationgenerator) class in `readmenator._documentation`
@@ -574,7 +591,9 @@
 - [`emergence_frames`](modules/readmenator._video.py.md#cinematicvideorenderer-emergence_frames) method of `CinematicVideoRenderer` in `readmenator._video`
 - [`emit_beam`](modules/readmenator._video.py.md#emit_beam) function in `readmenator._video`
 - [`emit_orb`](modules/readmenator._video.py.md#emit_orb) function in `readmenator._video`
+- [`enable`](modules/readmenator._pages.py.md#pagespublisher-enable) method of `PagesPublisher` in `readmenator._pages`
 - [`enabled`](modules/readmenator._ollama.py.md#ollamaclient-enabled) method of `OllamaClient` in `readmenator._ollama`
+- [`enabled`](modules/readmenator._pages.py.md#pagesresult-enabled) attribute of `PagesResult` in `readmenator._pages`
 - [`enabled`](modules/readmenator._sourceview.py.md#sourceviewbuilder-enabled) method of `SourceViewBuilder` in `readmenator._sourceview`
 - [`encode`](modules/readmenator._embed.py.md#embedder-encode) method of `Embedder` in `readmenator._embed`
 - [`end_line`](modules/readmenator._apidocs.py.md#apientity-end_line) attribute of `ApiEntity` in `readmenator._apidocs`
@@ -585,6 +604,7 @@
 - [`ensure_pkg`](modules/deploy.sh.md#ensure_pkg) function in `deploy.sh`
 - [`ensure_project_config`](modules/readmenator._project_config.py.md#ensure_project_config) function in `readmenator._project_config`
 - [`ensure_readmenator_installed`](modules/readmenator._agent_injector.py.md#ensure_readmenator_installed) function in `readmenator._agent_injector`
+- [`ensure_workflow`](modules/readmenator._pages.py.md#pagespublisher-ensure_workflow) method of `PagesPublisher` in `readmenator._pages`
 - [`entities`](modules/readmenator._apidocs.py.md#apireference-entities) attribute of `ApiReference` in `readmenator._apidocs`
 - [`entities`](modules/readmenator._graphrag.py.md#graphragindex-entities) attribute of `GraphRagIndex` in `readmenator._graphrag`
 - [`entities`](modules/readmenator._graphrag.py.md#ragcontext-entities) attribute of `RagContext` in `readmenator._graphrag`
@@ -686,6 +706,7 @@
 - [`FileCache`](modules/readmenator._cache.py.md#filecache) class in `readmenator._cache`
 - [`files`](modules/readmenator._flowcharts.py.md#component-files) attribute of `Component` in `readmenator._flowcharts`
 - [`files`](modules/readmenator._docbranch.py.md#docsbranchresult-files) attribute of `DocsBranchResult` in `readmenator._docbranch`
+- [`files`](modules/readmenator._docscheck.py.md#docsmanifest-files) attribute of `DocsManifest` in `readmenator._docscheck`
 - [`filter_findings`](modules/readmenator._exclusions.py.md#exclusionlist-filter_findings) method of `ExclusionList` in `readmenator._exclusions`
 - [`find_agent_files`](modules/readmenator._agent_injector.py.md#agentinjector-find_agent_files) method of `AgentInjector` in `readmenator._agent_injector`
 - [`find_changed`](modules/readmenator._cache.py.md#filecache-find_changed) method of `FileCache` in `readmenator._cache`
@@ -804,14 +825,22 @@
 - [`FORCEGRAPH_LABEL_TOP_N`](modules/readmenator._config.py.md#config-forcegraph_label_top_n) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_LABEL_ZOOM`](modules/readmenator._config.py.md#config-forcegraph_label_zoom) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_LAYER_COLORS`](modules/readmenator._config.py.md#config-forcegraph_layer_colors) attribute of `Config` in `readmenator._config`
+- [`FORCEGRAPH_LAYOUT_MORPH_MS`](modules/readmenator._config.py.md#config-forcegraph_layout_morph_ms) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_LINK_DISTANCE`](modules/readmenator._config.py.md#config-forcegraph_link_distance) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_LINK_STRENGTH`](modules/readmenator._config.py.md#config-forcegraph_link_strength) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_MIN_HIT_PX`](modules/readmenator._config.py.md#config-forcegraph_min_hit_px) attribute of `Config` in `readmenator._config`
+- [`FORCEGRAPH_MINIMAP_ENABLED`](modules/readmenator._config.py.md#config-forcegraph_minimap_enabled) attribute of `Config` in `readmenator._config`
+- [`FORCEGRAPH_MINIMAP_HEIGHT`](modules/readmenator._config.py.md#config-forcegraph_minimap_height) attribute of `Config` in `readmenator._config`
+- [`FORCEGRAPH_MINIMAP_MAX_NODES`](modules/readmenator._config.py.md#config-forcegraph_minimap_max_nodes) attribute of `Config` in `readmenator._config`
+- [`FORCEGRAPH_MINIMAP_PAD`](modules/readmenator._config.py.md#config-forcegraph_minimap_pad) attribute of `Config` in `readmenator._config`
+- [`FORCEGRAPH_MINIMAP_WIDTH`](modules/readmenator._config.py.md#config-forcegraph_minimap_width) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_MODE`](modules/readmenator._config.py.md#config-forcegraph_mode) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_NODE_COLORS`](modules/readmenator._config.py.md#config-forcegraph_node_colors) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_NODE_REL_SIZE`](modules/readmenator._config.py.md#config-forcegraph_node_rel_size) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_OUTPUT`](modules/readmenator._config.py.md#config-forcegraph_output) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_PAGE_TEMPLATE`](modules/readmenator._forcegraph_page.py.md#forcegraph_page_template) constant in `readmenator._forcegraph_page`
+- [`FORCEGRAPH_PARTICLE_SPEED`](modules/readmenator._config.py.md#config-forcegraph_particle_speed) attribute of `Config` in `readmenator._config`
+- [`FORCEGRAPH_PARTICLE_SPEED_WEIGHT`](modules/readmenator._config.py.md#config-forcegraph_particle_speed_weight) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_PARTICLES_ON_HIGHLIGHT`](modules/readmenator._config.py.md#config-forcegraph_particles_on_highlight) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_PULSE_MS`](modules/readmenator._config.py.md#config-forcegraph_pulse_ms) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_PULSE_PX`](modules/readmenator._config.py.md#config-forcegraph_pulse_px) attribute of `Config` in `readmenator._config`
@@ -829,6 +858,7 @@
 - [`FORCEGRAPH_THUMB_MAX_NODES`](modules/readmenator._config.py.md#config-forcegraph_thumb_max_nodes) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_THUMB_WIDTH`](modules/readmenator._config.py.md#config-forcegraph_thumb_width) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_TIP_DOC_CHARS`](modules/readmenator._config.py.md#config-forcegraph_tip_doc_chars) attribute of `Config` in `readmenator._config`
+- [`FORCEGRAPH_TOUR_CHIPS`](modules/readmenator._config.py.md#config-forcegraph_tour_chips) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_TOUR_COMMUNITIES`](modules/readmenator._config.py.md#config-forcegraph_tour_communities) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_TOUR_ENABLED`](modules/readmenator._config.py.md#config-forcegraph_tour_enabled) attribute of `Config` in `readmenator._config`
 - [`FORCEGRAPH_TOUR_FLY_MS`](modules/readmenator._config.py.md#config-forcegraph_tour_fly_ms) attribute of `Config` in `readmenator._config`
@@ -865,6 +895,7 @@
 - [`generate_cursorrules`](modules/readmenator._app.py.md#readmenatorapplication-generate_cursorrules) method of `readmenatorApplication` in `readmenator._app`
 - [`generate_script`](modules/readmenator._refactorizer.py.md#monolithrefactorizer-generate_script) method of `MonolithRefactorizer` in `readmenator._refactorizer`
 - [`generate_uml_code`](modules/readmenator._app.py.md#readmenatorapplication-generate_uml_code) method of `readmenatorApplication` in `readmenator._app`
+- [`generated_by`](modules/readmenator._docscheck.py.md#docsmanifest-generated_by) attribute of `DocsManifest` in `readmenator._docscheck`
 - [`GENERATED_FILE_PREFIXES`](modules/readmenator._config.py.md#config-generated_file_prefixes) attribute of `Config` in `readmenator._config`
 - [`generated_paths`](modules/readmenator._docbranch.py.md#docsbranchpublisher-generated_paths) method of `DocsBranchPublisher` in `readmenator._docbranch`
 - [`GENERATES`](modules/readmenator._category.py.md#edgekind-generates) attribute of `EdgeKind` in `readmenator._category`
@@ -883,6 +914,7 @@
 - [`GH_WIKI_REMOTE`](modules/readmenator._config.py.md#config-gh_wiki_remote) attribute of `Config` in `readmenator._config`
 - [`GH_WIKI_STATE_FILE`](modules/readmenator._config.py.md#config-gh_wiki_state_file) attribute of `Config` in `readmenator._config`
 - [`GH_WIKI_TIMEOUT_S`](modules/readmenator._config.py.md#config-gh_wiki_timeout_s) attribute of `Config` in `readmenator._config`
+- [`git_commit`](modules/readmenator._docscheck.py.md#docsmanifest-git_commit) attribute of `DocsManifest` in `readmenator._docscheck`
 - [`git_user_email`](modules/readmenator_orchestrator.py.md#config-git_user_email) attribute of `Config` in `readmenator_orchestrator`
 - [`git_user_name`](modules/readmenator_orchestrator.py.md#config-git_user_name) attribute of `Config` in `readmenator_orchestrator`
 - [`GITATTRIBUTES_ENABLED`](modules/readmenator._config.py.md#config-gitattributes_enabled) attribute of `Config` in `readmenator._config`
@@ -1037,6 +1069,7 @@
 - [`__init__`](modules/readmenator._watcher.py.md#directorywatcher-__init__) constructor of `DirectoryWatcher` in `readmenator._watcher`
 - [`__init__`](modules/readmenator._projections.py.md#docprojection-__init__) constructor of `DocProjection` in `readmenator._projections`
 - [`__init__`](modules/readmenator._docbranch.py.md#docsbranchpublisher-__init__) constructor of `DocsBranchPublisher` in `readmenator._docbranch`
+- [`__init__`](modules/readmenator._docscheck.py.md#docsqualitychecker-__init__) constructor of `DocsQualityChecker` in `readmenator._docscheck`
 - [`__init__`](modules/readmenator._diagrams.py.md#docssitepublisher-__init__) constructor of `DocsSitePublisher` in `readmenator._diagrams`
 - [`__init__`](modules/readmenator._documentation.py.md#documentationgenerator-__init__) constructor of `DocumentationGenerator` in `readmenator._documentation`
 - [`__init__`](modules/readmenator._embed.py.md#embedder-__init__) constructor of `Embedder` in `readmenator._embed`
@@ -1062,6 +1095,7 @@
 - [`__init__`](modules/readmenator.parsers._base.py.md#languageparser-__init__) constructor of `LanguageParser` in `readmenator.parsers._base`
 - [`__init__`](modules/readmenator._layer_rules.py.md#layerruleengine-__init__) constructor of `LayerRuleEngine` in `readmenator._layer_rules`
 - [`__init__`](modules/readmenator._mcp_server.py.md#mcperror-__init__) constructor of `MCPError` in `readmenator._mcp_server`
+- [`__init__`](modules/readmenator._mcp_server.py.md#mcpprompt-__init__) constructor of `MCPPrompt` in `readmenator._mcp_server`
 - [`__init__`](modules/readmenator._mcp_server.py.md#mcprequest-__init__) constructor of `MCPRequest` in `readmenator._mcp_server`
 - [`__init__`](modules/readmenator._mcp_server.py.md#mcpresource-__init__) constructor of `MCPResource` in `readmenator._mcp_server`
 - [`__init__`](modules/readmenator._mcp_server.py.md#mcpserver-__init__) constructor of `MCPServer` in `readmenator._mcp_server`
@@ -1070,6 +1104,7 @@
 - [`__init__`](modules/readmenator._refactorizer.py.md#monolithrefactorizer-__init__) constructor of `MonolithRefactorizer` in `readmenator._refactorizer`
 - [`__init__`](modules/readmenator._ollama.py.md#ollamaclient-__init__) constructor of `OllamaClient` in `readmenator._ollama`
 - [`__init__`](modules/readmenator_orchestrator.py.md#orchestrator-__init__) constructor of `Orchestrator` in `readmenator_orchestrator`
+- [`__init__`](modules/readmenator._pages.py.md#pagespublisher-__init__) constructor of `PagesPublisher` in `readmenator._pages`
 - [`__init__`](modules/readmenator._scanner.py.md#polyglotscanner-__init__) constructor of `PolyglotScanner` in `readmenator._scanner`
 - [`__init__`](modules/readmenator._memory.py.md#projectmemory-__init__) constructor of `ProjectMemory` in `readmenator._memory`
 - [`__init__`](modules/readmenator._provenance.py.md#provenanceauditor-__init__) constructor of `ProvenanceAuditor` in `readmenator._provenance`
@@ -1162,6 +1197,7 @@
 - [`KIND_OBSERVED`](modules/readmenator._receipts.py.md#kind_observed) constant in `readmenator._receipts`
 - [`KIND_PREDICTED`](modules/readmenator._receipts.py.md#kind_predicted) constant in `readmenator._receipts`
 - [`KIND_TITLES`](modules/readmenator._apidocs_render.py.md#kind_titles) constant in `readmenator._apidocs_render`
+- [`kinetic_text`](modules/readmenator._video.py.md#kinetic_text) function in `readmenator._video`
 - [`KotlinParser`](modules/readmenator.parsers._kotlin.py.md#kotlinparser) class in `readmenator.parsers._kotlin`
 
 <a id="l"></a>
@@ -1210,6 +1246,7 @@
 - [`line`](modules/readmenator._symindex.py.md#callsite-line) attribute of `CallSite` in `readmenator._symindex`
 - [`line`](modules/readmenator._models.py.md#dataflowissue-line) attribute of `DataflowIssue` in `readmenator._models`
 - [`line`](modules/readmenator._apidocs.py.md#docwarning-line) attribute of `DocWarning` in `readmenator._apidocs`
+- [`line`](modules/readmenator._docscheck.py.md#docsissue-line) attribute of `DocsIssue` in `readmenator._docscheck`
 - [`line`](modules/readmenator._flowcharts.py.md#entrypoint-line) attribute of `EntryPoint` in `readmenator._flowcharts`
 - [`line`](modules/readmenator._flowcharts.py.md#flowstep-line) attribute of `FlowStep` in `readmenator._flowcharts`
 - [`line`](modules/readmenator._graphrag.py.md#ragentity-line) attribute of `RagEntity` in `readmenator._graphrag`
@@ -1218,6 +1255,7 @@
 - [`line`](modules/readmenator._models.py.md#symbol-line) attribute of `Symbol` in `readmenator._models`
 - [`line`](modules/readmenator._symindex.py.md#symboldef-line) attribute of `SymbolDef` in `readmenator._symindex`
 - [`line_h`](modules/readmenator._flowlayout.py.md#layoutmetrics-line_h) attribute of `LayoutMetrics` in `readmenator._flowlayout`
+- [`line_text`](modules/readmenator._docscheck.py.md#docsissue-line_text) method of `DocsIssue` in `readmenator._docscheck`
 - [`lineage`](modules/readmenator._pytypes.py.md#pythonreceivertypes-lineage) method of `PythonReceiverTypes` in `readmenator._pytypes`
 - [`lines`](modules/readmenator._flowlayout.py.md#flownode-lines) attribute of `FlowNode` in `readmenator._flowlayout`
 - [`lines`](modules/readmenator._sourceview.py.md#sourceentry-lines) attribute of `SourceEntry` in `readmenator._sourceview`
@@ -1235,6 +1273,7 @@
 - [`LINTER_UNRESOLVED_CALLS`](modules/readmenator._config.py.md#config-linter_unresolved_calls) attribute of `Config` in `readmenator._config`
 - [`LinterViolation`](modules/readmenator._models.py.md#linterviolation) class in `readmenator._models`
 - [`list_repos`](modules/readmenator_orchestrator.py.md#githubclient-list_repos) method of `GitHubClient` in `readmenator_orchestrator`
+- [`list_schemas`](modules/readmenator._schemas.__init__.py.md#list_schemas) function in `readmenator._schemas`
 - [`load`](modules/readmenator._exclusions.py.md#exclusionlist-load) method of `ExclusionList` in `readmenator._exclusions`
 - [`load`](modules/readmenator._cache.py.md#filecache-load) method of `FileCache` in `readmenator._cache`
 - [`load`](modules/readmenator._graphrag.py.md#graphragstore-load) method of `GraphRagStore` in `readmenator._graphrag`
@@ -1242,6 +1281,7 @@
 - [`load_dir`](modules/readmenator._receipts.py.md#receiptingestor-load_dir) method of `ReceiptIngestor` in `readmenator._receipts`
 - [`load_file`](modules/readmenator._receipts.py.md#receiptingestor-load_file) method of `ReceiptIngestor` in `readmenator._receipts`
 - [`load_project_config`](modules/readmenator._project_config.py.md#load_project_config) function in `readmenator._project_config`
+- [`load_schema`](modules/readmenator._schemas.__init__.py.md#load_schema) function in `readmenator._schemas`
 - [`local_search`](modules/readmenator._graphrag.py.md#graphragsearcher-local_search) method of `GraphRagSearcher` in `readmenator._graphrag`
 - [`LuaParser`](modules/readmenator.parsers._lua.py.md#luaparser) class in `readmenator.parsers._lua`
 
@@ -1284,6 +1324,7 @@
 - [`max_repos`](modules/readmenator_orchestrator.py.md#config-max_repos) attribute of `Config` in `readmenator_orchestrator`
 - [`maybe_install_on_run`](modules/readmenator._skill_installer.py.md#skillinstaller-maybe_install_on_run) method of `SkillInstaller` in `readmenator._skill_installer`
 - [`MCPError`](modules/readmenator._mcp_server.py.md#mcperror) exception in `readmenator._mcp_server`
+- [`MCPPrompt`](modules/readmenator._mcp_server.py.md#mcpprompt) class in `readmenator._mcp_server`
 - [`MCPRequest`](modules/readmenator._mcp_server.py.md#mcprequest) class in `readmenator._mcp_server`
 - [`MCPResource`](modules/readmenator._mcp_server.py.md#mcpresource) class in `readmenator._mcp_server`
 - [`MCPServer`](modules/readmenator._mcp_server.py.md#mcpserver) class in `readmenator._mcp_server`
@@ -1336,7 +1377,9 @@
 - [`MermaidRenderer`](modules/readmenator._mermaid.py.md#mermaidrenderer) class in `readmenator._mermaid`
 - [`message`](modules/readmenator._apidocs.py.md#docwarning-message) attribute of `DocWarning` in `readmenator._apidocs`
 - [`message`](modules/readmenator._docbranch.py.md#docsbranchresult-message) attribute of `DocsBranchResult` in `readmenator._docbranch`
+- [`message`](modules/readmenator._docscheck.py.md#docsissue-message) attribute of `DocsIssue` in `readmenator._docscheck`
 - [`message`](modules/readmenator._models.py.md#linterviolation-message) attribute of `LinterViolation` in `readmenator._models`
+- [`message`](modules/readmenator._pages.py.md#pagesresult-message) attribute of `PagesResult` in `readmenator._pages`
 - [`message`](modules/readmenator._gh_wiki.py.md#wikipublishresult-message) attribute of `WikiPublishResult` in `readmenator._gh_wiki`
 - [`messages`](modules/readmenator._flowlayout.py.md#flowgraph-messages) attribute of `FlowGraph` in `readmenator._flowlayout`
 - [`MESSAGES_TOML_KEYS`](modules/readmenator._project_config.py.md#messages_toml_keys) constant in `readmenator._project_config`
@@ -1459,9 +1502,26 @@
 - [`page_settings`](modules/readmenator._bundlegraph.py.md#bundlegraphrenderer-page_settings) method of `BundleGraphRenderer` in `readmenator._bundlegraph`
 - [`page_settings`](modules/readmenator._forcegraph.py.md#forcegraphrenderer-page_settings) method of `ForceGraphRenderer` in `readmenator._forcegraph`
 - [`page_slug`](modules/readmenator._apidocs_render.py.md#page_slug) function in `readmenator._apidocs_render`
+- [`pages`](modules/readmenator._pipeline.py.md#analyzerfactory-pages) property of `AnalyzerFactory` in `readmenator._pipeline`
 - [`pages`](modules/readmenator._gh_wiki.py.md#wikipublishresult-pages) attribute of `WikiPublishResult` in `readmenator._gh_wiki`
+- [`PAGES_404_FILENAME`](modules/readmenator._config.py.md#config-pages_404_filename) attribute of `Config` in `readmenator._config`
+- [`PAGES_ARTIFACT_RETENTION_DAYS`](modules/readmenator._config.py.md#config-pages_artifact_retention_days) attribute of `Config` in `readmenator._config`
+- [`PAGES_BRANCH`](modules/readmenator._config.py.md#config-pages_branch) attribute of `Config` in `readmenator._config`
+- [`PAGES_CNAME_FILENAME`](modules/readmenator._config.py.md#config-pages_cname_filename) attribute of `Config` in `readmenator._config`
+- [`PAGES_CUSTOM_DOMAIN`](modules/readmenator._config.py.md#config-pages_custom_domain) attribute of `Config` in `readmenator._config`
+- [`PAGES_ENABLED`](modules/readmenator._config.py.md#config-pages_enabled) attribute of `Config` in `readmenator._config`
+- [`PAGES_NOJEKYLL_FILENAME`](modules/readmenator._config.py.md#config-pages_nojekyll_filename) attribute of `Config` in `readmenator._config`
+- [`PAGES_PATH`](modules/readmenator._config.py.md#config-pages_path) attribute of `Config` in `readmenator._config`
+- [`PAGES_ROBOTS_FILENAME`](modules/readmenator._config.py.md#config-pages_robots_filename) attribute of `Config` in `readmenator._config`
+- [`PAGES_SITEMAP_FILENAME`](modules/readmenator._config.py.md#config-pages_sitemap_filename) attribute of `Config` in `readmenator._config`
+- [`PAGES_TIMEOUT_S`](modules/readmenator._config.py.md#config-pages_timeout_s) attribute of `Config` in `readmenator._config`
 - [`pages_url`](modules/readmenator._docbranch.py.md#docsbranchpublisher-pages_url) method of `DocsBranchPublisher` in `readmenator._docbranch`
 - [`pages_url`](modules/readmenator._docbranch.py.md#docsbranchresult-pages_url) attribute of `DocsBranchResult` in `readmenator._docbranch`
+- [`PAGES_WORKFLOW_DIR`](modules/readmenator._config.py.md#config-pages_workflow_dir) attribute of `Config` in `readmenator._config`
+- [`PAGES_WORKFLOW_FILENAME`](modules/readmenator._config.py.md#config-pages_workflow_filename) attribute of `Config` in `readmenator._config`
+- [`PAGES_WORKFLOW_NAME`](modules/readmenator._config.py.md#config-pages_workflow_name) attribute of `Config` in `readmenator._config`
+- [`PagesPublisher`](modules/readmenator._pages.py.md#pagespublisher) class in `readmenator._pages`
+- [`PagesResult`](modules/readmenator._pages.py.md#pagesresult) class in `readmenator._pages`
 - [`PANEL_FILL`](modules/readmenator._video.py.md#panel_fill) constant in `readmenator._video`
 - [`PANEL_HEAD`](modules/readmenator._video.py.md#panel_head) constant in `readmenator._video`
 - [`param`](modules/readmenator._docstrings.py.md#doccomment-param) method of `DocComment` in `readmenator._docstrings`
@@ -1479,6 +1539,7 @@
 - [`participants`](modules/readmenator._flowlayout.py.md#flowgraph-participants) attribute of `FlowGraph` in `readmenator._flowlayout`
 - [`partition`](modules/readmenator._analyzer.py.md#graphanalyzer-partition) method of `GraphAnalyzer` in `readmenator._analyzer`
 - [`passed`](modules/readmenator._diagrams.py.md#mapreceipt-passed) attribute of `MapReceipt` in `readmenator._diagrams`
+- [`path`](modules/readmenator._docscheck.py.md#docsissue-path) attribute of `DocsIssue` in `readmenator._docscheck`
 - [`path`](modules/readmenator._memory.py.md#projectmemory-path) method of `ProjectMemory` in `readmenator._memory`
 - [`path`](modules/readmenator._models.py.md#taintpath-path) attribute of `TaintPath` in `readmenator._models`
 - [`paths`](modules/readmenator._category.py.md#category-paths) method of `Category` in `readmenator._category`
@@ -1540,9 +1601,11 @@
 - [`publish`](modules/readmenator._docbranch.py.md#docsbranchpublisher-publish) method of `DocsBranchPublisher` in `readmenator._docbranch`
 - [`publish`](modules/readmenator._diagrams.py.md#docssitepublisher-publish) method of `DocsSitePublisher` in `readmenator._diagrams`
 - [`publish`](modules/readmenator._gh_wiki.py.md#githubwikipublisher-publish) method of `GitHubWikiPublisher` in `readmenator._gh_wiki`
+- [`publish`](modules/readmenator._pages.py.md#pagespublisher-publish) method of `PagesPublisher` in `readmenator._pages`
 - [`publish_assets`](modules/readmenator._diagrams.py.md#docssitepublisher-publish_assets) method of `DocsSitePublisher` in `readmenator._diagrams`
 - [`publish_doc_branch`](modules/readmenator._app.py.md#readmenatorapplication-publish_doc_branch) method of `readmenatorApplication` in `readmenator._app`
 - [`publish_github_wiki`](modules/readmenator._app.py.md#readmenatorapplication-publish_github_wiki) method of `readmenatorApplication` in `readmenator._app`
+- [`publish_pages`](modules/readmenator._app.py.md#readmenatorapplication-publish_pages) method of `readmenatorApplication` in `readmenator._app`
 - [`purpose`](modules/readmenator._folder_readme.py.md#folderspec-purpose) attribute of `FolderSpec` in `readmenator._folder_readme`
 - [`pushed`](modules/readmenator._docbranch.py.md#docsbranchresult-pushed) attribute of `DocsBranchResult` in `readmenator._docbranch`
 - [`pushed`](modules/readmenator._gh_wiki.py.md#wikipublishresult-pushed) attribute of `WikiPublishResult` in `readmenator._gh_wiki`
@@ -1638,6 +1701,7 @@
 - [`REFACTORIZER_SCRIPT_PREFIX`](modules/readmenator._config.py.md#config-refactorizer_script_prefix) attribute of `Config` in `readmenator._config`
 - [`refine_sphere_leaves`](modules/readmenator._graphlayout.py.md#refine_sphere_leaves) function in `readmenator._graphlayout`
 - [`regenerate`](modules/readmenator._folder_readme.py.md#folderspec-regenerate) attribute of `FolderSpec` in `readmenator._folder_readme`
+- [`register_prompt`](modules/readmenator._mcp_server.py.md#mcpserver-register_prompt) method of `MCPServer` in `readmenator._mcp_server`
 - [`register_resource`](modules/readmenator._mcp_server.py.md#mcpserver-register_resource) method of `MCPServer` in `readmenator._mcp_server`
 - [`register_tool`](modules/readmenator._mcp_server.py.md#mcpserver-register_tool) method of `MCPServer` in `readmenator._mcp_server`
 - [`reinforce`](modules/readmenator._hebbian.py.md#hebbianmemory-reinforce) method of `HebbianMemory` in `readmenator._hebbian`
@@ -1666,6 +1730,7 @@
 - [`render`](modules/readmenator._forcegraph.py.md#forcegraphrenderer-render) method of `ForceGraphRenderer` in `readmenator._forcegraph`
 - [`render`](modules/readmenator._gh_wiki.py.md#githubwikipublisher-render) method of `GitHubWikiPublisher` in `readmenator._gh_wiki`
 - [`render`](modules/readmenator._diagrams.py.md#interactivemaprenderer-render) method of `InteractiveMapRenderer` in `readmenator._diagrams`
+- [`render`](modules/readmenator._mcp_server.py.md#mcpprompt-render) method of `MCPPrompt` in `readmenator._mcp_server`
 - [`render`](modules/readmenator._mermaid.py.md#mermaidrenderer-render) method of `MermaidRenderer` in `readmenator._mermaid`
 - [`render`](modules/readmenator._diagrams.py.md#visnetworkrenderer-render) method of `VisNetworkRenderer` in `readmenator._diagrams`
 - [`render_api_site`](modules/readmenator._apidocs_page.py.md#render_api_site) function in `readmenator._apidocs_page`
@@ -1673,13 +1738,16 @@
 - [`render_flows_page`](modules/readmenator._flowpage.py.md#render_flows_page) function in `readmenator._flowpage`
 - [`render_flows_section`](modules/readmenator._flowcharts.py.md#render_flows_section) function in `readmenator._flowcharts`
 - [`render_index`](modules/readmenator._diagrams.py.md#docssitepublisher-render_index) method of `DocsSitePublisher` in `readmenator._diagrams`
+- [`render_llms_full_txt`](modules/readmenator._diagrams.py.md#docssitepublisher-render_llms_full_txt) method of `DocsSitePublisher` in `readmenator._diagrams`
 - [`render_llms_txt`](modules/readmenator._diagrams.py.md#docssitepublisher-render_llms_txt) method of `DocsSitePublisher` in `readmenator._diagrams`
 - [`render_mermaid_class_diagram`](modules/readmenator._uml.py.md#umlgenerator-render_mermaid_class_diagram) method of `UmlGenerator` in `readmenator._uml`
 - [`render_page`](modules/readmenator._components.py.md#componentdiagrambuilder-render_page) method of `ComponentDiagramBuilder` in `readmenator._components`
 - [`render_reports`](modules/readmenator._graphrag.py.md#graphragstore-render_reports) staticmethod of `GraphRagStore` in `readmenator._graphrag`
 - [`render_single_frame`](modules/readmenator._video.py.md#cinematicvideorenderer-render_single_frame) method of `CinematicVideoRenderer` in `readmenator._video`
+- [`render_workflow`](modules/readmenator._pages.py.md#pagespublisher-render_workflow) method of `PagesPublisher` in `readmenator._pages`
 - [`repair`](modules/readmenator._diagrams.py.md#mapdiagnostic-repair) attribute of `MapDiagnostic` in `readmenator._diagrams`
 - [`repeat`](modules/readmenator._flowcharts.py.md#flowstep-repeat) attribute of `FlowStep` in `readmenator._flowcharts`
+- [`repo_slug`](modules/readmenator._pages.py.md#pagespublisher-repo_slug) method of `PagesPublisher` in `readmenator._pages`
 - [`reports`](modules/readmenator._graphrag.py.md#ragcontext-reports) attribute of `RagContext` in `readmenator._graphrag`
 - [`RepositoryProcessor`](modules/readmenator_orchestrator.py.md#repositoryprocessor) class in `readmenator_orchestrator`
 - [`REQUIRED_FIELDS`](modules/readmenator._hypotheses.py.md#required_fields) constant in `readmenator._hypotheses`
@@ -1699,6 +1767,7 @@
 - [`rewrite`](modules/readmenator._gh_wiki.py.md#githubwikipublisher-rewrite) method of `GitHubWikiPublisher` in `readmenator._gh_wiki`
 - [`RiskProjection`](modules/readmenator._projections.py.md#riskprojection) class in `readmenator._projections`
 - [`role`](modules/readmenator._diagrams.py.md#mapnode-role) attribute of `MapNode` in `readmenator._diagrams`
+- [`roots`](modules/readmenator._docscheck.py.md#docsqualitychecker-roots) method of `DocsQualityChecker` in `readmenator._docscheck`
 - [`RubyParser`](modules/readmenator.parsers._ruby.py.md#rubyparser) class in `readmenator.parsers._ruby`
 - [`rule`](modules/readmenator._diagrams.py.md#mapdiagnostic-rule) attribute of `MapDiagnostic` in `readmenator._diagrams`
 - [`rule`](modules/readmenator._provenance.py.md#provenancefinding-rule) attribute of `ProvenanceFinding` in `readmenator._provenance`
@@ -1756,6 +1825,8 @@
 - [`SCANTEXT_MAX_SYMBOLS`](modules/readmenator._config.py.md#config-scantext_max_symbols) attribute of `Config` in `readmenator._config`
 - [`SCANTEXT_SNIPPET_CHARS`](modules/readmenator._config.py.md#config-scantext_snippet_chars) attribute of `Config` in `readmenator._config`
 - [`ScanTextBuilder`](modules/readmenator._scantext.py.md#scantextbuilder) class in `readmenator._scantext`
+- [`SCHEMA_DIR`](modules/readmenator._schemas.__init__.py.md#schema_dir) constant in `readmenator._schemas`
+- [`schema_index`](modules/readmenator._schemas.__init__.py.md#schema_index) function in `readmenator._schemas`
 - [`SCHEMA_VERSION`](modules/readmenator._graphrag.py.md#schema_version) constant in `readmenator._graphrag`
 - [`scope_at`](modules/readmenator._pytypes.py.md#pythonreceivertypes-scope_at) method of `PythonReceiverTypes` in `readmenator._pytypes`
 - [`score`](modules/readmenator._flowcharts.py.md#entrypoint-score) attribute of `EntryPoint` in `readmenator._flowcharts`
@@ -1766,7 +1837,9 @@
 - [`score_ping_times`](modules/readmenator._video.py.md#score_ping_times) function in `readmenator._video`
 - [`score_sync`](modules/readmenator._video.py.md#score_sync) function in `readmenator._video`
 - [`scores`](modules/readmenator._graphrag.py.md#bm25index-scores) method of `Bm25Index` in `readmenator._graphrag`
+- [`search`](modules/readmenator._docscheck.py.md#docsqualitychecker-search) method of `DocsQualityChecker` in `readmenator._docscheck`
 - [`search`](modules/readmenator._graphrag.py.md#graphragsearcher-search) method of `GraphRagSearcher` in `readmenator._graphrag`
+- [`search_docs`](modules/readmenator._app.py.md#readmenatorapplication-search_docs) method of `readmenatorApplication` in `readmenator._app`
 - [`security`](modules/readmenator._pipeline.py.md#analyzerfactory-security) property of `AnalyzerFactory` in `readmenator._pipeline`
 - [`SECURITY_ENABLED`](modules/readmenator._config.py.md#config-security_enabled) attribute of `Config` in `readmenator._config`
 - [`SECURITY_OUTPUT`](modules/readmenator._config.py.md#config-security_output) attribute of `Config` in `readmenator._config`
@@ -1787,6 +1860,7 @@
 - [`serve_explorer`](modules/readmenator._app.py.md#readmenatorapplication-serve_explorer) method of `readmenatorApplication` in `readmenator._app`
 - [`setUp`](modules/readmenator_orchestrator.py.md#testorchestrator-setup) method of `TestOrchestrator` in `readmenator_orchestrator`
 - [`SEVERITIES`](modules/readmenator._taint.py.md#taintanalyzer-severities) attribute of `TaintAnalyzer` in `readmenator._taint`
+- [`severity`](modules/readmenator._docscheck.py.md#docsissue-severity) attribute of `DocsIssue` in `readmenator._docscheck`
 - [`severity`](modules/readmenator._models.py.md#layerviolation-severity) attribute of `LayerViolation` in `readmenator._models`
 - [`severity`](modules/readmenator._models.py.md#linterviolation-severity) attribute of `LinterViolation` in `readmenator._models`
 - [`severity`](modules/readmenator._provenance.py.md#provenancefinding-severity) attribute of `ProvenanceFinding` in `readmenator._provenance`
@@ -1813,7 +1887,11 @@
 - [`SITE_DOCS_ENABLED`](modules/readmenator._config.py.md#config-site_docs_enabled) attribute of `Config` in `readmenator._config`
 - [`SITE_DOCS_SUBDIR`](modules/readmenator._config.py.md#config-site_docs_subdir) attribute of `Config` in `readmenator._config`
 - [`SITE_ENABLED`](modules/readmenator._config.py.md#config-site_enabled) attribute of `Config` in `readmenator._config`
+- [`site_files`](modules/readmenator._pages.py.md#pagespublisher-site_files) method of `PagesPublisher` in `readmenator._pages`
 - [`SITE_GITHUB_URL`](modules/readmenator._config.py.md#config-site_github_url) attribute of `Config` in `readmenator._config`
+- [`SITE_LLMS_FULL_ENABLED`](modules/readmenator._config.py.md#config-site_llms_full_enabled) attribute of `Config` in `readmenator._config`
+- [`SITE_LLMS_FULL_FILENAME`](modules/readmenator._config.py.md#config-site_llms_full_filename) attribute of `Config` in `readmenator._config`
+- [`SITE_LLMS_FULL_MAX_CHARS`](modules/readmenator._config.py.md#config-site_llms_full_max_chars) attribute of `Config` in `readmenator._config`
 - [`SITE_LLMS_TXT_ENABLED`](modules/readmenator._config.py.md#config-site_llms_txt_enabled) attribute of `Config` in `readmenator._config`
 - [`SITE_LLMS_TXT_FILENAME`](modules/readmenator._config.py.md#config-site_llms_txt_filename) attribute of `Config` in `readmenator._config`
 - [`SITE_MAX_DOCS`](modules/readmenator._config.py.md#config-site_max_docs) attribute of `Config` in `readmenator._config`
@@ -1878,6 +1956,7 @@
 - [`state_path`](modules/readmenator._hebbian.py.md#hebbianmemory-state_path) method of `HebbianMemory` in `readmenator._hebbian`
 - [`static_patterns`](modules/readmenator._provenance.py.md#provenancefinding-static_patterns) attribute of `ProvenanceFinding` in `readmenator._provenance`
 - [`status`](modules/readmenator._hypotheses.py.md#hypothesisverdict-status) attribute of `HypothesisVerdict` in `readmenator._hypotheses`
+- [`status`](modules/readmenator._pages.py.md#pagespublisher-status) method of `PagesPublisher` in `readmenator._pages`
 - [`status`](modules/readmenator._receipts.py.md#releasereceiptrecord-status) attribute of `ReleaseReceiptRecord` in `readmenator._receipts`
 - [`STATUS_REJECTED`](modules/readmenator._hypotheses.py.md#status_rejected) constant in `readmenator._hypotheses`
 - [`STATUS_VERIFIED`](modules/readmenator._hypotheses.py.md#status_verified) constant in `readmenator._hypotheses`
@@ -2012,6 +2091,7 @@
 - [`to_dict`](modules/readmenator._docstrings.py.md#doccomment-to_dict) method of `DocComment` in `readmenator._docstrings`
 - [`to_dict`](modules/readmenator._docstrings.py.md#docfield-to_dict) method of `DocField` in `readmenator._docstrings`
 - [`to_dict`](modules/readmenator._apidocs.py.md#docwarning-to_dict) method of `DocWarning` in `readmenator._apidocs`
+- [`to_dict`](modules/readmenator._docscheck.py.md#docsmanifest-to_dict) method of `DocsManifest` in `readmenator._docscheck`
 - [`to_dict`](modules/readmenator._receipts.py.md#edgeinfo-to_dict) method of `EdgeInfo` in `readmenator._receipts`
 - [`to_dict`](modules/readmenator._flowlayout.py.md#flowgraph-to_dict) method of `FlowGraph` in `readmenator._flowlayout`
 - [`to_dict`](modules/readmenator._graphrag.py.md#graphragindex-to_dict) method of `GraphRagIndex` in `readmenator._graphrag`
@@ -2063,6 +2143,8 @@
 - [`UncertaintyPrediction`](modules/readmenator._uncertainty.py.md#uncertaintyprediction) class in `readmenator._uncertainty`
 - [`unit_id`](modules/readmenator._graphrag.py.md#ragtextunit-unit_id) attribute of `RagTextUnit` in `readmenator._graphrag`
 - [`update`](modules/readmenator._app.py.md#readmenatorapplication-update) method of `readmenatorApplication` in `readmenator._app`
+- [`url`](modules/readmenator._pages.py.md#pagespublisher-url) method of `PagesPublisher` in `readmenator._pages`
+- [`url`](modules/readmenator._pages.py.md#pagesresult-url) attribute of `PagesResult` in `readmenator._pages`
 - [`usage`](modules/readmenator._folder_readme.py.md#folderspec-usage) attribute of `FolderSpec` in `readmenator._folder_readme`
 
 <a id="v"></a>
@@ -2158,6 +2240,7 @@
 - [`VIDEO_IMPACT_ZOOM`](modules/readmenator._config.py.md#config-video_impact_zoom) attribute of `Config` in `readmenator._config`
 - [`VIDEO_INVITE_S`](modules/readmenator._config.py.md#config-video_invite_s) attribute of `Config` in `readmenator._config`
 - [`VIDEO_JOBS`](modules/readmenator._config.py.md#config-video_jobs) attribute of `Config` in `readmenator._config`
+- [`VIDEO_KINETIC_REVEAL_S`](modules/readmenator._config.py.md#config-video_kinetic_reveal_s) attribute of `Config` in `readmenator._config`
 - [`VIDEO_LAYER_S`](modules/readmenator._config.py.md#config-video_layer_s) attribute of `Config` in `readmenator._config`
 - [`VIDEO_LEAD_IN_KINDS`](modules/readmenator._config.py.md#config-video_lead_in_kinds) attribute of `Config` in `readmenator._config`
 - [`VIDEO_MAX_GRAPH_NODES`](modules/readmenator._config.py.md#config-video_max_graph_nodes) attribute of `Config` in `readmenator._config`
@@ -2243,6 +2326,8 @@
 - [`wiki_remote`](modules/readmenator._gh_wiki.py.md#githubwikipublisher-wiki_remote) method of `GitHubWikiPublisher` in `readmenator._gh_wiki`
 - [`WikiGenerator`](modules/readmenator._wiki.py.md#wikigenerator) class in `readmenator._wiki`
 - [`WikiPublishResult`](modules/readmenator._gh_wiki.py.md#wikipublishresult) class in `readmenator._gh_wiki`
+- [`workflow`](modules/readmenator._pages.py.md#pagesresult-workflow) attribute of `PagesResult` in `readmenator._pages`
+- [`workflow_path`](modules/readmenator._pages.py.md#pagespublisher-workflow_path) method of `PagesPublisher` in `readmenator._pages`
 - [`write`](modules/readmenator._apidocs_render.py.md#apidocswriter-write) method of `ApiDocsWriter` in `readmenator._apidocs_render`
 - [`write`](modules/readmenator._bundlegraph.py.md#bundlegraphrenderer-write) method of `BundleGraphRenderer` in `readmenator._bundlegraph`
 - [`write`](modules/readmenator._components.py.md#componentdiagrambuilder-write) method of `ComponentDiagramBuilder` in `readmenator._components`
@@ -2253,8 +2338,10 @@
 - [`write`](modules/readmenator._soundtrack.py.md#soundtrackcomposer-write) method of `SoundtrackComposer` in `readmenator._soundtrack`
 - [`write`](modules/readmenator._diagrams.py.md#visnetworkrenderer-write) method of `VisNetworkRenderer` in `readmenator._diagrams`
 - [`write_all`](modules/readmenator._folder_readme.py.md#folderreadmewriter-write_all) method of `FolderReadmeWriter` in `readmenator._folder_readme`
+- [`write_manifest`](modules/readmenator._docscheck.py.md#docsqualitychecker-write_manifest) method of `DocsQualityChecker` in `readmenator._docscheck`
 - [`write_pages`](modules/readmenator._receipts.py.md#receiptsreconciler-write_pages) method of `ReceiptsReconciler` in `readmenator._receipts`
 - [`write_rules`](modules/readmenator._rule_gen.py.md#rulegenerator-write_rules) method of `RuleGenerator` in `readmenator._rule_gen`
+- [`write_site_files`](modules/readmenator._pages.py.md#pagespublisher-write_site_files) method of `PagesPublisher` in `readmenator._pages`
 - [`write_static`](modules/readmenator._explorer.py.md#write_static) function in `readmenator._explorer`
 - [`write_viewer_config`](modules/readmenator._project_config.py.md#write_viewer_config) function in `readmenator._project_config`
 

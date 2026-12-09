@@ -1,6 +1,70 @@
 # Subsystem: tests (page 5 of 5)
 Previous: [KB_tests_p4.md](KB_tests_p4.md)
 
+## tests/test_sourceview.py
+- Doc: Contract tests for the source viewer (View drawer in explorers).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_node` (function, line 15) `def _node(nid)`
+  - `TestSourceViewBuilderContract` (class, line 21) `class TestSourceViewBuilderContract(TestCase)`
+  - `TestSourceViewerRenderContract` (class, line 51) `class TestSourceViewerRenderContract(TestCase)`
+  - `test_build_sources_embeds_truncated_text` (method, line 24) `def test_build_sources_embeds_truncated_text(self)`
+  - `test_build_sources_respects_caps` (method, line 33) `def test_build_sources_respects_caps(self)`
+  - `test_build_sources_empty_in_privacy_mode` (method, line 40) `def test_build_sources_empty_in_privacy_mode(self)`
+  - `test_build_sources_disabled_flag` (method, line 45) `def test_build_sources_disabled_flag(self)`
+  - `setUp` (method, line 54) `def setUp(self)`
+  - `test_forcegraph_embeds_src_fields` (method, line 64) `def test_forcegraph_embeds_src_fields(self)`
+  - `test_bundlegraph_propagates_src_and_syms` (method, line 71) `def test_bundlegraph_propagates_src_and_syms(self)`
+  - `test_both_pages_ship_view_drawer` (method, line 78) `def test_both_pages_ship_view_drawer(self)`
+  - `test_settings_carry_src_budgets` (method, line 89) `def test_settings_carry_src_budgets(self)`
+  - `test_no_network_requests` (method, line 94) `def test_no_network_requests(self)`
+  - `test_theme_tokens_for_both_modes` (method, line 102) `def test_theme_tokens_for_both_modes(self)`
+  - `test_privacy_mode_strips_viewer` (method, line 108) `def test_privacy_mode_strips_viewer(self)`
+  - `test_untrusted_source_cannot_break_script` (method, line 120) `def test_untrusted_source_cannot_break_script(self)`
+  - `test_missing_source_falls_back_to_live_api` (method, line 127) `def test_missing_source_falls_back_to_live_api(self)`
+  - `test_static_pages_never_probe_the_api` (method, line 136) `def test_static_pages_never_probe_the_api(self)`
+  - `test_budget_cut_files_say_so` (method, line 143) `def test_budget_cut_files_say_so(self)`
+  - `test_empty_files_say_so` (method, line 158) `def test_empty_files_say_so(self)`
+  - `test_default_budgets_cover_mid_size_projects` (method, line 165) `def test_default_budgets_cover_mid_size_projects(self)`
+  - `test_budget_cut_warns_on_console` (method, line 170) `def test_budget_cut_warns_on_console(self)`
+  - `test_update_refreshes_explorer_sources` (method, line 179) `def test_update_refreshes_explorer_sources(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_config.py`, `readmenator/_forcegraph.py`, `readmenator/_models.py`, `readmenator/_sourceview.py`
+
+## tests/test_symindex.py
+- Doc: Contract tests for the deterministic symbol index.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_node` (function, line 12) `def _node(nid)`
+  - `TestSymbolIndexContract` (class, line 20) `class TestSymbolIndexContract(TestCase)`
+  - `setUp` (method, line 23) `def setUp(self)`
+  - `test_build_assigns_spans` (method, line 33) `def test_build_assigns_spans(self)`
+  - `test_python_call_sites_carry_lines` (method, line 40) `def test_python_call_sites_carry_lines(self)`
+  - `test_resolve_prefers_same_file` (method, line 46) `def test_resolve_prefers_same_file(self)`
+  - `test_resolve_follows_imports` (method, line 54) `def test_resolve_follows_imports(self)`
+  - `test_unresolved_and_builtin_tiers` (method, line 62) `def test_unresolved_and_builtin_tiers(self)`
+  - `test_methods_index_matches_pipe_keys` (method, line 71) `def test_methods_index_matches_pipe_keys(self)`
+  - `test_edge_fallback_without_content` (method, line 81) `def test_edge_fallback_without_content(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_symindex.py`
+
+## tests/test_taint.py
+- Doc: TestTaintAnalyzerContract: Contract: TaintAnalyzer discovers taint propagation paths.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestTaintAnalyzerContract` (class, line 10) `class TestTaintAnalyzerContract(TestCase)`
+  - `setUp` (method, line 13) `def setUp(self)`
+  - `_make_node` (method, line 17) `def _make_node(self, nid, label)`
+  - `test_empty_graph_returns_empty_result` (method, line 20) `def test_empty_graph_returns_empty_result(self)`
+  - `test_no_dangerous_imports_returns_empty` (method, line 25) `def test_no_dangerous_imports_returns_empty(self)`
+  - `test_direct_dangerous_import_found` (method, line 31) `def test_direct_dangerous_import_found(self)`
+  - `test_taint_propagates_through_resolved_edges` (method, line 38) `def test_taint_propagates_through_resolved_edges(self)`
+  - `test_dangerous_import_by_language` (method, line 62) `def test_dangerous_import_by_language(self)`
+  - `test_taint_path_has_severity` (method, line 70) `def test_taint_path_has_severity(self)`
+  - `test_max_depth_limits_propagation` (method, line 77) `def test_max_depth_limits_propagation(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_taint.py`
+
 ## tests/test_taint_bdd.py
 - Doc: BDD-style contract tests for taint propagation analysis.
 - Layer: testing
@@ -95,36 +159,37 @@ Previous: [KB_tests_p4.md](KB_tests_p4.md)
 - Layer: testing
 - Language: py
 - Symbols:
-  - `_nodes` (function, line 17) `def _nodes()`
-  - `_analysis` (function, line 25) `def _analysis()`
-  - `TestVideoContract` (class, line 37) `class TestVideoContract(TestCase)`
-  - `_growth_payload` (function, line 220) `def _growth_payload()`
-  - `_growth_data` (function, line 246) `def _growth_data(renderer, config)`
-  - `TestVideoGrowthAct` (class, line 257) `class TestVideoGrowthAct(TestCase)`
-  - `TestVideoFlowActs` (class, line 374) `class TestVideoFlowActs(TestCase)`
-  - `test_video_collect_counts` (method, line 38) `def test_video_collect_counts(self)`
-  - `test_video_collect_empty_project` (method, line 50) `def test_video_collect_empty_project(self)`
-  - `test_video_collect_enriched_fields` (method, line 60) `def test_video_collect_enriched_fields(self)`
-  - `test_video_build_scenes_durations` (method, line 80) `def test_video_build_scenes_durations(self)`
-  - `test_video_all_scenes_render_small_canvas` (method, line 92) `def test_video_all_scenes_render_small_canvas(self)`
-  - `test_video_new_scenes_render_every_phase` (method, line 111) `def test_video_new_scenes_render_every_phase(self)`
-  - `test_video_zero_duration_act_skips_its_card` (method, line 130) `def test_video_zero_duration_act_skips_its_card(self)`
-  - `test_video_orbit_layout_is_normalized_and_stable` (method, line 141) `def test_video_orbit_layout_is_normalized_and_stable(self)`
-  - `test_video_project3d_centers_target` (method, line 159) `def test_video_project3d_centers_target(self)`
-  - `test_video_graph_positions_deterministic` (method, line 168) `def test_video_graph_positions_deterministic(self)`
-  - `test_video_single_frame_bytes` (method, line 179) `def test_video_single_frame_bytes(self)`
-  - `test_video_hash_color_deterministic` (method, line 194) `def test_video_hash_color_deterministic(self)`
-  - `test_video_short_label_truncates` (method, line 200) `def test_video_short_label_truncates(self)`
-  - `test_video_dependencies_returns_bool` (method, line 205) `def test_video_dependencies_returns_bool(self)`
-  - `test_video_disabled_skips_without_render` (method, line 208) `def test_video_disabled_skips_without_render(self)`
-  - `test_video_growth_act_scheduled_with_history` (method, line 260) `def test_video_growth_act_scheduled_with_history(self)`
-  - `test_video_growth_act_absent_without_history` (method, line 268) `def test_video_growth_act_absent_without_history(self)`
-  - `test_video_growth_act_can_be_dropped` (method, line 279) `def test_video_growth_act_can_be_dropped(self)`
-  - `test_video_growth_act_renders_every_phase` (method, line 287) `def test_video_growth_act_renders_every_phase(self)`
-  - `test_video_growth_timeline_grows_release_by_release` (method, line 298) `def test_video_growth_timeline_grows_release_by_release(self)`
-  - `test_video_growth_pulse_marks_the_landing_release` (method, line 316) `def test_video_growth_pulse_marks_the_landing_release(self)`
-  - `test_video_growth_history_read_from_project_root` (method, line 335) `def test_video_growth_history_read_from_project_root(self)`
-  - `test_video_flow_acts_scheduled_and_drawn` (method, line 377) `def test_video_flow_acts_scheduled_and_drawn(self)`
+  - `_nodes` (function, line 18) `def _nodes()`
+  - `_analysis` (function, line 26) `def _analysis()`
+  - `TestVideoContract` (class, line 38) `class TestVideoContract(TestCase)`
+  - `_growth_payload` (function, line 240) `def _growth_payload()`
+  - `_growth_data` (function, line 266) `def _growth_data(renderer, config)`
+  - `TestVideoGrowthAct` (class, line 277) `class TestVideoGrowthAct(TestCase)`
+  - `TestVideoFlowActs` (class, line 396) `class TestVideoFlowActs(TestCase)`
+  - `test_video_collect_counts` (method, line 39) `def test_video_collect_counts(self)`
+  - `test_video_collect_empty_project` (method, line 51) `def test_video_collect_empty_project(self)`
+  - `test_video_collect_enriched_fields` (method, line 61) `def test_video_collect_enriched_fields(self)`
+  - `test_video_build_scenes_durations` (method, line 81) `def test_video_build_scenes_durations(self)`
+  - `test_video_all_scenes_render_small_canvas` (method, line 93) `def test_video_all_scenes_render_small_canvas(self)`
+  - `test_video_new_scenes_render_every_phase` (method, line 114) `def test_video_new_scenes_render_every_phase(self)`
+  - `test_video_zero_duration_act_skips_its_card` (method, line 135) `def test_video_zero_duration_act_skips_its_card(self)`
+  - `test_video_orbit_layout_is_normalized_and_stable` (method, line 146) `def test_video_orbit_layout_is_normalized_and_stable(self)`
+  - `test_video_project3d_centers_target` (method, line 164) `def test_video_project3d_centers_target(self)`
+  - `test_video_graph_positions_deterministic` (method, line 173) `def test_video_graph_positions_deterministic(self)`
+  - `test_video_single_frame_bytes` (method, line 184) `def test_video_single_frame_bytes(self)`
+  - `test_video_kinetic_text_reveals_progressively` (method, line 201) `def test_video_kinetic_text_reveals_progressively(self)`
+  - `test_video_hash_color_deterministic` (method, line 214) `def test_video_hash_color_deterministic(self)`
+  - `test_video_short_label_truncates` (method, line 220) `def test_video_short_label_truncates(self)`
+  - `test_video_dependencies_returns_bool` (method, line 225) `def test_video_dependencies_returns_bool(self)`
+  - `test_video_disabled_skips_without_render` (method, line 228) `def test_video_disabled_skips_without_render(self)`
+  - `test_video_growth_act_scheduled_with_history` (method, line 280) `def test_video_growth_act_scheduled_with_history(self)`
+  - `test_video_growth_act_absent_without_history` (method, line 288) `def test_video_growth_act_absent_without_history(self)`
+  - `test_video_growth_act_can_be_dropped` (method, line 299) `def test_video_growth_act_can_be_dropped(self)`
+  - `test_video_growth_act_renders_every_phase` (method, line 307) `def test_video_growth_act_renders_every_phase(self)`
+  - `test_video_growth_timeline_grows_release_by_release` (method, line 320) `def test_video_growth_timeline_grows_release_by_release(self)`
+  - `test_video_growth_pulse_marks_the_landing_release` (method, line 338) `def test_video_growth_pulse_marks_the_landing_release(self)`
+  - `test_video_growth_history_read_from_project_root` (method, line 357) `def test_video_growth_history_read_from_project_root(self)`
+  - `test_video_flow_acts_scheduled_and_drawn` (method, line 399) `def test_video_flow_acts_scheduled_and_drawn(self)`
 - Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_video.py`
 
 ## tests/test_wiki.py

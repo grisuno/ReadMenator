@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "readmenator://schemas/graphrag",
+  "title": "ReadMenator GraphRAG index.json",
+  "type": "object",
+  "required": ["meta"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["schema_version", "enabled"],
+      "properties": {
+        "schema_version": {"type": "integer"},
+        "enabled": {"type": "boolean"},
+        "files": {"type": "integer"},
+        "entities": {"type": "integer"},
+        "relationships": {"type": "integer"},
+        "communities": {"type": "integer"},
+        "themes": {"type": "integer"},
+        "text_units": {"type": "integer"},
+        "privacy_mode": {"type": "boolean"},
+        "entity_kinds": {"type": "object", "additionalProperties": {"type": "integer"}}
+      },
+      "additionalProperties": true
+    },
+    "entities": {"type": "array", "items": {"type": "object"}},
+    "relationships": {"type": "array", "items": {"type": "object"}},
+    "communities": {"type": "array", "items": {"type": "object"}},
+    "text_units": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": true
+}

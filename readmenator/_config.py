@@ -120,6 +120,12 @@ class Config:
 
     SITE_LLMS_TXT_ENABLED: bool = True
 
+    SITE_LLMS_FULL_ENABLED: bool = True
+
+    SITE_LLMS_FULL_FILENAME: str = "llms-full.txt"
+
+    SITE_LLMS_FULL_MAX_CHARS: int = 2000000
+
     SITE_REFRESH_ON_REBUILD: bool = True
 
     SITE_LLMS_TXT_FILENAME: str = "llms.txt"
@@ -830,6 +836,8 @@ class Config:
 
     VIDEO_TRANSITION_GLITCH: float = 0.35
 
+    VIDEO_KINETIC_REVEAL_S: float = 0.8
+
     VIDEO_MOTION_BLUR_SAMPLES: int = 3
 
     VIDEO_MOTION_BLUR_SHUTTER: float = 0.5
@@ -1030,6 +1038,10 @@ class Config:
 
     BUNDLEGRAPH_SPHERE_REFINE_SWEEPS: int = 4
 
+    BUNDLEGRAPH_FOCUS_PULSE_MS: int = 900
+
+    BUNDLEGRAPH_RING_DASH: bool = True
+
     FORCEGRAPH_THUMB_WIDTH: int = 320
 
     FORCEGRAPH_THUMB_HEIGHT: int = 150
@@ -1169,6 +1181,24 @@ class Config:
     FORCEGRAPH_TOUR_PATH_CANDIDATES: int = 24
 
     FORCEGRAPH_TOUR_ORBIT_SPEED: float = 1.2
+
+    FORCEGRAPH_TOUR_CHIPS: bool = True
+
+    FORCEGRAPH_LAYOUT_MORPH_MS: int = 650
+
+    FORCEGRAPH_MINIMAP_ENABLED: bool = True
+
+    FORCEGRAPH_MINIMAP_WIDTH: int = 160
+
+    FORCEGRAPH_MINIMAP_HEIGHT: int = 110
+
+    FORCEGRAPH_MINIMAP_PAD: int = 6
+
+    FORCEGRAPH_MINIMAP_MAX_NODES: int = 4000
+
+    FORCEGRAPH_PARTICLE_SPEED: float = 0.006
+
+    FORCEGRAPH_PARTICLE_SPEED_WEIGHT: float = 0.004
 
     FORCEGRAPH_3D_FLY_DISTANCE: int = 320
 
@@ -1492,3 +1522,39 @@ class Config:
     GITATTRIBUTES_ENABLED: bool = True
 
     GITATTRIBUTES_FILENAME: str = ".gitattributes"
+
+    PAGES_ENABLED: bool = True
+
+    PAGES_WORKFLOW_DIR: str = ".github/workflows"
+
+    PAGES_WORKFLOW_FILENAME: str = "pages.yml"
+
+    PAGES_NOJEKYLL_FILENAME: str = ".nojekyll"
+
+    PAGES_WORKFLOW_NAME: str = "Deploy documentation to Pages"
+
+    PAGES_BRANCH: str = "main"
+
+    PAGES_PATH: str = "docs"
+
+    PAGES_TIMEOUT_S: int = 180
+
+    PAGES_CUSTOM_DOMAIN: str = ""
+
+    PAGES_ARTIFACT_RETENTION_DAYS: int = 14
+
+    PAGES_ROBOTS_FILENAME: str = "robots.txt"
+
+    PAGES_SITEMAP_FILENAME: str = "sitemap.xml"
+
+    PAGES_404_FILENAME: str = "404.html"
+
+    PAGES_CNAME_FILENAME: str = "CNAME"
+
+    DOCS_CHECK_HANDBOOK_DIR: str = "handbook"
+
+    DOCS_CHECK_MAX_LINES: int = 2500
+
+    DOCS_CHECK_LINT_SITE_MIRROR: bool = False
+
+    DOCS_MANIFEST_FILENAME: str = "DOCS.json"

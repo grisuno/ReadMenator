@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use ReadMenator in research or documentation, cite it as below.
+title: ReadMenator
+abstract: Zero-token polyglot codebase knowledge graph and architectural analyzer.
+type: software
+license: AGPL-3.0
+repository-code: https://github.com/grisuno/ReadMenator
+url: https://grisuno.github.io/ReadMenator/
+authors:
+  - family-names: Iscomeback
+    given-names: Gris
+keywords:
+  - static analysis
+  - knowledge graph
+  - codebase documentation
+  - graphrag
+  - free software

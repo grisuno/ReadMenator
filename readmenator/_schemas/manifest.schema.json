@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "readmenator://schemas/manifest",
+  "title": "ReadMenator agent MANIFEST.json",
+  "type": "object",
+  "required": ["tool", "schema_version", "project_root", "read_order", "documents"],
+  "properties": {
+    "tool": {"const": "readmenator"},
+    "schema_version": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string"},
+    "project_root": {"type": "string", "description": "Relative to the repository root; never absolute."},
+    "project_name": {"type": "string"},
+    "git_commit": {"type": "string"},
+    "git_branch": {"type": "string"},
+    "source_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "freshness_check": {"type": "string"},
+    "files": {"type": "integer", "minimum": 0},
+    "symbols": {"type": "integer", "minimum": 0},
+    "imports": {"type": "integer", "minimum": 0},
+    "calls": {"type": "integer", "minimum": 0},
+    "inherits": {"type": "integer", "minimum": 0},
+    "resolved_imports": {"type": "integer", "minimum": 0},
+    "security_findings": {"type": "integer", "minimum": 0},
+    "languages": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "subsystems": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "entrypoints": {"type": "array", "items": {"type": "string"}},
+    "start_here": {"type": "string"},
+    "read_order": {"type": "array", "items": {"type": "string"}},
+    "workflow": {"type": "array", "items": {"type": "string"}},
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"},
+          "lines": {"type": "integer"},
+          "approx_tokens": {"type": "integer"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "regenerate": {"type": "string"}
+  },
+  "additionalProperties": true
+}

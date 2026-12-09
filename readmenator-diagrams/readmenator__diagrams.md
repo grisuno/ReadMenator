@@ -9,11 +9,11 @@ graph LR
     tests -- "calls into" --> readmenator
 ```
 
-## readmenator (4.1)
+## readmenator (5.1)
 
 readmenator groups 12 files (py) around _toml_str, _toml_value, template_text, config_path, ensure_project_config. Injects KNOWLEDGE_BASE.md references into AI agent instruction files.
 
-## tests (4.2)
+## tests (5.2)
 
 tests groups 8 files (py) around TestAgentInjectorInjectBehavior, setUp, tearDown, test_inject_into_agents_md_adds_kb_link, test_inject_into_claude_md_adds_kb_link. Contract tests for AI agent file injection.
 

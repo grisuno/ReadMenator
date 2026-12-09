@@ -1,10 +1,10 @@
 # ReadMenator API Reference
 
-> Generated offline by readmenator: 106 modules, 2258 documented entities, documentation coverage 82.1% (781/951 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
+> Generated offline by readmenator: 109 modules, 2348 documented entities, documentation coverage 82.4% (819/994 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
 
 Navigate: [Interactive architecture and flows](flows.html) | [Architecture and flows (Mermaid)](architecture.md) | [Class hierarchy](classes.md) | [General index](genindex.md) | [Coverage and warnings](COVERAGE.md) | [`api/index.json`](api/index.json) | [HTML browser](index.html)
 
-Languages: py (105), sh (1)
+Languages: py (108), sh (1)
 
 ## Modules
 
@@ -29,7 +29,7 @@ Languages: py (105), sh (1)
 | [`readmenator._apidocs`](modules/readmenator._apidocs.py.md) | Deterministic API reference model: extraction, cross-references, coverage. | 5 | 10 | 100.0% |
 | [`readmenator._apidocs_page`](modules/readmenator._apidocs_page.py.md) | Self-contained HTML browser for the deterministic API reference. | 0 | 1 | 100.0% |
 | [`readmenator._apidocs_render`](modules/readmenator._apidocs_render.py.md) | Markdown, JSON, and writer layer for the deterministic API reference. | 3 | 18 | 100.0% |
-| [`readmenator._app`](modules/readmenator._app.py.md) | Application orchestrator: scan, resolve, analyze, and write every output. | 1 | 57 | 52.5% |
+| [`readmenator._app`](modules/readmenator._app.py.md) | Application orchestrator: scan, resolve, analyze, and write every output. | 1 | 60 | 54.8% |
 | [`readmenator._bundlegraph`](modules/readmenator._bundlegraph.py.md) | Edge bundle explorer: circle and sphere hierarchical edge bundling pages. | 1 | 6 | 100.0% |
 | [`readmenator._bundlegraph_page`](modules/readmenator._bundlegraph_page.py.md) | HTML page template for the edge bundle explorer. | 0 | 0 | 100.0% |
 | [`readmenator._cache`](modules/readmenator._cache.py.md) | File-content hash cache for incremental scanning and analysis caching. | 1 | 12 | 50.0% |
@@ -41,8 +41,9 @@ Languages: py (105), sh (1)
 | [`readmenator._cursorrules_generator`](modules/readmenator._cursorrules_generator.py.md) | Dynamic .cursorrules generator for the readmenator knowledge graph. | 1 | 2 | 75.0% |
 | [`readmenator._dataflow`](modules/readmenator._dataflow.py.md) | Procedural intra-function dataflow analysis for readmenator. | 1 | 2 | 100.0% |
 | [`readmenator._dead_code`](modules/readmenator._dead_code.py.md) | Dead code detection for the readmenator knowledge graph. | 1 | 2 | 75.0% |
-| [`readmenator._diagrams`](modules/readmenator._diagrams.py.md) | Self-contained interactive system maps for the knowledge graph. | 12 | 20 | 100.0% |
+| [`readmenator._diagrams`](modules/readmenator._diagrams.py.md) | Self-contained interactive system maps for the knowledge graph. | 12 | 21 | 100.0% |
 | [`readmenator._docbranch`](modules/readmenator._docbranch.py.md) | Documentation branch publisher: artifacts live in their own git branch. | 2 | 7 | 100.0% |
+| [`readmenator._docscheck`](modules/readmenator._docscheck.py.md) | Documentation quality checks for humans and agents. | 3 | 8 | 100.0% |
 | [`readmenator._docstrings`](modules/readmenator._docstrings.py.md) | Multi-style docstring parser for the deterministic API reference. | 2 | 9 | 100.0% |
 | [`readmenator._documentation`](modules/readmenator._documentation.py.md) | KNOWLEDGE_BASE.md generator: the human-facing architecture reference. | 1 | 2 | 75.0% |
 | [`readmenator._embed`](modules/readmenator._embed.py.md) | Optional semantic embeddings for the readmenator knowledge graph. | 1 | 6 | 100.0% |
@@ -68,12 +69,13 @@ Languages: py (105), sh (1)
 | [`readmenator._layer_rules`](modules/readmenator._layer_rules.py.md) | Architecture layer rule engine: forbidden and warning edges between layers. | 1 | 3 | 80.0% |
 | [`readmenator._layers`](modules/readmenator._layers.py.md) | Architectural layer detection for the readmenator knowledge graph. | 1 | 2 | 100.0% |
 | [`readmenator._linter`](modules/readmenator._linter.py.md) | Architecture linter for the readmenator knowledge graph. | 1 | 2 | 75.0% |
-| [`readmenator._mcp_server`](modules/readmenator._mcp_server.py.md) | MCP (Model Context Protocol) stdio server for ReadMenator. | 5 | 17 | 8.7% |
+| [`readmenator._mcp_server`](modules/readmenator._mcp_server.py.md) | MCP (Model Context Protocol) stdio server for ReadMenator. | 6 | 21 | 7.1% |
 | [`readmenator._memory`](modules/readmenator._memory.py.md) | Persistent project memory for agents, generated with zero tokens. | 3 | 11 | 100.0% |
 | [`readmenator._mermaid`](modules/readmenator._mermaid.py.md) | Mermaid graph renderer with intelligent pruning. | 1 | 2 | 100.0% |
 | [`readmenator._models`](modules/readmenator._models.py.md) | Data model types for the readmenator knowledge graph. | 22 | 1 | 100.0% |
 | [`readmenator._ollama`](modules/readmenator._ollama.py.md) | Local Ollama client for optional LLM enrichment. | 1 | 6 | 100.0% |
-| [`readmenator._pipeline`](modules/readmenator._pipeline.py.md) | AnalyzerFactory (lazy component construction) and DeepAnalysisRunner. | 2 | 53 | 60.7% |
+| [`readmenator._pages`](modules/readmenator._pages.py.md) | GitHub Pages publisher driven by the ``gh`` CLI. | 2 | 12 | 100.0% |
+| [`readmenator._pipeline`](modules/readmenator._pipeline.py.md) | AnalyzerFactory (lazy component construction) and DeepAnalysisRunner. | 2 | 55 | 62.1% |
 | [`readmenator._project_config`](modules/readmenator._project_config.py.md) | Per-project persistent configuration (readmenator.toml). | 0 | 11 | 100.0% |
 | [`readmenator._projections`](modules/readmenator._projections.py.md) | Functors and projections for the readmenator code category. | 4 | 11 | 50.0% |
 | [`readmenator._provenance`](modules/readmenator._provenance.py.md) | Evidence-provenance audit for readmenator security findings. | 2 | 5 | 100.0% |
@@ -97,11 +99,17 @@ Languages: py (105), sh (1)
 | [`readmenator._taint`](modules/readmenator._taint.py.md) | Taint propagation analysis of dangerous imports through the resolved import graph. | 1 | 2 | 75.0% |
 | [`readmenator._uml`](modules/readmenator._uml.py.md) | UML class diagram renderer (Mermaid classDiagram) and 12-language stub generator. | 1 | 3 | 20.0% |
 | [`readmenator._uncertainty`](modules/readmenator._uncertainty.py.md) | Uncertainty engine: classify candidate edges, never invent facts. | 3 | 8 | 41.7% |
-| [`readmenator._video`](modules/readmenator._video.py.md) | Cinematic codebase overview video, general purpose. | 2 | 47 | 100.0% |
+| [`readmenator._video`](modules/readmenator._video.py.md) | Cinematic codebase overview video, general purpose. | 2 | 48 | 100.0% |
 | [`readmenator._viewer_ui`](modules/readmenator._viewer_ui.py.md) | Shared Config button + modal for maps/explorer pages. | 0 | 7 | 100.0% |
 | [`readmenator._watcher`](modules/readmenator._watcher.py.md) | Filesystem watcher for auto-rebuilding the knowledge base. | 1 | 3 | 100.0% |
 | [`readmenator._wiki`](modules/readmenator._wiki.py.md) | Deterministic agent wiki generator for readmenator. | 1 | 4 | 100.0% |
 | [`readmenator._yaralite`](modules/readmenator._yaralite.py.md) | Zero-dependency YARA-lite rule parser and runner. | 4 | 4 | 100.0% |
+
+### `readmenator/_schemas`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`readmenator._schemas`](modules/readmenator._schemas.__init__.py.md) | Packaged JSON Schemas for readmenator machine-readable outputs. | 0 | 3 | 100.0% |
 
 ### `readmenator/parsers`
 

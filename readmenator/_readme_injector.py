@@ -66,7 +66,7 @@ _INJECTION_TEXT_MD = """{anchor_start}
   `yara_rules.yar` (YARA-lite) + `exclusions.yaml` (false-positive blocklist)
 - **[{video_output}](./{video_output})** -- Cinematic synthwave overview video
 - **[{cursorrules_output}](./{cursorrules_output})** -- Generated AI assistant rules
-- **[{sarif_output}](./{sarif_output})** -- SARIF v2.1.0 audit (when security scan is on)
+- **`{sarif_output}`** -- SARIF v2.1.0 audit (written when the security scan is on)
 
 Cache (`{cache_dir}/`), packaged agent skills (`{skills_dir}/`), and the
 GitHub wiki mirror are also produced on `run`/`--rebuild`.

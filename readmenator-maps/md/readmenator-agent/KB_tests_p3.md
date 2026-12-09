@@ -1,6 +1,28 @@
 # Subsystem: tests (page 3 of 5)
 Previous: [KB_tests_p2.md](KB_tests_p2.md)
 
+## tests/test_integration.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestEndToEndContract` (class, line 9) `class TestEndToEndContract(TestCase)`
+  - `setUp` (method, line 10) `def setUp(self)`
+  - `tearDown` (method, line 15) `def tearDown(self)`
+  - `_write` (method, line 19) `def _write(self, path, content)`
+  - `test_full_pipeline_generates_knowledge_base` (method, line 24) `def test_full_pipeline_generates_knowledge_base(self)`
+  - `test_knowledge_base_contains_mermaid` (method, line 40) `def test_knowledge_base_contains_mermaid(self)`
+  - `test_query_subcommand_works` (method, line 48) `def test_query_subcommand_works(self)`
+  - `test_explain_subcommand_works` (method, line 53) `def test_explain_subcommand_works(self)`
+  - `test_path_subcommand_works` (method, line 59) `def test_path_subcommand_works(self)`
+  - `test_summary_works` (method, line 65) `def test_summary_works(self)`
+  - `test_rebuild` (method, line 71) `def test_rebuild(self)`
+  - `test_knowledge_base_contains_cpg` (method, line 81) `def test_knowledge_base_contains_cpg(self)`
+  - `test_knowledge_base_contains_statistics_dashboard` (method, line 89) `def test_knowledge_base_contains_statistics_dashboard(self)`
+  - `test_audit_deep_returns_analysis` (method, line 98) `def test_audit_deep_returns_analysis(self)`
+  - `test_privacy_mode_works` (method, line 105) `def test_privacy_mode_works(self)`
+  - `test_export_sarif_produces_file` (method, line 114) `def test_export_sarif_produces_file(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_config.py`
+
 ## tests/test_interactive_graph.py
 - Doc: Contract tests for the interactive explorer modules.
 - Layer: testing
@@ -65,18 +87,20 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `test_explorer_ships_guided_tour` (method, line 549) `def test_explorer_ships_guided_tour(self)`
   - `test_explorer_tour_settings_come_from_config` (method, line 554) `def test_explorer_tour_settings_come_from_config(self)`
   - `test_explorer_tour_honors_reduced_motion` (method, line 566) `def test_explorer_tour_honors_reduced_motion(self)`
-  - `test_explorer_ships_cinema_mode` (method, line 572) `def test_explorer_ships_cinema_mode(self)`
-  - `test_explorer_cinema_settings_come_from_config` (method, line 577) `def test_explorer_cinema_settings_come_from_config(self)`
-  - `test_explorer_overlay_paints_once_per_scene_render` (method, line 589) `def test_explorer_overlay_paints_once_per_scene_render(self)`
-  - `test_explorer_ships_motion_effects` (method, line 593) `def test_explorer_ships_motion_effects(self)`
-  - `test_explorer_motion_effects_honor_reduced_motion` (method, line 603) `def test_explorer_motion_effects_honor_reduced_motion(self)`
-  - `test_explorer_glows_and_flows_by_default` (method, line 609) `def test_explorer_glows_and_flows_by_default(self)`
-  - `test_explorer_ambient_motion_honors_reduced_motion` (method, line 624) `def test_explorer_ambient_motion_honors_reduced_motion(self)`
-  - `test_explorer_settings_come_from_config` (method, line 629) `def test_explorer_settings_come_from_config(self)`
-  - `test_explorer_structural_edges_use_their_own_colors` (method, line 640) `def test_explorer_structural_edges_use_their_own_colors(self)`
-  - `test_explorer_placeholders_inside_data_are_left_alone` (method, line 647) `def test_explorer_placeholders_inside_data_are_left_alone(self)`
-  - `test_explorer_data_cannot_close_the_script` (method, line 657) `def test_explorer_data_cannot_close_the_script(self)`
-  - `test_explorer_script_is_valid_javascript` (method, line 665) `def test_explorer_script_is_valid_javascript(self)`
+  - `test_explorer_ships_minimap_layout_morph_and_tour_chips` (method, line 572) `def test_explorer_ships_minimap_layout_morph_and_tour_chips(self)`
+  - `test_explorer_motion_preference_is_live_and_persisted` (method, line 594) `def test_explorer_motion_preference_is_live_and_persisted(self)`
+  - `test_explorer_ships_cinema_mode` (method, line 601) `def test_explorer_ships_cinema_mode(self)`
+  - `test_explorer_cinema_settings_come_from_config` (method, line 606) `def test_explorer_cinema_settings_come_from_config(self)`
+  - `test_explorer_overlay_paints_once_per_scene_render` (method, line 618) `def test_explorer_overlay_paints_once_per_scene_render(self)`
+  - `test_explorer_ships_motion_effects` (method, line 622) `def test_explorer_ships_motion_effects(self)`
+  - `test_explorer_motion_effects_honor_reduced_motion` (method, line 632) `def test_explorer_motion_effects_honor_reduced_motion(self)`
+  - `test_explorer_glows_and_flows_by_default` (method, line 638) `def test_explorer_glows_and_flows_by_default(self)`
+  - `test_explorer_ambient_motion_honors_reduced_motion` (method, line 653) `def test_explorer_ambient_motion_honors_reduced_motion(self)`
+  - `test_explorer_settings_come_from_config` (method, line 658) `def test_explorer_settings_come_from_config(self)`
+  - `test_explorer_structural_edges_use_their_own_colors` (method, line 669) `def test_explorer_structural_edges_use_their_own_colors(self)`
+  - `test_explorer_placeholders_inside_data_are_left_alone` (method, line 676) `def test_explorer_placeholders_inside_data_are_left_alone(self)`
+  - `test_explorer_data_cannot_close_the_script` (method, line 686) `def test_explorer_data_cannot_close_the_script(self)`
+  - `test_explorer_script_is_valid_javascript` (method, line 694) `def test_explorer_script_is_valid_javascript(self)`
 - Depends on: `readmenator/_analytics.py`, `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_diagrams.py`, `readmenator/_embed.py`, `readmenator/_exclusions.py`, `readmenator/_explorer.py`, `readmenator/_exporter.py`, `readmenator/_forcegraph.py`, `readmenator/_htmlpack.py`, `readmenator/_models.py`, `readmenator/_provenance.py`, `readmenator/_scantext.py`, `readmenator/_yaralite.py`
 
 ## tests/test_layer_rules.py
@@ -164,17 +188,20 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `test_call_query_tool_with_text_returns_results` (method, line 145) `def test_call_query_tool_with_text_returns_results(self)`
   - `test_call_query_tool_missing_required_param_raises` (method, line 154) `def test_call_query_tool_missing_required_param_raises(self)`
   - `test_list_resources_returns_resource_definitions` (method, line 168) `def test_list_resources_returns_resource_definitions(self)`
-  - `test_read_resource_summary_returns_json` (method, line 186) `def test_read_resource_summary_returns_json(self)`
-  - `test_read_resource_unknown_uri_returns_error` (method, line 197) `def test_read_resource_unknown_uri_returns_error(self)`
-  - `test_read_resource_kb_returns_markdown` (method, line 205) `def test_read_resource_kb_returns_markdown(self)`
-  - `_get_tool_def` (method, line 219) `def _get_tool_def(self, name)`
-  - `test_query_tool_requires_text_param` (method, line 226) `def test_query_tool_requires_text_param(self)`
-  - `test_explain_tool_requires_name_param` (method, line 230) `def test_explain_tool_requires_name_param(self)`
-  - `test_path_tool_requires_two_params` (method, line 234) `def test_path_tool_requires_two_params(self)`
-  - `test_parse_error_for_invalid_json` (method, line 243) `def test_parse_error_for_invalid_json(self)`
-  - `test_call_tool_returns_text_content_list` (method, line 251) `def test_call_tool_returns_text_content_list(self)`
-  - `test_call_recall_tool_matches_sem_seeded_note` (method, line 261) `def test_call_recall_tool_matches_sem_seeded_note(self)`
-  - `test_tools_list_includes_recall` (method, line 278) `def test_tools_list_includes_recall(self)`
+  - `test_prompts_list_and_get` (method, line 186) `def test_prompts_list_and_get(self)`
+  - `test_read_resource_summary_returns_json` (method, line 208) `def test_read_resource_summary_returns_json(self)`
+  - `test_read_resource_unknown_uri_returns_error` (method, line 219) `def test_read_resource_unknown_uri_returns_error(self)`
+  - `test_read_resource_kb_returns_markdown` (method, line 227) `def test_read_resource_kb_returns_markdown(self)`
+  - `_get_tool_def` (method, line 241) `def _get_tool_def(self, name)`
+  - `test_query_tool_requires_text_param` (method, line 248) `def test_query_tool_requires_text_param(self)`
+  - `test_explain_tool_requires_name_param` (method, line 252) `def test_explain_tool_requires_name_param(self)`
+  - `test_path_tool_requires_two_params` (method, line 256) `def test_path_tool_requires_two_params(self)`
+  - `test_docs_tool_requires_query` (method, line 261) `def test_docs_tool_requires_query(self)`
+  - `test_schemas_resource_lists_packaged_schemas` (method, line 267) `def test_schemas_resource_lists_packaged_schemas(self)`
+  - `test_parse_error_for_invalid_json` (method, line 282) `def test_parse_error_for_invalid_json(self)`
+  - `test_call_tool_returns_text_content_list` (method, line 290) `def test_call_tool_returns_text_content_list(self)`
+  - `test_call_recall_tool_matches_sem_seeded_note` (method, line 300) `def test_call_recall_tool_matches_sem_seeded_note(self)`
+  - `test_tools_list_includes_recall` (method, line 317) `def test_tools_list_includes_recall(self)`
 - Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_mcp_server.py`
 
 ## tests/test_memory.py
@@ -248,6 +275,41 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `test_unreachable_daemon_returns_empty` (method, line 20) `def test_unreachable_daemon_returns_empty(self)`
   - `test_strip_thinking_removes_reasoning_blocks` (method, line 30) `def test_strip_thinking_removes_reasoning_blocks(self)`
 - Depends on: `readmenator/_config.py`, `readmenator/_ollama.py`
+
+## tests/test_pages.py
+- Doc: Contract tests for the gh-driven GitHub Pages publisher.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_FakeGh` (class, line 15) `class _FakeGh`
+  - `TestPagesWorkflow` (class, line 36) `class TestPagesWorkflow(TestCase)`
+  - `TestPagesSiteFiles` (class, line 85) `class TestPagesSiteFiles(TestCase)`
+  - `TestPagesGh` (class, line 146) `class TestPagesGh(TestCase)`
+  - `__init__` (method, line 18) `def __init__(self, responses, fail)`
+  - `__call__` (method, line 23) `def __call__(self, command, cwd)`
+  - `setUp` (method, line 39) `def setUp(self)`
+  - `tearDown` (method, line 45) `def tearDown(self)`
+  - `test_renders_marked_workflow_for_pages_path` (method, line 49) `def test_renders_marked_workflow_for_pages_path(self)`
+  - `test_writes_then_is_idempotent` (method, line 58) `def test_writes_then_is_idempotent(self)`
+  - `test_never_overwrites_user_owned_workflow` (method, line 66) `def test_never_overwrites_user_owned_workflow(self)`
+  - `test_refuses_symlinked_workflow` (method, line 74) `def test_refuses_symlinked_workflow(self)`
+  - `setUp` (method, line 88) `def setUp(self)`
+  - `tearDown` (method, line 97) `def tearDown(self)`
+  - `test_writes_nojekyll_robots_404_and_sorted_sitemap` (method, line 101) `def test_writes_nojekyll_robots_404_and_sorted_sitemap(self)`
+  - `test_without_base_url_no_sitemap` (method, line 118) `def test_without_base_url_no_sitemap(self)`
+  - `test_keeps_hand_written_404` (method, line 124) `def test_keeps_hand_written_404(self)`
+  - `test_domain_writes_cname` (method, line 131) `def test_domain_writes_cname(self)`
+  - `test_404_escapes_project_branding` (method, line 136) `def test_404_escapes_project_branding(self)`
+  - `setUp` (method, line 149) `def setUp(self)`
+  - `tearDown` (method, line 156) `def tearDown(self)`
+  - `test_dry_run_touches_nothing` (method, line 160) `def test_dry_run_touches_nothing(self)`
+  - `test_publish_without_site_asks_for_pages` (method, line 169) `def test_publish_without_site_asks_for_pages(self)`
+  - `test_enable_uses_post_then_put` (method, line 177) `def test_enable_uses_post_then_put(self)`
+  - `test_deploy_triggers_and_watches_latest_run` (method, line 195) `def test_deploy_triggers_and_watches_latest_run(self)`
+  - `test_falls_back_to_origin_when_gh_fails` (method, line 207) `def test_falls_back_to_origin_when_gh_fails(self)`
+  - `test_missing_gh_reports_actionable_message` (method, line 213) `def test_missing_gh_reports_actionable_message(self)`
+  - `test_commands_are_argument_lists_never_shell` (method, line 220) `def test_commands_are_argument_lists_never_shell(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_pages.py`
 
 ## tests/test_parsers.py
 - Layer: testing
@@ -418,70 +480,6 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `wrapper` (function, line 77) `def wrapper(fn)`
   - `builder` (function, line 65) `def builder()`
 - Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/parsers/_c.py`, `readmenator/parsers/_csharp.py`, `readmenator/parsers/_dart.py`, `readmenator/parsers/_elixir.py`, `readmenator/parsers/_gdscript.py`, `readmenator/parsers/_go.py`, `readmenator/parsers/_java.py`, `readmenator/parsers/_javascript.py`, `readmenator/parsers/_kotlin.py`, `readmenator/parsers/_lua.py`, `readmenator/parsers/_nim.py`, `readmenator/parsers/_php.py`, `readmenator/parsers/_python.py`, `readmenator/parsers/_ruby.py`, `readmenator/parsers/_rust.py`, `readmenator/parsers/_scala.py`, `readmenator/parsers/_shell.py`, `readmenator/parsers/_swift.py`
-
-## tests/test_project_config.py
-- Doc: Contract tests for per-project readmenator.toml configuration.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `TestProjectConfigContract` (class, line 25) `class TestProjectConfigContract(TestCase)`
-  - `TestViewerModalBehavior` (class, line 280) `class TestViewerModalBehavior(TestCase)`
-  - `test_template_parses_back_to_defaults` (method, line 26) `def test_template_parses_back_to_defaults(self)`
-  - `test_toml_map_covers_deliverables` (method, line 36) `def test_toml_map_covers_deliverables(self)`
-  - `test_ensure_creates_but_never_overwrites` (method, line 45) `def test_ensure_creates_but_never_overwrites(self)`
-  - `test_ensure_refuses_symlink` (method, line 55) `def test_ensure_refuses_symlink(self)`
-  - `test_load_applies_toml_over_defaults` (method, line 68) `def test_load_applies_toml_over_defaults(self)`
-  - `test_cli_flags_win_over_toml` (method, line 81) `def test_cli_flags_win_over_toml(self)`
-  - `test_load_ignores_broken_toml` (method, line 91) `def test_load_ignores_broken_toml(self)`
-  - `test_tuple_coercion` (method, line 99) `def test_tuple_coercion(self)`
-  - `test_viewer_config_dict_has_viewer_keys` (method, line 109) `def test_viewer_config_dict_has_viewer_keys(self)`
-  - `test_write_viewer_config` (method, line 115) `def test_write_viewer_config(self)`
-  - `test_forcegraph_embeds_config_modal` (method, line 123) `def test_forcegraph_embeds_config_modal(self)`
-  - `test_bundlegraph_embeds_config_modal` (method, line 132) `def test_bundlegraph_embeds_config_modal(self)`
-  - `test_flows_embeds_config_modal` (method, line 138) `def test_flows_embeds_config_modal(self)`
-  - `test_gallery_embeds_config_modal` (method, line 143) `def test_gallery_embeds_config_modal(self)`
-  - `test_maps_budgets_load_from_toml` (method, line 149) `def test_maps_budgets_load_from_toml(self)`
-  - `test_template_has_maps_and_messages_sections` (method, line 160) `def test_template_has_maps_and_messages_sections(self)`
-  - `test_example_toml_matches_template` (method, line 171) `def test_example_toml_matches_template(self)`
-  - `test_modal_schema_covers_maps_and_messages` (method, line 178) `def test_modal_schema_covers_maps_and_messages(self)`
-  - `test_messages_load_from_toml_with_multiline` (method, line 194) `def test_messages_load_from_toml_with_multiline(self)`
-  - `test_mini_parser_keeps_hash_inside_quotes` (method, line 205) `def test_mini_parser_keeps_hash_inside_quotes(self)`
-  - `test_readme_injector_message_overrides` (method, line 211) `def test_readme_injector_message_overrides(self)`
-  - `test_readme_injector_rst_underline_matches_heading` (method, line 234) `def test_readme_injector_rst_underline_matches_heading(self)`
-  - `test_agent_injector_message_overrides` (method, line 246) `def test_agent_injector_message_overrides(self)`
-  - `test_folder_readme_notice_override` (method, line 265) `def test_folder_readme_notice_override(self)`
-  - `test_gallery_config_button_matches_theme_style` (method, line 281) `def test_gallery_config_button_matches_theme_style(self)`
-  - `test_modal_applies_only_dirty_keys_with_honest_status` (method, line 286) `def test_modal_applies_only_dirty_keys_with_honest_status(self)`
-  - `test_modal_reset_asks_for_confirmation` (method, line 293) `def test_modal_reset_asks_for_confirmation(self)`
-  - `test_forcegraph_hook_maps_modal_keys_and_busts_ink_cache` (method, line 298) `def test_forcegraph_hook_maps_modal_keys_and_busts_ink_cache(self)`
-  - `test_bundlegraph_hook_rebuilds_labels_and_busts_ink` (method, line 311) `def test_bundlegraph_hook_rebuilds_labels_and_busts_ink(self)`
-  - `test_flows_hook_uses_global_draw` (method, line 317) `def test_flows_hook_uses_global_draw(self)`
-  - `test_toml_viewer_keys_reach_embedded_settings` (method, line 323) `def test_toml_viewer_keys_reach_embedded_settings(self)`
-- Depends on: `readmenator/_agent_injector.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_config.py`, `readmenator/_diagrams.py`, `readmenator/_flowpage.py`, `readmenator/_folder_readme.py`, `readmenator/_forcegraph.py`, `readmenator/_forcegraph_page.py`, `readmenator/_project_config.py`, `readmenator/_readme_injector.py`, `readmenator/_viewer_ui.py`
-
-## tests/test_query.py
-- Layer: testing
-- Language: py
-- Symbols:
-  - `_make_node` (function, line 7) `def _make_node(node_id, symbols)`
-  - `_make_sym` (function, line 18) `def _make_sym(name, kind, line)`
-  - `TestQueryEngineContract` (class, line 22) `class TestQueryEngineContract(TestCase)`
-  - `setUp` (method, line 23) `def setUp(self)`
-  - `test_find_exact_symbol` (method, line 36) `def test_find_exact_symbol(self)`
-  - `test_find_symbol_fuzzy` (method, line 42) `def test_find_symbol_fuzzy(self)`
-  - `test_find_symbol_not_found` (method, line 47) `def test_find_symbol_not_found(self)`
-  - `test_explain_returns_details` (method, line 51) `def test_explain_returns_details(self)`
-  - `test_explain_shows_imports` (method, line 58) `def test_explain_shows_imports(self)`
-  - `test_explain_shows_siblings` (method, line 63) `def test_explain_shows_siblings(self)`
-  - `test_explain_unknown_returns_none` (method, line 69) `def test_explain_unknown_returns_none(self)`
-  - `test_find_path_direct_import` (method, line 73) `def test_find_path_direct_import(self)`
-  - `test_find_path_same_file` (method, line 79) `def test_find_path_same_file(self)`
-  - `test_find_path_unknown_returns_none` (method, line 84) `def test_find_path_unknown_returns_none(self)`
-  - `test_summary_shows_counts` (method, line 88) `def test_summary_shows_counts(self)`
-  - `test_summary_shows_top_modules` (method, line 94) `def test_summary_shows_top_modules(self)`
-  - `test_query_returns_matching_symbols` (method, line 98) `def test_query_returns_matching_symbols(self)`
-  - `test_query_returns_file_matches` (method, line 102) `def test_query_returns_file_matches(self)`
-- Depends on: `readmenator/_models.py`, `readmenator/_query.py`
 
 
 Next: [KB_tests_p4.md](KB_tests_p4.md)

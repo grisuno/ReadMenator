@@ -48,7 +48,7 @@ flowchart LR
 
 ### `flows_payload_json`
 
-`function` | [readmenator/_flowpage.py:225](../../readmenator/_flowpage.py#L225)
+`function` | [readmenator/_flowpage.py:233](../../readmenator/_flowpage.py#L233)
 
 ```python
 def flows_payload_json(graphs: List[FlowGraph], api_href: str = '') -> str
@@ -71,7 +71,7 @@ Serialise laid-out graphs for embedding in a page (angle brackets and ampersands
 
 ### `render_flows_page`
 
-`function` | [readmenator/_flowpage.py:231](../../readmenator/_flowpage.py#L231)
+`function` | [readmenator/_flowpage.py:239](../../readmenator/_flowpage.py#L239)
 
 ```python
 def render_flows_page(graphs: List[FlowGraph], project_name: str, api_href: str = '', config: Optional[Config] = None) -> str
@@ -100,7 +100,7 @@ Render the standalone architecture and execution-flow page.
 
 ### `flow_thumbnail_svg`
 
-`function` | [readmenator/_flowpage.py:264](../../readmenator/_flowpage.py#L264)
+`function` | [readmenator/_flowpage.py:272](../../readmenator/_flowpage.py#L272)
 
 ```python
 def flow_thumbnail_svg(graph: FlowGraph, width: int, height: int) -> str
@@ -141,7 +141,7 @@ FLOW_VIEWER_CSS
 
 ### `FLOW_VIEWER_JS`
 
-`constant` | [readmenator/_flowpage.py:58](../../readmenator/_flowpage.py#L58)
+`constant` | [readmenator/_flowpage.py:61](../../readmenator/_flowpage.py#L61)
 
 ```python
 FLOW_VIEWER_JS

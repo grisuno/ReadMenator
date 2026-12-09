@@ -9,6 +9,7 @@ from readmenator._video import (
     CinematicVideoRenderer,
     dependencies_available,
     hash_color,
+    kinetic_text,
     project3d,
     short_label,
 )
@@ -90,6 +91,8 @@ class TestVideoContract(unittest.TestCase):
         self.assertEqual(kinds[-2:], ["invite", "outro"])
 
     def test_video_all_scenes_render_small_canvas(self) -> None:
+        if not dependencies_available():
+            self.skipTest("PIL is not installed")
         config = Config(VIDEO_WIDTH=320, VIDEO_HEIGHT=180, VIDEO_FPS=5,
                         VIDEO_TITLE_S=0.5, VIDEO_CARD_S=0.3, VIDEO_LAYER_S=0.5,
                         VIDEO_GOD_S=0.5, VIDEO_TREE_S=0.5, VIDEO_COMM_S=0.5,
@@ -110,6 +113,8 @@ class TestVideoContract(unittest.TestCase):
 
     def test_video_new_scenes_render_every_phase(self) -> None:
         """Orbit, sphere and invite render at every phase on a small canvas."""
+        if not dependencies_available():
+            self.skipTest("PIL is not installed")
         config = Config(VIDEO_WIDTH=320, VIDEO_HEIGHT=180, VIDEO_FPS=10,
                         VIDEO_ORBIT_S=2.0, VIDEO_SPHERE_S=2.0, VIDEO_INVITE_S=1.0)
         renderer = CinematicVideoRenderer(config)
@@ -177,6 +182,8 @@ class TestVideoContract(unittest.TestCase):
         self.assertEqual(first, second)
 
     def test_video_single_frame_bytes(self) -> None:
+        if not dependencies_available():
+            self.skipTest("PIL is not installed")
         config = Config(VIDEO_WIDTH=320, VIDEO_HEIGHT=180, VIDEO_FPS=5,
                         VIDEO_TITLE_S=0.5, VIDEO_CARD_S=0.3, VIDEO_LAYER_S=0.5,
                         VIDEO_GOD_S=0.5, VIDEO_COMM_S=0.5, VIDEO_GRAPH_S=0.8,
@@ -190,6 +197,19 @@ class TestVideoContract(unittest.TestCase):
         )
         buf = renderer.render_single_frame(data, 0)
         self.assertEqual(len(buf), 320 * 180 * 3)
+
+    def test_video_kinetic_text_reveals_progressively(self) -> None:
+        """Zero progress draws nothing; full progress draws every glyph."""
+        if not dependencies_available():
+            self.skipTest("PIL is not installed")
+        from PIL import Image, ImageFont
+
+        img = Image.new("RGB", (160, 30), (0, 0, 0))
+        font = ImageFont.load_default()
+        kinetic_text(img, (80, 15), "ACT", font, (255, 255, 255, 255), progress=0)
+        self.assertIsNone(img.getbbox())
+        kinetic_text(img, (80, 15), "ACT", font, (255, 255, 255, 255), progress=1)
+        self.assertIsNotNone(img.getbbox())
 
     def test_video_hash_color_deterministic(self) -> None:
         import hashlib
@@ -286,6 +306,8 @@ class TestVideoGrowthAct(unittest.TestCase):
 
     def test_video_growth_act_renders_every_phase(self) -> None:
         """Growth, fold and bloom all render to a full frame."""
+        if not dependencies_available():
+            self.skipTest("PIL is not installed")
         config = Config(VIDEO_WIDTH=320, VIDEO_HEIGHT=180, VIDEO_FPS=10, VIDEO_GROWTH_S=2.0)
         renderer = CinematicVideoRenderer(config)
         data = _growth_data(renderer, config)

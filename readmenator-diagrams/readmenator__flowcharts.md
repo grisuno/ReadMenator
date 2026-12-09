@@ -1,6 +1,6 @@
 # readmenator: _flowcharts
 
-readmenator: _flowcharts groups 14 files (py) around _receiver_text, SymbolDef, CallSite, ResolvedCall, _kind_to_node_type. Deterministic API reference model: extraction, cross-references, coverage.
+readmenator: _flowcharts groups 16 files (py) around _receiver_text, SymbolDef, CallSite, ResolvedCall, _kind_to_node_type. Deterministic API reference model: extraction, cross-references, coverage.
 
 ```mermaid
 graph LR
@@ -11,11 +11,11 @@ graph LR
 
 ## readmenator (6.1)
 
-readmenator groups 10 files (py) around _receiver_text, SymbolDef, CallSite, ResolvedCall, _kind_to_node_type. Deterministic API reference model: extraction, cross-references, coverage.
+readmenator groups 11 files (py) around _receiver_text, SymbolDef, CallSite, ResolvedCall, _kind_to_node_type. Deterministic API reference model: extraction, cross-references, coverage.
 
 ## tests (6.2)
 
-tests groups 4 files (py) around _project, TestDocstringParser, test_docstrings_google_sections, test_docstrings_numpy_sections, test_docstrings_rest_fields_and_directives. Contract tests for the docstring parser and the deterministic API reference.
+tests groups 5 files (py) around _project, TestDocstringParser, test_docstrings_google_sections, test_docstrings_numpy_sections, test_docstrings_rest_fields_and_directives. Contract tests for the docstring parser and the deterministic API reference.
 
 **Files**:
 
@@ -29,7 +29,9 @@ tests groups 4 files (py) around _project, TestDocstringParser, test_docstrings_
 - readmenator/_flowpage.py
 - readmenator/_pytypes.py
 - readmenator/_symindex.py
+- readmenator/_uml.py
 - tests/test_apidocs.py
 - tests/test_documentation.py
 - tests/test_flowcharts.py
 - tests/test_symindex.py
+- tests/test_uml.py

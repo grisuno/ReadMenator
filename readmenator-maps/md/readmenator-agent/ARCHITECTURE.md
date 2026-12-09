@@ -58,6 +58,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_app.py` -> `readmenator/_dead_code.py`
 - `readmenator/_app.py` -> `readmenator/_diagrams.py`
 - `readmenator/_app.py` -> `readmenator/_docbranch.py`
+- `readmenator/_app.py` -> `readmenator/_docscheck.py`
 - `readmenator/_app.py` -> `readmenator/_explorer.py`
 - `readmenator/_app.py` -> `readmenator/_flowcharts.py`
 - `readmenator/_app.py` -> `readmenator/_flowlayout.py`
@@ -69,6 +70,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_app.py` -> `readmenator/_layers.py`
 - `readmenator/_app.py` -> `readmenator/_linter.py`
 - `readmenator/_app.py` -> `readmenator/_models.py`
+- `readmenator/_app.py` -> `readmenator/_pages.py`
 - `readmenator/_app.py` -> `readmenator/_pipeline.py`
 - `readmenator/_app.py` -> `readmenator/_project_config.py`
 - `readmenator/_app.py` -> `readmenator/_query.py`
@@ -114,6 +116,9 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_diagrams.py` -> `readmenator/_viewer_ui.py`
 - `readmenator/_docbranch.py` -> `readmenator/_config.py`
 - `readmenator/_docbranch.py` -> `readmenator/_gitmeta.py`
+- `readmenator/_docscheck.py` -> `readmenator/_config.py`
+- `readmenator/_docscheck.py` -> `readmenator/_folder_readme.py`
+- `readmenator/_docscheck.py` -> `readmenator/_gitmeta.py`
 - `readmenator/_documentation.py` -> `readmenator/_analytics.py`
 - `readmenator/_documentation.py` -> `readmenator/_config.py`
 - `readmenator/_documentation.py` -> `readmenator/_cpg.py`
@@ -189,6 +194,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_mcp_server.py` -> `readmenator/_config.py`
 - `readmenator/_mcp_server.py` -> `readmenator/_layers.py`
 - `readmenator/_mcp_server.py` -> `readmenator/_query.py`
+- `readmenator/_mcp_server.py` -> `readmenator/_schemas/__init__.py`
 - `readmenator/_memory.py` -> `readmenator/_config.py`
 - `readmenator/_memory.py` -> `readmenator/_gitmeta.py`
 - `readmenator/_memory.py` -> `readmenator/_models.py`
@@ -196,6 +202,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_mermaid.py` -> `readmenator/_models.py`
 - `readmenator/_models.py` -> `readmenator/_category.py`
 - `readmenator/_ollama.py` -> `readmenator/_config.py`
+- `readmenator/_pages.py` -> `readmenator/_config.py`
 - `readmenator/_pipeline.py` -> `readmenator/_agent_injector.py`
 - `readmenator/_pipeline.py` -> `readmenator/_agent_output.py`
 - `readmenator/_pipeline.py` -> `readmenator/_analytics.py`
@@ -211,6 +218,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_pipeline.py` -> `readmenator/_dataflow.py`
 - `readmenator/_pipeline.py` -> `readmenator/_diagrams.py`
 - `readmenator/_pipeline.py` -> `readmenator/_docbranch.py`
+- `readmenator/_pipeline.py` -> `readmenator/_docscheck.py`
 - `readmenator/_pipeline.py` -> `readmenator/_documentation.py`
 - `readmenator/_pipeline.py` -> `readmenator/_embed.py`
 - `readmenator/_pipeline.py` -> `readmenator/_exclusions.py`
@@ -226,6 +234,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_pipeline.py` -> `readmenator/_memory.py`
 - `readmenator/_pipeline.py` -> `readmenator/_models.py`
 - `readmenator/_pipeline.py` -> `readmenator/_ollama.py`
+- `readmenator/_pipeline.py` -> `readmenator/_pages.py`
 - `readmenator/_pipeline.py` -> `readmenator/_provenance.py`
 - `readmenator/_pipeline.py` -> `readmenator/_rank.py`
 - `readmenator/_pipeline.py` -> `readmenator/_readme_injector.py`
@@ -416,6 +425,8 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `tests/test_docbranch.py` -> `readmenator/_app.py`
 - `tests/test_docbranch.py` -> `readmenator/_config.py`
 - `tests/test_docbranch.py` -> `readmenator/_docbranch.py`
+- `tests/test_docscheck.py` -> `readmenator/_config.py`
+- `tests/test_docscheck.py` -> `readmenator/_docscheck.py`
 - `tests/test_documentation.py` -> `readmenator/_config.py`
 - `tests/test_documentation.py` -> `readmenator/_documentation.py`
 - `tests/test_documentation.py` -> `readmenator/_models.py`
@@ -485,16 +496,5 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `tests/test_linter.py` -> `readmenator/_config.py`
 - `tests/test_linter.py` -> `readmenator/_linter.py`
 - `tests/test_linter.py` -> `readmenator/_models.py`
-- `tests/test_mcp_server.py` -> `readmenator/_app.py`
-- `tests/test_mcp_server.py` -> `readmenator/_config.py`
-- `tests/test_mcp_server.py` -> `readmenator/_mcp_server.py`
-- `tests/test_memory.py` -> `readmenator/_config.py`
-- `tests/test_memory.py` -> `readmenator/_graphrag.py`
-- `tests/test_memory.py` -> `readmenator/_memory.py`
-- `tests/test_memory.py` -> `readmenator/_models.py`
-- `tests/test_memory.py` -> `readmenator/_skill_installer.py`
-- `tests/test_mermaid.py` -> `readmenator/_mermaid.py`
-- `tests/test_mermaid.py` -> `readmenator/_models.py`
-- `tests/test_models.py` -> `readmenator/_models.py`
 
 Next: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
