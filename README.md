@@ -19,6 +19,30 @@ Free software (AGPL-3.0): use it, study it, change it, share it back.
 - [Handbook](handbook/README.md) -- hand-written docs for humans and agents.
 - [AGENTS.md](AGENTS.md) -- the canonical entry point for AI agents.
 
+## Documentation
+
+The hand-written handbook (`handbook/`) is the detailed reference; this README
+is the map.
+
+| Topic | Doc |
+| --- | --- |
+| Install and analyze a first repository | [handbook/getting-started.md](handbook/getting-started.md) |
+| Core concepts: graph, communities, confidence | [handbook/concepts.md](handbook/concepts.md) |
+| CLI commands and flags | [handbook/cli.md](handbook/cli.md) |
+| `readmenator.toml` reference | [handbook/configuration.md](handbook/configuration.md) |
+| Architecture and design decisions | [handbook/architecture.md](handbook/architecture.md) + [ADRs](handbook/adr/) |
+| MCP server for agents | [handbook/mcp.md](handbook/mcp.md) |
+| GraphRAG questions over the graph | [handbook/graphrag.md](handbook/graphrag.md) |
+| Agent memory workflow | [handbook/memory.md](handbook/memory.md) |
+| Privacy and the offline guarantee | [handbook/privacy.md](handbook/privacy.md) |
+| Deploy the gallery to GitHub Pages | [handbook/deploy-pages.md](handbook/deploy-pages.md) |
+| Engineering showcase | [handbook/engineering.md](handbook/engineering.md) |
+| Contributing | [handbook/contributing.md](handbook/contributing.md) |
+| FAQ | [handbook/faq.md](handbook/faq.md) |
+
+Agents: [AGENTS.md](AGENTS.md) is the canonical entry point, and the generated
+index lives in `readmenator-agent/INDEX.md`.
+
 ## Supported Languages (21)
 
 C, C++, Python, Go, Rust, JavaScript, TypeScript, Java, C#, Shell, PHP, Dart, GDScript, Nim, Assembly, Ruby, Swift, Kotlin, Scala, Lua, Elixir.

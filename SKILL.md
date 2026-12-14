@@ -8,6 +8,10 @@ trigger: /readmenator
 
 Turn any codebase into a queryable knowledge base using pure static analysis. No LLMs. No tokens. No cloud.
 
+## Docs
+
+Hand-written reference: `handbook/` (start at `handbook/README.md`). The README has a topic table.
+
 ## Architecture: MCP-first, KB-fallback
 
 ```
