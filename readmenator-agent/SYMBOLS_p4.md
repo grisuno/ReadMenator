@@ -3,6 +3,27 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `build_reasons` | method | `readmenator/_sourceview.py:70` | `def build_reasons(self, nodes, content_map)` |
+| `build_sources` | method | `readmenator/_sourceview.py:55` | `def build_sources(self, nodes, content_map)` |
+| `enabled` | method | `readmenator/_sourceview.py:47` | `def enabled(self)` |
+| `to_payload` | method | `readmenator/_sourceview.py:149` | `def to_payload(self, sources)` |
+| `CallSite` | class | `readmenator/_symindex.py:82` | `class CallSite` |
+| `ResolvedCall` | class | `readmenator/_symindex.py:103` | `class ResolvedCall` |
+| `SymbolDef` | class | `readmenator/_symindex.py:57` | `class SymbolDef` |
+| `SymbolIndex` | class | `readmenator/_symindex.py:133` | `class SymbolIndex` |
+| `_Visitor` | class | `readmenator/_symindex.py:366` | `class _Visitor(NodeVisitor)` |
+| `__init__` | method | `readmenator/_symindex.py:136` | `def __init__(self, config)` |
+| `_edge_call_sites` | method | `readmenator/_symindex.py:332` | `def _edge_call_sites(self, edges)` |
+| `_kind_to_node_type` | function | `readmenator/_symindex.py:123` | `def _kind_to_node_type(kind)` |
+| `_pop` | method | `readmenator/_symindex.py:375` | `def _pop(self, node)` |
+| `_push` | method | `readmenator/_symindex.py:369` | `def _push(self, node)` |
+| `_python_call_sites` | method | `readmenator/_symindex.py:349` | `def _python_call_sites(self, file_id, content)` |
+| `_receiver_text` | function | `readmenator/_symindex.py:43` | `def _receiver_text(node)` |
+| `_regex_call_sites` | method | `readmenator/_symindex.py:423` | `def _regex_call_sites(self, file_id, content, symbols)` |
+| `_resolve_one` | method | `readmenator/_symindex.py:287` | `def _resolve_one(self, site, by_name, imports_of)` |
+| `build` | method | `readmenator/_symindex.py:145` | `def build(self, nodes, content_map)` |
+| `extract_call_sites` | method | `readmenator/_symindex.py:213` | `def extract_call_sites(self, file_id, content, language, symbols)` |
+| `methods_index` | method | `readmenator/_symindex.py:185` | `def methods_index(self, index)` |
 | `resolve` | method | `readmenator/_symindex.py:238` | `def resolve(self, nodes, edges, resolved_edges, content_map)` |
 | `visit_AsyncFunctionDef` | method | `readmenator/_symindex.py:392` | `def visit_AsyncFunctionDef(self, node)` |
 | `visit_Call` | method | `readmenator/_symindex.py:398` | `def visit_Call(self, node)` |
@@ -475,26 +496,5 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `test_empty_findings` | method | `tests/test_agent_output.py:144` | `def test_empty_findings(self)` |
 | `test_empty_gotchas` | method | `tests/test_agent_output.py:224` | `def test_empty_gotchas(self)` |
 | `test_external_imports` | method | `tests/test_agent_output.py:258` | `def test_external_imports(self)` |
-| `test_findings_grouped_by_severity` | method | `tests/test_agent_output.py:150` | `def test_findings_grouped_by_severity(self)` |
-| `test_findings_include_fix_hint_and_scope` | method | `tests/test_agent_output.py:166` | `def test_findings_include_fix_hint_and_scope(self)` |
-| `test_flat_project_single_file` | method | `tests/test_agent_output.py:80` | `def test_flat_project_single_file(self)` |
-| `test_functions_listed` | method | `tests/test_agent_output.py:269` | `def test_functions_listed(self)` |
-| `test_generate_creates_all_files` | method | `tests/test_agent_output.py:363` | `def test_generate_creates_all_files(self)` |
-| `test_god_nodes_section` | method | `tests/test_agent_output.py:191` | `def test_god_nodes_section(self)` |
-| `test_index_lists_all_files` | method | `tests/test_agent_output.py:118` | `def test_index_lists_all_files(self)` |
-| `test_index_table_format` | method | `tests/test_agent_output.py:133` | `def test_index_table_format(self)` |
-| `test_inferred_from_directories` | method | `tests/test_agent_output.py:64` | `def test_inferred_from_directories(self)` |
-| `test_internal_dependencies` | method | `tests/test_agent_output.py:247` | `def test_internal_dependencies(self)` |
-| `test_manifest_workflow_orients_with_ls` | method | `tests/test_agent_output.py:421` | `def test_manifest_workflow_orients_with_ls(self)` |
-| `test_min_threshold_respected` | method | `tests/test_agent_output.py:91` | `def test_min_threshold_respected(self)` |
-| `test_misc_catches_unassigned` | method | `tests/test_agent_output.py:103` | `def test_misc_catches_unassigned(self)` |
-| `test_no_json_in_any_output` | method | `tests/test_agent_output.py:409` | `def test_no_json_in_any_output(self)` |
-| `test_no_json_in_api` | method | `tests/test_agent_output.py:283` | `def test_no_json_in_api(self)` |
-| `test_no_json_wrapping` | method | `tests/test_agent_output.py:181` | `def test_no_json_wrapping(self)` |
-| `test_readme_injector_detects_outdated` | method | `tests/test_agent_output.py:473` | `def test_readme_injector_detects_outdated(self)` |
-| `test_readme_injector_skips_identical` | method | `tests/test_agent_output.py:495` | `def test_readme_injector_skips_identical(self)` |
-| `test_recipes_directory` | method | `tests/test_agent_output.py:317` | `def test_recipes_directory(self)` |
-| `test_recipes_grounded_in_actual_findings` | method | `tests/test_agent_output.py:330` | `def test_recipes_grounded_in_actual_findings(self)` |
-| `test_subsystem_files_written` | method | `tests/test_agent_output.py:295` | `def test_subsystem_files_written(self)` |
 
 Next: [SYMBOLS_p5.md](SYMBOLS_p5.md)

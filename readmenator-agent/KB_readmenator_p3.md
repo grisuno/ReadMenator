@@ -1,5 +1,68 @@
-# Subsystem: readmenator (page 3 of 5)
+# Subsystem: readmenator (page 3 of 6)
 Previous: [KB_readmenator_p2.md](KB_readmenator_p2.md)
+
+## readmenator/_flowcharts.py
+- Doc: Architecture and execution-flow Mermaid diagrams from static structure.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `mermaid_id` (function, line 68) `def mermaid_id(text, prefix)`
+  - `mermaid_text` (function, line 73) `def mermaid_text(text, limit)`
+  - `tarjan_scc` (function, line 81) `def tarjan_scc(vertices, adjacency)`
+  - `transitive_reduction` (function, line 135) `def transitive_reduction(adjacency)`
+  - `eades_lin_smyth` (function, line 186) `def eades_lin_smyth(vertices, weight)`
+  - `Component` (class, line 238) `class Component`
+  - `ArchitectureDiagramBuilder` (class, line 260) `class ArchitectureDiagramBuilder`
+  - `EntryPoint` (class, line 500) `class EntryPoint`
+  - `FlowStep` (class, line 524) `class FlowStep`
+  - `ExecutionFlowBuilder` (class, line 544) `class ExecutionFlowBuilder`
+  - `_first_sentence` (function, line 946) `def _first_sentence(text)`
+  - `_ControlFlowBuilder` (class, line 955) `class _ControlFlowBuilder`
+  - `to_mermaid` (function, line 1189) `def to_mermaid(graph, direction)`
+  - `build_flow_graphs` (function, line 1250) `def build_flow_graphs(config, nodes, edges, resolved_edges, content_map, analysis, layers)`
+  - `render_architecture_section` (function, line 1306) `def render_architecture_section(config, nodes, resolved_edges, analysis, layers)`
+  - `render_flows_section` (function, line 1338) `def render_flows_section(config, nodes, edges, resolved_edges, content_map)`
+  - `reachable` (function, line 150) `def reachable(vertex)`
+  - `live` (function, line 212) `def live(table)`
+  - `__init__` (method, line 263) `def __init__(self, config)`
+  - `components` (method, line 271) `def components(self, nodes, analysis, layers)`
+  - `model` (method, line 336) `def model(self, nodes, resolved_edges, analysis, layers)`
+  - `render` (method, line 477) `def render(self, nodes, resolved_edges, analysis, layers)`
+  - `_heavy_threshold` (method, line 491) `def _heavy_threshold(counts)`
+  - `key` (method, line 518) `def key(self)`
+  - `__init__` (method, line 547) `def __init__(self, config)`
+  - `_is_test` (method, line 556) `def _is_test(self, file_id)`
+  - `call_graph` (method, line 565) `def call_graph(self, nodes, edges, resolved_edges, content_map)`
+  - `_build_call_graph` (method, line 584) `def _build_call_graph(self, nodes, edges, resolved_edges, content_map)`
+  - `entry_points` (method, line 664) `def entry_points(self, nodes, graph, defs, content_map)`
+  - `walk` (method, line 742) `def walk(self, graph, start)`
+  - `_short` (method, line 773) `def _short(self, key)`
+  - `_definition_detail` (method, line 783) `def _definition_detail(self, key, defs)`
+  - `call_tree_model` (method, line 798) `def call_tree_model(self, entry, steps, defs)`
+  - `call_tree_mermaid` (method, line 846) `def call_tree_mermaid(self, entry, steps, defs)`
+  - `sequence_model` (method, line 850) `def sequence_model(self, entry, steps, defs)`
+  - `sequence_mermaid` (method, line 881) `def sequence_mermaid(self, entry, steps, defs)`
+  - `control_flow_model` (method, line 896) `def control_flow_model(self, content, entry, project_names, defs, call_graph)`
+  - `control_flow_mermaid` (method, line 940) `def control_flow_mermaid(self, content, entry, project_names)`
+  - `__init__` (method, line 967) `def __init__(self, config, project_names, summaries, file_id)`
+  - `_new` (method, line 977) `def _new(self, shape, title, lines, tone, line, calls)`
+  - `_link` (method, line 988) `def _link(self, src, dst, label, style)`
+  - `_calls` (method, line 992) `def _calls(self, node)`
+  - `_call_lines` (method, line 1006) `def _call_lines(self, calls)`
+  - `build` (method, line 1013) `def build(self, body, title)`
+  - `_connect` (method, line 1031) `def _connect(self, tails, target)`
+  - `_block` (method, line 1036) `def _block(self, body, tails)`
+  - `_case_of` (method, line 1093) `def _case_of(test)`
+  - `_compound` (method, line 1113) `def _compound(self, stmt, tails)`
+  - `label` (function, line 1201) `def label(node)`
+  - `declare` (function, line 1206) `def declare(node, indent)`
+  - `caller_key` (function, line 615) `def caller_key(site_file, site_line, caller)`
+  - `bump` (function, line 687) `def bump(file_id, name, line, points, reason)`
+  - `visit` (function, line 757) `def visit(caller, depth, path)`
+  - `add` (function, line 819) `def add(key, tone)`
+  - `flush` (function, line 1041) `def flush()`
+- Depends on: `readmenator/_apidocs.py`, `readmenator/_config.py`, `readmenator/_flowlayout.py`, `readmenator/_models.py`, `readmenator/_pytypes.py`, `readmenator/_session.py`, `readmenator/_symindex.py`
+- Imported by: `readmenator/_app.py`, `readmenator/_documentation.py`, `readmenator/_video.py`, `tests/test_flowcharts.py`
 
 ## readmenator/_flowlayout.py
 - Doc: Flow graph model and deterministic layered layout (Sugiyama style).
@@ -366,131 +429,6 @@ Previous: [KB_readmenator_p2.md](KB_readmenator_p2.md)
 - Symbols:
   - `ensure_marked_block` (function, line 16) `def ensure_marked_block(target, begin, end, lines)`
 - Imported by: `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`
-
-## readmenator/_mcp_server.py
-- Doc: MCP (Model Context Protocol) stdio server for ReadMenator.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `MCPError` (class, line 67) `class MCPError(Exception)`
-  - `MCPRequest` (class, line 80) `class MCPRequest`
-  - `MCPTool` (class, line 101) `class MCPTool`
-  - `MCPPrompt` (class, line 128) `class MCPPrompt`
-  - `MCPResource` (class, line 152) `class MCPResource`
-  - `MCPServer` (class, line 179) `class MCPServer`
-  - `main` (function, line 1264) `def main()`
-  - `__init__` (method, line 68) `def __init__(self, code, message, data)`
-  - `__init__` (method, line 81) `def __init__(self, msg)`
-  - `is_notification` (method, line 88) `def is_notification(self)`
-  - `response` (method, line 91) `def response(self, result)`
-  - `error` (method, line 94) `def error(self, code, message, data)`
-  - `__init__` (method, line 102) `def __init__(self, name, description, handler, input_schema)`
-  - `definition` (method, line 117) `def definition(self)`
-  - `call` (method, line 124) `def call(self, arguments)`
-  - `__init__` (method, line 129) `def __init__(self, name, description, arguments, handler)`
-  - `definition` (method, line 135) `def definition(self)`
-  - `render` (method, line 142) `def render(self, arguments)`
-  - `__init__` (method, line 153) `def __init__(self, uri, name, description, mime_type, handler)`
-  - `definition` (method, line 167) `def definition(self)`
-  - `read` (method, line 175) `def read(self)`
-  - `__init__` (method, line 180) `def __init__(self, app, target_dir)`
-  - `register_tool` (method, line 189) `def register_tool(self, tool)`
-  - `register_resource` (method, line 192) `def register_resource(self, resource)`
-  - `register_prompt` (method, line 195) `def register_prompt(self, prompt)`
-  - `_ensure_kb` (method, line 198) `def _ensure_kb(self)`
-  - `_handle_initialize` (method, line 210) `def _handle_initialize(self, req)`
-  - `_handle_list_tools` (method, line 225) `def _handle_list_tools(self, req)`
-  - `_handle_call_tool` (method, line 230) `def _handle_call_tool(self, req)`
-  - `_handle_list_resources` (method, line 252) `def _handle_list_resources(self, req)`
-  - `_handle_list_prompts` (method, line 257) `def _handle_list_prompts(self, req)`
-  - `_handle_get_prompt` (method, line 260) `def _handle_get_prompt(self, req)`
-  - `_handle_read_resource` (method, line 270) `def _handle_read_resource(self, req)`
-  - `dispatch` (method, line 292) `def dispatch(self, req)`
-  - `run` (method, line 314) `def run(self)`
-  - `_register_all` (method, line 338) `def _register_all(self)`
-  - `_prompt_orient` (method, line 705) `def _prompt_orient(self)`
-  - `_prompt_safe_change` (method, line 717) `def _prompt_safe_change(self, target)`
-  - `_prompt_deploy_pages` (method, line 728) `def _prompt_deploy_pages(self)`
-  - `_prompt_ask` (method, line 739) `def _prompt_ask(self, question)`
-  - `_scan` (method, line 752) `def _scan(self)`
-  - `_scan_deep` (method, line 758) `def _scan_deep(self)`
-  - `_tool_summary` (method, line 766) `def _tool_summary(self)`
-  - `_tool_query` (method, line 804) `def _tool_query(self, text)`
-  - `_tool_explain` (method, line 809) `def _tool_explain(self, name)`
-  - `_tool_path` (method, line 821) `def _tool_path(self, symbol_a, symbol_b)`
-  - `_tool_findings` (method, line 832) `def _tool_findings(self, min_severity)`
-  - `_tool_security_summary` (method, line 862) `def _tool_security_summary(self)`
-  - `_tool_taint` (method, line 867) `def _tool_taint(self)`
-  - `_tool_hotspots` (method, line 888) `def _tool_hotspots(self, top_n)`
-  - `_tool_cycles` (method, line 904) `def _tool_cycles(self)`
-  - `_tool_communities` (method, line 915) `def _tool_communities(self)`
-  - `_tool_layers` (method, line 930) `def _tool_layers(self)`
-  - `_tool_layer_violations` (method, line 948) `def _tool_layer_violations(self)`
-  - `_tool_rebuild` (method, line 964) `def _tool_rebuild(self)`
-  - `_tool_update` (method, line 974) `def _tool_update(self)`
-  - `_tool_export_json` (method, line 982) `def _tool_export_json(self)`
-  - `_tool_concepts` (method, line 986) `def _tool_concepts(self)`
-  - `_tool_analytics` (method, line 1012) `def _tool_analytics(self)`
-  - `_tool_near` (method, line 1032) `def _tool_near(self, query, top_k)`
-  - `_tool_provenance` (method, line 1049) `def _tool_provenance(self)`
-  - `_tool_forcegraph` (method, line 1062) `def _tool_forcegraph(self)`
-  - `_tool_memory` (method, line 1076) `def _tool_memory(self)`
-  - `_tool_remember` (method, line 1080) `def _tool_remember(self, note, kind, sem)`
-  - `_tool_recall` (method, line 1087) `def _tool_recall(self, query, top_k)`
-  - `_tool_docs` (method, line 1094) `def _tool_docs(self, query, limit)`
-  - `_tool_graphrag` (method, line 1101) `def _tool_graphrag(self, query, mode, budget_tokens)`
-  - `_resource_summary` (method, line 1112) `def _resource_summary(self)`
-  - `_resource_graph` (method, line 1129) `def _resource_graph(self)`
-  - `_resource_findings` (method, line 1148) `def _resource_findings(self)`
-  - `_resource_analysis` (method, line 1164) `def _resource_analysis(self)`
-  - `_resource_kb` (method, line 1194) `def _resource_kb(self)`
-  - `_resource_concepts` (method, line 1198) `def _resource_concepts(self)`
-  - `_resource_forcegraph` (method, line 1225) `def _resource_forcegraph(self)`
-  - `_resource_schemas` (method, line 1231) `def _resource_schemas(self)`
-  - `_resource_graphrag` (method, line 1245) `def _resource_graphrag(self)`
-  - `_resource_analytics` (method, line 1253) `def _resource_analytics(self)`
-  - `_get_query_engine` (method, line 1259) `def _get_query_engine(self, nodes, edges, resolved)`
-- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_layers.py`, `readmenator/_query.py`, `readmenator/_schemas/__init__.py`
-- Imported by: `readmenator/__init__.py`, `readmenator/__main__.py`, `tests/test_mcp_server.py`
-
-## readmenator/_memory.py
-- Doc: Persistent project memory for agents, generated with zero tokens.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `DeclaredRule` (class, line 54) `class DeclaredRule`
-  - `MemoryNote` (class, line 71) `class MemoryNote`
-  - `split_sem` (function, line 87) `def split_sem(text)`
-  - `sanitize_note` (function, line 102) `def sanitize_note(text, max_chars)`
-  - `ProjectMemory` (class, line 120) `class ProjectMemory`
-  - `__init__` (method, line 123) `def __init__(self, config)`
-  - `path` (method, line 131) `def path(self, project_root)`
-  - `read` (method, line 135) `def read(self, project_root)`
-  - `notes` (method, line 142) `def notes(self, project_root)`
-  - `_notes_block` (method, line 160) `def _notes_block(text)`
-  - `remember` (method, line 168) `def remember(self, project_root, note, kind, today, sem)`
-  - `_skeleton` (method, line 215) `def _skeleton(self)`
-  - `_log_section` (method, line 223) `def _log_section(self, block)`
-  - `_splice` (method, line 235) `def _splice(self, document, block)`
-  - `_write` (method, line 243) `def _write(self, project_root, text)`
-  - `write` (method, line 252) `def write(self, project_root, generated)`
-  - `build` (method, line 265) `def build(self, project_root, nodes, analysis, analysis_v2, findings, concept_graph, content_map)`
-  - `extract_rules` (method, line 325) `def extract_rules(self, project_root)`
-  - `_categorise` (method, line 394) `def _categorise(heading, keywords)`
-  - `_purpose_section` (method, line 402) `def _purpose_section(self, root, nodes, analysis, concept_graph)`
-  - `_readme_lead` (method, line 434) `def _readme_lead(self, root)`
-  - `detect_commands` (method, line 453) `def detect_commands(self, root, nodes)`
-  - `_safe_read` (method, line 507) `def _safe_read(self, path)`
-  - `_is_test` (method, line 517) `def _is_test(file_id)`
-  - `_workflow_section` (method, line 526) `def _workflow_section(self, root, nodes)`
-  - `_declared_section` (method, line 546) `def _declared_section(title, rules, category, measured)`
-  - `_style_baselines` (method, line 558) `def _style_baselines(self, nodes, content_map)`
-  - `_deliverable_baselines` (method, line 593) `def _deliverable_baselines(self, root, nodes, findings, analysis_v2)`
-  - `_risk_section` (method, line 613) `def _risk_section(self, analysis, analysis_v2)`
-  - `_pct` (method, line 635) `def _pct(part, whole)`
-  - `_count_severe` (method, line 640) `def _count_severe(findings)`
-- Depends on: `readmenator/_config.py`, `readmenator/_gitmeta.py`, `readmenator/_models.py`, `readmenator/_purpose.py`
-- Imported by: `readmenator/_hebbian.py`, `readmenator/_pipeline.py`, `tests/test_hebbian.py`, `tests/test_memory.py`
 
 
 Next: [KB_readmenator_p4.md](KB_readmenator_p4.md)

@@ -168,17 +168,6 @@ readmenator-doc-branch/
 # readmenator:docbranch:begin
 # Generated docs live in the 'docs' branch.
 /.readmenator_cache/
-/docs/.nojekyll
-/docs/404.html
-/docs/index.html
-/docs/llms-full.txt
-/docs/llms.txt
-/docs/maps/
-/docs/md/
-/docs/readmenator-poster.jpg
-/docs/readmenator.mp4
-/docs/robots.txt
-/docs/sitemap.xml
 /readmenator-apidocs/
 /readmenator-diagrams/
 /readmenator-doc-branch/

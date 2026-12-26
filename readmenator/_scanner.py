@@ -14,6 +14,7 @@ from typing import Dict, FrozenSet, List, Optional, Set, Tuple
 
 from readmenator._config import Config
 from readmenator._models import Edge, Node, Symbol
+from readmenator._progress import ProgressReporter
 from readmenator._walk import walk_files
 from readmenator.parsers import create_parser
 
@@ -257,15 +258,24 @@ class PolyglotScanner:
         doc = " ".join(doc_lines).strip()
         return doc
 
-    def _emit_progress(self, count: int) -> None:
-        """Emit a progress message every PROGRESS_REPORT_BATCH files.
+    def _emit_progress(
+        self, processed: int, scanned: int, total: int,
+        progress: Optional[ProgressReporter] = None,
+    ) -> None:
+        """Report scan progress through the progress bar or batch log lines.
 
         Args:
-            count: Number of files scanned so far.
+            processed: Number of candidate files visited so far.
+            scanned: Number of files successfully parsed so far.
+            total: Number of candidate files in the scan.
+            progress: Optional progress reporter for the active rebuild.
         """
         batch = self._config.PROGRESS_REPORT_BATCH
-        if count > 0 and count % batch == 0:
-            logger.info("Scanned %d files...", count)
+        if progress is not None:
+            if processed % batch == 0 or processed == total:
+                progress.scan_progress(processed, scanned, total)
+        elif scanned > 0 and scanned % batch == 0:
+            logger.info("Scanned %d files...", scanned)
 
     def scan(self, root: Path) -> Tuple[List[Node], List[Edge]]:
         """Walk *root* recursively and produce (nodes, edges) for the graph.
@@ -282,15 +292,19 @@ class PolyglotScanner:
         return nodes, edges
 
     def scan_with_content(
-        self, root: Path
+        self, root: Path, progress: Optional[ProgressReporter] = None
     ) -> Tuple[List[Node], List[Edge], Dict[str, str]]:
         """Scan and also return raw file contents for deeper analysis.
+
+        Args:
+            root: Directory to scan.
+            progress: Optional progress reporter for the active rebuild.
 
         Returns:
             Tuple of (nodes, edges, content_map) where content_map maps
             node_id to raw file content.
         """
-        return self._scan_impl(root)
+        return self._scan_impl(root, progress)
 
     def _parse_source(
         self, rel_path_str: str, content: str, label: str, privacy: bool,
@@ -403,9 +417,14 @@ class PolyglotScanner:
         return nodes, edges, content_map
 
     def _scan_impl(
-        self, root: Path
+        self, root: Path, progress: Optional[ProgressReporter] = None
     ) -> Tuple[List[Node], List[Edge], Dict[str, str]]:
-        """Internal scan implementation returning nodes, edges, and content."""
+        """Internal scan implementation returning nodes, edges, and content.
+
+        Args:
+            root: Directory to scan.
+            progress: Optional progress reporter for the active rebuild.
+        """
         nodes: List[Node] = []
         edges: List[Edge] = []
         content_map: Dict[str, str] = {}
@@ -428,57 +447,61 @@ class PolyglotScanner:
         gitignored_examples: List[str] = []
 
         file_paths, skip_counts["ignored_dir"] = walk_files(root, self._ignored_names())
-        for file_path in file_paths:
-            if not file_path.is_file():
-                continue
-
-            if not self._validate_path_security(file_path):
-                skip_counts["security"] += 1
-                continue
-
-            rel_path = file_path.relative_to(root)
-            if self._is_ignored(rel_path):
-                skip_counts["ignored_dir"] += 1
-                continue
-
-            if self.is_generated(rel_path):
-                skip_counts["generated"] += 1
-                continue
-
-            rel_path_str = rel_path.as_posix()
-            if self._is_gitignored(rel_path_str):
-                skip_counts["gitignored"] += 1
-                if len(gitignored_examples) < 10:
-                    gitignored_examples.append(rel_path_str)
-                continue
-
-            if not self._check_directory_depth(file_path, root):
-                skip_counts["depth"] += 1
-                continue
-
-            extension = file_path.suffix
-
-            if create_parser(extension, rel_path_str, self._config) is None:
-                skip_counts["unsupported_ext"] += 1
-                continue
-
+        if progress is not None:
+            progress.scan_total(len(file_paths))
+        for processed, file_path in enumerate(file_paths, 1):
             try:
-                content = file_path.read_text(encoding="utf-8", errors="ignore")
-            except OSError:
-                skip_counts["parse_error"] += 1
-                continue
+                if not file_path.is_file():
+                    continue
 
-            parsed = self._parse_source(rel_path_str, content, file_path.name, privacy)
-            if parsed is None:
-                skip_counts["parse_error"] += 1
-                continue
-            node, file_edges = parsed
-            nodes.append(node)
-            content_map[rel_path_str] = content
-            edges.extend(file_edges)
+                if not self._validate_path_security(file_path):
+                    skip_counts["security"] += 1
+                    continue
 
-            scanned_count += 1
-            self._emit_progress(scanned_count)
+                rel_path = file_path.relative_to(root)
+                if self._is_ignored(rel_path):
+                    skip_counts["ignored_dir"] += 1
+                    continue
+
+                if self.is_generated(rel_path):
+                    skip_counts["generated"] += 1
+                    continue
+
+                rel_path_str = rel_path.as_posix()
+                if self._is_gitignored(rel_path_str):
+                    skip_counts["gitignored"] += 1
+                    if len(gitignored_examples) < 10:
+                        gitignored_examples.append(rel_path_str)
+                    continue
+
+                if not self._check_directory_depth(file_path, root):
+                    skip_counts["depth"] += 1
+                    continue
+
+                extension = file_path.suffix
+
+                if create_parser(extension, rel_path_str, self._config) is None:
+                    skip_counts["unsupported_ext"] += 1
+                    continue
+
+                try:
+                    content = file_path.read_text(encoding="utf-8", errors="ignore")
+                except OSError:
+                    skip_counts["parse_error"] += 1
+                    continue
+
+                parsed = self._parse_source(rel_path_str, content, file_path.name, privacy)
+                if parsed is None:
+                    skip_counts["parse_error"] += 1
+                    continue
+                node, file_edges = parsed
+                nodes.append(node)
+                content_map[rel_path_str] = content
+                edges.extend(file_edges)
+
+                scanned_count += 1
+            finally:
+                self._emit_progress(processed, scanned_count, len(file_paths), progress)
 
         self.last_skip_counts = dict(skip_counts)
         self.last_gitignored_examples = list(gitignored_examples)

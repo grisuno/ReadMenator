@@ -192,7 +192,26 @@ class Config:
 
     SVG_MAX_NODES: int = 200
 
+    PROGRESS_ENABLED: bool = True
+
     PROGRESS_REPORT_BATCH: int = 50
+
+    PROGRESS_BAR_WIDTH: int = 28
+
+    PROGRESS_LINE_WIDTH: int = 100
+
+    PROGRESS_MIN_INTERVAL: float = 0.08
+
+    PROGRESS_ETA_MIN_FRACTION: float = 0.02
+
+    PROGRESS_ETA_SMOOTHING: float = 0.35
+
+    PROGRESS_STAGES: Tuple[Tuple[str, float], ...] = (
+        ("Scan", 0.35),
+        ("Resolve", 0.04),
+        ("Analyze", 0.06),
+        ("Outputs", 0.55),
+    )
 
     SECURITY_ENABLED: bool = False
 

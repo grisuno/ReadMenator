@@ -3,6 +3,27 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_findings_grouped_by_severity` | method | `tests/test_agent_output.py:150` | `def test_findings_grouped_by_severity(self)` |
+| `test_findings_include_fix_hint_and_scope` | method | `tests/test_agent_output.py:166` | `def test_findings_include_fix_hint_and_scope(self)` |
+| `test_flat_project_single_file` | method | `tests/test_agent_output.py:80` | `def test_flat_project_single_file(self)` |
+| `test_functions_listed` | method | `tests/test_agent_output.py:269` | `def test_functions_listed(self)` |
+| `test_generate_creates_all_files` | method | `tests/test_agent_output.py:363` | `def test_generate_creates_all_files(self)` |
+| `test_god_nodes_section` | method | `tests/test_agent_output.py:191` | `def test_god_nodes_section(self)` |
+| `test_index_lists_all_files` | method | `tests/test_agent_output.py:118` | `def test_index_lists_all_files(self)` |
+| `test_index_table_format` | method | `tests/test_agent_output.py:133` | `def test_index_table_format(self)` |
+| `test_inferred_from_directories` | method | `tests/test_agent_output.py:64` | `def test_inferred_from_directories(self)` |
+| `test_internal_dependencies` | method | `tests/test_agent_output.py:247` | `def test_internal_dependencies(self)` |
+| `test_manifest_workflow_orients_with_ls` | method | `tests/test_agent_output.py:421` | `def test_manifest_workflow_orients_with_ls(self)` |
+| `test_min_threshold_respected` | method | `tests/test_agent_output.py:91` | `def test_min_threshold_respected(self)` |
+| `test_misc_catches_unassigned` | method | `tests/test_agent_output.py:103` | `def test_misc_catches_unassigned(self)` |
+| `test_no_json_in_any_output` | method | `tests/test_agent_output.py:409` | `def test_no_json_in_any_output(self)` |
+| `test_no_json_in_api` | method | `tests/test_agent_output.py:283` | `def test_no_json_in_api(self)` |
+| `test_no_json_wrapping` | method | `tests/test_agent_output.py:181` | `def test_no_json_wrapping(self)` |
+| `test_readme_injector_detects_outdated` | method | `tests/test_agent_output.py:473` | `def test_readme_injector_detects_outdated(self)` |
+| `test_readme_injector_skips_identical` | method | `tests/test_agent_output.py:495` | `def test_readme_injector_skips_identical(self)` |
+| `test_recipes_directory` | method | `tests/test_agent_output.py:317` | `def test_recipes_directory(self)` |
+| `test_recipes_grounded_in_actual_findings` | method | `tests/test_agent_output.py:330` | `def test_recipes_grounded_in_actual_findings(self)` |
+| `test_subsystem_files_written` | method | `tests/test_agent_output.py:295` | `def test_subsystem_files_written(self)` |
 | `TestGraphAnalyzerContract` | class | `tests/test_analyzer.py:16` | `class TestGraphAnalyzerContract(TestCase)` |
 | `_make_edge` | method | `tests/test_analyzer.py:26` | `def _make_edge(self, src, tgt, rel)` |
 | `_make_node` | method | `tests/test_analyzer.py:23` | `def _make_node(self, nid, label, lang)` |
@@ -475,26 +496,5 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 | `test_flowcharts_entry_points_scored` | method | `tests/test_flowcharts.py:204` | `def test_flowcharts_entry_points_scored(self)` |
 | `test_flowcharts_mermaid_text_escapes` | method | `tests/test_flowcharts.py:133` | `def test_flowcharts_mermaid_text_escapes(self)` |
 | `test_flowcharts_section_and_kb_integration` | method | `tests/test_flowcharts.py:247` | `def test_flowcharts_section_and_kb_integration(self)` |
-| `test_flowcharts_sequence_crosses_files` | method | `tests/test_flowcharts.py:239` | `def test_flowcharts_sequence_crosses_files(self)` |
-| `test_flowcharts_tarjan_finds_cycles` | method | `tests/test_flowcharts.py:116` | `def test_flowcharts_tarjan_finds_cycles(self)` |
-| `test_flowcharts_transitive_reduction_drops_implied` | method | `tests/test_flowcharts.py:120` | `def test_flowcharts_transitive_reduction_drops_implied(self)` |
-| `test_flowcharts_typed_receivers_route_calls` | method | `tests/test_flowcharts.py:199` | `def test_flowcharts_typed_receivers_route_calls(self)` |
-| `test_flowcharts_walk_order_and_recursion` | method | `tests/test_flowcharts.py:210` | `def test_flowcharts_walk_order_and_recursion(self)` |
-| `test_flowlayout_edges_have_geometry` | method | `tests/test_flowcharts.py:328` | `def test_flowlayout_edges_have_geometry(self)` |
-| `test_flowlayout_kinds_present` | method | `tests/test_flowcharts.py:297` | `def test_flowlayout_kinds_present(self)` |
-| `test_flowlayout_ladder_is_narrow` | method | `tests/test_flowcharts.py:317` | `def test_flowlayout_ladder_is_narrow(self)` |
-| `test_flowlayout_never_a_strip` | method | `tests/test_flowcharts.py:303` | `def test_flowlayout_never_a_strip(self)` |
-| `test_flowpage_api_site_embeds_flows` | method | `tests/test_flowcharts.py:360` | `def test_flowpage_api_site_embeds_flows(self)` |
-| `test_flowpage_self_contained_and_escaped` | method | `tests/test_flowcharts.py:336` | `def test_flowpage_self_contained_and_escaped(self)` |
-| `test_flowpage_ships_motion_with_reduced_motion_fallback` | method | `tests/test_flowcharts.py:345` | `def test_flowpage_ships_motion_with_reduced_motion_fallback(self)` |
-| `test_flowpage_thumbnail` | method | `tests/test_flowcharts.py:355` | `def test_flowpage_thumbnail(self)` |
-| `test_pytypes_accepts_rejects_unproven` | method | `tests/test_flowcharts.py:279` | `def test_pytypes_accepts_rejects_unproven(self)` |
-| `test_pytypes_receiver_classes` | method | `tests/test_flowcharts.py:269` | `def test_pytypes_receiver_classes(self)` |
-| `test_pytypes_resolve_method_picks_typed_owner` | method | `tests/test_flowcharts.py:275` | `def test_pytypes_resolve_method_picks_typed_owner(self)` |
-| `TestFolderReadmeAppWiring` | class | `tests/test_folder_readme.py:145` | `class TestFolderReadmeAppWiring(TestCase)` |
-| `TestFolderReadmeConsumersContract` | class | `tests/test_folder_readme.py:104` | `class TestFolderReadmeConsumersContract(TestCase)` |
-| `TestFolderReadmeWriterContract` | class | `tests/test_folder_readme.py:20` | `class TestFolderReadmeWriterContract(TestCase)` |
-| `readme` | method | `tests/test_folder_readme.py:40` | `def readme(self, dirname)` |
-| `setUp` | method | `tests/test_folder_readme.py:23` | `def setUp(self)` |
 
 Next: [SYMBOLS_p6.md](SYMBOLS_p6.md)

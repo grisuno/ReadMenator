@@ -185,109 +185,110 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `resolve` | method | `readmenator/_apidocs_render.py:214` | `def resolve(self, name, context_file)` |
 | `walk` | function | `readmenator/_apidocs_render.py:438` | `def walk(entity, depth)` |
 | `write` | method | `readmenator/_apidocs_render.py:835` | `def write(self, reference, project_root, project_name, architecture_markdown, flow_graphs)` |
-| `__init__` | method | `readmenator/_app.py:60` | `def __init__(self, config)` |
-| `_analyze_graph` | method | `readmenator/_app.py:129` | `def _analyze_graph(self, nodes, edges, resolved_edges)` |
-| `_apply_project_config` | method | `readmenator/_app.py:194` | `def _apply_project_config(self, target_dir)` |
-| `_architecture_markdown` | method | `readmenator/_app.py:1331` | `def _architecture_markdown(self, nodes, edges, resolved_edges, content_map, analysis, layers)` |
-| `_component_document` | method | `readmenator/_app.py:1181` | `def _component_document(self, root, nodes, edges, resolved, analysis, content_map)` |
-| `_detect_layers` | method | `readmenator/_app.py:148` | `def _detect_layers(nodes, edges)` |
-| `_explorer_cards` | method | `readmenator/_app.py:1035` | `def _explorer_cards(self, dest, href, home_href, nodes, edges, resolved, analysis, layers, findings, content_map...` |
-| `_flow_graphs` | method | `readmenator/_app.py:1350` | `def _flow_graphs(self, nodes, edges, resolved_edges, content_map, analysis, layers)` |
-| `_forcegraph_dest` | method | `readmenator/_app.py:913` | `def _forcegraph_dest(self, target_dir, output_path)` |
-| `_inject_agent_files` | method | `readmenator/_app.py:586` | `def _inject_agent_files(self, root)` |
-| `_inject_readme_link` | method | `readmenator/_app.py:576` | `def _inject_readme_link(self, root)` |
-| `_link_imports` | method | `readmenator/_app.py:176` | `def _link_imports(nodes, edges, target_dir)` |
-| `_live_renderer` | method | `readmenator/_app.py:1715` | `def _live_renderer(self)` |
-| `_log_summary` | method | `readmenator/_app.py:606` | `def _log_summary(self, nodes, edges, root, resolved_edges, analysis, layer_summary, analysis_v2, findings)` |
-| `_maybe_export_forcegraph` | method | `readmenator/_app.py:1996` | `def _maybe_export_forcegraph(self, root, nodes, edges, resolved_edges, analysis, layers, findings, content_map)` |
-| `_maybe_export_video` | method | `readmenator/_app.py:1882` | `def _maybe_export_video(self, root, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2...` |
-| `_maybe_publish_github_wiki` | method | `readmenator/_app.py:501` | `def _maybe_publish_github_wiki(self, root)` |
-| `_maybe_refresh_pages` | method | `readmenator/_app.py:447` | `def _maybe_refresh_pages(self, root)` |
-| `_maybe_update_docs_branch` | method | `readmenator/_app.py:465` | `def _maybe_update_docs_branch(self, root)` |
-| `_maybe_write_apidocs` | method | `readmenator/_app.py:1300` | `def _maybe_write_apidocs(self, root, nodes, edges, resolved_edges, content_map, analysis, layers)` |
-| `_maybe_write_graphrag` | method | `readmenator/_app.py:2031` | `def _maybe_write_graphrag(self, root, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2...` |
-| `_maybe_write_memory` | method | `readmenator/_app.py:2080` | `def _maybe_write_memory(self, root, nodes, analysis, analysis_v2, findings, content_map)` |
-| `_memory_notes` | method | `readmenator/_app.py:2067` | `def _memory_notes(self, root)` |
-| `_migrate_docs` | method | `readmenator/_app.py:487` | `def _migrate_docs(self, root)` |
-| `_read_contents` | method | `readmenator/_app.py:1933` | `def _read_contents(self, root, nodes)` |
-| `_record_video` | method | `readmenator/_app.py:1865` | `def _record_video(video, state, fingerprint)` |
-| `_refresh_explorers` | method | `readmenator/_app.py:1957` | `def _refresh_explorers(self, root, nodes, edges, resolved_edges, analysis, layers, findings)` |
-| `_resolve_imports` | method | `readmenator/_app.py:160` | `def _resolve_imports(self, nodes, edges, target_dir)` |
-| `_run_outputs` | method | `readmenator/_app.py:264` | `def _run_outputs(self, target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis)` |
-| `_scan` | method | `readmenator/_app.py:98` | `def _scan(self, target_dir)` |
-| `_scan_for_cache` | method | `readmenator/_app.py:777` | `def _scan_for_cache(self, root, cache)` |
-| `_scan_with_content` | method | `readmenator/_app.py:106` | `def _scan_with_content(self, target_dir)` |
-| `_site_stats` | method | `readmenator/_app.py:1703` | `def _site_stats(nodes, edges, analysis)` |
-| `_video_is_current` | method | `readmenator/_app.py:1846` | `def _video_is_current(video, state, fingerprint)` |
-| `_write_bundlegraph` | method | `readmenator/_app.py:994` | `def _write_bundlegraph(self, dest, force_payload, home_href, explorer_href)` |
-| `_write_components` | method | `readmenator/_app.py:1196` | `def _write_components(self, out_dir, root, nodes, edges, resolved, analysis, content_map)` |
-| `_write_components_card` | method | `readmenator/_app.py:1107` | `def _write_components_card(self, maps_dir, nodes, edges, resolved, analysis, content_map, project_root, gallery_dir)` |
-| `_write_flows_card` | method | `readmenator/_app.py:1366` | `def _write_flows_card(self, maps_dir, nodes, edges, resolved, analysis, layers, content_map)` |
-| `_write_folder_readmes` | method | `readmenator/_app.py:561` | `def _write_folder_readmes(self, root)` |
-| `_write_forcegraph` | method | `readmenator/_app.py:928` | `def _write_forcegraph(self, dest, nodes, edges, resolved, analysis, layers, findings, home_href, content_map)` |
-| `_write_sidecar_outputs` | method | `readmenator/_app.py:535` | `def _write_sidecar_outputs(self, root, findings, analysis_v2)` |
-| `_write_viewer_config` | method | `readmenator/_app.py:225` | `def _write_viewer_config(self, root)` |
-| `analytics` | method | `readmenator/_app.py:1489` | `def analytics(self, target_dir)` |
-| `analyze` | method | `readmenator/_app.py:863` | `def analyze(self, target_dir)` |
-| `audit` | method | `readmenator/_app.py:2335` | `def audit(self, target_dir)` |
-| `audit_deep` | method | `readmenator/_app.py:2342` | `def audit_deep(self, target_dir)` |
-| `audit_provenance` | method | `readmenator/_app.py:1532` | `def audit_provenance(self, target_dir)` |
-| `build_api_reference` | method | `readmenator/_app.py:1409` | `def build_api_reference(self, target_dir)` |
-| `build_graphrag` | method | `readmenator/_app.py:2280` | `def build_graphrag(self, target_dir)` |
-| `check_docs` | method | `readmenator/_app.py:2229` | `def check_docs(self, target_dir, include_generated, write_manifest, include_site)` |
-| `check_freshness` | method | `readmenator/_app.py:420` | `def check_freshness(self, target_dir)` |
-| `detect_layers` | method | `readmenator/_app.py:2383` | `def detect_layers(self, target_dir)` |
-| `explain` | method | `readmenator/_app.py:800` | `def explain(self, target_dir, symbol_name)` |
-| `explorer_state` | method | `readmenator/_app.py:1460` | `def explorer_state(self, target_dir)` |
-| `export` | method | `readmenator/_app.py:906` | `def export(self, target_dir)` |
-| `export_apidocs` | method | `readmenator/_app.py:1421` | `def export_apidocs(self, target_dir)` |
-| `export_bundlegraph` | method | `readmenator/_app.py:1248` | `def export_bundlegraph(self, target_dir, output_path)` |
-| `export_components` | method | `readmenator/_app.py:1274` | `def export_components(self, target_dir, output_dir)` |
-| `export_cypher` | method | `readmenator/_app.py:1580` | `def export_cypher(self, target_dir, output_path)` |
-| `export_diagram` | method | `readmenator/_app.py:1725` | `def export_diagram(self, target_dir, kind, output_path, full)` |
-| `export_diagrams` | method | `readmenator/_app.py:1653` | `def export_diagrams(self, target_dir, output_dir, full)` |
-| `export_flows` | method | `readmenator/_app.py:1443` | `def export_flows(self, target_dir)` |
-| `export_forcegraph` | method | `readmenator/_app.py:1229` | `def export_forcegraph(self, target_dir, output_path)` |
-| `export_graphml` | method | `readmenator/_app.py:1569` | `def export_graphml(self, target_dir, output_path)` |
-| `export_html` | method | `readmenator/_app.py:884` | `def export_html(self, target_dir, output_path)` |
-| `export_json` | method | `readmenator/_app.py:867` | `def export_json(self, target_dir, output_path)` |
-| `export_obsidian` | method | `readmenator/_app.py:1596` | `def export_obsidian(self, target_dir, output_dir)` |
-| `export_pages` | method | `readmenator/_app.py:1764` | `def export_pages(self, target_dir, output_dir, full)` |
-| `export_rules` | method | `readmenator/_app.py:2372` | `def export_rules(self, target_dir, output_dir)` |
-| `export_sarif` | method | `readmenator/_app.py:2362` | `def export_sarif(self, target_dir, output_path)` |
-| `export_svg` | method | `readmenator/_app.py:895` | `def export_svg(self, target_dir, output_path)` |
-| `export_video` | method | `readmenator/_app.py:1821` | `def export_video(self, target_dir, output_path)` |
-| `export_wiki` | method | `readmenator/_app.py:1611` | `def export_wiki(self, target_dir, output_dir)` |
-| `find_path` | method | `readmenator/_app.py:812` | `def find_path(self, target_dir, symbol_a, symbol_b)` |
-| `generate_cursorrules` | method | `readmenator/_app.py:2416` | `def generate_cursorrules(self, target_dir)` |
-| `generate_uml_code` | method | `readmenator/_app.py:594` | `def generate_uml_code(self, target_dir, language, output_path)` |
-| `graphrag_search` | method | `readmenator/_app.py:2304` | `def graphrag_search(self, target_dir, query, mode, budget_tokens)` |
-| `ingest_receipts` | method | `readmenator/_app.py:69` | `def ingest_receipts(self, target_dir, receipts_dir)` |
-| `install_skills` | method | `readmenator/_app.py:2268` | `def install_skills(self, target_dir, target)` |
-| `lint` | method | `readmenator/_app.py:2393` | `def lint(self, target_dir)` |
-| `lint_wiki` | method | `readmenator/_app.py:1635` | `def lint_wiki(self, target_dir)` |
-| `memory` | method | `readmenator/_app.py:2106` | `def memory(self, target_dir)` |
-| `near` | method | `readmenator/_app.py:1518` | `def near(self, target_dir, query, top_k)` |
-| `on_change` | function | `readmenator/_app.py:2329` | `def on_change()` |
-| `publish_doc_branch` | method | `readmenator/_app.py:2168` | `def publish_doc_branch(self, target_dir, push, dry_run, enable_pages)` |
-| `publish_github_wiki` | method | `readmenator/_app.py:519` | `def publish_github_wiki(self, target_dir, dry_run)` |
-| `publish_pages` | method | `readmenator/_app.py:2204` | `def publish_pages(self, target_dir, enable, watch, domain, dry_run)` |
-| `query` | method | `readmenator/_app.py:795` | `def query(self, target_dir, question)` |
-| `rank_query` | method | `readmenator/_app.py:830` | `def rank_query(self, target_dir, query, top_n)` |
-| `readmenatorApplication` | class | `readmenator/_app.py:59` | `class readmenatorApplication` |
-| `rebuild` | method | `readmenator/_app.py:860` | `def rebuild(self, target_dir, run_security)` |
-| `recall` | method | `readmenator/_app.py:2147` | `def recall(self, target_dir, query, top_k, reinforce_winners)` |
-| `refactor_monolith` | method | `readmenator/_app.py:2431` | `def refactor_monolith(self, target_dir)` |
-| `remember` | method | `readmenator/_app.py:2129` | `def remember(self, target_dir, note, kind, sem)` |
-| `run` | method | `readmenator/_app.py:243` | `def run(self, target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis)` |
-| `scan_texts` | method | `readmenator/_app.py:1506` | `def scan_texts(self, target_dir)` |
-| `search_docs` | method | `readmenator/_app.py:2255` | `def search_docs(self, target_dir, query, limit)` |
-| `serve_explorer` | method | `readmenator/_app.py:1476` | `def serve_explorer(self, target_dir, open_browser)` |
-| `strip_dead_code` | method | `readmenator/_app.py:2406` | `def strip_dead_code(self, target_dir)` |
-| `summary` | method | `readmenator/_app.py:825` | `def summary(self, target_dir)` |
-| `update` | method | `readmenator/_app.py:661` | `def update(self, target_dir, run_security)` |
-| `validate_yaralite` | method | `readmenator/_app.py:1555` | `def validate_yaralite(self, target_dir)` |
-| `watch` | method | `readmenator/_app.py:2325` | `def watch(self, target_dir)` |
+| `__init__` | method | `readmenator/_app.py:61` | `def __init__(self, config)` |
+| `_analyze_graph` | method | `readmenator/_app.py:131` | `def _analyze_graph(self, nodes, edges, resolved_edges)` |
+| `_apply_project_config` | method | `readmenator/_app.py:196` | `def _apply_project_config(self, target_dir)` |
+| `_architecture_markdown` | method | `readmenator/_app.py:1367` | `def _architecture_markdown(self, nodes, edges, resolved_edges, content_map, analysis, layers)` |
+| `_component_document` | method | `readmenator/_app.py:1217` | `def _component_document(self, root, nodes, edges, resolved, analysis, content_map)` |
+| `_detect_layers` | method | `readmenator/_app.py:150` | `def _detect_layers(nodes, edges)` |
+| `_explorer_cards` | method | `readmenator/_app.py:1071` | `def _explorer_cards(self, dest, href, home_href, nodes, edges, resolved, analysis, layers, findings, content_map...` |
+| `_flow_graphs` | method | `readmenator/_app.py:1386` | `def _flow_graphs(self, nodes, edges, resolved_edges, content_map, analysis, layers)` |
+| `_forcegraph_dest` | method | `readmenator/_app.py:949` | `def _forcegraph_dest(self, target_dir, output_path)` |
+| `_inject_agent_files` | method | `readmenator/_app.py:615` | `def _inject_agent_files(self, root)` |
+| `_inject_readme_link` | method | `readmenator/_app.py:605` | `def _inject_readme_link(self, root)` |
+| `_link_imports` | method | `readmenator/_app.py:178` | `def _link_imports(nodes, edges, target_dir)` |
+| `_live_renderer` | method | `readmenator/_app.py:1751` | `def _live_renderer(self)` |
+| `_log_summary` | method | `readmenator/_app.py:635` | `def _log_summary(self, nodes, edges, root, resolved_edges, analysis, layer_summary, analysis_v2, findings)` |
+| `_maybe_export_forcegraph` | method | `readmenator/_app.py:2032` | `def _maybe_export_forcegraph(self, root, nodes, edges, resolved_edges, analysis, layers, findings, content_map)` |
+| `_maybe_export_video` | method | `readmenator/_app.py:1918` | `def _maybe_export_video(self, root, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2...` |
+| `_maybe_publish_github_wiki` | method | `readmenator/_app.py:530` | `def _maybe_publish_github_wiki(self, root)` |
+| `_maybe_refresh_pages` | method | `readmenator/_app.py:476` | `def _maybe_refresh_pages(self, root)` |
+| `_maybe_update_docs_branch` | method | `readmenator/_app.py:494` | `def _maybe_update_docs_branch(self, root)` |
+| `_maybe_write_apidocs` | method | `readmenator/_app.py:1336` | `def _maybe_write_apidocs(self, root, nodes, edges, resolved_edges, content_map, analysis, layers)` |
+| `_maybe_write_graphrag` | method | `readmenator/_app.py:2067` | `def _maybe_write_graphrag(self, root, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2...` |
+| `_maybe_write_memory` | method | `readmenator/_app.py:2116` | `def _maybe_write_memory(self, root, nodes, analysis, analysis_v2, findings, content_map)` |
+| `_memory_notes` | method | `readmenator/_app.py:2103` | `def _memory_notes(self, root)` |
+| `_migrate_docs` | method | `readmenator/_app.py:516` | `def _migrate_docs(self, root)` |
+| `_read_contents` | method | `readmenator/_app.py:1969` | `def _read_contents(self, root, nodes)` |
+| `_record_video` | method | `readmenator/_app.py:1901` | `def _record_video(video, state, fingerprint)` |
+| `_refresh_explorers` | method | `readmenator/_app.py:1993` | `def _refresh_explorers(self, root, nodes, edges, resolved_edges, analysis, layers, findings)` |
+| `_resolve_imports` | method | `readmenator/_app.py:162` | `def _resolve_imports(self, nodes, edges, target_dir)` |
+| `_run_outputs` | method | `readmenator/_app.py:271` | `def _run_outputs(self, target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis, progress)` |
+| `_scan` | method | `readmenator/_app.py:99` | `def _scan(self, target_dir)` |
+| `_scan_for_cache` | method | `readmenator/_app.py:806` | `def _scan_for_cache(self, root, cache)` |
+| `_scan_with_content` | method | `readmenator/_app.py:107` | `def _scan_with_content(self, target_dir, progress)` |
+| `_site_stats` | method | `readmenator/_app.py:1739` | `def _site_stats(nodes, edges, analysis)` |
+| `_tick` | function | `readmenator/_app.py:298` | `def _tick(fraction)` |
+| `_video_is_current` | method | `readmenator/_app.py:1882` | `def _video_is_current(video, state, fingerprint)` |
+| `_write_bundlegraph` | method | `readmenator/_app.py:1030` | `def _write_bundlegraph(self, dest, force_payload, home_href, explorer_href)` |
+| `_write_components` | method | `readmenator/_app.py:1232` | `def _write_components(self, out_dir, root, nodes, edges, resolved, analysis, content_map)` |
+| `_write_components_card` | method | `readmenator/_app.py:1143` | `def _write_components_card(self, maps_dir, nodes, edges, resolved, analysis, content_map, project_root, gallery_dir)` |
+| `_write_flows_card` | method | `readmenator/_app.py:1402` | `def _write_flows_card(self, maps_dir, nodes, edges, resolved, analysis, layers, content_map)` |
+| `_write_folder_readmes` | method | `readmenator/_app.py:590` | `def _write_folder_readmes(self, root)` |
+| `_write_forcegraph` | method | `readmenator/_app.py:964` | `def _write_forcegraph(self, dest, nodes, edges, resolved, analysis, layers, findings, home_href, content_map)` |
+| `_write_sidecar_outputs` | method | `readmenator/_app.py:564` | `def _write_sidecar_outputs(self, root, findings, analysis_v2)` |
+| `_write_viewer_config` | method | `readmenator/_app.py:227` | `def _write_viewer_config(self, root)` |
+| `analytics` | method | `readmenator/_app.py:1525` | `def analytics(self, target_dir)` |
+| `analyze` | method | `readmenator/_app.py:899` | `def analyze(self, target_dir)` |
+| `audit` | method | `readmenator/_app.py:2371` | `def audit(self, target_dir)` |
+| `audit_deep` | method | `readmenator/_app.py:2378` | `def audit_deep(self, target_dir)` |
+| `audit_provenance` | method | `readmenator/_app.py:1568` | `def audit_provenance(self, target_dir)` |
+| `build_api_reference` | method | `readmenator/_app.py:1445` | `def build_api_reference(self, target_dir)` |
+| `build_graphrag` | method | `readmenator/_app.py:2316` | `def build_graphrag(self, target_dir)` |
+| `check_docs` | method | `readmenator/_app.py:2265` | `def check_docs(self, target_dir, include_generated, write_manifest, include_site)` |
+| `check_freshness` | method | `readmenator/_app.py:449` | `def check_freshness(self, target_dir)` |
+| `detect_layers` | method | `readmenator/_app.py:2419` | `def detect_layers(self, target_dir)` |
+| `explain` | method | `readmenator/_app.py:829` | `def explain(self, target_dir, symbol_name)` |
+| `explorer_state` | method | `readmenator/_app.py:1496` | `def explorer_state(self, target_dir)` |
+| `export` | method | `readmenator/_app.py:942` | `def export(self, target_dir)` |
+| `export_apidocs` | method | `readmenator/_app.py:1457` | `def export_apidocs(self, target_dir)` |
+| `export_bundlegraph` | method | `readmenator/_app.py:1284` | `def export_bundlegraph(self, target_dir, output_path)` |
+| `export_components` | method | `readmenator/_app.py:1310` | `def export_components(self, target_dir, output_dir)` |
+| `export_cypher` | method | `readmenator/_app.py:1616` | `def export_cypher(self, target_dir, output_path)` |
+| `export_diagram` | method | `readmenator/_app.py:1761` | `def export_diagram(self, target_dir, kind, output_path, full)` |
+| `export_diagrams` | method | `readmenator/_app.py:1689` | `def export_diagrams(self, target_dir, output_dir, full)` |
+| `export_flows` | method | `readmenator/_app.py:1479` | `def export_flows(self, target_dir)` |
+| `export_forcegraph` | method | `readmenator/_app.py:1265` | `def export_forcegraph(self, target_dir, output_path)` |
+| `export_graphml` | method | `readmenator/_app.py:1605` | `def export_graphml(self, target_dir, output_path)` |
+| `export_html` | method | `readmenator/_app.py:920` | `def export_html(self, target_dir, output_path)` |
+| `export_json` | method | `readmenator/_app.py:903` | `def export_json(self, target_dir, output_path)` |
+| `export_obsidian` | method | `readmenator/_app.py:1632` | `def export_obsidian(self, target_dir, output_dir)` |
+| `export_pages` | method | `readmenator/_app.py:1800` | `def export_pages(self, target_dir, output_dir, full)` |
+| `export_rules` | method | `readmenator/_app.py:2408` | `def export_rules(self, target_dir, output_dir)` |
+| `export_sarif` | method | `readmenator/_app.py:2398` | `def export_sarif(self, target_dir, output_path)` |
+| `export_svg` | method | `readmenator/_app.py:931` | `def export_svg(self, target_dir, output_path)` |
+| `export_video` | method | `readmenator/_app.py:1857` | `def export_video(self, target_dir, output_path)` |
+| `export_wiki` | method | `readmenator/_app.py:1647` | `def export_wiki(self, target_dir, output_dir)` |
+| `find_path` | method | `readmenator/_app.py:841` | `def find_path(self, target_dir, symbol_a, symbol_b)` |
+| `generate_cursorrules` | method | `readmenator/_app.py:2452` | `def generate_cursorrules(self, target_dir)` |
+| `generate_uml_code` | method | `readmenator/_app.py:623` | `def generate_uml_code(self, target_dir, language, output_path)` |
+| `graphrag_search` | method | `readmenator/_app.py:2340` | `def graphrag_search(self, target_dir, query, mode, budget_tokens)` |
+| `ingest_receipts` | method | `readmenator/_app.py:70` | `def ingest_receipts(self, target_dir, receipts_dir)` |
+| `install_skills` | method | `readmenator/_app.py:2304` | `def install_skills(self, target_dir, target)` |
+| `lint` | method | `readmenator/_app.py:2429` | `def lint(self, target_dir)` |
+| `lint_wiki` | method | `readmenator/_app.py:1671` | `def lint_wiki(self, target_dir)` |
+| `memory` | method | `readmenator/_app.py:2142` | `def memory(self, target_dir)` |
+| `near` | method | `readmenator/_app.py:1554` | `def near(self, target_dir, query, top_k)` |
+| `on_change` | function | `readmenator/_app.py:2365` | `def on_change()` |
+| `publish_doc_branch` | method | `readmenator/_app.py:2204` | `def publish_doc_branch(self, target_dir, push, dry_run, enable_pages)` |
+| `publish_github_wiki` | method | `readmenator/_app.py:548` | `def publish_github_wiki(self, target_dir, dry_run)` |
+| `publish_pages` | method | `readmenator/_app.py:2240` | `def publish_pages(self, target_dir, enable, watch, domain, dry_run)` |
+| `query` | method | `readmenator/_app.py:824` | `def query(self, target_dir, question)` |
+| `rank_query` | method | `readmenator/_app.py:859` | `def rank_query(self, target_dir, query, top_n)` |
+| `readmenatorApplication` | class | `readmenator/_app.py:60` | `class readmenatorApplication` |
+| `rebuild` | method | `readmenator/_app.py:889` | `def rebuild(self, target_dir, run_security)` |
+| `recall` | method | `readmenator/_app.py:2183` | `def recall(self, target_dir, query, top_k, reinforce_winners)` |
+| `refactor_monolith` | method | `readmenator/_app.py:2467` | `def refactor_monolith(self, target_dir)` |
+| `remember` | method | `readmenator/_app.py:2165` | `def remember(self, target_dir, note, kind, sem)` |
+| `run` | method | `readmenator/_app.py:245` | `def run(self, target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis, progress)` |
+| `scan_texts` | method | `readmenator/_app.py:1542` | `def scan_texts(self, target_dir)` |
+| `search_docs` | method | `readmenator/_app.py:2291` | `def search_docs(self, target_dir, query, limit)` |
+| `serve_explorer` | method | `readmenator/_app.py:1512` | `def serve_explorer(self, target_dir, open_browser)` |
+| `strip_dead_code` | method | `readmenator/_app.py:2442` | `def strip_dead_code(self, target_dir)` |
+| `summary` | method | `readmenator/_app.py:854` | `def summary(self, target_dir)` |
+| `update` | method | `readmenator/_app.py:690` | `def update(self, target_dir, run_security)` |
+| `validate_yaralite` | method | `readmenator/_app.py:1591` | `def validate_yaralite(self, target_dir)` |
+| `watch` | method | `readmenator/_app.py:2361` | `def watch(self, target_dir)` |
 | `BundleGraphRenderer` | class | `readmenator/_bundlegraph.py:51` | `class BundleGraphRenderer` |
 | `__init__` | method | `readmenator/_bundlegraph.py:54` | `def __init__(self, config)` |
 | `_json_script` | function | `readmenator/_bundlegraph.py:39` | `def _json_script(value)` |
@@ -495,6 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `collect_doc_sources` | method | `readmenator/_diagrams.py:3378` | `def collect_doc_sources(self, project_root)` |
 | `compare` | method | `readmenator/_diagrams.py:605` | `def compare(self, base, head)` |
 | `description_for` | method | `readmenator/_diagrams.py:3263` | `def description_for(self, kind)` |
-| `doc_order` | function | `readmenator/_diagrams.py:4033` | `def doc_order(base)` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

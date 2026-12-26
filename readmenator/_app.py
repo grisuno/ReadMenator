@@ -46,6 +46,7 @@ from readmenator._models import (
     SecurityFinding,
 )
 from readmenator._pipeline import AnalyzerFactory, DeepAnalysisRunner
+from readmenator._progress import ProgressReporter
 from readmenator._query import QueryEngine
 from readmenator._rank import RankedResult
 from readmenator._refactorizer import MonolithRefactorizer
@@ -104,7 +105,7 @@ class readmenatorApplication:
         return nodes, edges
 
     def _scan_with_content(
-        self, target_dir: str
+        self, target_dir: str, progress: Optional[ProgressReporter] = None
     ) -> Tuple[List[Node], List[Edge], Dict[str, str]]:
         """Scan the project with contents and resolve its imports.
 
@@ -119,7 +120,8 @@ class readmenatorApplication:
         """
         root = Path(target_dir).resolve()
         nodes, edges, content_map = shared(
-            "scan", (self._config, str(root)), lambda: self._factory.scanner.scan_with_content(root),
+            "scan", (self._config, str(root)),
+            lambda: self._factory.scanner.scan_with_content(root, progress),
         )
         self._last_nodes = nodes
         self._last_edges = edges
@@ -247,6 +249,7 @@ class readmenatorApplication:
         run_analysis: bool = True,
         run_security: Optional[bool] = None,
         run_v2_analysis: Optional[bool] = None,
+        progress: Optional[ProgressReporter] = None,
     ) -> None:
         """Rebuild every output from a single scan of the project.
 
@@ -256,10 +259,14 @@ class readmenatorApplication:
             run_analysis: Run community and centrality analysis.
             run_security: Run the pattern scan (None = SECURITY_ENABLED).
             run_v2_analysis: Run taint, hotspots, cycles and rules (None = yes).
+            progress: Optional progress reporter for the active rebuild.
         """
         self._apply_project_config(target_dir)
         with build_session(Path(target_dir)):
-            self._run_outputs(target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis)
+            self._run_outputs(
+                target_dir, resolve_imports, run_analysis, run_security,
+                run_v2_analysis, progress,
+            )
 
     def _run_outputs(
         self,
@@ -268,19 +275,33 @@ class readmenatorApplication:
         run_analysis: bool,
         run_security: Optional[bool],
         run_v2_analysis: Optional[bool],
+        progress: Optional[ProgressReporter] = None,
     ) -> None:
         """Write every output of run() inside the open build session."""
         root = Path(target_dir).resolve()
-        nodes, edges, content_map = self._scan_with_content(target_dir)
+        nodes, edges, content_map = self._scan_with_content(target_dir, progress)
+        if progress is not None:
+            progress.set_stage("Resolve")
 
         resolved_edges: Optional[List[Edge]] = None
         if resolve_imports:
             resolved_edges = self._resolve_imports(nodes, edges, target_dir)
             self._last_resolved_edges = resolved_edges
 
+        if progress is not None:
+            progress.set_stage("Analyze")
+
         analysis: Optional[AnalysisResult] = None
         if run_analysis:
             analysis = self._analyze_graph(nodes, edges, resolved_edges)
+
+        def _tick(fraction: float) -> None:
+            """Advance the outputs stage when a progress reporter is active."""
+            if progress is not None:
+                progress.advance("Outputs", fraction)
+
+        if progress is not None:
+            progress.set_stage("Outputs")
 
         if run_security is None:
             run_security = self._config.SECURITY_ENABLED
@@ -350,6 +371,7 @@ class readmenatorApplication:
         })
 
         self._write_sidecar_outputs(root, findings, analysis_v2)
+        _tick(0.20)
 
         if self._config.AGENT_OUTPUT_ENABLED:
             self._factory.agent_output.generate(
@@ -367,13 +389,16 @@ class readmenatorApplication:
                 logger.debug("Agent wiki skipped", exc_info=True)
 
         self._maybe_write_memory(root, nodes, analysis, analysis_v2, findings, content_map)
+        _tick(0.30)
 
         self._maybe_write_graphrag(
             root, nodes, edges, resolved_edges, analysis,
             layers, findings, analysis_v2, content_map,
         )
+        _tick(0.40)
 
         self._maybe_write_apidocs(root, nodes, edges, resolved_edges, content_map, analysis, layers)
+        _tick(0.55)
 
         try:
             installed = self._factory.skills.maybe_install_on_run(str(root))
@@ -392,6 +417,7 @@ class readmenatorApplication:
                 self.export_diagrams(str(root), full=True)
             except Exception:
                 logger.debug("Interactive maps skipped", exc_info=True)
+        _tick(0.70)
 
         self._maybe_export_forcegraph(
             root, nodes, edges, resolved_edges, analysis, layers, findings, content_map
@@ -410,9 +436,12 @@ class readmenatorApplication:
         self._write_folder_readmes(root)
         self._inject_readme_link(root)
         self._inject_agent_files(root)
+        _tick(0.80)
         self._maybe_refresh_pages(root)
         self._maybe_update_docs_branch(root)
+        _tick(0.90)
         self._maybe_publish_github_wiki(root)
+        _tick(0.98)
         self._log_summary(
             nodes, edges, root, resolved_edges, analysis, layer_summary, analysis_v2, findings,
         )
@@ -858,7 +887,14 @@ class readmenatorApplication:
         return engine.ranked_query(query, top_n=top_n)
 
     def rebuild(self, target_dir: str, run_security: Optional[bool] = None) -> None:
-        self.run(target_dir, run_security=run_security)
+        """Rebuild every output while reporting overall progress from 0 to 100%.
+
+        Args:
+            target_dir: Project root directory.
+            run_security: Force security scan on or off (None = Config default).
+        """
+        with ProgressReporter(self._config) as progress:
+            self.run(target_dir, run_security=run_security, progress=progress)
 
     def analyze(self, target_dir: str) -> AnalysisResult:
         nodes, edges = self._scan(target_dir)

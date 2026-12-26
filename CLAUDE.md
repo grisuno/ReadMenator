@@ -285,13 +285,20 @@ tests/
 - Extracts file-level docstrings from header comments (including Python `"""`/`'''` module docstrings)
 - Skips encoding-cookie lines (`coding: utf-8`) when extracting file docs
 - Skips preprocessor directives (`#ifndef`, `#define`, `#include`, ...) when extracting file docs
-- Emits progress messages every PROGRESS_REPORT_BATCH files
+- Reports scan progress through ProgressReporter every PROGRESS_REPORT_BATCH processed files, or logs "Scanned N files..." when no reporter is attached
 - Supports `.gitignore`-aware scanning (GITIGNORE_AWARE)
 - Supports privacy mode (PRIVACY_MODE) that strips snippets and docstrings
 - Skips its own generated outputs (agent, wiki, rules, maps, site, cache, graphrag, component diagrams, gh-wiki/doc-branch dry run dirs and `.refactor_*` scripts) via SKIP_GENERATED_OUTPUTS; counted as `generated` in last_skip_counts
 - scan_with_content() returns content map for rule gen, taint analysis
 - is_generated(rel_path) is public (the git history replay filters historical trees with it)
 - scan_contents(contents) parses an in-memory file map with the same parsers and the same _parse_source path, used to replay historical trees
+
+### Progress Bar Contract
+- `readmenator/_progress.py` renders a single-line 0-100% bar via `logging.getLogger(__name__)` and a `ProgressHandler` (in-place on a TTY, plain lines when piped)
+- `ProgressReporter` tracks weighted `PROGRESS_STAGES` (Scan, Resolve, Analyze, Outputs); scan sub-progress counts processed candidate files (scanned and skipped), so large trees advance smoothly
+- Displays percentage, active stage detail, elapsed time, and a smoothed ETA projected from the overall rate (`PROGRESS_ETA_SMOOTHING`, hidden below `PROGRESS_ETA_MIN_FRACTION`)
+- `rebuild()` wraps the whole run in `ProgressReporter`: first render is 0%, final render is 100% | Done; an interrupted run closes the line without claiming completion
+- All sizes, intervals, stage weights, and thresholds live in Config (`PROGRESS_*`)
 
 ### Import Resolver Contract
 - Maps raw import strings (Python dots, relative paths, bare module names) to project file paths

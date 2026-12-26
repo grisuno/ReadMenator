@@ -1,5 +1,13 @@
-# Subsystem: readmenator (page 2 of 5)
+# Subsystem: readmenator (page 2 of 6)
 Previous: [KB_readmenator.md](KB_readmenator.md)
+
+## readmenator/_config.py
+- Doc: Immutable configuration dataclass for readmenator.
+- Layer: infrastructure
+- Language: py
+- Symbols:
+  - `Config` (class, line 15) `class Config`
+- Imported by: `readmenator/__init__.py`, `readmenator/__main__.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_dataflow.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`, `readmenator/_docscheck.py`, `readmenator/_documentation.py`, `readmenator/_embed.py`, `readmenator/_exclusions.py`, `readmenator/_explorer.py`, `readmenator/_exporter.py`, `readmenator/_flowcharts.py`, `readmenator/_flowpage.py`, `readmenator/_folder_readme.py`, `readmenator/_forcegraph.py`, `readmenator/_gh_wiki.py`, `readmenator/_githistory.py`, `readmenator/_graphrag.py`, `readmenator/_hebbian.py`, `readmenator/_hotspots.py`, `readmenator/_htmlpack.py`, `readmenator/_layer_rules.py`, `readmenator/_linter.py`, `readmenator/_mcp_server.py`, `readmenator/_memory.py`, `readmenator/_ollama.py`, `readmenator/_pages.py`, `readmenator/_pipeline.py`, `readmenator/_progress.py`, `readmenator/_project_config.py`, `readmenator/_provenance.py`, `readmenator/_receipts.py`, `readmenator/_refactorizer.py`, `readmenator/_resolver.py`, `readmenator/_rule_gen.py`, `readmenator/_scanner.py`, `readmenator/_scantext.py`, `readmenator/_security.py`, `readmenator/_skill_installer.py`, `readmenator/_soundtrack.py`, `readmenator/_sourceview.py`, `readmenator/_symindex.py`, `readmenator/_taint.py`, `readmenator/_uml.py`, `readmenator/_uncertainty.py`, `readmenator/_video.py`, `readmenator/_watcher.py`, `readmenator/_wiki.py`, `readmenator/parsers/__init__.py`, `readmenator/parsers/_base.py`, `tests/test_agent_friendliness.py`, `tests/test_agent_output.py`, `tests/test_analyzer.py`, `tests/test_apidocs.py`, `tests/test_bundlegraph.py`, `tests/test_cache.py`, `tests/test_components.py`, `tests/test_concepts.py`, `tests/test_config.py`, `tests/test_cpg.py`, `tests/test_cursorrules.py`, `tests/test_dataflow.py`, `tests/test_dead_code.py`, `tests/test_diagrams.py`, `tests/test_docbranch.py`, `tests/test_docscheck.py`, `tests/test_documentation.py`, `tests/test_exporter.py`, `tests/test_flowcharts.py`, `tests/test_folder_readme.py`, `tests/test_gh_wiki.py`, `tests/test_githistory.py`, `tests/test_graphrag.py`, `tests/test_hebbian.py`, `tests/test_hotspots.py`, `tests/test_htmlpack.py`, `tests/test_integration.py`, `tests/test_interactive_graph.py`, `tests/test_layer_rules.py`, `tests/test_layout_quality.py`, `tests/test_linter.py`, `tests/test_mcp_server.py`, `tests/test_memory.py`, `tests/test_ollama.py`, `tests/test_pages.py`, `tests/test_parsers.py`, `tests/test_parsers_new.py`, `tests/test_parsers_property.py`, `tests/test_progress.py`, `tests/test_project_config.py`, `tests/test_refactorizer.py`, `tests/test_rule_gen.py`, `tests/test_sarif.py`, `tests/test_scanner.py`, `tests/test_security.py`, `tests/test_soundtrack.py`, `tests/test_sourceview.py`, `tests/test_symindex.py`, `tests/test_taint.py`, `tests/test_taint_bdd.py`, `tests/test_uml.py`, `tests/test_video.py`, `tests/test_wiki.py`
 
 ## readmenator/_cpg.py
 - Doc: Code Property Graph (CPG) generator emitting JSON-LD for AI agents.
@@ -427,69 +435,6 @@ Previous: [KB_readmenator.md](KB_readmenator.md)
   - `_sev_span` (function, line 370) `def _sev_span(sev, count)`
 - Depends on: `readmenator/_analytics.py`, `readmenator/_config.py`, `readmenator/_forcegraph.py`, `readmenator/_models.py`
 - Imported by: `readmenator/_pipeline.py`, `tests/test_exporter.py`, `tests/test_interactive_graph.py`
-
-## readmenator/_flowcharts.py
-- Doc: Architecture and execution-flow Mermaid diagrams from static structure.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `mermaid_id` (function, line 68) `def mermaid_id(text, prefix)`
-  - `mermaid_text` (function, line 73) `def mermaid_text(text, limit)`
-  - `tarjan_scc` (function, line 81) `def tarjan_scc(vertices, adjacency)`
-  - `transitive_reduction` (function, line 135) `def transitive_reduction(adjacency)`
-  - `eades_lin_smyth` (function, line 186) `def eades_lin_smyth(vertices, weight)`
-  - `Component` (class, line 238) `class Component`
-  - `ArchitectureDiagramBuilder` (class, line 260) `class ArchitectureDiagramBuilder`
-  - `EntryPoint` (class, line 500) `class EntryPoint`
-  - `FlowStep` (class, line 524) `class FlowStep`
-  - `ExecutionFlowBuilder` (class, line 544) `class ExecutionFlowBuilder`
-  - `_first_sentence` (function, line 946) `def _first_sentence(text)`
-  - `_ControlFlowBuilder` (class, line 955) `class _ControlFlowBuilder`
-  - `to_mermaid` (function, line 1189) `def to_mermaid(graph, direction)`
-  - `build_flow_graphs` (function, line 1250) `def build_flow_graphs(config, nodes, edges, resolved_edges, content_map, analysis, layers)`
-  - `render_architecture_section` (function, line 1306) `def render_architecture_section(config, nodes, resolved_edges, analysis, layers)`
-  - `render_flows_section` (function, line 1338) `def render_flows_section(config, nodes, edges, resolved_edges, content_map)`
-  - `reachable` (function, line 150) `def reachable(vertex)`
-  - `live` (function, line 212) `def live(table)`
-  - `__init__` (method, line 263) `def __init__(self, config)`
-  - `components` (method, line 271) `def components(self, nodes, analysis, layers)`
-  - `model` (method, line 336) `def model(self, nodes, resolved_edges, analysis, layers)`
-  - `render` (method, line 477) `def render(self, nodes, resolved_edges, analysis, layers)`
-  - `_heavy_threshold` (method, line 491) `def _heavy_threshold(counts)`
-  - `key` (method, line 518) `def key(self)`
-  - `__init__` (method, line 547) `def __init__(self, config)`
-  - `_is_test` (method, line 556) `def _is_test(self, file_id)`
-  - `call_graph` (method, line 565) `def call_graph(self, nodes, edges, resolved_edges, content_map)`
-  - `_build_call_graph` (method, line 584) `def _build_call_graph(self, nodes, edges, resolved_edges, content_map)`
-  - `entry_points` (method, line 664) `def entry_points(self, nodes, graph, defs, content_map)`
-  - `walk` (method, line 742) `def walk(self, graph, start)`
-  - `_short` (method, line 773) `def _short(self, key)`
-  - `_definition_detail` (method, line 783) `def _definition_detail(self, key, defs)`
-  - `call_tree_model` (method, line 798) `def call_tree_model(self, entry, steps, defs)`
-  - `call_tree_mermaid` (method, line 846) `def call_tree_mermaid(self, entry, steps, defs)`
-  - `sequence_model` (method, line 850) `def sequence_model(self, entry, steps, defs)`
-  - `sequence_mermaid` (method, line 881) `def sequence_mermaid(self, entry, steps, defs)`
-  - `control_flow_model` (method, line 896) `def control_flow_model(self, content, entry, project_names, defs, call_graph)`
-  - `control_flow_mermaid` (method, line 940) `def control_flow_mermaid(self, content, entry, project_names)`
-  - `__init__` (method, line 967) `def __init__(self, config, project_names, summaries, file_id)`
-  - `_new` (method, line 977) `def _new(self, shape, title, lines, tone, line, calls)`
-  - `_link` (method, line 988) `def _link(self, src, dst, label, style)`
-  - `_calls` (method, line 992) `def _calls(self, node)`
-  - `_call_lines` (method, line 1006) `def _call_lines(self, calls)`
-  - `build` (method, line 1013) `def build(self, body, title)`
-  - `_connect` (method, line 1031) `def _connect(self, tails, target)`
-  - `_block` (method, line 1036) `def _block(self, body, tails)`
-  - `_case_of` (method, line 1093) `def _case_of(test)`
-  - `_compound` (method, line 1113) `def _compound(self, stmt, tails)`
-  - `label` (function, line 1201) `def label(node)`
-  - `declare` (function, line 1206) `def declare(node, indent)`
-  - `caller_key` (function, line 615) `def caller_key(site_file, site_line, caller)`
-  - `bump` (function, line 687) `def bump(file_id, name, line, points, reason)`
-  - `visit` (function, line 757) `def visit(caller, depth, path)`
-  - `add` (function, line 819) `def add(key, tone)`
-  - `flush` (function, line 1041) `def flush()`
-- Depends on: `readmenator/_apidocs.py`, `readmenator/_config.py`, `readmenator/_flowlayout.py`, `readmenator/_models.py`, `readmenator/_pytypes.py`, `readmenator/_session.py`, `readmenator/_symindex.py`
-- Imported by: `readmenator/_app.py`, `readmenator/_documentation.py`, `readmenator/_video.py`, `tests/test_flowcharts.py`
 
 
 Next: [KB_readmenator_p3.md](KB_readmenator_p3.md)

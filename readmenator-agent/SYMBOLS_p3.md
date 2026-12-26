@@ -3,6 +3,7 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `_resource_analytics` | method | `readmenator/_mcp_server.py:1253` | `def _resource_analytics(self)` |
 | `_resource_concepts` | method | `readmenator/_mcp_server.py:1198` | `def _resource_concepts(self)` |
 | `_resource_findings` | method | `readmenator/_mcp_server.py:1148` | `def _resource_findings(self)` |
 | `_resource_forcegraph` | method | `readmenator/_mcp_server.py:1225` | `def _resource_forcegraph(self)` |
@@ -195,6 +196,26 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `video` | method | `readmenator/_pipeline.py:324` | `def video(self)` |
 | `vis_renderer` | method | `readmenator/_pipeline.py:317` | `def vis_renderer(self)` |
 | `wiki` | method | `readmenator/_pipeline.py:223` | `def wiki(self)` |
+| `ProgressHandler` | class | `readmenator/_progress.py:32` | `class ProgressHandler(StreamHandler)` |
+| `ProgressReporter` | class | `readmenator/_progress.py:52` | `class ProgressReporter` |
+| `__enter__` | method | `readmenator/_progress.py:82` | `def __enter__(self)` |
+| `__exit__` | method | `readmenator/_progress.py:87` | `def __exit__(self, exc_type, exc, tb)` |
+| `__init__` | method | `readmenator/_progress.py:61` | `def __init__(self, config, stream)` |
+| `_attach` | method | `readmenator/_progress.py:94` | `def _attach(self)` |
+| `_detach` | method | `readmenator/_progress.py:107` | `def _detach(self)` |
+| `_emit` | method | `readmenator/_progress.py:162` | `def _emit(self, final, force)` |
+| `_eta_seconds` | method | `readmenator/_progress.py:138` | `def _eta_seconds(self, elapsed, fraction)` |
+| `_overall_fraction` | method | `readmenator/_progress.py:130` | `def _overall_fraction(self)` |
+| `_render` | method | `readmenator/_progress.py:147` | `def _render(self, final)` |
+| `advance` | method | `readmenator/_progress.py:219` | `def advance(self, name, fraction)` |
+| `close` | method | `readmenator/_progress.py:245` | `def close(self)` |
+| `emit` | method | `readmenator/_progress.py:35` | `def emit(self, record)` |
+| `finish` | method | `readmenator/_progress.py:233` | `def finish(self)` |
+| `format_duration` | function | `readmenator/_progress.py:15` | `def format_duration(seconds)` |
+| `scan_progress` | method | `readmenator/_progress.py:185` | `def scan_progress(self, processed, scanned, total)` |
+| `scan_total` | method | `readmenator/_progress.py:180` | `def scan_total(self, total)` |
+| `set_stage` | method | `readmenator/_progress.py:200` | `def set_stage(self, name, fraction)` |
+| `start` | method | `readmenator/_progress.py:118` | `def start(self)` |
 | `_coerce` | function | `readmenator/_project_config.py:515` | `def _coerce(field_name, value, default)` |
 | `_field_types` | function | `readmenator/_project_config.py:507` | `def _field_types()` |
 | `_mini_toml_parse` | function | `readmenator/_project_config.py:356` | `def _mini_toml_parse(text)` |
@@ -372,23 +393,23 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `_build_result` | method | `readmenator/_sarif.py:106` | `def _build_result(self, finding, rule_index)` |
 | `_build_rule` | method | `readmenator/_sarif.py:82` | `def _build_rule(self, finding)` |
 | `export` | method | `readmenator/_sarif.py:33` | `def export(self, findings, project_name)` |
-| `PolyglotScanner` | class | `readmenator/_scanner.py:31` | `class PolyglotScanner` |
-| `__init__` | method | `readmenator/_scanner.py:42` | `def __init__(self, config)` |
-| `_check_directory_depth` | method | `readmenator/_scanner.py:176` | `def _check_directory_depth(self, path, root)` |
-| `_emit_progress` | method | `readmenator/_scanner.py:260` | `def _emit_progress(self, count)` |
-| `_extract_file_doc` | method | `readmenator/_scanner.py:184` | `def _extract_file_doc(self, content)` |
-| `_gitignore_glob_to_regex` | method | `readmenator/_scanner.py:113` | `def _gitignore_glob_to_regex(pattern)` |
-| `_ignored_names` | method | `readmenator/_scanner.py:53` | `def _ignored_names(self)` |
-| `_is_gitignored` | method | `readmenator/_scanner.py:154` | `def _is_gitignored(self, rel_path)` |
-| `_is_ignored` | method | `readmenator/_scanner.py:59` | `def _is_ignored(self, path)` |
-| `_load_gitignore` | method | `readmenator/_scanner.py:91` | `def _load_gitignore(self, root)` |
-| `_parse_source` | method | `readmenator/_scanner.py:295` | `def _parse_source(self, rel_path_str, content, label, privacy)` |
-| `_scan_impl` | method | `readmenator/_scanner.py:405` | `def _scan_impl(self, root)` |
-| `_validate_path_security` | method | `readmenator/_scanner.py:163` | `def _validate_path_security(self, path)` |
-| `is_generated` | method | `readmenator/_scanner.py:64` | `def is_generated(self, rel_path)` |
-| `scan` | method | `readmenator/_scanner.py:270` | `def scan(self, root)` |
-| `scan_contents` | method | `readmenator/_scanner.py:368` | `def scan_contents(self, contents)` |
-| `scan_with_content` | method | `readmenator/_scanner.py:284` | `def scan_with_content(self, root)` |
+| `PolyglotScanner` | class | `readmenator/_scanner.py:32` | `class PolyglotScanner` |
+| `__init__` | method | `readmenator/_scanner.py:43` | `def __init__(self, config)` |
+| `_check_directory_depth` | method | `readmenator/_scanner.py:177` | `def _check_directory_depth(self, path, root)` |
+| `_emit_progress` | method | `readmenator/_scanner.py:261` | `def _emit_progress(self, processed, scanned, total, progress)` |
+| `_extract_file_doc` | method | `readmenator/_scanner.py:185` | `def _extract_file_doc(self, content)` |
+| `_gitignore_glob_to_regex` | method | `readmenator/_scanner.py:114` | `def _gitignore_glob_to_regex(pattern)` |
+| `_ignored_names` | method | `readmenator/_scanner.py:54` | `def _ignored_names(self)` |
+| `_is_gitignored` | method | `readmenator/_scanner.py:155` | `def _is_gitignored(self, rel_path)` |
+| `_is_ignored` | method | `readmenator/_scanner.py:60` | `def _is_ignored(self, path)` |
+| `_load_gitignore` | method | `readmenator/_scanner.py:92` | `def _load_gitignore(self, root)` |
+| `_parse_source` | method | `readmenator/_scanner.py:309` | `def _parse_source(self, rel_path_str, content, label, privacy)` |
+| `_scan_impl` | method | `readmenator/_scanner.py:419` | `def _scan_impl(self, root, progress)` |
+| `_validate_path_security` | method | `readmenator/_scanner.py:164` | `def _validate_path_security(self, path)` |
+| `is_generated` | method | `readmenator/_scanner.py:65` | `def is_generated(self, rel_path)` |
+| `scan` | method | `readmenator/_scanner.py:280` | `def scan(self, root)` |
+| `scan_contents` | method | `readmenator/_scanner.py:382` | `def scan_contents(self, contents)` |
+| `scan_with_content` | method | `readmenator/_scanner.py:294` | `def scan_with_content(self, root, progress)` |
 | `ScanTextBuilder` | class | `readmenator/_scantext.py:16` | `class ScanTextBuilder` |
 | `__init__` | method | `readmenator/_scantext.py:19` | `def __init__(self, config)` |
 | `build_corpus` | method | `readmenator/_scantext.py:67` | `def build_corpus(self, nodes, content_map, edges)` |
@@ -475,26 +496,5 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `SourceViewBuilder` | class | `readmenator/_sourceview.py:36` | `class SourceViewBuilder` |
 | `__init__` | method | `readmenator/_sourceview.py:39` | `def __init__(self, config)` |
 | `_build` | method | `readmenator/_sourceview.py:89` | `def _build(self, nodes, content_map)` |
-| `build_reasons` | method | `readmenator/_sourceview.py:70` | `def build_reasons(self, nodes, content_map)` |
-| `build_sources` | method | `readmenator/_sourceview.py:55` | `def build_sources(self, nodes, content_map)` |
-| `enabled` | method | `readmenator/_sourceview.py:47` | `def enabled(self)` |
-| `to_payload` | method | `readmenator/_sourceview.py:149` | `def to_payload(self, sources)` |
-| `CallSite` | class | `readmenator/_symindex.py:82` | `class CallSite` |
-| `ResolvedCall` | class | `readmenator/_symindex.py:103` | `class ResolvedCall` |
-| `SymbolDef` | class | `readmenator/_symindex.py:57` | `class SymbolDef` |
-| `SymbolIndex` | class | `readmenator/_symindex.py:133` | `class SymbolIndex` |
-| `_Visitor` | class | `readmenator/_symindex.py:366` | `class _Visitor(NodeVisitor)` |
-| `__init__` | method | `readmenator/_symindex.py:136` | `def __init__(self, config)` |
-| `_edge_call_sites` | method | `readmenator/_symindex.py:332` | `def _edge_call_sites(self, edges)` |
-| `_kind_to_node_type` | function | `readmenator/_symindex.py:123` | `def _kind_to_node_type(kind)` |
-| `_pop` | method | `readmenator/_symindex.py:375` | `def _pop(self, node)` |
-| `_push` | method | `readmenator/_symindex.py:369` | `def _push(self, node)` |
-| `_python_call_sites` | method | `readmenator/_symindex.py:349` | `def _python_call_sites(self, file_id, content)` |
-| `_receiver_text` | function | `readmenator/_symindex.py:43` | `def _receiver_text(node)` |
-| `_regex_call_sites` | method | `readmenator/_symindex.py:423` | `def _regex_call_sites(self, file_id, content, symbols)` |
-| `_resolve_one` | method | `readmenator/_symindex.py:287` | `def _resolve_one(self, site, by_name, imports_of)` |
-| `build` | method | `readmenator/_symindex.py:145` | `def build(self, nodes, content_map)` |
-| `extract_call_sites` | method | `readmenator/_symindex.py:213` | `def extract_call_sites(self, file_id, content, language, symbols)` |
-| `methods_index` | method | `readmenator/_symindex.py:185` | `def methods_index(self, index)` |
 
 Next: [SYMBOLS_p4.md](SYMBOLS_p4.md)

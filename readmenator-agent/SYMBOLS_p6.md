@@ -3,6 +3,27 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_flowcharts_sequence_crosses_files` | method | `tests/test_flowcharts.py:239` | `def test_flowcharts_sequence_crosses_files(self)` |
+| `test_flowcharts_tarjan_finds_cycles` | method | `tests/test_flowcharts.py:116` | `def test_flowcharts_tarjan_finds_cycles(self)` |
+| `test_flowcharts_transitive_reduction_drops_implied` | method | `tests/test_flowcharts.py:120` | `def test_flowcharts_transitive_reduction_drops_implied(self)` |
+| `test_flowcharts_typed_receivers_route_calls` | method | `tests/test_flowcharts.py:199` | `def test_flowcharts_typed_receivers_route_calls(self)` |
+| `test_flowcharts_walk_order_and_recursion` | method | `tests/test_flowcharts.py:210` | `def test_flowcharts_walk_order_and_recursion(self)` |
+| `test_flowlayout_edges_have_geometry` | method | `tests/test_flowcharts.py:328` | `def test_flowlayout_edges_have_geometry(self)` |
+| `test_flowlayout_kinds_present` | method | `tests/test_flowcharts.py:297` | `def test_flowlayout_kinds_present(self)` |
+| `test_flowlayout_ladder_is_narrow` | method | `tests/test_flowcharts.py:317` | `def test_flowlayout_ladder_is_narrow(self)` |
+| `test_flowlayout_never_a_strip` | method | `tests/test_flowcharts.py:303` | `def test_flowlayout_never_a_strip(self)` |
+| `test_flowpage_api_site_embeds_flows` | method | `tests/test_flowcharts.py:360` | `def test_flowpage_api_site_embeds_flows(self)` |
+| `test_flowpage_self_contained_and_escaped` | method | `tests/test_flowcharts.py:336` | `def test_flowpage_self_contained_and_escaped(self)` |
+| `test_flowpage_ships_motion_with_reduced_motion_fallback` | method | `tests/test_flowcharts.py:345` | `def test_flowpage_ships_motion_with_reduced_motion_fallback(self)` |
+| `test_flowpage_thumbnail` | method | `tests/test_flowcharts.py:355` | `def test_flowpage_thumbnail(self)` |
+| `test_pytypes_accepts_rejects_unproven` | method | `tests/test_flowcharts.py:279` | `def test_pytypes_accepts_rejects_unproven(self)` |
+| `test_pytypes_receiver_classes` | method | `tests/test_flowcharts.py:269` | `def test_pytypes_receiver_classes(self)` |
+| `test_pytypes_resolve_method_picks_typed_owner` | method | `tests/test_flowcharts.py:275` | `def test_pytypes_resolve_method_picks_typed_owner(self)` |
+| `TestFolderReadmeAppWiring` | class | `tests/test_folder_readme.py:145` | `class TestFolderReadmeAppWiring(TestCase)` |
+| `TestFolderReadmeConsumersContract` | class | `tests/test_folder_readme.py:104` | `class TestFolderReadmeConsumersContract(TestCase)` |
+| `TestFolderReadmeWriterContract` | class | `tests/test_folder_readme.py:20` | `class TestFolderReadmeWriterContract(TestCase)` |
+| `readme` | method | `tests/test_folder_readme.py:40` | `def readme(self, dirname)` |
+| `setUp` | method | `tests/test_folder_readme.py:23` | `def setUp(self)` |
 | `setUp` | method | `tests/test_folder_readme.py:107` | `def setUp(self)` |
 | `tearDown` | method | `tests/test_folder_readme.py:36` | `def tearDown(self)` |
 | `tearDown` | method | `tests/test_folder_readme.py:117` | `def tearDown(self)` |
@@ -475,26 +496,5 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 | `test_extracts_struct` | method | `tests/test_parsers.py:33` | `def test_extracts_struct(self)` |
 | `test_extracts_struct_and_interface` | method | `tests/test_parsers.py:188` | `def test_extracts_struct_and_interface(self)` |
 | `test_extracts_struct_and_trait_and_enum` | method | `tests/test_parsers.py:218` | `def test_extracts_struct_and_trait_and_enum(self)` |
-| `test_extracts_type` | method | `tests/test_parsers.py:441` | `def test_extracts_type(self)` |
-| `test_extracts_use` | method | `tests/test_parsers.py:231` | `def test_extracts_use(self)` |
-| `test_extracts_use_and_require` | method | `tests/test_parsers.py:379` | `def test_extracts_use_and_require(self)` |
-| `test_extracts_using` | method | `tests/test_parsers.py:327` | `def test_extracts_using(self)` |
-| `test_function_line_points_at_definition` | method | `tests/test_parsers.py:64` | `def test_function_line_points_at_definition(self)` |
-| `test_handles_syntax_error_gracefully` | method | `tests/test_parsers.py:121` | `def test_handles_syntax_error_gracefully(self)` |
-| `test_record_and_interface` | method | `tests/test_parsers.py:333` | `def test_record_and_interface(self)` |
-| `test_returns_c_parser_for_c_extensions` | method | `tests/test_parsers.py:487` | `def test_returns_c_parser_for_c_extensions(self)` |
-| `test_returns_none_for_unknown_extension` | method | `tests/test_parsers.py:498` | `def test_returns_none_for_unknown_extension(self)` |
-| `test_returns_python_parser_for_py` | method | `tests/test_parsers.py:493` | `def test_returns_python_parser_for_py(self)` |
-| `test_returns_rust_parser_for_rs` | method | `tests/test_parsers.py:502` | `def test_returns_rust_parser_for_rs(self)` |
-| `test_skips_reserved_words` | method | `tests/test_parsers.py:54` | `def test_skips_reserved_words(self)` |
-| `test_skips_reserved_words` | method | `tests/test_parsers.py:270` | `def test_skips_reserved_words(self)` |
-| `test_suppresses_syntax_warnings` | method | `tests/test_parsers.py:127` | `def test_suppresses_syntax_warnings(self)` |
-| `TestElixirParserContract` | class | `tests/test_parsers_new.py:117` | `class TestElixirParserContract(TestCase)` |
-| `TestKotlinParserContract` | class | `tests/test_parsers_new.py:68` | `class TestKotlinParserContract(TestCase)` |
-| `TestLuaParserContract` | class | `tests/test_parsers_new.py:102` | `class TestLuaParserContract(TestCase)` |
-| `TestNewParserFactoryContract` | class | `tests/test_parsers_new.py:134` | `class TestNewParserFactoryContract(TestCase)` |
-| `TestPythonCallExtractionContract` | class | `tests/test_parsers_new.py:151` | `class TestPythonCallExtractionContract(TestCase)` |
-| `TestRubyParserContract` | class | `tests/test_parsers_new.py:15` | `class TestRubyParserContract(TestCase)` |
-| `TestScalaParserContract` | class | `tests/test_parsers_new.py:85` | `class TestScalaParserContract(TestCase)` |
 
 Next: [SYMBOLS_p7.md](SYMBOLS_p7.md)

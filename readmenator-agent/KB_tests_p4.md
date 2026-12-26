@@ -35,6 +35,33 @@ Previous: [KB_tests_p3.md](KB_tests_p3.md)
   - `builder` (function, line 65) `def builder()`
 - Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/parsers/_c.py`, `readmenator/parsers/_csharp.py`, `readmenator/parsers/_dart.py`, `readmenator/parsers/_elixir.py`, `readmenator/parsers/_gdscript.py`, `readmenator/parsers/_go.py`, `readmenator/parsers/_java.py`, `readmenator/parsers/_javascript.py`, `readmenator/parsers/_kotlin.py`, `readmenator/parsers/_lua.py`, `readmenator/parsers/_nim.py`, `readmenator/parsers/_php.py`, `readmenator/parsers/_python.py`, `readmenator/parsers/_ruby.py`, `readmenator/parsers/_rust.py`, `readmenator/parsers/_scala.py`, `readmenator/parsers/_shell.py`, `readmenator/parsers/_swift.py`
 
+## tests/test_progress.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_TtyStream` (class, line 15) `class _TtyStream(StringIO)`
+  - `TestProgressReporterContract` (class, line 20) `class TestProgressReporterContract(TestCase)`
+  - `TestScannerProgressContract` (class, line 114) `class TestScannerProgressContract(TestCase)`
+  - `TestRebuildProgressContract` (class, line 144) `class TestRebuildProgressContract(TestCase)`
+  - `isatty` (method, line 16) `def isatty(self)`
+  - `setUp` (method, line 21) `def setUp(self)`
+  - `test_format_duration_formats_minutes_and_hours` (method, line 29) `def test_format_duration_formats_minutes_and_hours(self)`
+  - `test_progress_reporter_starts_at_zero` (method, line 34) `def test_progress_reporter_starts_at_zero(self)`
+  - `test_progress_reporter_scan_progress_advances_by_processed_files` (method, line 42) `def test_progress_reporter_scan_progress_advances_by_processed_files(self)`
+  - `test_progress_reporter_set_stage_uses_weighted_stages` (method, line 52) `def test_progress_reporter_set_stage_uses_weighted_stages(self)`
+  - `test_progress_reporter_finish_renders_100_percent_without_eta` (method, line 65) `def test_progress_reporter_finish_renders_100_percent_without_eta(self)`
+  - `test_progress_reporter_eta_projects_and_decreases` (method, line 74) `def test_progress_reporter_eta_projects_and_decreases(self)`
+  - `test_progress_reporter_close_ends_line_without_claiming_done` (method, line 87) `def test_progress_reporter_close_ends_line_without_claiming_done(self)`
+  - `test_progress_reporter_non_tty_omits_carriage_return` (method, line 100) `def test_progress_reporter_non_tty_omits_carriage_return(self)`
+  - `test_progress_reporter_disabled_emits_nothing` (method, line 106) `def test_progress_reporter_disabled_emits_nothing(self)`
+  - `setUp` (method, line 115) `def setUp(self)`
+  - `tearDown` (method, line 120) `def tearDown(self)`
+  - `test_scanner_reports_progress_over_scanned_and_skipped_files` (method, line 124) `def test_scanner_reports_progress_over_scanned_and_skipped_files(self)`
+  - `test_scanner_keeps_batch_logging_without_reporter` (method, line 136) `def test_scanner_keeps_batch_logging_without_reporter(self)`
+  - `setUp` (method, line 145) `def setUp(self)`
+  - `test_rebuild_passes_reporter_and_finishes_at_100_percent` (method, line 150) `def test_rebuild_passes_reporter_and_finishes_at_100_percent(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_progress.py`, `readmenator/_scanner.py`
+
 ## tests/test_project_config.py
 - Doc: Contract tests for per-project readmenator.toml configuration.
 - Layer: testing

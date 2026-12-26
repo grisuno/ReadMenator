@@ -72,6 +72,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_app.py` -> `readmenator/_models.py`
 - `readmenator/_app.py` -> `readmenator/_pages.py`
 - `readmenator/_app.py` -> `readmenator/_pipeline.py`
+- `readmenator/_app.py` -> `readmenator/_progress.py`
 - `readmenator/_app.py` -> `readmenator/_project_config.py`
 - `readmenator/_app.py` -> `readmenator/_query.py`
 - `readmenator/_app.py` -> `readmenator/_rank.py`
@@ -261,6 +262,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_pipeline.py` -> `readmenator/_uml.py`
 - `readmenator/_pipeline.py` -> `readmenator/_video.py`
 - `readmenator/_pipeline.py` -> `readmenator/_wiki.py`
+- `readmenator/_progress.py` -> `readmenator/_config.py`
 - `readmenator/_project_config.py` -> `readmenator/_config.py`
 - `readmenator/_projections.py` -> `readmenator/_category.py`
 - `readmenator/_projections.py` -> `readmenator/_models.py`
@@ -280,6 +282,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_sarif.py` -> `readmenator/_models.py`
 - `readmenator/_scanner.py` -> `readmenator/_config.py`
 - `readmenator/_scanner.py` -> `readmenator/_models.py`
+- `readmenator/_scanner.py` -> `readmenator/_progress.py`
 - `readmenator/_scanner.py` -> `readmenator/_walk.py`
 - `readmenator/_scanner.py` -> `readmenator/parsers/__init__.py`
 - `readmenator/_scantext.py` -> `readmenator/_config.py`
@@ -493,8 +496,5 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `tests/test_interactive_graph.py` -> `readmenator/_diagrams.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_embed.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_exclusions.py`
-- `tests/test_interactive_graph.py` -> `readmenator/_explorer.py`
-- `tests/test_interactive_graph.py` -> `readmenator/_exporter.py`
-- `tests/test_interactive_graph.py` -> `readmenator/_forcegraph.py`
 
 Next: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)

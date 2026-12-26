@@ -234,6 +234,20 @@ Imported by: `readmenator/_app.py`
 - `DeepAnalysisRunner.__init__` (method) `readmenator/_pipeline.py:542` `def __init__(self, factory)`
 - `DeepAnalysisRunner.run` (method) `readmenator/_pipeline.py:545` `def run(self, nodes, edges, resolved_edges, layers, content_map)`
 
+## readmenator/_progress.py
+Depends on: `readmenator/_config.py`
+Imported by: `readmenator/_app.py`, `readmenator/_scanner.py`, `tests/test_progress.py`
+- `format_duration` (function) `readmenator/_progress.py:15` `def format_duration(seconds)` -- Format a duration in seconds as ``MM:SS`` or ``H:MM:SS``.
+- `ProgressHandler.emit` (method) `readmenator/_progress.py:35` `def emit(self, record)` -- Write a progress record, preserving normal logging for other records.
+- `ProgressReporter.__init__` (method) `readmenator/_progress.py:61` `def __init__(self, config, stream)` -- Initialise the reporter from configuration.
+- `ProgressReporter.start` (method) `readmenator/_progress.py:118` `def start(self)` -- Begin the run and render the initial 0% bar.
+- `ProgressReporter.scan_total` (method) `readmenator/_progress.py:180` `def scan_total(self, total)` -- Record the number of candidate files before the scan loop.
+- `ProgressReporter.scan_progress` (method) `readmenator/_progress.py:185` `def scan_progress(self, processed, scanned, total)` -- Advance the scan stage with the number of processed files.
+- `ProgressReporter.set_stage` (method) `readmenator/_progress.py:200` `def set_stage(self, name, fraction)` -- Mark all earlier stages complete and activate *name*.
+- `ProgressReporter.advance` (method) `readmenator/_progress.py:219` `def advance(self, name, fraction)` -- Advance the completion of *name* without changing the active stage.
+- `ProgressReporter.finish` (method) `readmenator/_progress.py:233` `def finish(self)` -- Render the final 100% bar and detach the handler.
+- `ProgressReporter.close` (method) `readmenator/_progress.py:245` `def close(self)` -- Terminate the in-place line on an interrupted run.
+
 ## readmenator/_project_config.py
 Depends on: `readmenator/_config.py`
 Imported by: `readmenator/__init__.py`, `readmenator/__main__.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_diagrams.py`, `readmenator/_flowpage.py`, `readmenator/_forcegraph.py`, `readmenator/_viewer_ui.py`, `tests/test_project_config.py`
@@ -371,13 +385,13 @@ Imported by: `readmenator/_pipeline.py`, `tests/test_sarif.py`
 - `SarifExporter.export` (method) `readmenator/_sarif.py:33` `def export(self, findings, project_name)` -- Generate a SARIF v2.1.0 JSON string from security findings.
 
 ## readmenator/_scanner.py
-Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_walk.py`, `readmenator/parsers/__init__.py`
-Imported by: `readmenator/_githistory.py`, `readmenator/_pipeline.py`, `tests/test_agent_friendliness.py`, `tests/test_scanner.py`, `tests/test_taint_bdd.py`
-- `PolyglotScanner.__init__` (method) `readmenator/_scanner.py:42` `def __init__(self, config)` -- Initialise the scanner with application configuration.
-- `PolyglotScanner.is_generated` (method) `readmenator/_scanner.py:64` `def is_generated(self, rel_path)` -- Return ``True`` for artifacts readmenator itself wrote into the project.
-- `PolyglotScanner.scan` (method) `readmenator/_scanner.py:270` `def scan(self, root)` -- Walk *root* recursively and produce (nodes, edges) for the graph.
-- `PolyglotScanner.scan_with_content` (method) `readmenator/_scanner.py:284` `def scan_with_content(self, root)` -- Scan and also return raw file contents for deeper analysis.
-- `PolyglotScanner.scan_contents` (method) `readmenator/_scanner.py:368` `def scan_contents(self, contents)` -- Scan an in-memory file map instead of the filesystem.
+Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_progress.py`, `readmenator/_walk.py`, `readmenator/parsers/__init__.py`
+Imported by: `readmenator/_githistory.py`, `readmenator/_pipeline.py`, `tests/test_agent_friendliness.py`, `tests/test_progress.py`, `tests/test_scanner.py`, `tests/test_taint_bdd.py`
+- `PolyglotScanner.__init__` (method) `readmenator/_scanner.py:43` `def __init__(self, config)` -- Initialise the scanner with application configuration.
+- `PolyglotScanner.is_generated` (method) `readmenator/_scanner.py:65` `def is_generated(self, rel_path)` -- Return ``True`` for artifacts readmenator itself wrote into the project.
+- `PolyglotScanner.scan` (method) `readmenator/_scanner.py:280` `def scan(self, root)` -- Walk *root* recursively and produce (nodes, edges) for the graph.
+- `PolyglotScanner.scan_with_content` (method) `readmenator/_scanner.py:294` `def scan_with_content(self, root, progress)` -- Scan and also return raw file contents for deeper analysis.
+- `PolyglotScanner.scan_contents` (method) `readmenator/_scanner.py:382` `def scan_contents(self, contents)` -- Scan an in-memory file map instead of the filesystem.
 
 ## readmenator/_scantext.py
 Depends on: `readmenator/_config.py`, `readmenator/_models.py`

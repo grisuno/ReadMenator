@@ -1,23 +1,24 @@
 # readmenator: _video
 
-*Community 6 | 14 files | cohesion 0.28*
+*Community 6 | 15 files | cohesion 0.29*
 
 ## Definition
 
-This community groups 14 file(s) rooted at `readmenator` with dominant language py (cohesion 0.28). Central symbols: `AudioCue`, `Backdrop`, `CinematicVideoRenderer`, `GitHistoryReader`, `HistoryRelease`, `ImportResolver`, `ParsedBlob`, `PolyglotScanner`. Core file: `readmenator/_video.py` (117 symbols). Documented purpose: Git history replay: read release snapshots from a repository.  The video needs the growth story of a project, not only its final shape. This module walks the gi.
+This community groups 15 file(s) rooted at `tests` with dominant language py (cohesion 0.29). Central symbols: `AudioCue`, `Backdrop`, `CinematicVideoRenderer`, `GitHistoryReader`, `HistoryRelease`, `ImportResolver`, `ParsedBlob`, `PolyglotScanner`. Core file: `readmenator/_video.py` (117 symbols). Documented purpose: Git history replay: read release snapshots from a repository.  The video needs the growth story of a project, not only its final shape. This module walks the gi.
 
 ## Files
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `readmenator/_githistory.py` | py | utility | 28 | yes |
+| `readmenator/_progress.py` | py | utility | 20 | yes |
 | `readmenator/_resolver.py` | py | utility | 18 | yes |
 | `readmenator/_scanner.py` | py | utility | 17 | yes |
 | `readmenator/_soundtrack.py` | py | utility | 27 | yes |
 | `readmenator/_taint.py` | py | utility | 6 | yes |
 | `readmenator/_video.py` | py | utility | 117 | yes |
-| `readmenator/_walk.py` | py | utility | 1 | yes |
 | `tests/test_githistory.py` | py | testing | 22 | yes |
+| `tests/test_progress.py` | py | testing | 21 | no |
 | `tests/test_resolver.py` | py | testing | 22 | yes |
 | `tests/test_scanner.py` | py | testing | 21 | no |
 | `tests/test_soundtrack.py` | py | testing | 51 | yes |
@@ -55,18 +56,18 @@ This community groups 14 file(s) rooted at `readmenator` with dominant language 
 - `_version_label` (method, `readmenator/_githistory.py:437`) `def _version_label(ref)` - Normalise a tag name into a version label.
 - `_parse_tree` (method, `readmenator/_githistory.py:449`) `def _parse_tree(raw)` - Parse ``git ls-tree -r -z`` output into ``(sha, path)`` pairs.
 - `_parse_blobs` (method, `readmenator/_githistory.py:463`) `def _parse_blobs(payload)` - Parse ``git cat-file --batch`` output into ``{sha: content}``.
-- `ImportResolver` (class, `readmenator/_resolver.py:18`) `class ImportResolver` - Resolves raw import strings to project file paths.
-- `__init__` (method, `readmenator/_resolver.py:61`) `def __init__(self, file_ids, root, extensions, include_dirs)` - Initialise the resolver with all known file paths.
+- `format_duration` (function, `readmenator/_progress.py:15`) `def format_duration(seconds)` - Format a duration in seconds as ``MM:SS`` or ``H:MM:SS``.
+- `ProgressHandler` (class, `readmenator/_progress.py:32`) `class ProgressHandler(StreamHandler)` - Render progress records in place on a TTY and as plain lines otherwise.
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 18
-- Cross-boundary resolved imports (EXTRACTED): 38
+- Internal resolved imports (EXTRACTED): 20
+- Cross-boundary resolved imports (EXTRACTED): 42
 
 ## Connections
 
 - [EXTRACTED] depends_on community 3 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_agent_output.py imports readmenator/_resolver.py.
-- [EXTRACTED] depends_on community 2 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_app.py imports readmenator/_resolver.py.
+- [EXTRACTED] depends_on community 2 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_app.py imports readmenator/_progress.py.
 - [EXTRACTED] depends_on community 4 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_forcegraph.py imports readmenator/_resolver.py.
 - [EXTRACTED] depends_on community 6 <-> 0 (strength 0.9): Extracted import edge crosses communities: readmenator/_githistory.py imports readmenator/_config.py.
 - [EXTRACTED] depends_on community 6 <-> 1 (strength 0.9): Extracted import edge crosses communities: readmenator/_githistory.py imports readmenator/_models.py.
@@ -77,20 +78,21 @@ This community groups 14 file(s) rooted at `readmenator` with dominant language 
 
 ## Open Questions
 
-- Why do 2 file(s) lack file-level docs (e.g. `tests/test_scanner.py`)? What purpose do they serve?
+- Why do 3 file(s) lack file-level docs (e.g. `tests/test_progress.py`)? What purpose do they serve?
 - What would break if the most connected file in readmenator: _video changed?
-- Should readmenator: _video be split, given cohesion 0.28?
+- Should readmenator: _video be split, given cohesion 0.29?
 
 ## Sources
 
 - `readmenator/_githistory.py`
+- `readmenator/_progress.py`
 - `readmenator/_resolver.py`
 - `readmenator/_scanner.py`
 - `readmenator/_soundtrack.py`
 - `readmenator/_taint.py`
 - `readmenator/_video.py`
-- `readmenator/_walk.py`
 - `tests/test_githistory.py`
+- `tests/test_progress.py`
 - `tests/test_resolver.py`
 - `tests/test_scanner.py`
 - `tests/test_soundtrack.py`

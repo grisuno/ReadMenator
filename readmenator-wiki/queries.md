@@ -4,7 +4,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does _config.py depend on, and what depends on it? (115 connections)
+### Q: What does _config.py depend on, and what depends on it? (117 connections)
 
 - Status: unanswered
 
@@ -12,11 +12,11 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: What does _app.py depend on, and what depends on it? (50 connections)
+### Q: What does _app.py depend on, and what depends on it? (52 connections)
 
 - Status: unanswered
 
-### Q: How are the 39 files in 'readmenator: _uml' related to each other?
+### Q: How are the 37 files in 'readmenator: _dataflow' related to each other?
 
 - Status: unanswered
 

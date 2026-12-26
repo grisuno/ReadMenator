@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://grisuno.github.io/ReadMenator/index.html</loc></url>
+  <url><loc>https://grisuno.github.io/ReadMenator/maps/architecture.html</loc></url>
+  <url><loc>https://grisuno.github.io/ReadMenator/maps/components.html</loc></url>
+  <url><loc>https://grisuno.github.io/ReadMenator/maps/dataflow.html</loc></url>
+  <url><loc>https://grisuno.github.io/ReadMenator/maps/flows.html</loc></url>
+  <url><loc>https://grisuno.github.io/ReadMenator/maps/graph-bundle.html</loc></url>
+  <url><loc>https://grisuno.github.io/ReadMenator/maps/graph-force.html</loc></url>
+  <url><loc>https://grisuno.github.io/ReadMenator/maps/lifecycle.html</loc></url>
+  <url><loc>https://grisuno.github.io/ReadMenator/maps/sequence.html</loc></url>
+  <url><loc>https://grisuno.github.io/ReadMenator/maps/workflow.html</loc></url>
+</urlset>

@@ -2,6 +2,9 @@
 Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Internal Dependencies (continued)
+- `tests/test_interactive_graph.py` -> `readmenator/_explorer.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_exporter.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_forcegraph.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_htmlpack.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_models.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_provenance.py`
@@ -58,6 +61,10 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_parsers_property.py` -> `readmenator/parsers/_scala.py`
 - `tests/test_parsers_property.py` -> `readmenator/parsers/_shell.py`
 - `tests/test_parsers_property.py` -> `readmenator/parsers/_swift.py`
+- `tests/test_progress.py` -> `readmenator/_app.py`
+- `tests/test_progress.py` -> `readmenator/_config.py`
+- `tests/test_progress.py` -> `readmenator/_progress.py`
+- `tests/test_progress.py` -> `readmenator/_scanner.py`
 - `tests/test_project_config.py` -> `readmenator/_agent_injector.py`
 - `tests/test_project_config.py` -> `readmenator/_bundlegraph.py`
 - `tests/test_project_config.py` -> `readmenator/_bundlegraph_page.py`
@@ -189,6 +196,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_ollama.py` -> __future__, json, re, typing, urllib.request
 - `readmenator/_pages.py` -> __future__, dataclasses, json, logging, pathlib, re, subprocess, typing
 - `readmenator/_pipeline.py` -> __future__, typing
+- `readmenator/_progress.py` -> __future__, logging, sys, time, typing
 - `readmenator/_project_config.py` -> __future__, dataclasses, json, logging, pathlib, re, time, tomli, tomllib, typing
 - `readmenator/_projections.py` -> __future__, typing
 - `readmenator/_provenance.py` -> __future__, dataclasses, typing
@@ -284,6 +292,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_parsers.py` -> unittest, warnings
 - `tests/test_parsers_new.py` -> __future__, unittest
 - `tests/test_parsers_property.py` -> __future__, hypothesis, pathlib, sys, typing, unittest
+- `tests/test_progress.py` -> dataclasses, io, pathlib, shutil, tempfile, time, unittest, unittest.mock
 - `tests/test_project_config.py` -> dataclasses, json, pathlib, tempfile, unittest
 - `tests/test_query.py` -> unittest
 - `tests/test_ranking.py` -> __future__, pytest, typing

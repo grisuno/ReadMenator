@@ -1,14 +1,14 @@
-# readmenator: _uml
+# readmenator: _dataflow
 
-*Community 0 | 39 files | cohesion 0.29*
+*Community 0 | 37 files | cohesion 0.28*
 
 ## Definition
 
-This community groups 39 file(s) rooted at `tests` with dominant language py (cohesion 0.29). Central symbols: `AnalyticsBuilder`, `ConceptExtractor`, `Config`, `CursorRulesGenerator`, `DataflowAnalyzer`, `DeadCodeStripper`, `Embedder`, `ExclusionEntry`. Core file: `tests/test_parsers.py` (87 symbols). Documented purpose: Corpus analytics aggregations for the readmenator knowledge graph.  Computes the explorer dashboard payloads (attribution funnel, distributions, scatter, rule y.
+This community groups 37 file(s) rooted at `tests` with dominant language py (cohesion 0.28). Central symbols: `AnalyticsBuilder`, `ArchitectureLinter`, `ConceptExtractor`, `Config`, `CursorRulesGenerator`, `DataflowAnalyzer`, `DeadCodeStripper`, `Embedder`. Core file: `tests/test_parsers.py` (87 symbols). Documented purpose: Corpus analytics aggregations for the readmenator knowledge graph.  Computes the explorer dashboard payloads (attribution funnel, distributions, scatter, rule y.
 
 ## Files
 
-### `tests` (21 files)
+### `tests` (20 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
@@ -23,7 +23,7 @@ This community groups 39 file(s) rooted at `tests` with dominant language py (co
 | `tests/test_exporter.py` | py | testing | 15 | yes |
 | `tests/test_hotspots.py` | py | testing | 11 | no |
 
-### `readmenator` (18 files)
+### `readmenator` (17 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
@@ -38,7 +38,7 @@ This community groups 39 file(s) rooted at `tests` with dominant language py (co
 | `readmenator/_explorer.py` | py | utility | 14 | yes |
 | `readmenator/_exporter.py` | py | utility | 16 | yes |
 
-*... and 19 more files in this community.*
+*... and 17 more files in this community.*
 
 
 ## Key Symbols
@@ -76,7 +76,7 @@ This community groups 39 file(s) rooted at `tests` with dominant language py (co
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 58
+- Internal resolved imports (EXTRACTED): 55
 - Cross-boundary resolved imports (EXTRACTED): 159
 
 ## Connections
@@ -98,8 +98,8 @@ This community groups 39 file(s) rooted at `tests` with dominant language py (co
 ## Open Questions
 
 - Why do 8 file(s) lack file-level docs (e.g. `tests/test_concepts.py`)? What purpose do they serve?
-- What would break if the most connected file in readmenator: _uml changed?
-- Should readmenator: _uml be split, given cohesion 0.29?
+- What would break if the most connected file in readmenator: _dataflow changed?
+- Should readmenator: _dataflow be split, given cohesion 0.28?
 
 ## Sources
 
@@ -115,12 +115,12 @@ This community groups 39 file(s) rooted at `tests` with dominant language py (co
 - `readmenator/_exporter.py`
 - `readmenator/_hotspots.py`
 - `readmenator/_layer_rules.py`
-- `readmenator/_ollama.py`
+- `readmenator/_linter.py`
 - `readmenator/_provenance.py`
 - `readmenator/_refactorizer.py`
 - `readmenator/_rule_gen.py`
 - `readmenator/_scantext.py`
-- `readmenator/_uml.py`
 - `tests/test_analyzer.py`
 - `tests/test_cache.py`
-- *... and 19 more*
+- `tests/test_concepts.py`
+- *... and 17 more*

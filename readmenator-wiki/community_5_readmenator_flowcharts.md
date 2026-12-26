@@ -18,15 +18,15 @@ This community groups 17 file(s) rooted at `readmenator` with dominant language 
 | `readmenator/_flowcharts.py` | py | utility | 55 | yes |
 | `readmenator/_flowlayout.py` | py | utility | 11 | yes |
 | `readmenator/_flowpage.py` | py | utility | 3 | yes |
-| `readmenator/_linter.py` | py | utility | 8 | yes |
 | `readmenator/_pytypes.py` | py | utility | 16 | yes |
 | `readmenator/_session.py` | py | utility | 9 | yes |
 | `readmenator/_symindex.py` | py | utility | 22 | yes |
+| `readmenator/_uml.py` | py | utility | 25 | yes |
 | `tests/test_apidocs.py` | py | testing | 48 | yes |
 | `tests/test_documentation.py` | py | testing | 29 | no |
 | `tests/test_flowcharts.py` | py | testing | 36 | yes |
-| `tests/test_linter.py` | py | testing | 14 | yes |
 | `tests/test_symindex.py` | py | testing | 10 | yes |
+| `tests/test_uml.py` | py | testing | 49 | yes |
 
 ## Key Symbols
 
@@ -98,12 +98,12 @@ This community groups 17 file(s) rooted at `readmenator` with dominant language 
 - `readmenator/_flowcharts.py`
 - `readmenator/_flowlayout.py`
 - `readmenator/_flowpage.py`
-- `readmenator/_linter.py`
 - `readmenator/_pytypes.py`
 - `readmenator/_session.py`
 - `readmenator/_symindex.py`
+- `readmenator/_uml.py`
 - `tests/test_apidocs.py`
 - `tests/test_documentation.py`
 - `tests/test_flowcharts.py`
-- `tests/test_linter.py`
 - `tests/test_symindex.py`
+- `tests/test_uml.py`

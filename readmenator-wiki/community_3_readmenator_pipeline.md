@@ -1,14 +1,14 @@
 # readmenator: _pipeline
 
-*Community 3 | 25 files | cohesion 0.35*
+*Community 3 | 28 files | cohesion 0.36*
 
 ## Definition
 
-This community groups 25 file(s) rooted at `readmenator` with dominant language py (cohesion 0.35). Central symbols: `AgentOutputGenerator`, `AnalyzerFactory`, `ComponentDiagramBuilder`, `DeclaredRule`, `DeepAnalysisRunner`, `DocsBranchPublisher`, `DocsBranchResult`, `DocsIssue`. Core file: `tests/test_agent_friendliness.py` (59 symbols). Documented purpose: Agent-friendly output generator for ReadMenator.  Generates grep-optimized, flat-markdown files in a dedicated output directory.  File names for per-subsystem f.
+This community groups 28 file(s) rooted at `readmenator` with dominant language py (cohesion 0.36). Central symbols: `AgentOutputGenerator`, `AnalyzerFactory`, `ComponentDiagramBuilder`, `DeclaredRule`, `DeepAnalysisRunner`, `DocsBranchPublisher`, `DocsBranchResult`, `DocsIssue`. Core file: `tests/test_security.py` (68 symbols). Documented purpose: Agent-friendly output generator for ReadMenator.  Generates grep-optimized, flat-markdown files in a dedicated output directory.  File names for per-subsystem f.
 
 ## Files
 
-### `readmenator` (20 files)
+### `readmenator` (22 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
@@ -26,9 +26,8 @@ This community groups 25 file(s) rooted at `readmenator` with dominant language 
 | `readmenator/_layers.py` | py | utility | 7 | yes |
 | `readmenator/_markedblock.py` | py | utility | 1 | yes |
 | `readmenator/_memory.py` | py | utility | 31 | yes |
-| `readmenator/_pages.py` | py | presentation | 19 | yes |
 
-### `tests` (5 files)
+### `tests` (6 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
@@ -37,8 +36,9 @@ This community groups 25 file(s) rooted at `readmenator` with dominant language 
 | `tests/test_folder_readme.py` | py | testing | 20 | yes |
 | `tests/test_hebbian.py` | py | testing | 20 | yes |
 | `tests/test_memory.py` | py | testing | 17 | yes |
+| `tests/test_security.py` | py | testing | 68 | yes |
 
-*... and 5 more files in this community.*
+*... and 8 more files in this community.*
 
 
 ## Key Symbols
@@ -76,8 +76,8 @@ This community groups 25 file(s) rooted at `readmenator` with dominant language 
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 64
-- Cross-boundary resolved imports (EXTRACTED): 111
+- Internal resolved imports (EXTRACTED): 68
+- Cross-boundary resolved imports (EXTRACTED): 113
 
 ## Connections
 
@@ -110,7 +110,7 @@ This community groups 25 file(s) rooted at `readmenator` with dominant language 
 
 - Is the dangerous import `subprocess` in `readmenator/_docbranch.py` still required, or can it be isolated?
 - What would break if the most connected file in readmenator: _pipeline changed?
-- Should readmenator: _pipeline be split, given cohesion 0.35?
+- Should readmenator: _pipeline be split, given cohesion 0.36?
 
 ## Sources
 
@@ -128,10 +128,10 @@ This community groups 25 file(s) rooted at `readmenator` with dominant language 
 - `readmenator/_layers.py`
 - `readmenator/_markedblock.py`
 - `readmenator/_memory.py`
+- `readmenator/_ollama.py`
 - `readmenator/_pages.py`
 - `readmenator/_pipeline.py`
 - `readmenator/_purpose.py`
 - `readmenator/_security.py`
 - `readmenator/_skill_installer.py`
-- `readmenator/_wiki.py`
-- *... and 5 more*
+- *... and 8 more*

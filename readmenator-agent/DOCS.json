@@ -1,0 +1,1631 @@
+{
+  "files": [
+    {
+      "approx_tokens": 932,
+      "chars": 3728,
+      "lines": 81,
+      "path": "AGENTS.md",
+      "sha256": "008d4ad23fb35c5eb993fd75dcc030a3ad712550ff21d1dd6310040f637d019f",
+      "title": "AGENTS.md"
+    },
+    {
+      "approx_tokens": 59,
+      "chars": 234,
+      "lines": 3,
+      "path": "CHANGELOG.md",
+      "sha256": "ecaf305c58e6e6f0f0486800fdb4757c69b6a9b55a8d557dcc915e8022cc08da",
+      "title": "Changelog"
+    },
+    {
+      "approx_tokens": 30735,
+      "chars": 122939,
+      "lines": 1012,
+      "path": "CLAUDE.md",
+      "sha256": "b68cae4ad6c64811f43753082990a26c619ca3943117465e81484859588be0cb",
+      "title": "ReadMenator Development Contract"
+    },
+    {
+      "approx_tokens": 1977,
+      "chars": 7906,
+      "lines": 137,
+      "path": "CONTRIBUTING.md",
+      "sha256": "ba16d0f78b8db543647321bdd2908614b57aeee67c05ffe9eba248d9070ece0c",
+      "title": "Contributing to CONTRIBUTING.md"
+    },
+    {
+      "approx_tokens": 9985,
+      "chars": 39940,
+      "lines": 683,
+      "path": "README.md",
+      "sha256": "d830a0f45d4171b54b5d2ec26f29e8d2256928b231373f2296b4ddc7f4dd7b45",
+      "title": "ReadMenator"
+    },
+    {
+      "approx_tokens": 155,
+      "chars": 619,
+      "lines": 21,
+      "path": "SECURITY.md",
+      "sha256": "ba9643955bfcb04524a6fe5a8c2929b54abc2e67bb3480ce806e742d506e4dc9",
+      "title": "Security Policy"
+    },
+    {
+      "approx_tokens": 386,
+      "chars": 1544,
+      "lines": 33,
+      "path": "handbook/README.md",
+      "sha256": "ae800327e4e35f8635a90b374f2592838f8691849384b5a3ceaebb00ad8489bd",
+      "title": "ReadMenator Handbook"
+    },
+    {
+      "approx_tokens": 158,
+      "chars": 632,
+      "lines": 19,
+      "path": "handbook/adr/0001-offline-zero-token.md",
+      "sha256": "343d93094d1ef6fe44de3dbcbc2730da7f77ecee7d4d8559430d75bcee983d8e",
+      "title": "ADR 0001: Offline analysis with zero LLM tokens"
+    },
+    {
+      "approx_tokens": 156,
+      "chars": 622,
+      "lines": 18,
+      "path": "handbook/adr/0002-deterministic-output.md",
+      "sha256": "fa57a21a79dad20db4ad70f826a83c539f0a3c8a635c54732675990c67949a9e",
+      "title": "ADR 0002: Deterministic output"
+    },
+    {
+      "approx_tokens": 174,
+      "chars": 693,
+      "lines": 19,
+      "path": "handbook/adr/0003-gh-optional.md",
+      "sha256": "071eb3bbed27bc2239739081749b20cb845411e5af832a9a21b93ab07496be40",
+      "title": "ADR 0003: `gh` is an optional deployment convenience"
+    },
+    {
+      "approx_tokens": 178,
+      "chars": 711,
+      "lines": 19,
+      "path": "handbook/adr/0004-payload-compression.md",
+      "sha256": "2b1a0962b4bb31c7765e08a85a8bc9555cfe90328e169d1dddaccdc169a6cd29",
+      "title": "ADR 0004: Compress embedded page payloads"
+    },
+    {
+      "approx_tokens": 173,
+      "chars": 692,
+      "lines": 19,
+      "path": "handbook/adr/0005-in-page-hit-testing.md",
+      "sha256": "8053fd88b51857061fd8770615010e60601d42a19767e303a65219da344220f4",
+      "title": "ADR 0005: Hit-test in the page, not in the engine"
+    },
+    {
+      "approx_tokens": 205,
+      "chars": 818,
+      "lines": 21,
+      "path": "handbook/adr/0006-generated-vs-authored-docs.md",
+      "sha256": "62e3037502c303114540a4059fe0e2c5c09f515516596cb61eaf5d172bdc3070",
+      "title": "ADR 0006: Separate generated and authored documentation"
+    },
+    {
+      "approx_tokens": 552,
+      "chars": 2206,
+      "lines": 45,
+      "path": "handbook/architecture.md",
+      "sha256": "a1022843e9faf6a8ac7caa4d343f4f206ff160fca09f3c2dc98b1db8c95b119c",
+      "title": "Architecture"
+    },
+    {
+      "approx_tokens": 543,
+      "chars": 2169,
+      "lines": 59,
+      "path": "handbook/cli.md",
+      "sha256": "748e93a8e816561871cfe5896730af1b08919c6833cf4e93f55750de2dee6449",
+      "title": "CLI reference"
+    },
+    {
+      "approx_tokens": 463,
+      "chars": 1852,
+      "lines": 49,
+      "path": "handbook/concepts.md",
+      "sha256": "17006dd89b22b992d89bf3d898a9c1143f922231213fd16e9669092248ebe22f",
+      "title": "Concepts"
+    },
+    {
+      "approx_tokens": 429,
+      "chars": 1716,
+      "lines": 45,
+      "path": "handbook/configuration.md",
+      "sha256": "731a57722805cfbab64c4c6450e7f52d3e8e0499250e6644af445a0ed4b1f375",
+      "title": "Configuration"
+    },
+    {
+      "approx_tokens": 342,
+      "chars": 1367,
+      "lines": 45,
+      "path": "handbook/contributing.md",
+      "sha256": "cf7c94c9cc7c113f805976d4a0ac5840a2ea2c9f0af3184d80a23d598a14ea5d",
+      "title": "Contributing"
+    },
+    {
+      "approx_tokens": 506,
+      "chars": 2024,
+      "lines": 59,
+      "path": "handbook/deploy-pages.md",
+      "sha256": "782c97cf8d7e53f2f2f94557574c14b0b2624d70f7ec995be2afad07d1dd9dc6",
+      "title": "Deploying the site to GitHub Pages"
+    },
+    {
+      "approx_tokens": 651,
+      "chars": 2604,
+      "lines": 59,
+      "path": "handbook/engineering.md",
+      "sha256": "3893420ef114d4d615db7e1f5a971261a7d39844b709c9828b6d281d383fc562",
+      "title": "Engineering showcase"
+    },
+    {
+      "approx_tokens": 370,
+      "chars": 1478,
+      "lines": 48,
+      "path": "handbook/faq.md",
+      "sha256": "30ba63c2243abb6cf33c352d529d5fca903ac631ea0150003c06bf8a3ee67dbd",
+      "title": "FAQ"
+    },
+    {
+      "approx_tokens": 439,
+      "chars": 1756,
+      "lines": 67,
+      "path": "handbook/getting-started.md",
+      "sha256": "13e60e44fafb75b8ce7987afe74b845838227d8f70a1b45c1a52111c4e93e224",
+      "title": "Getting started"
+    },
+    {
+      "approx_tokens": 374,
+      "chars": 1496,
+      "lines": 41,
+      "path": "handbook/graphrag.md",
+      "sha256": "8d1a4cd09154f10e21925ccd9a182f316e7ae30f869a44e0a34ce304a5b97b1f",
+      "title": "GraphRAG"
+    },
+    {
+      "approx_tokens": 435,
+      "chars": 1739,
+      "lines": 47,
+      "path": "handbook/mcp.md",
+      "sha256": "4dd36701f2851e0cc0f672b552659c2d760b00456c783a535c50c5037f1d4fba",
+      "title": "MCP for agents"
+    },
+    {
+      "approx_tokens": 265,
+      "chars": 1059,
+      "lines": 31,
+      "path": "handbook/memory.md",
+      "sha256": "4394360ef6209817045b21217efe2de26eb39854bc445ce73b4a4e55f8af61d1",
+      "title": "Project memory"
+    },
+    {
+      "approx_tokens": 347,
+      "chars": 1386,
+      "lines": 41,
+      "path": "handbook/privacy.md",
+      "sha256": "e9f4027b0346ba7e2aacaab6dd5bced18e09c832b3a664dc60c520933846bccd",
+      "title": "Privacy and security model"
+    },
+    {
+      "approx_tokens": 16644,
+      "chars": 66575,
+      "lines": 493,
+      "path": "readmenator-agent/API.md",
+      "sha256": "228704448d5e8c40a3439841f43aa3de78c7c4eb2de926e4e29e323d55f2fa45",
+      "title": "API (page 1 of 3)"
+    },
+    {
+      "approx_tokens": 15147,
+      "chars": 60585,
+      "lines": 496,
+      "path": "readmenator-agent/API_p2.md",
+      "sha256": "34b41f065aeeb2da682199dbd13ec4bcdd5fe67714dde6ece7a7b6a982765685",
+      "title": "API (page 2 of 3)"
+    },
+    {
+      "approx_tokens": 5679,
+      "chars": 22715,
+      "lines": 164,
+      "path": "readmenator-agent/API_p3.md",
+      "sha256": "5156411405e19959b391e0675d5bcae00841aaa8ba6a6c8a5d0fca14e33a45cb",
+      "title": "API (page 3 of 3)"
+    },
+    {
+      "approx_tokens": 7403,
+      "chars": 29611,
+      "lines": 500,
+      "path": "readmenator-agent/ARCHITECTURE.md",
+      "sha256": "70ad29f918d92ba45b01f0258181c837d8472928a03fc33a22da19b19027994b",
+      "title": "Architecture (page 1 of 2)"
+    },
+    {
+      "approx_tokens": 5216,
+      "chars": 20864,
+      "lines": 311,
+      "path": "readmenator-agent/ARCHITECTURE_p2.md",
+      "sha256": "71cc5ac9ed9575e6d23aa6a00a3e259b1123c6c9cb1eeabd7125f9597ea450c8",
+      "title": "Architecture (page 2 of 2)"
+    },
+    {
+      "approx_tokens": 5212,
+      "chars": 20845,
+      "lines": 120,
+      "path": "readmenator-agent/CONCEPTS.md",
+      "sha256": "f70d3cd2889e9f49af1e0d2ef79b65512416e3a0b4fe342a299942d80d265017",
+      "title": "Concepts"
+    },
+    {
+      "approx_tokens": 885,
+      "chars": 3538,
+      "lines": 55,
+      "path": "readmenator-agent/GOTCHAS.md",
+      "sha256": "b2a4026c3fa0075f0d3340b89f6e879d690e72cad25f349270f4118ef2e6f50a",
+      "title": "Gotchas"
+    },
+    {
+      "approx_tokens": 5180,
+      "chars": 20718,
+      "lines": 182,
+      "path": "readmenator-agent/INDEX.md",
+      "sha256": "3af7de102c2623b1d7613734f79e0800052c2c360162967de930da355f9f0ce2",
+      "title": "Index"
+    },
+    {
+      "approx_tokens": 382,
+      "chars": 1527,
+      "lines": 52,
+      "path": "readmenator-agent/KB_misc.md",
+      "sha256": "a97180bc1811380259fb76929990e7e1a97dcee3d006a0ed9a70689f1b2960f5",
+      "title": "Subsystem: misc"
+    },
+    {
+      "approx_tokens": 2879,
+      "chars": 11514,
+      "lines": 216,
+      "path": "readmenator-agent/KB_parsers.md",
+      "sha256": "74305be3f7a85089904141ade9192975c7188a81d98a133f66ae429d4b457cc9",
+      "title": "Subsystem: parsers"
+    },
+    {
+      "approx_tokens": 9657,
+      "chars": 38628,
+      "lines": 493,
+      "path": "readmenator-agent/KB_readmenator.md",
+      "sha256": "4ef7642ffcc417b6cca7dad20871b02aecabc0f4cc647bed332d393ccd41153a",
+      "title": "Subsystem: readmenator (page 1 of 6)"
+    },
+    {
+      "approx_tokens": 8150,
+      "chars": 32599,
+      "lines": 440,
+      "path": "readmenator-agent/KB_readmenator_p2.md",
+      "sha256": "37659e46fc514ee751630ba437a43274c4571001b3a3a1908a7fbd2ffa523ca0",
+      "title": "Subsystem: readmenator (page 2 of 6)"
+    },
+    {
+      "approx_tokens": 7199,
+      "chars": 28796,
+      "lines": 434,
+      "path": "readmenator-agent/KB_readmenator_p3.md",
+      "sha256": "5142ab00efdc42046487360b0b2334a5ce2dbfd9592b6f78a2b464c533324437",
+      "title": "Subsystem: readmenator (page 3 of 6)"
+    },
+    {
+      "approx_tokens": 8541,
+      "chars": 34161,
+      "lines": 483,
+      "path": "readmenator-agent/KB_readmenator_p4.md",
+      "sha256": "0c939cd9385d80e3ffba77224e809d5e4e83f41f0f325d3a34e939ba9f1da019",
+      "title": "Subsystem: readmenator (page 4 of 6)"
+    },
+    {
+      "approx_tokens": 8086,
+      "chars": 32344,
+      "lines": 493,
+      "path": "readmenator-agent/KB_readmenator_p5.md",
+      "sha256": "157242ac4f28f153bd2df2e326575ac550fd8bb89e02a449bce3d8e5d5267203",
+      "title": "Subsystem: readmenator (page 5 of 6)"
+    },
+    {
+      "approx_tokens": 1713,
+      "chars": 6849,
+      "lines": 106,
+      "path": "readmenator-agent/KB_readmenator_p6.md",
+      "sha256": "af5530341f902c84cc5ee39f6603d6828b951501f64c4b03e6a26e9c9262d578",
+      "title": "Subsystem: readmenator (page 6 of 6)"
+    },
+    {
+      "approx_tokens": 829,
+      "chars": 3316,
+      "lines": 57,
+      "path": "readmenator-agent/KB_root.md",
+      "sha256": "f1c1d9145ddf412f5c881738cd5cb42e35d45212cfde715774ddfa6eaf9faaf6",
+      "title": "Subsystem: root"
+    },
+    {
+      "approx_tokens": 11151,
+      "chars": 44604,
+      "lines": 497,
+      "path": "readmenator-agent/KB_tests.md",
+      "sha256": "4914e050147aa3514a62ac8d857a89050541effec352c3bed268faef6c334215",
+      "title": "Subsystem: tests (page 1 of 5)"
+    },
+    {
+      "approx_tokens": 11022,
+      "chars": 44088,
+      "lines": 483,
+      "path": "readmenator-agent/KB_tests_p2.md",
+      "sha256": "b7f57e11f38799a36dd6b01b9b30e4769a20b631e741fc3afdae9ecb0715f065",
+      "title": "Subsystem: tests (page 2 of 5)"
+    },
+    {
+      "approx_tokens": 9812,
+      "chars": 39246,
+      "lines": 476,
+      "path": "readmenator-agent/KB_tests_p3.md",
+      "sha256": "93ce6e064c1b3dac54936ea5b0919fa942788b58a74e9741d7ce1fe1003b1599",
+      "title": "Subsystem: tests (page 3 of 5)"
+    },
+    {
+      "approx_tokens": 9600,
+      "chars": 38397,
+      "lines": 459,
+      "path": "readmenator-agent/KB_tests_p4.md",
+      "sha256": "a56431dd0b23eaa8c303cadaa5947fdcdc2c8c04ade5358e1621dedfb48dc52b",
+      "title": "Subsystem: tests (page 4 of 5)"
+    },
+    {
+      "approx_tokens": 6391,
+      "chars": 25561,
+      "lines": 288,
+      "path": "readmenator-agent/KB_tests_p5.md",
+      "sha256": "8f316db97fa9cdd0e93cd8e139e2b2e3215363f83639b9f9b4a174e23a770f75",
+      "title": "Subsystem: tests (page 5 of 5)"
+    },
+    {
+      "approx_tokens": 2942,
+      "chars": 11767,
+      "lines": 146,
+      "path": "readmenator-agent/MEMORY.md",
+      "sha256": "dd9142210ca326e71e36fc4cb874f653888ef59dff5cfe5444593e7678343510",
+      "title": "Project Memory"
+    },
+    {
+      "approx_tokens": 11,
+      "chars": 42,
+      "lines": 3,
+      "path": "readmenator-agent/SECURITY.md",
+      "sha256": "f30c68822f5b2cfd8a45e1dd2f0b180844789c91ad3d7ec33bffbb30be446e5e",
+      "title": "Security Findings"
+    },
+    {
+      "approx_tokens": 13282,
+      "chars": 53128,
+      "lines": 500,
+      "path": "readmenator-agent/SYMBOLS.md",
+      "sha256": "9ef4a78c7acd02e043cb1fa9d83b97f1dd2caecd1882a6a3cb6065371c8c32b4",
+      "title": "Symbols (page 1 of 8)"
+    },
+    {
+      "approx_tokens": 12721,
+      "chars": 50881,
+      "lines": 500,
+      "path": "readmenator-agent/SYMBOLS_p2.md",
+      "sha256": "eac1989c48f59a4366406ddb83f8f3e4295acd6bb63cf5ab9a9292fc51270c52",
+      "title": "Symbols (page 2 of 8)"
+    },
+    {
+      "approx_tokens": 11857,
+      "chars": 47426,
+      "lines": 500,
+      "path": "readmenator-agent/SYMBOLS_p3.md",
+      "sha256": "bfdda8424d58980b6b36071616b627374755bac61812682b2f2a9806444aa7f1",
+      "title": "Symbols (page 3 of 8)"
+    },
+    {
+      "approx_tokens": 13391,
+      "chars": 53564,
+      "lines": 500,
+      "path": "readmenator-agent/SYMBOLS_p4.md",
+      "sha256": "13b7304465e7bd95e0998012f69cdda8926950e543b63933d753c41d015b156e",
+      "title": "Symbols (page 4 of 8)"
+    },
+    {
+      "approx_tokens": 15701,
+      "chars": 62802,
+      "lines": 500,
+      "path": "readmenator-agent/SYMBOLS_p5.md",
+      "sha256": "a3e0b821b7a432cdaed8d54151ab2d7b10709b2ecd1291ae7bf173125b2b8e3c",
+      "title": "Symbols (page 5 of 8)"
+    },
+    {
+      "approx_tokens": 15497,
+      "chars": 61987,
+      "lines": 500,
+      "path": "readmenator-agent/SYMBOLS_p6.md",
+      "sha256": "057cd9c9eee52802c93eb689584541bdc38e4be8545ed0f778e84d5fb57deb05",
+      "title": "Symbols (page 6 of 8)"
+    },
+    {
+      "approx_tokens": 14892,
+      "chars": 59568,
+      "lines": 500,
+      "path": "readmenator-agent/SYMBOLS_p7.md",
+      "sha256": "aa6b6b94672f53bdd268c4588c2acd64e50c3a67965979aca090279d90aa9516",
+      "title": "Symbols (page 7 of 8)"
+    },
+    {
+      "approx_tokens": 4588,
+      "chars": 18352,
+      "lines": 159,
+      "path": "readmenator-agent/SYMBOLS_p8.md",
+      "sha256": "3f85712f507fffdb032a8d108e30fd127f8c546ad968096253145590d5a40388",
+      "title": "Symbols (page 8 of 8)"
+    },
+    {
+      "approx_tokens": 100,
+      "chars": 397,
+      "lines": 9,
+      "path": "readmenator-agent/recipes/add-function.md",
+      "sha256": "1a61f033685298440b6f56fd9d7eda86bda4b3c97887e208855492b8c8b3a997",
+      "title": "Recipe: Add a Function"
+    },
+    {
+      "approx_tokens": 109,
+      "chars": 436,
+      "lines": 9,
+      "path": "readmenator-agent/recipes/change-impact.md",
+      "sha256": "cf83a615e9eebab82e3395267b012c0abe8849ea1eddf552751584211ff2e81f",
+      "title": "Recipe: Change a File Safely"
+    },
+    {
+      "approx_tokens": 66,
+      "chars": 262,
+      "lines": 6,
+      "path": "readmenator-agent/recipes/fix-cycle.md",
+      "sha256": "4fe7aa3f254186923803c73a15f69247720e170712978c9882589fd29246f968",
+      "title": "Recipe: Fix a Dependency Cycle"
+    },
+    {
+      "approx_tokens": 70,
+      "chars": 279,
+      "lines": 6,
+      "path": "readmenator-agent/recipes/fix-security.md",
+      "sha256": "dc5df02ea04897b720660e906fd42f1ab8308e1f4154066f5a004de7bda75e63",
+      "title": "Recipe: Fix a Security Finding"
+    },
+    {
+      "approx_tokens": 87,
+      "chars": 346,
+      "lines": 9,
+      "path": "readmenator-agent/recipes/reduce-complexity.md",
+      "sha256": "5e773d3e7fdc5cc4b261b55858e33e6d42d692f556dde05e39abb205a5d84006",
+      "title": "Recipe: Reduce File Complexity"
+    },
+    {
+      "approx_tokens": 6183,
+      "chars": 24729,
+      "lines": 300,
+      "path": "readmenator-apidocs/COVERAGE.md",
+      "sha256": "b561872e8bcf00f44485678c3b97fbfb239ecd06dbbc96ef2ea94d52259f7752",
+      "title": "Documentation Coverage"
+    },
+    {
+      "approx_tokens": 11742,
+      "chars": 46966,
+      "lines": 743,
+      "path": "readmenator-apidocs/architecture.md",
+      "sha256": "fedb08fecfbcb0e6fc8ba01caebdd806177d4a7601691b87ce61a8d94924b722",
+      "title": "ReadMenator Architecture and Execution Flows"
+    },
+    {
+      "approx_tokens": 5472,
+      "chars": 21888,
+      "lines": 210,
+      "path": "readmenator-apidocs/classes.md",
+      "sha256": "350cd030992b625a2c777d0ee0da64f466142845b694dbfc34235f9e42299535",
+      "title": "Class Hierarchy"
+    },
+    {
+      "approx_tokens": 74762,
+      "chars": 299046,
+      "lines": 2433,
+      "path": "readmenator-apidocs/genindex.md",
+      "sha256": "9a010c22cefe76723fd93840b204f6cecfc91fddb0f39eaf238f2c245711d6ec",
+      "title": "General Index"
+    },
+    {
+      "approx_tokens": 4663,
+      "chars": 18649,
+      "lines": 143,
+      "path": "readmenator-apidocs/index.md",
+      "sha256": "789c983b3dd193700bf809585b95fa98d3b5aa17b287b7521fab517b2e0e6816",
+      "title": "ReadMenator API Reference"
+    },
+    {
+      "approx_tokens": 206,
+      "chars": 823,
+      "lines": 27,
+      "path": "readmenator-apidocs/modules/deploy.sh.md",
+      "sha256": "cea2b46d5dbb3b87b675c4ed248b40239edb61ace172fa37a9f734ee3f9ce36e",
+      "title": "`deploy.sh`"
+    },
+    {
+      "approx_tokens": 119,
+      "chars": 475,
+      "lines": 10,
+      "path": "readmenator-apidocs/modules/readmenator.__init__.py.md",
+      "sha256": "64c19a4f8ab4bdfc25c295e9318a1fec4af823e724601dc4610799076186e4ab",
+      "title": "`readmenator`"
+    },
+    {
+      "approx_tokens": 1741,
+      "chars": 6961,
+      "lines": 98,
+      "path": "readmenator-apidocs/modules/readmenator.__main__.py.md",
+      "sha256": "427c396b69409e0d8602649ad806a5041a9b65b921c6319e5a46cbecef1a71d4",
+      "title": "`readmenator.__main__`"
+    },
+    {
+      "approx_tokens": 1129,
+      "chars": 4513,
+      "lines": 158,
+      "path": "readmenator-apidocs/modules/readmenator._agent_injector.py.md",
+      "sha256": "820ef54c35bec14b65c1e5fefa0cf250d94a56a91e30f36f4fb52d20bc18b03e",
+      "title": "`readmenator._agent_injector`"
+    },
+    {
+      "approx_tokens": 931,
+      "chars": 3724,
+      "lines": 108,
+      "path": "readmenator-apidocs/modules/readmenator._agent_output.py.md",
+      "sha256": "b7ab6d9ec84d39da856181f8ea71de3d18bea8c03f394ed1b383a10134415c44",
+      "title": "`readmenator._agent_output`"
+    },
+    {
+      "approx_tokens": 805,
+      "chars": 3220,
+      "lines": 86,
+      "path": "readmenator-apidocs/modules/readmenator._analytics.py.md",
+      "sha256": "4de9a4d6fc7cef80d95e396d62bf25d871413d64d6c612b718e6a36c59ae242a",
+      "title": "`readmenator._analytics`"
+    },
+    {
+      "approx_tokens": 1159,
+      "chars": 4633,
+      "lines": 151,
+      "path": "readmenator-apidocs/modules/readmenator._analyzer.py.md",
+      "sha256": "ebb28678e4edc59af8be7afbf9cfdcaf4848b30159858daeb6734a9b3b9110da",
+      "title": "`readmenator._analyzer`"
+    },
+    {
+      "approx_tokens": 4546,
+      "chars": 18183,
+      "lines": 594,
+      "path": "readmenator-apidocs/modules/readmenator._apidocs.py.md",
+      "sha256": "415ccdd21fe06fadaf5c70f3835ab68f64ef0b1b81a99414d74d96f7b222219f",
+      "title": "`readmenator._apidocs`"
+    },
+    {
+      "approx_tokens": 522,
+      "chars": 2085,
+      "lines": 59,
+      "path": "readmenator-apidocs/modules/readmenator._apidocs_page.py.md",
+      "sha256": "e397e9a5bd987a46f63365909e37124a6893c9c6802bc089b2e0c86d5c5248d9",
+      "title": "`readmenator._apidocs_page`"
+    },
+    {
+      "approx_tokens": 4570,
+      "chars": 18277,
+      "lines": 613,
+      "path": "readmenator-apidocs/modules/readmenator._apidocs_render.py.md",
+      "sha256": "0b16d2a03f35783a3292f5394a6e2892b45f40da9373d88cd1d8aed07de5f477",
+      "title": "`readmenator._apidocs_render`"
+    },
+    {
+      "approx_tokens": 13988,
+      "chars": 55952,
+      "lines": 1556,
+      "path": "readmenator-apidocs/modules/readmenator._app.py.md",
+      "sha256": "65e4e7101a2ba31dbe3aeb4171f6789abdc5dbca2eecac5285720bbab22c911d",
+      "title": "`readmenator._app`"
+    },
+    {
+      "approx_tokens": 3359,
+      "chars": 13435,
+      "lines": 287,
+      "path": "readmenator-apidocs/modules/readmenator._bundlegraph.py.md",
+      "sha256": "afd2cc6eb1b9b558432c424f6b6f4c35af434c12ef00796e400c7d2e5e24ff9d",
+      "title": "`readmenator._bundlegraph`"
+    },
+    {
+      "approx_tokens": 300,
+      "chars": 1198,
+      "lines": 33,
+      "path": "readmenator-apidocs/modules/readmenator._bundlegraph_page.py.md",
+      "sha256": "adbca4d3817570fab415944b1599aa7c471f563b62b0434405495fa1652b3cb0",
+      "title": "`readmenator._bundlegraph_page`"
+    },
+    {
+      "approx_tokens": 2516,
+      "chars": 10064,
+      "lines": 327,
+      "path": "readmenator-apidocs/modules/readmenator._cache.py.md",
+      "sha256": "1658a15aa6fbd4d4d858d52105446db7af4b97a6c9fd1f597fc8ea0b11198db2",
+      "title": "`readmenator._cache`"
+    },
+    {
+      "approx_tokens": 3634,
+      "chars": 14535,
+      "lines": 547,
+      "path": "readmenator-apidocs/modules/readmenator._category.py.md",
+      "sha256": "c9f20dddb3b18b5f44e843f1c914e258fcbace99f3e348d0be2eff16afaff68b",
+      "title": "`readmenator._category`"
+    },
+    {
+      "approx_tokens": 3618,
+      "chars": 14469,
+      "lines": 318,
+      "path": "readmenator-apidocs/modules/readmenator._components.py.md",
+      "sha256": "935588638cee1c8df7952764ac9084876e0f9ed6197915d1bb57a41fa1bbb324",
+      "title": "`readmenator._components`"
+    },
+    {
+      "approx_tokens": 810,
+      "chars": 3239,
+      "lines": 119,
+      "path": "readmenator-apidocs/modules/readmenator._concepts.py.md",
+      "sha256": "16f5dead58c0b2baececdd1160b84208e4369a07143d952ee2dbe08d4ea7893a",
+      "title": "`readmenator._concepts`"
+    },
+    {
+      "approx_tokens": 17365,
+      "chars": 69460,
+      "lines": 842,
+      "path": "readmenator-apidocs/modules/readmenator._config.py.md",
+      "sha256": "1cf8695b7503849c1b69e98eb049d1d58c766f9e89e54adfc2deae07a13be05c",
+      "title": "`readmenator._config`"
+    },
+    {
+      "approx_tokens": 704,
+      "chars": 2814,
+      "lines": 85,
+      "path": "readmenator-apidocs/modules/readmenator._cpg.py.md",
+      "sha256": "58ebb1b99cf11d7cb07e8ba9b93b5d6f5caaef89e0a2b10ff0945cbada4713c9",
+      "title": "`readmenator._cpg`"
+    },
+    {
+      "approx_tokens": 700,
+      "chars": 2800,
+      "lines": 84,
+      "path": "readmenator-apidocs/modules/readmenator._cursorrules_generator.py.md",
+      "sha256": "de28048aa8b9963115fb077505beacebf2e065a210828cd1e1065604a1a106c6",
+      "title": "`readmenator._cursorrules_generator`"
+    },
+    {
+      "approx_tokens": 544,
+      "chars": 2176,
+      "lines": 79,
+      "path": "readmenator-apidocs/modules/readmenator._dataflow.py.md",
+      "sha256": "d1dff8c4286ccce201a93ac46f684fd104c310056bf33b6f1e2b34958dfc05d2",
+      "title": "`readmenator._dataflow`"
+    },
+    {
+      "approx_tokens": 704,
+      "chars": 2815,
+      "lines": 95,
+      "path": "readmenator-apidocs/modules/readmenator._dead_code.py.md",
+      "sha256": "72605c92829737beb99727558875a0148e9aa3c014f4f6f42c3c65260a719105",
+      "title": "`readmenator._dead_code`"
+    },
+    {
+      "approx_tokens": 9568,
+      "chars": 38270,
+      "lines": 985,
+      "path": "readmenator-apidocs/modules/readmenator._diagrams.py.md",
+      "sha256": "ef412d90a52a6be41f728506be6c1c0dcc302398b9e0dea7c97cb592db29da2f",
+      "title": "`readmenator._diagrams`"
+    },
+    {
+      "approx_tokens": 4718,
+      "chars": 18869,
+      "lines": 486,
+      "path": "readmenator-apidocs/modules/readmenator._docbranch.py.md",
+      "sha256": "56fd9aa4792be560f9d14be8c251863655793b3c7cfa05ded99b04a2dc6a3f56",
+      "title": "`readmenator._docbranch`"
+    },
+    {
+      "approx_tokens": 1223,
+      "chars": 4890,
+      "lines": 152,
+      "path": "readmenator-apidocs/modules/readmenator._docmigrate.py.md",
+      "sha256": "0836dc674ff05111136eb215bfd731ef6bef66137656952d746d2ba8198d80ce",
+      "title": "`readmenator._docmigrate`"
+    },
+    {
+      "approx_tokens": 2759,
+      "chars": 11034,
+      "lines": 331,
+      "path": "readmenator-apidocs/modules/readmenator._docscheck.py.md",
+      "sha256": "0173e2b5e60ae3e4a20bb3dcd702d012020684489b8b1c840532b6ca489ca833",
+      "title": "`readmenator._docscheck`"
+    },
+    {
+      "approx_tokens": 3053,
+      "chars": 12211,
+      "lines": 434,
+      "path": "readmenator-apidocs/modules/readmenator._docstrings.py.md",
+      "sha256": "664d6dbbfc62ee940964033d36f1f6a6ea90dfbbb010e1dc386503d8d1ce40a9",
+      "title": "`readmenator._docstrings`"
+    },
+    {
+      "approx_tokens": 1348,
+      "chars": 5389,
+      "lines": 115,
+      "path": "readmenator-apidocs/modules/readmenator._documentation.py.md",
+      "sha256": "98fa98d06ec563689af05c4d6cdde60f8327a1661af7dd52b0869dac923048aa",
+      "title": "`readmenator._documentation`"
+    },
+    {
+      "approx_tokens": 1301,
+      "chars": 5203,
+      "lines": 174,
+      "path": "readmenator-apidocs/modules/readmenator._embed.py.md",
+      "sha256": "b0fea651e7099a097f6661fba1d297f0ca13120782b9dd177ff1c94ddbded6a1",
+      "title": "`readmenator._embed`"
+    },
+    {
+      "approx_tokens": 1717,
+      "chars": 6868,
+      "lines": 254,
+      "path": "readmenator-apidocs/modules/readmenator._exclusions.py.md",
+      "sha256": "054ec506144d60d6e384e0f9000cb7c9416bef7642552fe6cb073a490afc4741",
+      "title": "`readmenator._exclusions`"
+    },
+    {
+      "approx_tokens": 599,
+      "chars": 2396,
+      "lines": 82,
+      "path": "readmenator-apidocs/modules/readmenator._explain.py.md",
+      "sha256": "c84e7e41d22633de8272cd46124044504418ee56c3cf1b83c6bf654b6fc186ed",
+      "title": "`readmenator._explain`"
+    },
+    {
+      "approx_tokens": 2483,
+      "chars": 9932,
+      "lines": 248,
+      "path": "readmenator-apidocs/modules/readmenator._explorer.py.md",
+      "sha256": "52a1e9b649ca3c30f7f028244505522f0d638500c1f10e094c14d778be760c1d",
+      "title": "`readmenator._explorer`"
+    },
+    {
+      "approx_tokens": 2910,
+      "chars": 11638,
+      "lines": 279,
+      "path": "readmenator-apidocs/modules/readmenator._exporter.py.md",
+      "sha256": "a23553043261cafaae60cd1a38c0f7401b7ffe20dd358d2f08900963ea607aee",
+      "title": "`readmenator._exporter`"
+    },
+    {
+      "approx_tokens": 9092,
+      "chars": 36365,
+      "lines": 941,
+      "path": "readmenator-apidocs/modules/readmenator._flowcharts.py.md",
+      "sha256": "2a62bbb1fc3dac2a99a499da0bc4853fbea7ba7d58a42482d7ce0233c0e3caf5",
+      "title": "`readmenator._flowcharts`"
+    },
+    {
+      "approx_tokens": 3214,
+      "chars": 12855,
+      "lines": 408,
+      "path": "readmenator-apidocs/modules/readmenator._flowlayout.py.md",
+      "sha256": "e55160ad0da0884ac27789f9210c3ee49d0cca8e9357be2a99668f3facc17d7a",
+      "title": "`readmenator._flowlayout`"
+    },
+    {
+      "approx_tokens": 1352,
+      "chars": 5408,
+      "lines": 150,
+      "path": "readmenator-apidocs/modules/readmenator._flowpage.py.md",
+      "sha256": "3d872e414152c77bfcb04b94e07c47d54cc4ec98f9e70b92a16351249b21ee3c",
+      "title": "`readmenator._flowpage`"
+    },
+    {
+      "approx_tokens": 1933,
+      "chars": 7731,
+      "lines": 231,
+      "path": "readmenator-apidocs/modules/readmenator._folder_readme.py.md",
+      "sha256": "0a88e96a87d3973642656d4fa0233b15bca32168aa577b3d3275cd739c1c598c",
+      "title": "`readmenator._folder_readme`"
+    },
+    {
+      "approx_tokens": 5407,
+      "chars": 21628,
+      "lines": 448,
+      "path": "readmenator-apidocs/modules/readmenator._forcegraph.py.md",
+      "sha256": "2415bc47d8c055e2984bdbcc858c693f990ddca283dd27a1a248c9e5b9616f79",
+      "title": "`readmenator._forcegraph`"
+    },
+    {
+      "approx_tokens": 311,
+      "chars": 1241,
+      "lines": 34,
+      "path": "readmenator-apidocs/modules/readmenator._forcegraph_page.py.md",
+      "sha256": "c96cce402a9c24990279cab9861d44fa501e166e1748f14c3b546f5dcabf5aad",
+      "title": "`readmenator._forcegraph_page`"
+    },
+    {
+      "approx_tokens": 2748,
+      "chars": 10989,
+      "lines": 283,
+      "path": "readmenator-apidocs/modules/readmenator._gh_wiki.py.md",
+      "sha256": "7f5aeb4227fa37a64f1b91a77f9ac03fc0e6b5313a5b3b8118793c374eb4d0af",
+      "title": "`readmenator._gh_wiki`"
+    },
+    {
+      "approx_tokens": 1674,
+      "chars": 6693,
+      "lines": 211,
+      "path": "readmenator-apidocs/modules/readmenator._githistory.py.md",
+      "sha256": "d0f9160e6bce28e5a4967d8e2bc422e3a4a402b3623dd98cea2f0dcc79a0378e",
+      "title": "`readmenator._githistory`"
+    },
+    {
+      "approx_tokens": 525,
+      "chars": 2098,
+      "lines": 59,
+      "path": "readmenator-apidocs/modules/readmenator._gitmeta.py.md",
+      "sha256": "39670e295595cf26471c6d6af8fe102eba4f1b233effea05f2702081f4ae4544",
+      "title": "`readmenator._gitmeta`"
+    },
+    {
+      "approx_tokens": 5318,
+      "chars": 21272,
+      "lines": 499,
+      "path": "readmenator-apidocs/modules/readmenator._graphlayout.py.md",
+      "sha256": "c2991f81e139e44d5e550cfaa0fb37f7ca16226f184cbbbfe8491a661f94f59f",
+      "title": "`readmenator._graphlayout`"
+    },
+    {
+      "approx_tokens": 7644,
+      "chars": 30576,
+      "lines": 851,
+      "path": "readmenator-apidocs/modules/readmenator._graphrag.py.md",
+      "sha256": "b13b7a22fff21e7c726ccc6f4c9664d9946034fe7e15491f928438aa53136293",
+      "title": "`readmenator._graphrag`"
+    },
+    {
+      "approx_tokens": 1965,
+      "chars": 7860,
+      "lines": 240,
+      "path": "readmenator-apidocs/modules/readmenator._hebbian.py.md",
+      "sha256": "c7dea9b5a193c2285fa15fb0eab092688c45eaefa8628077b008904419b14aa7",
+      "title": "`readmenator._hebbian`"
+    },
+    {
+      "approx_tokens": 1281,
+      "chars": 5124,
+      "lines": 158,
+      "path": "readmenator-apidocs/modules/readmenator._hotspots.py.md",
+      "sha256": "4ca647d6c12791259f91c8f3826c6ba9ebfb2c4fd52c4d00a16eadf267499a37",
+      "title": "`readmenator._hotspots`"
+    },
+    {
+      "approx_tokens": 1566,
+      "chars": 6263,
+      "lines": 193,
+      "path": "readmenator-apidocs/modules/readmenator._htmlpack.py.md",
+      "sha256": "36bed27d130a86c289901bc1394b5a4536e980cde604a9731b9cf989d227712c",
+      "title": "`readmenator._htmlpack`"
+    },
+    {
+      "approx_tokens": 2124,
+      "chars": 8495,
+      "lines": 309,
+      "path": "readmenator-apidocs/modules/readmenator._hypotheses.py.md",
+      "sha256": "e2b70703349dd5a293e18385b36fba0c63715a94927b6935665c4a627a7ee6a2",
+      "title": "`readmenator._hypotheses`"
+    },
+    {
+      "approx_tokens": 983,
+      "chars": 3929,
+      "lines": 122,
+      "path": "readmenator-apidocs/modules/readmenator._layer_rules.py.md",
+      "sha256": "09112468a5ac5078f500464078260d3db53024e6a3dd89664774aeae898ff221",
+      "title": "`readmenator._layer_rules`"
+    },
+    {
+      "approx_tokens": 637,
+      "chars": 2545,
+      "lines": 87,
+      "path": "readmenator-apidocs/modules/readmenator._layers.py.md",
+      "sha256": "c6aa93adfedea4c11ce46deefdf3984e02da967ab82275ed2ae1226365304f99",
+      "title": "`readmenator._layers`"
+    },
+    {
+      "approx_tokens": 980,
+      "chars": 3917,
+      "lines": 107,
+      "path": "readmenator-apidocs/modules/readmenator._linter.py.md",
+      "sha256": "5a7b18938afb473666a27488cb8f54dfec316522fddfdc59a583e6b5992895dd",
+      "title": "`readmenator._linter`"
+    },
+    {
+      "approx_tokens": 361,
+      "chars": 1443,
+      "lines": 42,
+      "path": "readmenator-apidocs/modules/readmenator._markedblock.py.md",
+      "sha256": "b16e21aaa7b109710b1f4cea9e8293eb4a37365c59f10fa1d05149ee84356c29",
+      "title": "`readmenator._markedblock`"
+    },
+    {
+      "approx_tokens": 3961,
+      "chars": 15842,
+      "lines": 646,
+      "path": "readmenator-apidocs/modules/readmenator._mcp_server.py.md",
+      "sha256": "debdad8ac89d110f12d7c599437ccb4928bed7cc00b89e69c75783df4e5011d1",
+      "title": "`readmenator._mcp_server`"
+    },
+    {
+      "approx_tokens": 3833,
+      "chars": 15332,
+      "lines": 471,
+      "path": "readmenator-apidocs/modules/readmenator._memory.py.md",
+      "sha256": "c77644d45c55eccd123356eac25f73b40aae679e0ef1545675f4b7893409f7bb",
+      "title": "`readmenator._memory`"
+    },
+    {
+      "approx_tokens": 1164,
+      "chars": 4653,
+      "lines": 103,
+      "path": "readmenator-apidocs/modules/readmenator._mermaid.py.md",
+      "sha256": "2b1ed75afb6e46c66c7c5ddd42905a94d07e0f6deff6e62b854ff397b1a1fa16",
+      "title": "`readmenator._mermaid`"
+    },
+    {
+      "approx_tokens": 6557,
+      "chars": 26225,
+      "lines": 768,
+      "path": "readmenator-apidocs/modules/readmenator._models.py.md",
+      "sha256": "cfeed276bfb93d4186f0d735cd014576cb60ab5906634ef40889f7fd81baf94d",
+      "title": "`readmenator._models`"
+    },
+    {
+      "approx_tokens": 1390,
+      "chars": 5559,
+      "lines": 189,
+      "path": "readmenator-apidocs/modules/readmenator._ollama.py.md",
+      "sha256": "8c7497adb0a95622c5625a4b2829201fd1532d408dce8b46fc52193c1ec26f2d",
+      "title": "`readmenator._ollama`"
+    },
+    {
+      "approx_tokens": 3861,
+      "chars": 15444,
+      "lines": 425,
+      "path": "readmenator-apidocs/modules/readmenator._pages.py.md",
+      "sha256": "f242b5f9ca2832f6bebdcb62c01d2536005a883e30bcd3fca5d459fcfe945b73",
+      "title": "`readmenator._pages`"
+    },
+    {
+      "approx_tokens": 9778,
+      "chars": 39110,
+      "lines": 1222,
+      "path": "readmenator-apidocs/modules/readmenator._pipeline.py.md",
+      "sha256": "ac77311f08cb0404d38342a44e3c3ab25d273abd0fcc4ca75457ec740601360f",
+      "title": "`readmenator._pipeline`"
+    },
+    {
+      "approx_tokens": 2354,
+      "chars": 9413,
+      "lines": 326,
+      "path": "readmenator-apidocs/modules/readmenator._progress.py.md",
+      "sha256": "05f5573ab895c0d5123d8e37733002d78f861688970e8b794fdac9afae1e693b",
+      "title": "`readmenator._progress`"
+    },
+    {
+      "approx_tokens": 3397,
+      "chars": 13586,
+      "lines": 433,
+      "path": "readmenator-apidocs/modules/readmenator._project_config.py.md",
+      "sha256": "f0582795d14513d27027badbf5ff9ec289a6d96891260294c296b76ee61ecdd2",
+      "title": "`readmenator._project_config`"
+    },
+    {
+      "approx_tokens": 2280,
+      "chars": 9118,
+      "lines": 389,
+      "path": "readmenator-apidocs/modules/readmenator._projections.py.md",
+      "sha256": "3b17beb06fc0bb7a90d23ed2ad142692cbc3af8f8c4dcabf75752727e14088ee",
+      "title": "`readmenator._projections`"
+    },
+    {
+      "approx_tokens": 1468,
+      "chars": 5872,
+      "lines": 201,
+      "path": "readmenator-apidocs/modules/readmenator._provenance.py.md",
+      "sha256": "cf5e2280a275d7cf473688163d541d576fb286ce9aa581a46b0d7bcdc888d488",
+      "title": "`readmenator._provenance`"
+    },
+    {
+      "approx_tokens": 1293,
+      "chars": 5171,
+      "lines": 185,
+      "path": "readmenator-apidocs/modules/readmenator._purpose.py.md",
+      "sha256": "9aff1d5147cd3f5b5bda83d3909191340d3a946131b35ed70cf62719b1af1387",
+      "title": "`readmenator._purpose`"
+    },
+    {
+      "approx_tokens": 2361,
+      "chars": 9443,
+      "lines": 280,
+      "path": "readmenator-apidocs/modules/readmenator._pytypes.py.md",
+      "sha256": "87cdcc290d920113db3ffb2a8500546d205c94806f24a939c9648307e4813ced",
+      "title": "`readmenator._pytypes`"
+    },
+    {
+      "approx_tokens": 2347,
+      "chars": 9387,
+      "lines": 253,
+      "path": "readmenator-apidocs/modules/readmenator._query.py.md",
+      "sha256": "9d279d74890d1eccedc3c215af432a491964f510dfb3f47d039b0dd269f19641",
+      "title": "`readmenator._query`"
+    },
+    {
+      "approx_tokens": 4688,
+      "chars": 18749,
+      "lines": 528,
+      "path": "readmenator-apidocs/modules/readmenator._rank.py.md",
+      "sha256": "8fc7752f3c719906b1dee2d6430fba7a30941288571a018cbc09588330233541",
+      "title": "`readmenator._rank`"
+    },
+    {
+      "approx_tokens": 1555,
+      "chars": 6217,
+      "lines": 126,
+      "path": "readmenator-apidocs/modules/readmenator._readme_injector.py.md",
+      "sha256": "443e283fda8997609a6d6c81d7f619cbb8152d4a26ac289ea78db65c3f6bdada",
+      "title": "`readmenator._readme_injector`"
+    },
+    {
+      "approx_tokens": 4082,
+      "chars": 16326,
+      "lines": 542,
+      "path": "readmenator-apidocs/modules/readmenator._receipts.py.md",
+      "sha256": "659fbc25b2a77c2ef3bf263823e9811e063694daf5f251a7d02f9b4a40b5a4db",
+      "title": "`readmenator._receipts`"
+    },
+    {
+      "approx_tokens": 945,
+      "chars": 3778,
+      "lines": 118,
+      "path": "readmenator-apidocs/modules/readmenator._refactorizer.py.md",
+      "sha256": "fd8a6b364af6d2fb6a3ebc391cab3aae269141f99cc19b80ac182485f990ca20",
+      "title": "`readmenator._refactorizer`"
+    },
+    {
+      "approx_tokens": 1131,
+      "chars": 4523,
+      "lines": 126,
+      "path": "readmenator-apidocs/modules/readmenator._resolver.py.md",
+      "sha256": "20e0b76008cd59666292ffe2d345a2db3acec99cad0c76f7e2a27603a4ba61f2",
+      "title": "`readmenator._resolver`"
+    },
+    {
+      "approx_tokens": 1214,
+      "chars": 4856,
+      "lines": 107,
+      "path": "readmenator-apidocs/modules/readmenator._rule_gen.py.md",
+      "sha256": "037952f7bdbfd878861d47d93914389cec7a6cbfb018aba10af439b87bb1ab6b",
+      "title": "`readmenator._rule_gen`"
+    },
+    {
+      "approx_tokens": 604,
+      "chars": 2416,
+      "lines": 83,
+      "path": "readmenator-apidocs/modules/readmenator._sarif.py.md",
+      "sha256": "e4dd01cedd0d3785df52472f6982712bb25d192fc67211c57b7b8103491f76ba",
+      "title": "`readmenator._sarif`"
+    },
+    {
+      "approx_tokens": 1451,
+      "chars": 5801,
+      "lines": 176,
+      "path": "readmenator-apidocs/modules/readmenator._scanner.py.md",
+      "sha256": "a9e281b34c64dc24387ab4afdb6ea67468ff2af2efc36a2df469dfa66d2c1cfb",
+      "title": "`readmenator._scanner`"
+    },
+    {
+      "approx_tokens": 922,
+      "chars": 3687,
+      "lines": 116,
+      "path": "readmenator-apidocs/modules/readmenator._scantext.py.md",
+      "sha256": "8dead36527f566ca19ff26b8bc72f8d869e09900abd13ae823073e15cbeebcd6",
+      "title": "`readmenator._scantext`"
+    },
+    {
+      "approx_tokens": 633,
+      "chars": 2532,
+      "lines": 104,
+      "path": "readmenator-apidocs/modules/readmenator._schemas.__init__.py.md",
+      "sha256": "c6a7a54144313d4160fcabe3c0f74806d93b641d15031ec13c783c6d2239c3cd",
+      "title": "`readmenator._schemas`"
+    },
+    {
+      "approx_tokens": 1374,
+      "chars": 5495,
+      "lines": 198,
+      "path": "readmenator-apidocs/modules/readmenator._security.py.md",
+      "sha256": "cfadf4bd1b0610edfcbc9d411979ce97f1f2715341e989ce939cd04b1c284694",
+      "title": "`readmenator._security`"
+    },
+    {
+      "approx_tokens": 1537,
+      "chars": 6148,
+      "lines": 226,
+      "path": "readmenator-apidocs/modules/readmenator._session.py.md",
+      "sha256": "508224a7fa1af181d02e87ed9c8adabaa7e0c8fb8b95306d6c86837ade0245d3",
+      "title": "`readmenator._session`"
+    },
+    {
+      "approx_tokens": 1754,
+      "chars": 7016,
+      "lines": 205,
+      "path": "readmenator-apidocs/modules/readmenator._skill_installer.py.md",
+      "sha256": "6af9c85e3ca2a07293e9442c2dcf53d2fbe240f1b6ee59958a43df898ac9c768",
+      "title": "`readmenator._skill_installer`"
+    },
+    {
+      "approx_tokens": 2563,
+      "chars": 10250,
+      "lines": 382,
+      "path": "readmenator-apidocs/modules/readmenator._soundtrack.py.md",
+      "sha256": "5c10b5d5002ce1d0c199df9b9c17f586f1ebc327d1c489c8650142e7f11e1829",
+      "title": "`readmenator._soundtrack`"
+    },
+    {
+      "approx_tokens": 1580,
+      "chars": 6320,
+      "lines": 192,
+      "path": "readmenator-apidocs/modules/readmenator._sourceview.py.md",
+      "sha256": "6bd717f383575d1c0a4460b1f289bb4de5a967b904a6d04fc49bf6e461320203",
+      "title": "`readmenator._sourceview`"
+    },
+    {
+      "approx_tokens": 2667,
+      "chars": 10667,
+      "lines": 317,
+      "path": "readmenator-apidocs/modules/readmenator._symindex.py.md",
+      "sha256": "5946f7a90606c874d4cf4c83d1d7c7dacf1a369a351c66f4113229fda755845c",
+      "title": "`readmenator._symindex`"
+    },
+    {
+      "approx_tokens": 1226,
+      "chars": 4903,
+      "lines": 104,
+      "path": "readmenator-apidocs/modules/readmenator._taint.py.md",
+      "sha256": "4b180a0cd386c108d8db47ff6631797d865aa1cf656cd6505a1512f226b026f7",
+      "title": "`readmenator._taint`"
+    },
+    {
+      "approx_tokens": 649,
+      "chars": 2594,
+      "lines": 101,
+      "path": "readmenator-apidocs/modules/readmenator._uml.py.md",
+      "sha256": "7a1d18b850de46094cdb25535dc83c2806792772af73a6eb73773f56a0949e07",
+      "title": "`readmenator._uml`"
+    },
+    {
+      "approx_tokens": 2608,
+      "chars": 10432,
+      "lines": 372,
+      "path": "readmenator-apidocs/modules/readmenator._uncertainty.py.md",
+      "sha256": "eb6c6ad91da67517ae739c06aa8184051acdfcbfe8e1e5643ce117a090df572e",
+      "title": "`readmenator._uncertainty`"
+    },
+    {
+      "approx_tokens": 12050,
+      "chars": 48198,
+      "lines": 1663,
+      "path": "readmenator-apidocs/modules/readmenator._video.py.md",
+      "sha256": "c4dda2cb188847ad4e89aa18f3d72512c3b10acf23bbdce63d3c0a668633c87f",
+      "title": "`readmenator._video`"
+    },
+    {
+      "approx_tokens": 1871,
+      "chars": 7484,
+      "lines": 269,
+      "path": "readmenator-apidocs/modules/readmenator._viewer_ui.py.md",
+      "sha256": "96935e36fe68320b21c7e0377739a0b6398b7dbf88a3c24c604053fe69e65260",
+      "title": "`readmenator._viewer_ui`"
+    },
+    {
+      "approx_tokens": 376,
+      "chars": 1501,
+      "lines": 45,
+      "path": "readmenator-apidocs/modules/readmenator._walk.py.md",
+      "sha256": "84bd9757134a7639936d4a6c091b8e67c5cba516dc80759e4470e0e38ed7f93a",
+      "title": "`readmenator._walk`"
+    },
+    {
+      "approx_tokens": 624,
+      "chars": 2495,
+      "lines": 90,
+      "path": "readmenator-apidocs/modules/readmenator._watcher.py.md",
+      "sha256": "431a6b0eaa5dc89413a65d51f3f4b8f2e923bdb71ee796e854b3b8f270ba08f7",
+      "title": "`readmenator._watcher`"
+    },
+    {
+      "approx_tokens": 980,
+      "chars": 3917,
+      "lines": 141,
+      "path": "readmenator-apidocs/modules/readmenator._wiki.py.md",
+      "sha256": "6fb7bf7c08370cd1d97e162489ea7176f0f72422b96952e8aa2b8507868f4e8d",
+      "title": "`readmenator._wiki`"
+    },
+    {
+      "approx_tokens": 1997,
+      "chars": 7987,
+      "lines": 314,
+      "path": "readmenator-apidocs/modules/readmenator._yaralite.py.md",
+      "sha256": "b294d467715ad2bbaace003d5797c85aab0f3c02e756b7a92d3027deb68c8436",
+      "title": "`readmenator._yaralite`"
+    },
+    {
+      "approx_tokens": 285,
+      "chars": 1139,
+      "lines": 50,
+      "path": "readmenator-apidocs/modules/readmenator.parsers.__init__.py.md",
+      "sha256": "1c06e21c732aec253b0a5da0ddee2134fe1a0139a92d84aa5cc5dd2299a76625",
+      "title": "`readmenator.parsers`"
+    },
+    {
+      "approx_tokens": 245,
+      "chars": 979,
+      "lines": 41,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._assembly.py.md",
+      "sha256": "ac1ad16785369d48c6746539dd90cc6604c549880fe29d2950cc7afdb2bfb85a",
+      "title": "`readmenator.parsers._assembly`"
+    },
+    {
+      "approx_tokens": 806,
+      "chars": 3222,
+      "lines": 79,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._base.py.md",
+      "sha256": "44941680b1168ee99dfd162434882326a92f9da463424534d5f5c5d03880892f",
+      "title": "`readmenator.parsers._base`"
+    },
+    {
+      "approx_tokens": 218,
+      "chars": 872,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._c.py.md",
+      "sha256": "b6363c4c48f1593c7a895a49ebe901b77d9e01896963ac89ecec7d301b1f2b9c",
+      "title": "`readmenator.parsers._c`"
+    },
+    {
+      "approx_tokens": 220,
+      "chars": 878,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._csharp.py.md",
+      "sha256": "6d441a268248aa83c3600dbdce8b0f1c19950cbd255f44792cd14b58a0029f22",
+      "title": "`readmenator.parsers._csharp`"
+    },
+    {
+      "approx_tokens": 219,
+      "chars": 875,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._dart.py.md",
+      "sha256": "e9d6b5b5301f8d60addbac1971bc5ed1659974cc67370a162e84414fbf5e16c4",
+      "title": "`readmenator.parsers._dart`"
+    },
+    {
+      "approx_tokens": 224,
+      "chars": 896,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._elixir.py.md",
+      "sha256": "88989ed5d4769cbd141b0b3946e246aa10b705a45a4161155c971e6562a5540b",
+      "title": "`readmenator.parsers._elixir`"
+    },
+    {
+      "approx_tokens": 224,
+      "chars": 893,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._gdscript.py.md",
+      "sha256": "bee1c43156e4b98aaa656cce033dea1bd1a9fa8d7238e4bd0aa641a96d8b56fa",
+      "title": "`readmenator.parsers._gdscript`"
+    },
+    {
+      "approx_tokens": 214,
+      "chars": 853,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._go.py.md",
+      "sha256": "d3d85f760d21763d3e985d42bffba8b5c782b2fba10991fc488e6da99358d910",
+      "title": "`readmenator.parsers._go`"
+    },
+    {
+      "approx_tokens": 219,
+      "chars": 876,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._java.py.md",
+      "sha256": "68901cec5f4836c69e38ede110b49edd39f235ad3005e9c2b247eddc0527b64d",
+      "title": "`readmenator.parsers._java`"
+    },
+    {
+      "approx_tokens": 258,
+      "chars": 1029,
+      "lines": 41,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._javascript.py.md",
+      "sha256": "ec499774cf9b6b7e516edad28795953b002364b2f14c6d868fcd1e5f0f7068eb",
+      "title": "`readmenator.parsers._javascript`"
+    },
+    {
+      "approx_tokens": 222,
+      "chars": 888,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._kotlin.py.md",
+      "sha256": "f9eb4479468e934f92d15dc962e2f5163f01186afdc74c5c9aba0a7b64bc2f08",
+      "title": "`readmenator.parsers._kotlin`"
+    },
+    {
+      "approx_tokens": 208,
+      "chars": 832,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._lua.py.md",
+      "sha256": "86961619214da8f2457a12794c08a89df821d20b46a8b06eb49919d5569162af",
+      "title": "`readmenator.parsers._lua`"
+    },
+    {
+      "approx_tokens": 222,
+      "chars": 887,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._nim.py.md",
+      "sha256": "edcc0444177bf76db1b6d07c19e71c6087f583ef55067f878b730e5a67ec8f04",
+      "title": "`readmenator.parsers._nim`"
+    },
+    {
+      "approx_tokens": 212,
+      "chars": 847,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._php.py.md",
+      "sha256": "27c5d73dcefa812d3fbc95a6b8b0d598c591c9cbd55b0f30b726da1daf0cbce5",
+      "title": "`readmenator.parsers._php`"
+    },
+    {
+      "approx_tokens": 232,
+      "chars": 925,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._python.py.md",
+      "sha256": "6a115f3be0289d0b9df5849c6fc00ac7436e80f618af0994088e6cd8e9a1358b",
+      "title": "`readmenator.parsers._python`"
+    },
+    {
+      "approx_tokens": 218,
+      "chars": 872,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._ruby.py.md",
+      "sha256": "c8d8c39b29caefc743639fa64b3f9246adcb71078b04ea8856edbfaddb08866f",
+      "title": "`readmenator.parsers._ruby`"
+    },
+    {
+      "approx_tokens": 208,
+      "chars": 832,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._rust.py.md",
+      "sha256": "c5a5d2f919806d8c9fb05395b84a1683d582cd5ea2e7e9725848b83f88cf6740",
+      "title": "`readmenator.parsers._rust`"
+    },
+    {
+      "approx_tokens": 214,
+      "chars": 854,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._scala.py.md",
+      "sha256": "afac342c406826765cfffba2460fce8e6ec70aaa97d57869cfbcd6bc601d704b",
+      "title": "`readmenator.parsers._scala`"
+    },
+    {
+      "approx_tokens": 232,
+      "chars": 928,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._shell.py.md",
+      "sha256": "d3bc36b6dab9a18acc4b3238098e582edf06cb818904061dea32ef26108f2b12",
+      "title": "`readmenator.parsers._shell`"
+    },
+    {
+      "approx_tokens": 221,
+      "chars": 881,
+      "lines": 40,
+      "path": "readmenator-apidocs/modules/readmenator.parsers._swift.py.md",
+      "sha256": "6ef59f408cb49bc9445b934f69e9df5a635fbe123d5756ebbfffff6380351a9e",
+      "title": "`readmenator.parsers._swift`"
+    },
+    {
+      "approx_tokens": 51,
+      "chars": 201,
+      "lines": 5,
+      "path": "readmenator-apidocs/modules/readmenator.py.md",
+      "sha256": "76d1d1c46709e07b5903f92c0cbaa646555c1284729536107542466cc88a2b29",
+      "title": "`readmenator`"
+    },
+    {
+      "approx_tokens": 4308,
+      "chars": 17230,
+      "lines": 516,
+      "path": "readmenator-apidocs/modules/readmenator_orchestrator.py.md",
+      "sha256": "e5a98ae316465953cc1cf78cb1ee115d15ca5f8c19ff77c49067605721b463b1",
+      "title": "`readmenator_orchestrator`"
+    },
+    {
+      "approx_tokens": 2665,
+      "chars": 10659,
+      "lines": 166,
+      "path": "readmenator-diagrams/overview.md",
+      "sha256": "0e31899d40c5021ad81a48ac0bd19e24273cc56337fff6a3c70f575fd1ce741f",
+      "title": "Details"
+    },
+    {
+      "approx_tokens": 395,
+      "chars": 1577,
+      "lines": 55,
+      "path": "readmenator-diagrams/readmenator__app.md",
+      "sha256": "c9e7586fae6f58cbafa4e1c873ede74fa6de70b677732844d0dfa90a0cd6b903",
+      "title": "readmenator: _app"
+    },
+    {
+      "approx_tokens": 348,
+      "chars": 1392,
+      "lines": 41,
+      "path": "readmenator-diagrams/readmenator__diagrams.md",
+      "sha256": "64d7e792e8898a39f3c74052547e847c55fdfa8e287d1906f5f5973492ba531b",
+      "title": "readmenator: _diagrams"
+    },
+    {
+      "approx_tokens": 326,
+      "chars": 1302,
+      "lines": 38,
+      "path": "readmenator-diagrams/readmenator__flowcharts.md",
+      "sha256": "50b266bc7ffc73f203e0c1ee7bec517ecd74d69582611b4b45b76657227e85ef",
+      "title": "readmenator: _flowcharts"
+    },
+    {
+      "approx_tokens": 358,
+      "chars": 1431,
+      "lines": 46,
+      "path": "readmenator-diagrams/readmenator__pipeline.md",
+      "sha256": "9a4ea632873f333fa1702acd621d16450433111f864ae66cef8efbba8b394688",
+      "title": "readmenator: _pipeline"
+    },
+    {
+      "approx_tokens": 437,
+      "chars": 1745,
+      "lines": 60,
+      "path": "readmenator-diagrams/readmenator__uml.md",
+      "sha256": "6075dc448a209ebe69192d0e4bcdd35b1378f0eb846a19fc00ef2337f7230597",
+      "title": "readmenator: _uml"
+    },
+    {
+      "approx_tokens": 275,
+      "chars": 1098,
+      "lines": 36,
+      "path": "readmenator-diagrams/readmenator__video.md",
+      "sha256": "0a54e7121bd13e49e5910d8941ea2ca1a2826127fcadd3b3afae8aac67be46f4",
+      "title": "readmenator: _video"
+    },
+    {
+      "approx_tokens": 412,
+      "chars": 1645,
+      "lines": 51,
+      "path": "readmenator-diagrams/readmenator_parsers.md",
+      "sha256": "42a403ea6b604f9c29340defae1ec4af8c2cbfad66d1c623176cd0cd90cafbf0",
+      "title": "readmenator/parsers"
+    },
+    {
+      "approx_tokens": 4335,
+      "chars": 17337,
+      "lines": 157,
+      "path": "readmenator-graphrag/REPORTS.md",
+      "sha256": "7a08a745c9723c870791076f1785b5702abfa58ea31562ed0acf5b4f11a24541",
+      "title": "GraphRAG Community Reports"
+    },
+    {
+      "approx_tokens": 364,
+      "chars": 1453,
+      "lines": 43,
+      "path": "readmenator-wiki/REPORT.md",
+      "sha256": "5538ce0c765d85bbcd8ceff902fc8ec7766cedea53140b2aa8a04fa6b7b9903f",
+      "title": "Audit Report"
+    },
+    {
+      "approx_tokens": 2187,
+      "chars": 8746,
+      "lines": 126,
+      "path": "readmenator-wiki/community_0_readmenator_uml.md",
+      "sha256": "0635f33ce37992e53d18d6de5d5328bd429e9ce883f27e1a870cdb31b312dc02",
+      "title": "readmenator: _uml"
+    },
+    {
+      "approx_tokens": 2082,
+      "chars": 8325,
+      "lines": 128,
+      "path": "readmenator-wiki/community_1_readmenator_parsers.md",
+      "sha256": "987cae964223dd604fc3f43526e408ad593e0cab6efbc194b22ac6aa5dadb0bc",
+      "title": "readmenator/parsers"
+    },
+    {
+      "approx_tokens": 2126,
+      "chars": 8502,
+      "lines": 134,
+      "path": "readmenator-wiki/community_2_readmenator_app.md",
+      "sha256": "928b0bd696c5651d3a2305ffc676e8f96cab8c1c14bbf6e2e67733636787231f",
+      "title": "readmenator: _app"
+    },
+    {
+      "approx_tokens": 2694,
+      "chars": 10773,
+      "lines": 137,
+      "path": "readmenator-wiki/community_3_readmenator_pipeline.md",
+      "sha256": "765469c158c445a7131dd098714cb7a264d1068d75e628058780a8d613220a56",
+      "title": "readmenator: _pipeline"
+    },
+    {
+      "approx_tokens": 2492,
+      "chars": 9965,
+      "lines": 127,
+      "path": "readmenator-wiki/community_4_readmenator_diagrams.md",
+      "sha256": "199623dc0058caab340e5c24c33cc2c08cb932497d8f9482cc56101918a8858a",
+      "title": "readmenator: _diagrams"
+    },
+    {
+      "approx_tokens": 2092,
+      "chars": 8365,
+      "lines": 109,
+      "path": "readmenator-wiki/community_5_readmenator_flowcharts.md",
+      "sha256": "6df031a305fd471770a96b24113ee5ef5750d79f4f6f143936c3aec09af7453f",
+      "title": "readmenator: _flowcharts"
+    },
+    {
+      "approx_tokens": 1923,
+      "chars": 7690,
+      "lines": 101,
+      "path": "readmenator-wiki/community_6_readmenator_video.md",
+      "sha256": "d87584eaa7488448fd1772829ec74837ba0bea6b1383a887054081563bf2830a",
+      "title": "readmenator: _video"
+    },
+    {
+      "approx_tokens": 1522,
+      "chars": 6085,
+      "lines": 75,
+      "path": "readmenator-wiki/community_7_orphans.md",
+      "sha256": "6aecb8507e0b551f5e99f4aded686fb0e38427e0c481c42bf61b4a7730951f1b",
+      "title": "orphans"
+    },
+    {
+      "approx_tokens": 3224,
+      "chars": 12894,
+      "lines": 124,
+      "path": "readmenator-wiki/concepts.md",
+      "sha256": "d18370b8b1ab43b5d4536b584dc2f8e18779116a4008ac8f7274a0072eabc05e",
+      "title": "Concepts"
+    },
+    {
+      "approx_tokens": 803,
+      "chars": 3212,
+      "lines": 79,
+      "path": "readmenator-wiki/index.md",
+      "sha256": "390bb6131ff0bdde65408e4098621b775dde60c7c7d69c341362c8750fd899ca",
+      "title": "Second Brain"
+    },
+    {
+      "approx_tokens": 178,
+      "chars": 711,
+      "lines": 29,
+      "path": "readmenator-wiki/queries.md",
+      "sha256": "e9f50e02285e24e16d8a1fac698bea86ad3dde3a6f4cb9878592c1e5f28f3e78",
+      "title": "Queries"
+    }
+  ],
+  "generated_by": "readmenator docs-check",
+  "git_commit": "54ef40d2506240dc4ac07dd1b271c1a5eebe804f",
+  "schema_version": 1
+}

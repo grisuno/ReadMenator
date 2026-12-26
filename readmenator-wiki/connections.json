@@ -99,7 +99,7 @@
     "community_a": 2,
     "community_b": 6,
     "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: readmenator/_app.py imports readmenator/_resolver.py.",
+    "explanation": "Extracted import edge crosses communities: readmenator/_app.py imports readmenator/_progress.py.",
     "strength": 0.9,
     "confidence": "EXTRACTED"
   },

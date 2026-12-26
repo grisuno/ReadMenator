@@ -3,6 +3,27 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_extracts_type` | method | `tests/test_parsers.py:441` | `def test_extracts_type(self)` |
+| `test_extracts_use` | method | `tests/test_parsers.py:231` | `def test_extracts_use(self)` |
+| `test_extracts_use_and_require` | method | `tests/test_parsers.py:379` | `def test_extracts_use_and_require(self)` |
+| `test_extracts_using` | method | `tests/test_parsers.py:327` | `def test_extracts_using(self)` |
+| `test_function_line_points_at_definition` | method | `tests/test_parsers.py:64` | `def test_function_line_points_at_definition(self)` |
+| `test_handles_syntax_error_gracefully` | method | `tests/test_parsers.py:121` | `def test_handles_syntax_error_gracefully(self)` |
+| `test_record_and_interface` | method | `tests/test_parsers.py:333` | `def test_record_and_interface(self)` |
+| `test_returns_c_parser_for_c_extensions` | method | `tests/test_parsers.py:487` | `def test_returns_c_parser_for_c_extensions(self)` |
+| `test_returns_none_for_unknown_extension` | method | `tests/test_parsers.py:498` | `def test_returns_none_for_unknown_extension(self)` |
+| `test_returns_python_parser_for_py` | method | `tests/test_parsers.py:493` | `def test_returns_python_parser_for_py(self)` |
+| `test_returns_rust_parser_for_rs` | method | `tests/test_parsers.py:502` | `def test_returns_rust_parser_for_rs(self)` |
+| `test_skips_reserved_words` | method | `tests/test_parsers.py:54` | `def test_skips_reserved_words(self)` |
+| `test_skips_reserved_words` | method | `tests/test_parsers.py:270` | `def test_skips_reserved_words(self)` |
+| `test_suppresses_syntax_warnings` | method | `tests/test_parsers.py:127` | `def test_suppresses_syntax_warnings(self)` |
+| `TestElixirParserContract` | class | `tests/test_parsers_new.py:117` | `class TestElixirParserContract(TestCase)` |
+| `TestKotlinParserContract` | class | `tests/test_parsers_new.py:68` | `class TestKotlinParserContract(TestCase)` |
+| `TestLuaParserContract` | class | `tests/test_parsers_new.py:102` | `class TestLuaParserContract(TestCase)` |
+| `TestNewParserFactoryContract` | class | `tests/test_parsers_new.py:134` | `class TestNewParserFactoryContract(TestCase)` |
+| `TestPythonCallExtractionContract` | class | `tests/test_parsers_new.py:151` | `class TestPythonCallExtractionContract(TestCase)` |
+| `TestRubyParserContract` | class | `tests/test_parsers_new.py:15` | `class TestRubyParserContract(TestCase)` |
+| `TestScalaParserContract` | class | `tests/test_parsers_new.py:85` | `class TestScalaParserContract(TestCase)` |
 | `TestSwiftParserContract` | class | `tests/test_parsers_new.py:45` | `class TestSwiftParserContract(TestCase)` |
 | `setUp` | method | `tests/test_parsers_new.py:16` | `def setUp(self)` |
 | `setUp` | method | `tests/test_parsers_new.py:46` | `def setUp(self)` |
@@ -59,6 +80,27 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 | `test_whitespace_code_returns_empty_or_valid` | method | `tests/test_parsers_property.py:208` | `def test_whitespace_code_returns_empty_or_valid(self, ext)` |
 | `wrapper` | function | `tests/test_parsers_property.py:71` | `def wrapper(fn)` |
 | `wrapper` | function | `tests/test_parsers_property.py:77` | `def wrapper(fn)` |
+| `TestProgressReporterContract` | class | `tests/test_progress.py:20` | `class TestProgressReporterContract(TestCase)` |
+| `TestRebuildProgressContract` | class | `tests/test_progress.py:144` | `class TestRebuildProgressContract(TestCase)` |
+| `TestScannerProgressContract` | class | `tests/test_progress.py:114` | `class TestScannerProgressContract(TestCase)` |
+| `_TtyStream` | class | `tests/test_progress.py:15` | `class _TtyStream(StringIO)` |
+| `isatty` | method | `tests/test_progress.py:16` | `def isatty(self)` |
+| `setUp` | method | `tests/test_progress.py:21` | `def setUp(self)` |
+| `setUp` | method | `tests/test_progress.py:115` | `def setUp(self)` |
+| `setUp` | method | `tests/test_progress.py:145` | `def setUp(self)` |
+| `tearDown` | method | `tests/test_progress.py:120` | `def tearDown(self)` |
+| `test_format_duration_formats_minutes_and_hours` | method | `tests/test_progress.py:29` | `def test_format_duration_formats_minutes_and_hours(self)` |
+| `test_progress_reporter_close_ends_line_without_claiming_done` | method | `tests/test_progress.py:87` | `def test_progress_reporter_close_ends_line_without_claiming_done(self)` |
+| `test_progress_reporter_disabled_emits_nothing` | method | `tests/test_progress.py:106` | `def test_progress_reporter_disabled_emits_nothing(self)` |
+| `test_progress_reporter_eta_projects_and_decreases` | method | `tests/test_progress.py:74` | `def test_progress_reporter_eta_projects_and_decreases(self)` |
+| `test_progress_reporter_finish_renders_100_percent_without_eta` | method | `tests/test_progress.py:65` | `def test_progress_reporter_finish_renders_100_percent_without_eta(self)` |
+| `test_progress_reporter_non_tty_omits_carriage_return` | method | `tests/test_progress.py:100` | `def test_progress_reporter_non_tty_omits_carriage_return(self)` |
+| `test_progress_reporter_scan_progress_advances_by_processed_files` | method | `tests/test_progress.py:42` | `def test_progress_reporter_scan_progress_advances_by_processed_files(self)` |
+| `test_progress_reporter_set_stage_uses_weighted_stages` | method | `tests/test_progress.py:52` | `def test_progress_reporter_set_stage_uses_weighted_stages(self)` |
+| `test_progress_reporter_starts_at_zero` | method | `tests/test_progress.py:34` | `def test_progress_reporter_starts_at_zero(self)` |
+| `test_rebuild_passes_reporter_and_finishes_at_100_percent` | method | `tests/test_progress.py:150` | `def test_rebuild_passes_reporter_and_finishes_at_100_percent(self)` |
+| `test_scanner_keeps_batch_logging_without_reporter` | method | `tests/test_progress.py:136` | `def test_scanner_keeps_batch_logging_without_reporter(self)` |
+| `test_scanner_reports_progress_over_scanned_and_skipped_files` | method | `tests/test_progress.py:124` | `def test_scanner_reports_progress_over_scanned_and_skipped_files(self)` |
 | `TestProjectConfigContract` | class | `tests/test_project_config.py:25` | `class TestProjectConfigContract(TestCase)` |
 | `TestViewerModalBehavior` | class | `tests/test_project_config.py:280` | `class TestViewerModalBehavior(TestCase)` |
 | `test_agent_injector_message_overrides` | method | `tests/test_project_config.py:246` | `def test_agent_injector_message_overrides(self)` |
@@ -454,47 +496,5 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 | `_node` | function | `tests/test_sourceview.py:15` | `def _node(nid)` |
 | `setUp` | method | `tests/test_sourceview.py:54` | `def setUp(self)` |
 | `test_both_pages_ship_view_drawer` | method | `tests/test_sourceview.py:78` | `def test_both_pages_ship_view_drawer(self)` |
-| `test_budget_cut_files_say_so` | method | `tests/test_sourceview.py:143` | `def test_budget_cut_files_say_so(self)` |
-| `test_budget_cut_warns_on_console` | method | `tests/test_sourceview.py:170` | `def test_budget_cut_warns_on_console(self)` |
-| `test_build_sources_disabled_flag` | method | `tests/test_sourceview.py:45` | `def test_build_sources_disabled_flag(self)` |
-| `test_build_sources_embeds_truncated_text` | method | `tests/test_sourceview.py:24` | `def test_build_sources_embeds_truncated_text(self)` |
-| `test_build_sources_empty_in_privacy_mode` | method | `tests/test_sourceview.py:40` | `def test_build_sources_empty_in_privacy_mode(self)` |
-| `test_build_sources_respects_caps` | method | `tests/test_sourceview.py:33` | `def test_build_sources_respects_caps(self)` |
-| `test_bundlegraph_propagates_src_and_syms` | method | `tests/test_sourceview.py:71` | `def test_bundlegraph_propagates_src_and_syms(self)` |
-| `test_default_budgets_cover_mid_size_projects` | method | `tests/test_sourceview.py:165` | `def test_default_budgets_cover_mid_size_projects(self)` |
-| `test_empty_files_say_so` | method | `tests/test_sourceview.py:158` | `def test_empty_files_say_so(self)` |
-| `test_forcegraph_embeds_src_fields` | method | `tests/test_sourceview.py:64` | `def test_forcegraph_embeds_src_fields(self)` |
-| `test_missing_source_falls_back_to_live_api` | method | `tests/test_sourceview.py:127` | `def test_missing_source_falls_back_to_live_api(self)` |
-| `test_no_network_requests` | method | `tests/test_sourceview.py:94` | `def test_no_network_requests(self)` |
-| `test_privacy_mode_strips_viewer` | method | `tests/test_sourceview.py:108` | `def test_privacy_mode_strips_viewer(self)` |
-| `test_settings_carry_src_budgets` | method | `tests/test_sourceview.py:89` | `def test_settings_carry_src_budgets(self)` |
-| `test_static_pages_never_probe_the_api` | method | `tests/test_sourceview.py:136` | `def test_static_pages_never_probe_the_api(self)` |
-| `test_theme_tokens_for_both_modes` | method | `tests/test_sourceview.py:102` | `def test_theme_tokens_for_both_modes(self)` |
-| `test_untrusted_source_cannot_break_script` | method | `tests/test_sourceview.py:120` | `def test_untrusted_source_cannot_break_script(self)` |
-| `test_update_refreshes_explorer_sources` | method | `tests/test_sourceview.py:179` | `def test_update_refreshes_explorer_sources(self)` |
-| `TestSymbolIndexContract` | class | `tests/test_symindex.py:20` | `class TestSymbolIndexContract(TestCase)` |
-| `_node` | function | `tests/test_symindex.py:12` | `def _node(nid)` |
-| `setUp` | method | `tests/test_symindex.py:23` | `def setUp(self)` |
-| `test_build_assigns_spans` | method | `tests/test_symindex.py:33` | `def test_build_assigns_spans(self)` |
-| `test_edge_fallback_without_content` | method | `tests/test_symindex.py:81` | `def test_edge_fallback_without_content(self)` |
-| `test_methods_index_matches_pipe_keys` | method | `tests/test_symindex.py:71` | `def test_methods_index_matches_pipe_keys(self)` |
-| `test_python_call_sites_carry_lines` | method | `tests/test_symindex.py:40` | `def test_python_call_sites_carry_lines(self)` |
-| `test_resolve_follows_imports` | method | `tests/test_symindex.py:54` | `def test_resolve_follows_imports(self)` |
-| `test_resolve_prefers_same_file` | method | `tests/test_symindex.py:46` | `def test_resolve_prefers_same_file(self)` |
-| `test_unresolved_and_builtin_tiers` | method | `tests/test_symindex.py:62` | `def test_unresolved_and_builtin_tiers(self)` |
-| `TestTaintAnalyzerContract` | class | `tests/test_taint.py:10` | `class TestTaintAnalyzerContract(TestCase)` |
-| `_make_node` | method | `tests/test_taint.py:17` | `def _make_node(self, nid, label)` |
-| `setUp` | method | `tests/test_taint.py:13` | `def setUp(self)` |
-| `test_dangerous_import_by_language` | method | `tests/test_taint.py:62` | `def test_dangerous_import_by_language(self)` |
-| `test_direct_dangerous_import_found` | method | `tests/test_taint.py:31` | `def test_direct_dangerous_import_found(self)` |
-| `test_empty_graph_returns_empty_result` | method | `tests/test_taint.py:20` | `def test_empty_graph_returns_empty_result(self)` |
-| `test_max_depth_limits_propagation` | method | `tests/test_taint.py:77` | `def test_max_depth_limits_propagation(self)` |
-| `test_no_dangerous_imports_returns_empty` | method | `tests/test_taint.py:25` | `def test_no_dangerous_imports_returns_empty(self)` |
-| `test_taint_path_has_severity` | method | `tests/test_taint.py:70` | `def test_taint_path_has_severity(self)` |
-| `test_taint_propagates_through_resolved_edges` | method | `tests/test_taint.py:38` | `def test_taint_propagates_through_resolved_edges(self)` |
-| `_bkg` | function | `tests/test_taint_bdd.py:112` | `def _bkg()` |
-| `_build_project_files` | function | `tests/test_taint_bdd.py:29` | `def _build_project_files(project, root)` |
-| `_chain_given` | function | `tests/test_taint_bdd.py:144` | `def _chain_given()` |
-| `_chain_given2` | function | `tests/test_taint_bdd.py:163` | `def _chain_given2()` |
 
 Next: [SYMBOLS_p8.md](SYMBOLS_p8.md)
