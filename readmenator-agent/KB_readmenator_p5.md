@@ -369,125 +369,127 @@ Previous: [KB_readmenator_p4.md](KB_readmenator_p4.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `ease` (function, line 111) `def ease(x)`
-  - `fmt_int` (function, line 122) `def fmt_int(n)`
-  - `mix` (function, line 127) `def mix(a, b, t)`
-  - `alpha` (function, line 132) `def alpha(c, a)`
-  - `hash_color` (function, line 137) `def hash_color(digest)`
-  - `short_label` (function, line 146) `def short_label(text, limit)`
-  - `_panel` (function, line 154) `def _panel(cfg)`
-  - `_caption_y` (function, line 159) `def _caption_y(cfg)`
-  - `_graph_boxes` (function, line 164) `def _graph_boxes(cfg)`
-  - `_dna_boxes` (function, line 173) `def _dna_boxes(cfg)`
-  - `_split_boxes` (function, line 182) `def _split_boxes(cfg)`
-  - `community_color` (function, line 191) `def community_color(index)`
-  - `_polyline_point` (function, line 198) `def _polyline_point(points, f)`
-  - `project3d` (function, line 209) `def project3d(p, yaw, pitch, target, scale, center, perspective)`
-  - `_depth_alpha` (function, line 238) `def _depth_alpha(z, fade)`
-  - `_language_color` (function, line 243) `def _language_color(language)`
-  - `mode_color` (function, line 248) `def mode_color(data, nid, mode)`
-  - `_lerp3` (function, line 257) `def _lerp3(a, b, t)`
-  - `_camera_track` (function, line 262) `def _camera_track(keys, f)`
-  - `_place_label` (function, line 273) `def _place_label(d, placed, x, y, text, font, col, a)`
-  - `emit_orb` (function, line 288) `def emit_orb(x, y, r, col, a, fog)`
-  - `emit_beam` (function, line 303) `def emit_beam(points, col, a, width)`
-  - `draw_orb` (function, line 309) `def draw_orb(d, x, y, r, col, a, glow)`
-  - `apply_glow` (function, line 330) `def apply_glow(img, emitters, cfg)`
-  - `_clipped` (function, line 372) `def _clipped(img, box, paint)`
-  - `draw_cloud3d` (function, line 395) `def draw_cloud3d(img, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)`
-  - `_cloud_core` (function, line 439) `def _cloud_core(d, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)`
-  - `_cloud_fog` (function, line 539) `def _cloud_fog(data, proj, birth, lit_nodes, cfg, scale, grow)`
-  - `_growth_pulse` (function, line 577) `def _growth_pulse(d, data, proj, cfg)`
-  - `draw_sphere3d` (function, line 611) `def draw_sphere3d(img, data, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)`
-  - `_sphere_core` (function, line 652) `def _sphere_core(d, data, layout, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)`
-  - `_verdict_badge` (function, line 753) `def _verdict_badge(d, box, text, fonts, lt, dur, col)`
-  - `_scan_cursor` (function, line 768) `def _scan_cursor(d, box, progress, col)`
-  - `_code_tint` (function, line 777) `def _code_tint(line)`
-  - `_packet_offset` (function, line 787) `def _packet_offset(a, b, k)`
-  - `dependencies_available` (function, line 793) `def dependencies_available()`
-  - `resolve_fonts` (function, line 802) `def resolve_fonts()`
-  - `Backdrop` (class, line 841) `class Backdrop`
-  - `_img` (function, line 897) `def _img()`
-  - `draw_grid` (function, line 904) `def draw_grid(img, t, strength, bd)`
-  - `draw_sun` (function, line 924) `def draw_sun(img, a, bd, cy)`
-  - `post` (function, line 941) `def post(img, glitch, seed, boost)`
-  - `glitch_fx` (function, line 960) `def glitch_fx(img, amount, seed)`
-  - `chroma_text` (function, line 983) `def chroma_text(img, xy, text, font, col, spread, anchor)`
-  - `kinetic_text` (function, line 994) `def kinetic_text(img, xy, text, font, col, spread, progress)`
-  - `hud_panel` (function, line 1026) `def hud_panel(d, box, title, fonts, col)`
-  - `draw_header` (function, line 1039) `def draw_header(img, d, gt, total, project, act_label, fonts, width)`
-  - `draw_caption` (function, line 1053) `def draw_caption(d, text, lt, dur, fonts, width, y)`
-  - `CinematicVideoRenderer` (class, line 1069) `class CinematicVideoRenderer`
-  - `hook_lines` (function, line 1795) `def hook_lines(data)`
-  - `score_ping_times` (function, line 1818) `def score_ping_times(scenes, data, cfg)`
-  - `growth_release_times` (function, line 1828) `def growth_release_times(scenes, data, cfg)`
-  - `_ffmeta_escape` (function, line 1846) `def _ffmeta_escape(text)`
-  - `chapter_metadata` (function, line 1854) `def chapter_metadata(scenes, total, cfg, project)`
-  - `_render_frame_bytes` (function, line 1890) `def _render_frame_bytes(fi)`
-  - `_scene_index` (function, line 1898) `def _scene_index(gt)`
-  - `_paint_scene` (function, line 1906) `def _paint_scene(index, lt)`
-  - `_motion_blurred` (function, line 1927) `def _motion_blurred(index, lt)`
-  - `_outgoing_frame` (function, line 1942) `def _outgoing_frame(index)`
-  - `score_sync` (function, line 1951) `def score_sync(scenes, index, lt, cfg, composer)`
-  - `impact_punch` (function, line 1980) `def impact_punch(img, punch, cfg)`
-  - `draw_stars` (function, line 1992) `def draw_stars(d, box, yaw, pitch, gt, count)`
-  - `_scene_hook` (function, line 2027) `def _scene_hook(img, d, lt, gt, sc)`
-  - `_draw_frame` (function, line 2057) `def _draw_frame(fi)`
-  - `_scene_title` (function, line 2088) `def _scene_title(img, d, lt, gt, sc)`
-  - `_scene_card` (function, line 2123) `def _scene_card(img, d, lt, gt, sc)`
-  - `_scene_layers` (function, line 2138) `def _scene_layers(img, d, lt, gt, sc)`
-  - `_scene_gods` (function, line 2163) `def _scene_gods(img, d, lt, gt, sc)`
-  - `_scene_tree` (function, line 2206) `def _scene_tree(img, d, lt, gt, sc)`
-  - `_scene_communities` (function, line 2281) `def _scene_communities(img, d, lt, gt, sc)`
-  - `_scene_graph` (function, line 2325) `def _scene_graph(img, d, lt, gt, sc)`
-  - `_scene_bundle` (function, line 2413) `def _scene_bundle(img, d, lt, gt, sc)`
-  - `_orbit_plan` (function, line 2501) `def _orbit_plan(dur)`
-  - `_scene_orbit` (function, line 2506) `def _scene_orbit(img, d, lt, gt, sc)`
-  - `_scene_sphere` (function, line 2622) `def _scene_sphere(img, d, lt, gt, sc)`
-  - `_growth_frame` (function, line 2683) `def _growth_frame(data, cfg, local_t, phase_dur)`
-  - `_growth_pulse_anchor` (function, line 2744) `def _growth_pulse_anchor(releases, factor, rank)`
-  - `_growth_ticker` (function, line 2769) `def _growth_ticker(d, side, meta, releases, fonts)`
-  - `_scene_growth` (function, line 2805) `def _scene_growth(img, d, lt, gt, sc)`
-  - `_scene_invite` (function, line 2861) `def _scene_invite(img, d, lt, gt, sc)`
-  - `_scene_dna` (function, line 2908) `def _scene_dna(img, d, lt, gt, sc)`
-  - `_scene_outro` (function, line 2967) `def _scene_outro(img, d, lt, gt, sc)`
-  - `_flow_graph` (function, line 2997) `def _flow_graph(kind)`
-  - `_bezier` (function, line 3005) `def _bezier(points, t)`
-  - `_draw_flow_edge` (function, line 3013) `def _draw_flow_edge(d, pts, col, a, width, upto, dashed)`
-  - `_draw_flow_node` (function, line 3032) `def _draw_flow_node(d, node, tf, fonts, col, a, glow, lines)`
-  - `_scene_tiers` (function, line 3055) `def _scene_tiers(img, d, lt, gt, sc)`
-  - `_scene_flow` (function, line 3134) `def _scene_flow(img, d, lt, gt, sc)`
-  - `_img_draw` (function, line 3227) `def _img_draw(img)`
-  - `pr` (function, line 681) `def pr(p)`
-  - `_find` (function, line 806) `def _find(style)`
-  - `__init__` (method, line 844) `def __init__(self, width, height)`
-  - `_sun` (method, line 882) `def _sun(self, r)`
-  - `collect` (method, line 1074) `def collect(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, project_name, content_map...`
-  - `_build_growth` (method, line 1267) `def _build_growth(self, project_root, graph_nodes, graph_links)`
-  - `_build_dep_tree` (method, line 1322) `def _build_dep_tree(self, node_by_id, link_set, god_names)`
-  - `build_scenes` (method, line 1373) `def build_scenes(self, data)`
-  - `graph_positions` (method, line 1411) `def graph_positions(self, data, box)`
-  - `tree_positions` (method, line 1458) `def tree_positions(self, data, box)`
-  - `emergence_frames` (method, line 1501) `def emergence_frames(self, data, box)`
-  - `bundle_groups` (method, line 1511) `def bundle_groups(self, data)`
-  - `ordered_groups` (method, line 1526) `def ordered_groups(self, data)`
-  - `bundle_layout` (method, line 1536) `def bundle_layout(self, data, box)`
-  - `orbit_positions` (method, line 1545) `def orbit_positions(self, data)`
-  - `sphere_layout` (method, line 1555) `def sphere_layout(self, data)`
-  - `orbit_stops` (method, line 1564) `def orbit_stops(self, data, positions)`
-  - `_prepare_layouts` (method, line 1579) `def _prepare_layouts(self, data)`
-  - `_prepare_growth` (method, line 1594) `def _prepare_growth(self, data)`
-  - `render_single_frame` (method, line 1648) `def render_single_frame(self, data, frame_index)`
-  - `render` (method, line 1663) `def render(self, data, output_path)`
-  - `_encode_command` (method, line 1697) `def _encode_command(self, data, scenes, total, output_path, workdir)`
-  - `fingerprint` (method, line 1733) `def fingerprint(self, data)`
-  - `audio_track` (method, line 1771) `def audio_track(self, data, scenes, total, workdir)`
-  - `factor` (function, line 2712) `def factor(born)`
-  - `tf` (function, line 3075) `def tf(x, y)`
-  - `tf` (function, line 3173) `def tf(x, y)`
-  - `plain` (function, line 1745) `def plain(value)`
-- Depends on: `readmenator/_config.py`, `readmenator/_flowcharts.py`, `readmenator/_githistory.py`, `readmenator/_graphlayout.py`, `readmenator/_models.py`, `readmenator/_rank.py`, `readmenator/_soundtrack.py`
-- Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_soundtrack.py`, `tests/test_video.py`
+  - `ease` (function, line 112) `def ease(x)`
+  - `fmt_int` (function, line 123) `def fmt_int(n)`
+  - `mix` (function, line 128) `def mix(a, b, t)`
+  - `alpha` (function, line 133) `def alpha(c, a)`
+  - `hash_color` (function, line 138) `def hash_color(digest)`
+  - `short_label` (function, line 147) `def short_label(text, limit)`
+  - `_panel` (function, line 155) `def _panel(cfg)`
+  - `_caption_y` (function, line 160) `def _caption_y(cfg)`
+  - `_graph_boxes` (function, line 165) `def _graph_boxes(cfg)`
+  - `_dna_boxes` (function, line 174) `def _dna_boxes(cfg)`
+  - `_split_boxes` (function, line 183) `def _split_boxes(cfg)`
+  - `community_color` (function, line 192) `def community_color(index)`
+  - `_polyline_point` (function, line 199) `def _polyline_point(points, f)`
+  - `project3d` (function, line 210) `def project3d(p, yaw, pitch, target, scale, center, perspective)`
+  - `_depth_alpha` (function, line 239) `def _depth_alpha(z, fade)`
+  - `_language_color` (function, line 244) `def _language_color(language)`
+  - `mode_color` (function, line 249) `def mode_color(data, nid, mode)`
+  - `_lerp3` (function, line 258) `def _lerp3(a, b, t)`
+  - `_camera_track` (function, line 263) `def _camera_track(keys, f)`
+  - `_place_label` (function, line 274) `def _place_label(d, placed, x, y, text, font, col, a)`
+  - `emit_orb` (function, line 289) `def emit_orb(x, y, r, col, a, fog)`
+  - `emit_beam` (function, line 304) `def emit_beam(points, col, a, width)`
+  - `draw_orb` (function, line 310) `def draw_orb(d, x, y, r, col, a, glow)`
+  - `apply_glow` (function, line 331) `def apply_glow(img, emitters, cfg)`
+  - `_clipped` (function, line 373) `def _clipped(img, box, paint)`
+  - `draw_cloud3d` (function, line 396) `def draw_cloud3d(img, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)`
+  - `_cloud_core` (function, line 440) `def _cloud_core(d, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)`
+  - `_cloud_fog` (function, line 540) `def _cloud_fog(data, proj, birth, lit_nodes, cfg, scale, grow)`
+  - `_growth_pulse` (function, line 578) `def _growth_pulse(d, data, proj, cfg)`
+  - `draw_sphere3d` (function, line 612) `def draw_sphere3d(img, data, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)`
+  - `_sphere_core` (function, line 653) `def _sphere_core(d, data, layout, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)`
+  - `_verdict_badge` (function, line 754) `def _verdict_badge(d, box, text, fonts, lt, dur, col)`
+  - `_scan_cursor` (function, line 769) `def _scan_cursor(d, box, progress, col)`
+  - `_code_tint` (function, line 778) `def _code_tint(line)`
+  - `_packet_offset` (function, line 788) `def _packet_offset(a, b, k)`
+  - `dependencies_available` (function, line 794) `def dependencies_available()`
+  - `resolve_fonts` (function, line 803) `def resolve_fonts()`
+  - `Backdrop` (class, line 842) `class Backdrop`
+  - `_img` (function, line 898) `def _img()`
+  - `draw_grid` (function, line 905) `def draw_grid(img, t, strength, bd)`
+  - `draw_sun` (function, line 925) `def draw_sun(img, a, bd, cy)`
+  - `post` (function, line 942) `def post(img, glitch, seed, boost)`
+  - `glitch_fx` (function, line 961) `def glitch_fx(img, amount, seed)`
+  - `chroma_text` (function, line 984) `def chroma_text(img, xy, text, font, col, spread, anchor)`
+  - `kinetic_text` (function, line 995) `def kinetic_text(img, xy, text, font, col, spread, progress)`
+  - `hud_panel` (function, line 1027) `def hud_panel(d, box, title, fonts, col)`
+  - `draw_header` (function, line 1040) `def draw_header(img, d, gt, total, project, act_label, fonts, width)`
+  - `draw_caption` (function, line 1054) `def draw_caption(d, text, lt, dur, fonts, width, y)`
+  - `CinematicVideoRenderer` (class, line 1070) `class CinematicVideoRenderer`
+  - `hook_lines` (function, line 1851) `def hook_lines(data)`
+  - `score_ping_times` (function, line 1874) `def score_ping_times(scenes, data, cfg)`
+  - `growth_release_times` (function, line 1884) `def growth_release_times(scenes, data, cfg)`
+  - `_ffmeta_escape` (function, line 1902) `def _ffmeta_escape(text)`
+  - `chapter_metadata` (function, line 1910) `def chapter_metadata(scenes, total, cfg, project)`
+  - `_render_frame_bytes` (function, line 1946) `def _render_frame_bytes(fi)`
+  - `_scene_index` (function, line 1954) `def _scene_index(gt)`
+  - `_paint_scene` (function, line 1962) `def _paint_scene(index, lt)`
+  - `_motion_blurred` (function, line 1983) `def _motion_blurred(index, lt)`
+  - `_outgoing_frame` (function, line 1998) `def _outgoing_frame(index)`
+  - `score_sync` (function, line 2007) `def score_sync(scenes, index, lt, cfg, composer)`
+  - `impact_punch` (function, line 2036) `def impact_punch(img, punch, cfg)`
+  - `draw_stars` (function, line 2048) `def draw_stars(d, box, yaw, pitch, gt, count)`
+  - `_scene_hook` (function, line 2083) `def _scene_hook(img, d, lt, gt, sc)`
+  - `_draw_frame` (function, line 2113) `def _draw_frame(fi)`
+  - `_scene_title` (function, line 2144) `def _scene_title(img, d, lt, gt, sc)`
+  - `_scene_card` (function, line 2179) `def _scene_card(img, d, lt, gt, sc)`
+  - `_scene_layers` (function, line 2194) `def _scene_layers(img, d, lt, gt, sc)`
+  - `_scene_gods` (function, line 2219) `def _scene_gods(img, d, lt, gt, sc)`
+  - `_scene_tree` (function, line 2262) `def _scene_tree(img, d, lt, gt, sc)`
+  - `_scene_communities` (function, line 2337) `def _scene_communities(img, d, lt, gt, sc)`
+  - `_scene_graph` (function, line 2381) `def _scene_graph(img, d, lt, gt, sc)`
+  - `_scene_bundle` (function, line 2469) `def _scene_bundle(img, d, lt, gt, sc)`
+  - `_orbit_plan` (function, line 2557) `def _orbit_plan(dur)`
+  - `_scene_orbit` (function, line 2562) `def _scene_orbit(img, d, lt, gt, sc)`
+  - `_scene_sphere` (function, line 2678) `def _scene_sphere(img, d, lt, gt, sc)`
+  - `_growth_frame` (function, line 2739) `def _growth_frame(data, cfg, local_t, phase_dur)`
+  - `_growth_pulse_anchor` (function, line 2800) `def _growth_pulse_anchor(releases, factor, rank)`
+  - `_growth_ticker` (function, line 2825) `def _growth_ticker(d, side, meta, releases, fonts)`
+  - `_scene_growth` (function, line 2861) `def _scene_growth(img, d, lt, gt, sc)`
+  - `_scene_invite` (function, line 2917) `def _scene_invite(img, d, lt, gt, sc)`
+  - `_scene_dna` (function, line 2964) `def _scene_dna(img, d, lt, gt, sc)`
+  - `_scene_outro` (function, line 3023) `def _scene_outro(img, d, lt, gt, sc)`
+  - `_flow_graph` (function, line 3053) `def _flow_graph(kind)`
+  - `_bezier` (function, line 3061) `def _bezier(points, t)`
+  - `_draw_flow_edge` (function, line 3069) `def _draw_flow_edge(d, pts, col, a, width, upto, dashed)`
+  - `_draw_flow_node` (function, line 3088) `def _draw_flow_node(d, node, tf, fonts, col, a, glow, lines)`
+  - `_scene_tiers` (function, line 3111) `def _scene_tiers(img, d, lt, gt, sc)`
+  - `_scene_flow` (function, line 3190) `def _scene_flow(img, d, lt, gt, sc)`
+  - `_img_draw` (function, line 3283) `def _img_draw(img)`
+  - `pr` (function, line 682) `def pr(p)`
+  - `_find` (function, line 807) `def _find(style)`
+  - `__init__` (method, line 845) `def __init__(self, width, height)`
+  - `_sun` (method, line 883) `def _sun(self, r)`
+  - `collect` (method, line 1075) `def collect(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, project_name, content_map...`
+  - `_build_growth` (method, line 1268) `def _build_growth(self, project_root, graph_nodes, graph_links)`
+  - `_build_dep_tree` (method, line 1323) `def _build_dep_tree(self, node_by_id, link_set, god_names)`
+  - `build_scenes` (method, line 1374) `def build_scenes(self, data)`
+  - `graph_positions` (method, line 1412) `def graph_positions(self, data, box)`
+  - `tree_positions` (method, line 1459) `def tree_positions(self, data, box)`
+  - `emergence_frames` (method, line 1502) `def emergence_frames(self, data, box)`
+  - `bundle_groups` (method, line 1513) `def bundle_groups(self, data)`
+  - `ordered_groups` (method, line 1528) `def ordered_groups(self, data)`
+  - `bundle_layout` (method, line 1538) `def bundle_layout(self, data, box)`
+  - `orbit_positions` (method, line 1547) `def orbit_positions(self, data)`
+  - `sphere_layout` (method, line 1558) `def sphere_layout(self, data)`
+  - `orbit_stops` (method, line 1567) `def orbit_stops(self, data, positions)`
+  - `_prepare_layouts` (method, line 1582) `def _prepare_layouts(self, data)`
+  - `_prepare_growth` (method, line 1597) `def _prepare_growth(self, data)`
+  - `render_single_frame` (method, line 1651) `def render_single_frame(self, data, frame_index)`
+  - `render` (method, line 1666) `def render(self, data, output_path)`
+  - `_resolve_encoder` (method, line 1705) `def _resolve_encoder(self)`
+  - `_stream_encoding` (method, line 1714) `def _stream_encoding(self, cmd, n_frames, jobs)`
+  - `_encode_command` (method, line 1751) `def _encode_command(self, data, scenes, total, output_path, workdir, encoder)`
+  - `fingerprint` (method, line 1789) `def fingerprint(self, data)`
+  - `audio_track` (method, line 1827) `def audio_track(self, data, scenes, total, workdir)`
+  - `factor` (function, line 2768) `def factor(born)`
+  - `tf` (function, line 3131) `def tf(x, y)`
+  - `tf` (function, line 3229) `def tf(x, y)`
+  - `plain` (function, line 1801) `def plain(value)`
+- Depends on: `readmenator/_config.py`, `readmenator/_flowcharts.py`, `readmenator/_githistory.py`, `readmenator/_gpu.py`, `readmenator/_graphlayout.py`, `readmenator/_models.py`, `readmenator/_rank.py`, `readmenator/_soundtrack.py`
+- Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_gpu.py`, `tests/test_soundtrack.py`, `tests/test_video.py`
 
 
 Next: [KB_readmenator_p6.md](KB_readmenator_p6.md)

@@ -1,6 +1,31 @@
 # API (page 3 of 3)
 Previous: [API_p2.md](API_p2.md)
 
+## readmenator/_taint.py
+Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+Imported by: `readmenator/_pipeline.py`, `tests/test_taint.py`, `tests/test_taint_bdd.py`
+- `TaintAnalyzer.__init__` (method) `readmenator/_taint.py:73` `def __init__(self, config)`
+- `TaintAnalyzer.analyze` (method) `readmenator/_taint.py:77` `def analyze(self, nodes, edges, resolved_edges)` -- Run taint propagation analysis on the codebase.
+
+## readmenator/_uml.py
+Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+Imported by: `readmenator/__init__.py`, `readmenator/_documentation.py`, `readmenator/_pipeline.py`, `tests/test_uml.py`
+- `UmlGenerator.__init__` (method) `readmenator/_uml.py:36` `def __init__(self, config)`
+- `UmlGenerator.render_mermaid_class_diagram` (method) `readmenator/_uml.py:39` `def render_mermaid_class_diagram(self, nodes, edges)`
+- `UmlGenerator.generate_code` (method) `readmenator/_uml.py:129` `def generate_code(self, nodes, edges, target_language)`
+
+## readmenator/_uncertainty.py
+Depends on: `readmenator/_config.py`, `readmenator/_receipts.py`
+Imported by: `readmenator/_app.py`, `tests/test_receipts.py`
+- `featurize` (function) `readmenator/_uncertainty.py:83` `def featurize(edge, known_observed)`
+- `HeuristicScorer.score` (method) `readmenator/_uncertainty.py:129` `def score(self, features)`
+- `RandomForestScorer.__init__` (method) `readmenator/_uncertainty.py:143` `def __init__(self, n_estimators, random_state)`
+- `RandomForestScorer.available` (method) `readmenator/_uncertainty.py:149` `def available()`
+- `RandomForestScorer.fit` (method) `readmenator/_uncertainty.py:156` `def fit(self, x, y)`
+- `RandomForestScorer.score` (method) `readmenator/_uncertainty.py:171` `def score(self, features)`
+- `predict_uncertain_edges` (function) `readmenator/_uncertainty.py:187` `def predict_uncertain_edges(candidate_edges, known_observed, config, min_confidence, scorer)` -- Predict outcome probabilities for candidate edges.
+- `prediction_edges` (function) `readmenator/_uncertainty.py:214` `def prediction_edges(predictions, provenance_version)` -- Convert predictions into EdgeInfo records (kind=predicted).
+
 ## readmenator/_vendor/force-graph.min.js
 - `t` (function) `readmenator/_vendor/force-graph.min.js:2` -- Version 1.52.0 force-graph - https://github.com/vasturiano/force-graph
 - `n` (function) `readmenator/_vendor/force-graph.min.js:2` -- Version 1.52.0 force-graph - https://github.com/vasturiano/force-graph
@@ -32,62 +57,62 @@ Previous: [API_p2.md](API_p2.md)
 - `s` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
 
 ## readmenator/_video.py
-Depends on: `readmenator/_config.py`, `readmenator/_flowcharts.py`, `readmenator/_githistory.py`, `readmenator/_graphlayout.py`, `readmenator/_models.py`, `readmenator/_rank.py`, `readmenator/_soundtrack.py`
-Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_soundtrack.py`, `tests/test_video.py`
-- `ease` (function) `readmenator/_video.py:111` `def ease(x)` -- Quintic smootherstep clamped to [0, 1].
-- `fmt_int` (function) `readmenator/_video.py:122` `def fmt_int(n)` -- Group thousands with commas.
-- `mix` (function) `readmenator/_video.py:127` `def mix(a, b, t)` -- Linear blend of two RGB colors.
-- `alpha` (function) `readmenator/_video.py:132` `def alpha(c, a)` -- RGB color plus an alpha in [0, 1] as an RGBA tuple.
-- `hash_color` (function) `readmenator/_video.py:137` `def hash_color(digest)` -- Neon color derived from a digest: the file fingerprint.
-- `short_label` (function) `readmenator/_video.py:146` `def short_label(text, limit)` -- Truncate a label to a character budget without newlines.
-- `community_color` (function) `readmenator/_video.py:191` `def community_color(index)` -- Neon color for a community index (grey for unassigned).
-- `project3d` (function) `readmenator/_video.py:209` `def project3d(p, yaw, pitch, target, scale, center, perspective)` -- Project a 3D point through an orbiting perspective camera.
-- `mode_color` (function) `readmenator/_video.py:248` `def mode_color(data, nid, mode)` -- Node color under an explorer color mode (community, layer, language).
-- `emit_orb` (function) `readmenator/_video.py:288` `def emit_orb(x, y, r, col, a, fog)` -- Record a light source for the glow pass of the surface being painted.
-- `emit_beam` (function) `readmenator/_video.py:303` `def emit_beam(points, col, a, width)` -- Record a glowing polyline for the glow pass of the surface being painted.
-- `draw_orb` (function) `readmenator/_video.py:309` `def draw_orb(d, x, y, r, col, a, glow)` -- Draw a luminous node: colored body, lighter heart, white-hot core, emitted light.
-- `apply_glow` (function) `readmenator/_video.py:330` `def apply_glow(img, emitters, cfg)` -- Add the light of every recorded emitter to *img* (additive bloom).
-- `draw_cloud3d` (function) `readmenator/_video.py:395` `def draw_cloud3d(img, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)` -- Draw the 3D force graph (graph-force 3D view) through an orbiting camera.
-- `draw_sphere3d` (function) `readmenator/_video.py:611` `def draw_sphere3d(img, data, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)` -- Draw the bundled sphere, optionally morphing out of the 3D force layout.
-- `pr` (function) `readmenator/_video.py:681` `def pr(p)` -- Project a layout point through the scene camera.
-- `dependencies_available` (function) `readmenator/_video.py:793` `def dependencies_available()` -- Check that PIL and ffmpeg exist for video rendering.
-- `resolve_fonts` (function) `readmenator/_video.py:802` `def resolve_fonts()` -- Resolve monospace fonts through fontconfig with PIL fallback.
-- `Backdrop.__init__` (method) `readmenator/_video.py:844` `def __init__(self, width, height)` -- Build the gradient sky, star field, sun and CRT mask.
-- `draw_grid` (function) `readmenator/_video.py:904` `def draw_grid(img, t, strength, bd)` -- Draw the scrolling perspective grid below the horizon.
-- `draw_sun` (function) `readmenator/_video.py:924` `def draw_sun(img, a, bd, cy)` -- Paste the striped synthwave sun behind the horizon.
-- `post` (function) `readmenator/_video.py:941` `def post(img, glitch, seed, boost)` -- Apply bloom (lifted by *boost* on the beat), scanlines, vignette and optional glitch.
-- `glitch_fx` (function) `readmenator/_video.py:960` `def glitch_fx(img, amount, seed)` -- RGB split plus horizontal slice displacement.
-- `chroma_text` (function) `readmenator/_video.py:983` `def chroma_text(img, xy, text, font, col, spread, anchor)` -- Draw text with red/cyan CRT chromatic aberration.
-- `kinetic_text` (function) `readmenator/_video.py:994` `def kinetic_text(img, xy, text, font, col, spread, progress)` -- Draw centred text revealed character by character with chromatic edges.
-- `hud_panel` (function) `readmenator/_video.py:1026` `def hud_panel(d, box, title, fonts, col)` -- Draw a translucent HUD panel with neon edge and corner brackets.
-- `draw_header` (function) `readmenator/_video.py:1039` `def draw_header(img, d, gt, total, project, act_label, fonts, width)` -- Draw the top strip with project title, act label and progress.
-- `draw_caption` (function) `readmenator/_video.py:1053` `def draw_caption(d, text, lt, dur, fonts, width, y)` -- Draw the lower-third narration line with typing effect.
-- `CinematicVideoRenderer.collect` (method) `readmenator/_video.py:1074` `def collect(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, project_name, content_map...` -- Collect every number each scene draws, from real scan data.
-- `CinematicVideoRenderer.build_scenes` (method) `readmenator/_video.py:1373` `def build_scenes(self, data)` -- Lay every scene on the global clock.
-- `CinematicVideoRenderer.graph_positions` (method) `readmenator/_video.py:1411` `def graph_positions(self, data, box)` -- Compute deterministic positions for graph nodes inside a box.
-- `CinematicVideoRenderer.tree_positions` (method) `readmenator/_video.py:1458` `def tree_positions(self, data, box)` -- Place the full BFS tree radially: root in the center, one ring per depth.
-- `CinematicVideoRenderer.emergence_frames` (method) `readmenator/_video.py:1501` `def emergence_frames(self, data, box)` -- ForceAtlas2 snapshots of the resolved import graph fitted to a pixel box.
-- `CinematicVideoRenderer.bundle_groups` (method) `readmenator/_video.py:1511` `def bundle_groups(self, data)` -- Group graph files by community (hubs first), unassigned files last.
-- `CinematicVideoRenderer.ordered_groups` (method) `readmenator/_video.py:1526` `def ordered_groups(self, data)` -- Bundle groups reordered to shorten bundled edges (same optimizer as the explorer).
-- `CinematicVideoRenderer.bundle_layout` (method) `readmenator/_video.py:1536` `def bundle_layout(self, data, box)` -- Hierarchical edge bundling of resolved imports grouped by community.
-- `CinematicVideoRenderer.orbit_positions` (method) `readmenator/_video.py:1545` `def orbit_positions(self, data)` -- 3D ForceAtlas2 layout of the graph, centered and scaled to the unit sphere.
-- `CinematicVideoRenderer.sphere_layout` (method) `readmenator/_video.py:1555` `def sphere_layout(self, data)` -- Spherical edge bundling of resolved imports on community caps.
-- `CinematicVideoRenderer.orbit_stops` (method) `readmenator/_video.py:1564` `def orbit_stops(self, data, positions)` -- Camera tour stops: the largest communities with their 3D centroid.
-- `CinematicVideoRenderer.render_single_frame` (method) `readmenator/_video.py:1648` `def render_single_frame(self, data, frame_index)` -- Render one frame to raw RGB bytes without touching ffmpeg.
-- `CinematicVideoRenderer.render` (method) `readmenator/_video.py:1663` `def render(self, data, output_path)` -- Render all frames and encode to mp4, muxing music if configured.
-- `CinematicVideoRenderer.fingerprint` (method) `readmenator/_video.py:1733` `def fingerprint(self, data)` -- Digest everything the rendered video depends on.
-- `plain` (function) `readmenator/_video.py:1745` `def plain(value)` -- Convert payload objects to canonical JSON values.
-- `CinematicVideoRenderer.audio_track` (method) `readmenator/_video.py:1771` `def audio_track(self, data, scenes, total, workdir)` -- Return the audio file to mux, or "" for a silent video.
-- `hook_lines` (function) `readmenator/_video.py:1795` `def hook_lines(data)` -- Cold-open statements: the most striking measured facts of the project.
-- `score_ping_times` (function) `readmenator/_video.py:1818` `def score_ping_times(scenes, data, cfg)` -- Video-clock seconds of every pinged moment: cold-open lines, then releases.
-- `growth_release_times` (function) `readmenator/_video.py:1828` `def growth_release_times(scenes, data, cfg)` -- Video-clock seconds at which each release lands in the growth act.
-- `chapter_metadata` (function) `readmenator/_video.py:1854` `def chapter_metadata(scenes, total, cfg, project)` -- Render ffmetadata chapters, one per act, starting at its title card.
-- `score_sync` (function) `readmenator/_video.py:1951` `def score_sync(scenes, index, lt, cfg, composer)` -- Return (beat, punch) in [0, 1] for a frame, matching the generated score.
-- `impact_punch` (function) `readmenator/_video.py:1980` `def impact_punch(img, punch, cfg)` -- Zoom-punch and flash a frame on a cut (punch in [0, 1]).
-- `draw_stars` (function) `readmenator/_video.py:1992` `def draw_stars(d, box, yaw, pitch, gt, count)` -- Draw a deterministic star field that turns with the 3D camera.
-- `factor` (function) `readmenator/_video.py:2712` `def factor(born)` -- Birth weight of an element that entered the repository at *born*.
-- `tf` (function) `readmenator/_video.py:3075` `def tf(x, y)` -- Diagram to frame coordinates.
-- `tf` (function) `readmenator/_video.py:3173` `def tf(x, y)` -- Diagram to frame coordinates around the moving focus.
+Depends on: `readmenator/_config.py`, `readmenator/_flowcharts.py`, `readmenator/_githistory.py`, `readmenator/_gpu.py`, `readmenator/_graphlayout.py`, `readmenator/_models.py`, `readmenator/_rank.py`, `readmenator/_soundtrack.py`
+Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_gpu.py`, `tests/test_soundtrack.py`, `tests/test_video.py`
+- `ease` (function) `readmenator/_video.py:112` `def ease(x)` -- Quintic smootherstep clamped to [0, 1].
+- `fmt_int` (function) `readmenator/_video.py:123` `def fmt_int(n)` -- Group thousands with commas.
+- `mix` (function) `readmenator/_video.py:128` `def mix(a, b, t)` -- Linear blend of two RGB colors.
+- `alpha` (function) `readmenator/_video.py:133` `def alpha(c, a)` -- RGB color plus an alpha in [0, 1] as an RGBA tuple.
+- `hash_color` (function) `readmenator/_video.py:138` `def hash_color(digest)` -- Neon color derived from a digest: the file fingerprint.
+- `short_label` (function) `readmenator/_video.py:147` `def short_label(text, limit)` -- Truncate a label to a character budget without newlines.
+- `community_color` (function) `readmenator/_video.py:192` `def community_color(index)` -- Neon color for a community index (grey for unassigned).
+- `project3d` (function) `readmenator/_video.py:210` `def project3d(p, yaw, pitch, target, scale, center, perspective)` -- Project a 3D point through an orbiting perspective camera.
+- `mode_color` (function) `readmenator/_video.py:249` `def mode_color(data, nid, mode)` -- Node color under an explorer color mode (community, layer, language).
+- `emit_orb` (function) `readmenator/_video.py:289` `def emit_orb(x, y, r, col, a, fog)` -- Record a light source for the glow pass of the surface being painted.
+- `emit_beam` (function) `readmenator/_video.py:304` `def emit_beam(points, col, a, width)` -- Record a glowing polyline for the glow pass of the surface being painted.
+- `draw_orb` (function) `readmenator/_video.py:310` `def draw_orb(d, x, y, r, col, a, glow)` -- Draw a luminous node: colored body, lighter heart, white-hot core, emitted light.
+- `apply_glow` (function) `readmenator/_video.py:331` `def apply_glow(img, emitters, cfg)` -- Add the light of every recorded emitter to *img* (additive bloom).
+- `draw_cloud3d` (function) `readmenator/_video.py:396` `def draw_cloud3d(img, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)` -- Draw the 3D force graph (graph-force 3D view) through an orbiting camera.
+- `draw_sphere3d` (function) `readmenator/_video.py:612` `def draw_sphere3d(img, data, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)` -- Draw the bundled sphere, optionally morphing out of the 3D force layout.
+- `pr` (function) `readmenator/_video.py:682` `def pr(p)` -- Project a layout point through the scene camera.
+- `dependencies_available` (function) `readmenator/_video.py:794` `def dependencies_available()` -- Check that PIL and ffmpeg exist for video rendering.
+- `resolve_fonts` (function) `readmenator/_video.py:803` `def resolve_fonts()` -- Resolve monospace fonts through fontconfig with PIL fallback.
+- `Backdrop.__init__` (method) `readmenator/_video.py:845` `def __init__(self, width, height)` -- Build the gradient sky, star field, sun and CRT mask.
+- `draw_grid` (function) `readmenator/_video.py:905` `def draw_grid(img, t, strength, bd)` -- Draw the scrolling perspective grid below the horizon.
+- `draw_sun` (function) `readmenator/_video.py:925` `def draw_sun(img, a, bd, cy)` -- Paste the striped synthwave sun behind the horizon.
+- `post` (function) `readmenator/_video.py:942` `def post(img, glitch, seed, boost)` -- Apply bloom (lifted by *boost* on the beat), scanlines, vignette and optional glitch.
+- `glitch_fx` (function) `readmenator/_video.py:961` `def glitch_fx(img, amount, seed)` -- RGB split plus horizontal slice displacement.
+- `chroma_text` (function) `readmenator/_video.py:984` `def chroma_text(img, xy, text, font, col, spread, anchor)` -- Draw text with red/cyan CRT chromatic aberration.
+- `kinetic_text` (function) `readmenator/_video.py:995` `def kinetic_text(img, xy, text, font, col, spread, progress)` -- Draw centred text revealed character by character with chromatic edges.
+- `hud_panel` (function) `readmenator/_video.py:1027` `def hud_panel(d, box, title, fonts, col)` -- Draw a translucent HUD panel with neon edge and corner brackets.
+- `draw_header` (function) `readmenator/_video.py:1040` `def draw_header(img, d, gt, total, project, act_label, fonts, width)` -- Draw the top strip with project title, act label and progress.
+- `draw_caption` (function) `readmenator/_video.py:1054` `def draw_caption(d, text, lt, dur, fonts, width, y)` -- Draw the lower-third narration line with typing effect.
+- `CinematicVideoRenderer.collect` (method) `readmenator/_video.py:1075` `def collect(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, project_name, content_map...` -- Collect every number each scene draws, from real scan data.
+- `CinematicVideoRenderer.build_scenes` (method) `readmenator/_video.py:1374` `def build_scenes(self, data)` -- Lay every scene on the global clock.
+- `CinematicVideoRenderer.graph_positions` (method) `readmenator/_video.py:1412` `def graph_positions(self, data, box)` -- Compute deterministic positions for graph nodes inside a box.
+- `CinematicVideoRenderer.tree_positions` (method) `readmenator/_video.py:1459` `def tree_positions(self, data, box)` -- Place the full BFS tree radially: root in the center, one ring per depth.
+- `CinematicVideoRenderer.emergence_frames` (method) `readmenator/_video.py:1502` `def emergence_frames(self, data, box)` -- ForceAtlas2 snapshots of the resolved import graph fitted to a pixel box.
+- `CinematicVideoRenderer.bundle_groups` (method) `readmenator/_video.py:1513` `def bundle_groups(self, data)` -- Group graph files by community (hubs first), unassigned files last.
+- `CinematicVideoRenderer.ordered_groups` (method) `readmenator/_video.py:1528` `def ordered_groups(self, data)` -- Bundle groups reordered to shorten bundled edges (same optimizer as the explorer).
+- `CinematicVideoRenderer.bundle_layout` (method) `readmenator/_video.py:1538` `def bundle_layout(self, data, box)` -- Hierarchical edge bundling of resolved imports grouped by community.
+- `CinematicVideoRenderer.orbit_positions` (method) `readmenator/_video.py:1547` `def orbit_positions(self, data)` -- 3D ForceAtlas2 layout of the graph, centered and scaled to the unit sphere.
+- `CinematicVideoRenderer.sphere_layout` (method) `readmenator/_video.py:1558` `def sphere_layout(self, data)` -- Spherical edge bundling of resolved imports on community caps.
+- `CinematicVideoRenderer.orbit_stops` (method) `readmenator/_video.py:1567` `def orbit_stops(self, data, positions)` -- Camera tour stops: the largest communities with their 3D centroid.
+- `CinematicVideoRenderer.render_single_frame` (method) `readmenator/_video.py:1651` `def render_single_frame(self, data, frame_index)` -- Render one frame to raw RGB bytes without touching ffmpeg.
+- `CinematicVideoRenderer.render` (method) `readmenator/_video.py:1666` `def render(self, data, output_path)` -- Render all frames and encode to mp4, muxing music if configured.
+- `CinematicVideoRenderer.fingerprint` (method) `readmenator/_video.py:1789` `def fingerprint(self, data)` -- Digest everything the rendered video depends on.
+- `plain` (function) `readmenator/_video.py:1801` `def plain(value)` -- Convert payload objects to canonical JSON values.
+- `CinematicVideoRenderer.audio_track` (method) `readmenator/_video.py:1827` `def audio_track(self, data, scenes, total, workdir)` -- Return the audio file to mux, or "" for a silent video.
+- `hook_lines` (function) `readmenator/_video.py:1851` `def hook_lines(data)` -- Cold-open statements: the most striking measured facts of the project.
+- `score_ping_times` (function) `readmenator/_video.py:1874` `def score_ping_times(scenes, data, cfg)` -- Video-clock seconds of every pinged moment: cold-open lines, then releases.
+- `growth_release_times` (function) `readmenator/_video.py:1884` `def growth_release_times(scenes, data, cfg)` -- Video-clock seconds at which each release lands in the growth act.
+- `chapter_metadata` (function) `readmenator/_video.py:1910` `def chapter_metadata(scenes, total, cfg, project)` -- Render ffmetadata chapters, one per act, starting at its title card.
+- `score_sync` (function) `readmenator/_video.py:2007` `def score_sync(scenes, index, lt, cfg, composer)` -- Return (beat, punch) in [0, 1] for a frame, matching the generated score.
+- `impact_punch` (function) `readmenator/_video.py:2036` `def impact_punch(img, punch, cfg)` -- Zoom-punch and flash a frame on a cut (punch in [0, 1]).
+- `draw_stars` (function) `readmenator/_video.py:2048` `def draw_stars(d, box, yaw, pitch, gt, count)` -- Draw a deterministic star field that turns with the 3D camera.
+- `factor` (function) `readmenator/_video.py:2768` `def factor(born)` -- Birth weight of an element that entered the repository at *born*.
+- `tf` (function) `readmenator/_video.py:3131` `def tf(x, y)` -- Diagram to frame coordinates.
+- `tf` (function) `readmenator/_video.py:3229` `def tf(x, y)` -- Diagram to frame coordinates around the moving focus.
 
 ## readmenator/_viewer_ui.py
 Depends on: `readmenator/_project_config.py`

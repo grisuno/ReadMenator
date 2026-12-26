@@ -137,6 +137,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_documentation.py` -> `readmenator/_rank.py`
 - `readmenator/_documentation.py` -> `readmenator/_uml.py`
 - `readmenator/_embed.py` -> `readmenator/_config.py`
+- `readmenator/_embed.py` -> `readmenator/_gpu.py`
 - `readmenator/_exclusions.py` -> `readmenator/_config.py`
 - `readmenator/_explain.py` -> `readmenator/_category.py`
 - `readmenator/_explain.py` -> `readmenator/_rank.py`
@@ -181,6 +182,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_githistory.py` -> `readmenator/_models.py`
 - `readmenator/_githistory.py` -> `readmenator/_resolver.py`
 - `readmenator/_githistory.py` -> `readmenator/_scanner.py`
+- `readmenator/_graphlayout.py` -> `readmenator/__init__.py`
 - `readmenator/_graphrag.py` -> `readmenator/_analyzer.py`
 - `readmenator/_graphrag.py` -> `readmenator/_category.py`
 - `readmenator/_graphrag.py` -> `readmenator/_config.py`
@@ -307,6 +309,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_video.py` -> `readmenator/_config.py`
 - `readmenator/_video.py` -> `readmenator/_flowcharts.py`
 - `readmenator/_video.py` -> `readmenator/_githistory.py`
+- `readmenator/_video.py` -> `readmenator/_gpu.py`
 - `readmenator/_video.py` -> `readmenator/_graphlayout.py`
 - `readmenator/_video.py` -> `readmenator/_models.py`
 - `readmenator/_video.py` -> `readmenator/_rank.py`
@@ -475,6 +478,10 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `tests/test_githistory.py` -> `readmenator/_config.py`
 - `tests/test_githistory.py` -> `readmenator/_githistory.py`
 - `tests/test_githistory.py` -> `readmenator/_gitmeta.py`
+- `tests/test_gpu.py` -> `readmenator/_config.py`
+- `tests/test_gpu.py` -> `readmenator/_gpu.py`
+- `tests/test_gpu.py` -> `readmenator/_graphlayout.py`
+- `tests/test_gpu.py` -> `readmenator/_video.py`
 - `tests/test_graphlayout.py` -> `readmenator/_graphlayout.py`
 - `tests/test_graphrag.py` -> `readmenator/_config.py`
 - `tests/test_graphrag.py` -> `readmenator/_graphrag.py`
@@ -489,12 +496,5 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `tests/test_htmlpack.py` -> `readmenator/_app.py`
 - `tests/test_htmlpack.py` -> `readmenator/_config.py`
 - `tests/test_htmlpack.py` -> `readmenator/_htmlpack.py`
-- `tests/test_integration.py` -> `readmenator/_app.py`
-- `tests/test_integration.py` -> `readmenator/_config.py`
-- `tests/test_interactive_graph.py` -> `readmenator/_analytics.py`
-- `tests/test_interactive_graph.py` -> `readmenator/_app.py`
-- `tests/test_interactive_graph.py` -> `readmenator/_config.py`
-- `tests/test_interactive_graph.py` -> `readmenator/_diagrams.py`
-- `tests/test_interactive_graph.py` -> `readmenator/_embed.py`
 
 Next: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)

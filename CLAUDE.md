@@ -61,9 +61,10 @@ readmenator/
   _provenance.py    - Evidence-provenance audit (static vs inferred-only findings)
   _exclusions.py    - FP exclusion blocklist loader (glob + rule_id scoping)
   _explorer.py      - Stdlib HTTP explorer server (/api/graph, /api/analytics, /api/samples, /api/source)
-  _embed.py         - Optional semantic embeddings with offline Jaccard fallback
+  _embed.py         - Optional semantic embeddings with offline Jaccard fallback (CUDA when available)
+  _gpu.py           - Optional GPU probes: CuPy/torch CUDA device resolution, NVENC detection, encoder args
   _graphrag.py      - Zero-token GraphRAG: entities, relationships, text units, report hierarchy, local/global search
-  _graphlayout.py   - ForceAtlas2 snapshots in 2D/3D (numpy optional), circular and spherical hierarchical edge bundling
+  _graphlayout.py   - ForceAtlas2 snapshots in 2D/3D (CuPy/torch GPU, numpy optional, Python fallback), circular and spherical hierarchical edge bundling
   _memory.py        - MEMORY.md: declared rules (file:line), measured baselines, preserved session log
   _hebbian.py       - Zero-inference recall: | sem: seeding + Hebbian co-activation over MEMORY.md
   _docbranch.py     - Docs branch publisher (GitHub Pages from a branch) + linguist .gitattributes
@@ -119,6 +120,7 @@ tests/
   test_uml.py           - UML class diagram and code generation contract tests
   test_diagrams.py      - Interactive system maps contract tests (IR, validation, rendering)
   test_video.py         - Cinematic video contract tests (collect, scenes, frames, skip)
+  test_gpu.py           - Optional GPU contract tests (device parsing, disabled probes, encoder selection, layout fallback)
   test_soundtrack.py    - Soundtrack and chapter contract tests (WAV shape, determinism, cues, beat restart, clipping, mux command, chapter escaping)
   test_githistory.py    - Git release timeline contract tests (order, snapshots, budgets, isolation)
   test_readme_injector.py - README injection contract tests
@@ -158,6 +160,7 @@ tests/
 - Cache directory config (CACHE_DIR)
 - Docstrings stored in full, no truncation
 - Security audit settings (SECURITY_ENABLED, SECURITY_SEVERITY_THRESHOLD, SECURITY_OUTPUT)
+- GPU settings (GPU_ENABLED, GPU_DEVICE, GPU_PROBE_TIMEOUT_S, GPU_LAYOUT_MIN_NODES) with CPU fallback for layout, embeddings and video encoding
 - Progress reporting batch size (PROGRESS_REPORT_BATCH)
 - CPG settings (CPG_ENABLED, CPG_EMBED_IN_KNOWLEDGE_BASE)
 - Taint analysis settings (TAINT_ENABLED, TAINT_MAX_DEPTH, TAINT_MAX_PATHS)
@@ -187,7 +190,7 @@ tests/
 - Live CDN renderer settings (DIAGRAM_VIS_ENABLED, DIAGRAM_VIS_CDN_JS, DIAGRAM_VIS_CDN_CSS, DIAGRAM_VIS_PHYSICS_ENABLED, DIAGRAM_VIS_STABILIZE_ITERATIONS)
 - Pages publishing settings (DIAGRAM_PAGES_DIR, DIAGRAM_MAPS_SUBDIR)
 - Site media settings (SITE_VIDEO_ENABLED, SITE_VIDEO_FILENAME, SITE_DOCS_ENABLED, SITE_DOCS_SUBDIR, SITE_MAX_DOCS, SITE_MD_PREVIEW_CHARS)
-- Cinematic video settings (VIDEO_ENABLED, VIDEO_OUTPUT, VIDEO_WIDTH, VIDEO_HEIGHT, VIDEO_FPS, VIDEO_CRF, VIDEO_JOBS)
+- Cinematic video settings (VIDEO_ENABLED, VIDEO_OUTPUT, VIDEO_WIDTH, VIDEO_HEIGHT, VIDEO_FPS, VIDEO_CRF, VIDEO_ENCODER, VIDEO_NVENC_PRESET, VIDEO_JOBS)
 - Video act durations (VIDEO_TITLE_S, VIDEO_CARD_S, VIDEO_LAYER_S, VIDEO_GOD_S, VIDEO_TREE_S, VIDEO_COMM_S, VIDEO_GRAPH_S, VIDEO_DNA_S, VIDEO_OUTRO_S)
 - Growth act settings (VIDEO_GROWTH_S, VIDEO_GROWTH_BIRTH_S, VIDEO_GROWTH_PULSES, VIDEO_GROWTH_GHOST, VIDEO_GROWTH_GROW_FRACTION, VIDEO_GROWTH_FOLD_FRACTION)
 - Video soundtrack settings (VIDEO_AUDIO_ENABLED, VIDEO_AUDIO_SAMPLE_RATE, VIDEO_AUDIO_BITRATE, VIDEO_AUDIO_BPM, VIDEO_AUDIO_SEED, VIDEO_AUDIO_ROOT_HZ, VIDEO_AUDIO_PROGRESSION, VIDEO_AUDIO_MASTER_GAIN, VIDEO_AUDIO_STEM_GAINS, VIDEO_AUDIO_STEM_THRESHOLDS, VIDEO_AUDIO_STEM_RAMP, VIDEO_AUDIO_DEFAULT_LEVEL, VIDEO_AUDIO_SCENE_LEVELS, VIDEO_AUDIO_CONTINUE_KINDS, VIDEO_AUDIO_CROSSFADE_S, VIDEO_AUDIO_FADE_IN_S, VIDEO_AUDIO_FADE_OUT_S, VIDEO_AUDIO_STEREO_DELAY_MS, VIDEO_AUDIO_IMPACT_S/GAIN, VIDEO_AUDIO_RISER_S/GAIN, VIDEO_AUDIO_PING_S/GAIN/SCALE)
@@ -213,7 +216,7 @@ tests/
 - Provenance settings (PROVENANCE_ENABLED)
 - Exclusion settings (EXCLUSIONS_ENABLED, EXCLUSIONS_FILE)
 - Explorer settings (EXPLORER_ENABLED, EXPLORER_HOST, EXPLORER_PORT)
-- Embedding settings (EMBED_ENABLED, EMBED_MODEL, EMBED_MIN_CLUSTER_SIZE, EMBED_MAX_NEIGHBORS)
+- Embedding settings (EMBED_ENABLED, EMBED_MODEL, EMBED_BATCH_SIZE, EMBED_MIN_CLUSTER_SIZE, EMBED_MAX_NEIGHBORS)
 - GraphRAG settings (GRAPHRAG_ENABLED, GRAPHRAG_OUTPUT_DIR, GRAPHRAG_INCLUDE_SYMBOLS/CONCEPTS/EXTERNALS, GRAPHRAG_TEXT_UNIT_MAX_LINES/CHARS, GRAPHRAG_BM25_K1/B, GRAPHRAG_PPR_ALPHA/MAX_ITER/TOLERANCE, GRAPHRAG_SEED_TOP_K, GRAPHRAG_LOCAL_TOP_*, GRAPHRAG_GLOBAL_TOP_REPORTS, GRAPHRAG_REPORT_*, GRAPHRAG_CONTEXT_BUDGET_TOKENS, GRAPHRAG_LOCAL_SECTION_SHARES, GRAPHRAG_GLOBAL_SECTION_SHARES, GRAPHRAG_RATING_*, GRAPHRAG_SEVERITY_WEIGHTS, GRAPHRAG_GLOBAL_HINTS, GRAPHRAG_STOPWORDS)
 - Explorer interaction (FORCEGRAPH_LAYER_COLORS, FORCEGRAPH_HIT_PADDING_PX, FORCEGRAPH_MIN_HIT_PX, FORCEGRAPH_EDGE_HIT_PX, FORCEGRAPH_DRAG_THRESHOLD_PX, FORCEGRAPH_CURVE_STEP/SAMPLES, FORCEGRAPH_ARROW_LENGTH/ZOOM, FORCEGRAPH_COOLDOWN_TICKS(_REDUCED), FORCEGRAPH_COLLIDE_MAX_NODES, FORCEGRAPH_LABEL_HIGHLIGHT_MAX, FORCEGRAPH_DOC_LINES_PX, FORCEGRAPH_TIP_DOC_CHARS, FORCEGRAPH_HUB_TOP_N, FORCEGRAPH_FIT_PADDING_PX/MAX_ZOOM/LEGEND_MIN_WIDTH)
 - Explorer 3D view (FORCEGRAPH_CDN_JS_3D pinned to an exact release, FORCEGRAPH_3D_LINK_OPACITY, FORCEGRAPH_3D_LINK_WIDTH_HIGHLIGHT/ACTIVE, FORCEGRAPH_3D_PARTICLE_WIDTH, FORCEGRAPH_3D_DEPTH_FADE, FORCEGRAPH_3D_MIN_GLYPH_PX, FORCEGRAPH_3D_LABEL_PX, FORCEGRAPH_3D_ORBIT_SPEED, FORCEGRAPH_3D_FLY_DISTANCE)
@@ -518,7 +521,7 @@ tests/
 - ForceGraphRenderer (readmenator/_forcegraph.py): heterogeneous payload (file/community/layer/external nodes; member_of/layered_as/imports/resolved_imports/calls/inherits edges) with djb2 stable family colors, log2 node sizing, per-relation edge colors, symbol-scope normalization (calls edges collapsed to files, intra-file calls dropped); file nodes carry bounded `src`/`src_lines`/`src_cut`/`src_why` for the source viewer when content_map is passed ("" in privacy mode or when disabled; src_why is "budget" or "empty" via SourceViewBuilder.build_reasons); build_payload logs a console WARNING naming SOURCEVIEW_MAX_FILES/SOURCEVIEW_MAX_TOTAL_CHARS whenever budgets cut files; render()/write() emit the gallery-styled 2D/3D explorer HTML with vendored engine (readmenator/_vendor, copied to maps/vendor/), hull overlays, dimming, particles, pills, search, theme toggle, PNG/JSON export; render(live_api=True) is only used by the explorer server (ExplorerState), static write() keeps srcLive false; CLI `forcegraph`; GraphExporter.to_forcegraph delegates to it; output lives in DIAGRAM_OUTPUT_DIR and is card-linked from the maps gallery index
 - AnalyticsBuilder (readmenator/_analytics.py): attribution funnel, layer/language distributions, community cohesion, hotspot ranking, rule yield, size bands, file scatter; KB Corpus Analytics section; CLI `analytics`
 - ExplorerServer (readmenator/_explorer.py): stdlib HTTPServer with /api/graph, /api/analytics, /api/samples, /api/source?file= (bounded source text), /vendor/force-graph.min.js plus static write_static(); CLI `explorer` (add --no-browser to skip auto-open)
-- Embedder (readmenator/_embed.py): optional sentence-transformers encode with offline Jaccard near_jaccard/cluster_jaccard/project_jaccard fallback; CLI `near <file|text>`
+- Embedder (readmenator/_embed.py): optional sentence-transformers encode with offline Jaccard near_jaccard/cluster_jaccard/project_jaccard fallback; selects CUDA via torch when GPU_ENABLED (EMBED_BATCH_SIZE batching); CLI `near <file|text>`
 - Explorer UX: canvas names with collision-aware labels (top FORCEGRAPH_LABEL_TOP_N by PageRank, all past FORCEGRAPH_LABEL_ZOOM), shapes per type, findings badge, hover neighbourhood preview, inspector panel (PageRank position and percentile, metrics, purpose, filterable symbols with signatures and docs, neighbours grouped by relation, clickable, Back history, 1-3 hop reach, isolate), View button opening the source drawer (S key, right-click menu), search over labels, paths and symbol names, layouts force / cluster (community anchors) / radial (layer rings) / dag, deep links #node=&layout=; unresolved calls and imports that resolve to project files never become externals; payload file nodes carry rank, rank_pos, doc (empty in privacy mode), symbol_list
 - ForceGraphRenderer.thumbnail_svg(payload): escaped ForceAtlas2 preview used as the featured gallery card in both `diagrams` and `pages`; capped at FORCEGRAPH_THUMB_MAX_NODES (top PageRank files) and FORCEGRAPH_THUMB_MAX_EDGES (rank-weighted), so the gallery index.html stays small on large projects
 - Explorer page (readmenator/_forcegraph_page.py): template placeholders are filled in one regex pass (payload text naming a token is never rescanned); page_settings(payload) serializes every tuneable from Config plus group_colors (layer palette, language hash colors) plus srcEnabled/srcLive/srcChunk/srcContext; member_of/layered_as edges use their own palette entries; source drawer (src-viewer + src-scrim + src-tip) renders embedded sources lazily in chunks with offline keyword/string/comment/number/call highlighting themed via CSS vars, hover definition cards from the symbol index, and Ctrl/Cmd+Click follow-to-definition (same file scrolls, other files open and refocus the graph); S key, View button, context menu, Esc/scrim close; window.ReadmenatorExplorer exposes openSource/closeSource; empty embedded source reports its src_why (budget = raise SOURCEVIEW_MAX_FILES/TOTAL_CHARS, empty = file is empty) and otherwise falls back to a live `api/source?file=` fetch only when served by the explorer server (srcLive, http); static exports keep srcLive false so Pages-style hosting (e.g. readmenator-maps/ as deploy root per .github/workflows/static.yml, where no API exists) never fires a doomed fetch (no 404), showing the stale message with the exact rebuild command instead (never blames SOURCEVIEW_ENABLED, which defaults on)
@@ -588,7 +591,7 @@ tests/
 - CLI `skills [--target DIR]`
 
 ### Graph Layout Contract
-- forceatlas2_frames(ids, edges, settings) (readmenator/_graphlayout.py): Jacomy 2014 ForceAtlas2 with degree-weighted repulsion, LinLog attraction, degree-weighted gravity, swing/traction adaptive speed; seeded start; evenly spaced snapshots incl. start and end; numpy path with pure Python fallback under a budget; settings.dims 2 (default, unchanged random sequence) or 3
+- forceatlas2_frames(ids, edges, settings) (readmenator/_graphlayout.py): Jacomy 2014 ForceAtlas2 with degree-weighted repulsion, LinLog attraction, degree-weighted gravity, swing/traction adaptive speed; seeded start; evenly spaced snapshots incl. start and end; CuPy then torch CUDA for graphs with at least GPU_LAYOUT_MIN_NODES, numpy path, pure Python fallback under a budget; settings.dims 2 (default, unchanged random sequence) or 3
 - normalize_cloud(points, quantile, max_radius): centers a 3D cloud, scales the radius quantile to 1, tanh-compresses outliers so none exceeds max_radius
 - spherical_edge_bundling(groups, edges, radius, beta, samples, inner_ratio): one Fibonacci lattice point per member; recursive balanced bisection (group runs of near-equal size vs points sorted on their widest axis) gives every group one contiguous cap of exact size; first-listed members (hubs) take the points nearest the cap center; hubs at cap mean direction x inner_ratio, root at the center; same control polygon and B-spline as the circle (shared, dimension-agnostic)
 - fit_frames maps snapshots into a pixel box using the final layout's bounds (fixed camera); interpolate_frames blends snapshots
@@ -918,7 +921,7 @@ tests/
 - Optional dependency: dependencies_available() checks PIL + ffmpeg; run()/rebuild() skip with a warning when missing, never fail the KB pipeline
 - AnalyzerFactory exposes video (lazy init); app.export_video(target) renders standalone, run()/rebuild() auto-render to VIDEO_OUTPUT unless VIDEO_ENABLED=False
 - CLI: `video` renders the mp4, `--video` forces it, `--no-video` skips it (including on the `--rebuild` path)
-- Configurable via VIDEO_ENABLED, VIDEO_OUTPUT, VIDEO_WIDTH, VIDEO_HEIGHT, VIDEO_FPS, VIDEO_CRF, VIDEO_JOBS, per-act VIDEO_*_S durations, VIDEO_MAX_GRAPH_NODES, VIDEO_MAX_LABEL_CHARS, VIDEO_MUSIC_PATH
+- Configurable via VIDEO_ENABLED, VIDEO_OUTPUT, VIDEO_WIDTH, VIDEO_HEIGHT, VIDEO_FPS, VIDEO_CRF, VIDEO_JOBS, per-act VIDEO_*_S durations, VIDEO_MAX_GRAPH_NODES, VIDEO_MAX_LABEL_CHARS, VIDEO_MUSIC_PATH; VIDEO_ENCODER auto picks h264_nvenc when GPU_ENABLED and ffmpeg exposes NVENC (else or on failure libx264), tuned by VIDEO_NVENC_PRESET
 
 ### Git History Contract
 - GitHistoryReader class with available() + timeline() entry points (readmenator/_githistory.py)

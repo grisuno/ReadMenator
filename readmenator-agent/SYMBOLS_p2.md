@@ -131,17 +131,17 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `_get_git_commit` | method | `readmenator/_documentation.py:90` | `def _get_git_commit()` |
 | `_ranking_version` | method | `readmenator/_documentation.py:72` | `def _ranking_version(self)` |
 | `generate` | method | `readmenator/_documentation.py:100` | `def generate(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, ranked, content_map)` |
-| `Embedder` | class | `readmenator/_embed.py:39` | `class Embedder` |
-| `__init__` | method | `readmenator/_embed.py:42` | `def __init__(self, config)` |
-| `_jaccard` | function | `readmenator/_embed.py:27` | `def _jaccard(left, right)` |
-| `_tokens` | function | `readmenator/_embed.py:22` | `def _tokens(text)` |
-| `cluster_jaccard` | method | `readmenator/_embed.py:99` | `def cluster_jaccard(self, corpus, threshold)` |
-| `dependencies_available` | method | `readmenator/_embed.py:50` | `def dependencies_available(self)` |
-| `encode` | method | `readmenator/_embed.py:58` | `def encode(self, texts)` |
-| `find` | function | `readmenator/_embed.py:115` | `def find(item)` |
-| `near_jaccard` | method | `readmenator/_embed.py:75` | `def near_jaccard(self, query, corpus, top_k)` |
-| `project_jaccard` | method | `readmenator/_embed.py:138` | `def project_jaccard(self, corpus)` |
-| `union` | function | `readmenator/_embed.py:122` | `def union(left, right)` |
+| `Embedder` | class | `readmenator/_embed.py:40` | `class Embedder` |
+| `__init__` | method | `readmenator/_embed.py:43` | `def __init__(self, config)` |
+| `_jaccard` | function | `readmenator/_embed.py:28` | `def _jaccard(left, right)` |
+| `_tokens` | function | `readmenator/_embed.py:23` | `def _tokens(text)` |
+| `cluster_jaccard` | method | `readmenator/_embed.py:109` | `def cluster_jaccard(self, corpus, threshold)` |
+| `dependencies_available` | method | `readmenator/_embed.py:51` | `def dependencies_available(self)` |
+| `encode` | method | `readmenator/_embed.py:59` | `def encode(self, texts)` |
+| `find` | function | `readmenator/_embed.py:125` | `def find(item)` |
+| `near_jaccard` | method | `readmenator/_embed.py:85` | `def near_jaccard(self, query, corpus, top_k)` |
+| `project_jaccard` | method | `readmenator/_embed.py:148` | `def project_jaccard(self, corpus)` |
+| `union` | function | `readmenator/_embed.py:132` | `def union(left, right)` |
 | `ExclusionEntry` | class | `readmenator/_exclusions.py:19` | `class ExclusionEntry` |
 | `ExclusionList` | class | `readmenator/_exclusions.py:44` | `class ExclusionList` |
 | `__init__` | method | `readmenator/_exclusions.py:47` | `def __init__(self, config)` |
@@ -264,27 +264,27 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `write_all` | method | `readmenator/_folder_readme.py:328` | `def write_all(self, project_root)` |
 | `ForceGraphRenderer` | class | `readmenator/_forcegraph.py:82` | `class ForceGraphRenderer` |
 | `__init__` | method | `readmenator/_forcegraph.py:85` | `def __init__(self, config)` |
-| `_family_color` | method | `readmenator/_forcegraph.py:563` | `def _family_color(self, name)` |
-| `_file_color` | method | `readmenator/_forcegraph.py:692` | `def _file_color(self, node_id, family, layer, palette)` |
-| `_node_doc` | method | `readmenator/_forcegraph.py:673` | `def _node_doc(self, node)` |
+| `_family_color` | method | `readmenator/_forcegraph.py:565` | `def _family_color(self, name)` |
+| `_file_color` | method | `readmenator/_forcegraph.py:698` | `def _file_color(self, node_id, family, layer, palette)` |
+| `_node_doc` | method | `readmenator/_forcegraph.py:679` | `def _node_doc(self, node)` |
 | `_seed_positions` | method | `readmenator/_forcegraph.py:316` | `def _seed_positions(self, payload)` |
-| `_symbol_list` | method | `readmenator/_forcegraph.py:679` | `def _symbol_list(self, node)` |
+| `_symbol_list` | method | `readmenator/_forcegraph.py:685` | `def _symbol_list(self, node)` |
 | `add_node` | function | `readmenator/_forcegraph.py:204` | `def add_node(node_id, label, node_type)` |
 | `build_payload` | method | `readmenator/_forcegraph.py:114` | `def build_payload(self, nodes, edges, resolved_edges, analysis, layers, findings, content_map)` |
-| `copy_vendor` | method | `readmenator/_forcegraph.py:654` | `def copy_vendor(self, dest_dir)` |
+| `copy_vendor` | method | `readmenator/_forcegraph.py:660` | `def copy_vendor(self, dest_dir)` |
 | `edge_palette` | method | `readmenator/_forcegraph.py:97` | `def edge_palette(self)` |
-| `family_color` | method | `readmenator/_forcegraph.py:552` | `def family_color(self, name)` |
+| `family_color` | method | `readmenator/_forcegraph.py:554` | `def family_color(self, name)` |
 | `family_color_from_name` | function | `readmenator/_forcegraph.py:41` | `def family_color_from_name(name, sat_base, sat_span, light_base, light_span)` |
 | `file_of` | function | `readmenator/_forcegraph.py:150` | `def file_of(edge_id)` |
-| `group_colors` | method | `readmenator/_forcegraph.py:413` | `def group_colors(self, payload)` |
+| `group_colors` | method | `readmenator/_forcegraph.py:415` | `def group_colors(self, payload)` |
 | `node_palette` | method | `readmenator/_forcegraph.py:93` | `def node_palette(self)` |
 | `node_value` | function | `readmenator/_forcegraph.py:69` | `def node_value(symbols, degree)` |
-| `page_settings` | method | `readmenator/_forcegraph.py:436` | `def page_settings(self, payload, live_api)` |
-| `render` | method | `readmenator/_forcegraph.py:359` | `def render(self, payload, analytics, title, home_href, live_api)` |
-| `thumbnail_svg` | method | `readmenator/_forcegraph.py:580` | `def thumbnail_svg(self, payload)` |
+| `page_settings` | method | `readmenator/_forcegraph.py:438` | `def page_settings(self, payload, live_api)` |
+| `render` | method | `readmenator/_forcegraph.py:361` | `def render(self, payload, analytics, title, home_href, live_api)` |
+| `thumbnail_svg` | method | `readmenator/_forcegraph.py:582` | `def thumbnail_svg(self, payload)` |
 | `vendor_href` | method | `readmenator/_forcegraph.py:109` | `def vendor_href(self)` |
 | `vendor_source` | method | `readmenator/_forcegraph.py:101` | `def vendor_source(self)` |
-| `write` | method | `readmenator/_forcegraph.py:627` | `def write(self, output_path, payload, analytics, title, home_href)` |
+| `write` | method | `readmenator/_forcegraph.py:633` | `def write(self, output_path, payload, analytics, title, home_href)` |
 | `GitHubWikiPublisher` | class | `readmenator/_gh_wiki.py:60` | `class GitHubWikiPublisher` |
 | `WikiPublishResult` | class | `readmenator/_gh_wiki.py:40` | `class WikiPublishResult` |
 | `__init__` | method | `readmenator/_gh_wiki.py:63` | `def __init__(self, config, runner)` |
@@ -336,32 +336,55 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `_read_small` | function | `readmenator/_gitmeta.py:36` | `def _read_small(path)` |
 | `clean_git_env` | function | `readmenator/_gitmeta.py:24` | `def clean_git_env()` |
 | `read_git_head` | function | `readmenator/_gitmeta.py:101` | `def read_git_head(project_root)` |
-| `BundleLayout` | class | `readmenator/_graphlayout.py:281` | `class BundleLayout` |
-| `ForceAtlas2Settings` | class | `readmenator/_graphlayout.py:40` | `class ForceAtlas2Settings` |
-| `SphereBundleLayout` | class | `readmenator/_graphlayout.py:461` | `class SphereBundleLayout` |
-| `_angular_distance` | function | `readmenator/_graphlayout.py:648` | `def _angular_distance(a, b)` |
-| `_bspline` | function | `readmenator/_graphlayout.py:301` | `def _bspline(control, samples)` |
-| `_bundle_curves` | function | `readmenator/_graphlayout.py:324` | `def _bundle_curves(leaves, member_group, hub, root, edges, beta, samples)` |
-| `_center_out` | function | `readmenator/_graphlayout.py:676` | `def _center_out(members)` |
-| `_fa2_numpy` | function | `readmenator/_graphlayout.py:119` | `def _fa2_numpy(n, pairs, start, cfg)` |
-| `_fa2_python` | function | `readmenator/_graphlayout.py:166` | `def _fa2_python(n, pairs, start, cfg)` |
-| `_group_order_cost` | function | `readmenator/_graphlayout.py:688` | `def _group_order_cost(order, sizes, weights, gap)` |
-| `_initial_positions` | function | `readmenator/_graphlayout.py:66` | `def _initial_positions(n, seed, dims)` |
-| `_snapshot_steps` | function | `readmenator/_graphlayout.py:113` | `def _snapshot_steps(iterations, snapshots)` |
-| `_split_caps` | function | `readmenator/_graphlayout.py:479` | `def _split_caps(labels, sizes, points, lattice, out)` |
-| `_undirected_weights` | function | `readmenator/_graphlayout.py:623` | `def _undirected_weights(groups, edges)` |
-| `_unit` | function | `readmenator/_graphlayout.py:452` | `def _unit(v)` |
-| `bundle_angular_cost` | function | `readmenator/_graphlayout.py:654` | `def bundle_angular_cost(groups, edges, group_gap)` |
-| `chord_total` | function | `readmenator/_graphlayout.py:829` | `def chord_total(leaves)` |
-| `fibonacci_sphere` | function | `readmenator/_graphlayout.py:429` | `def fibonacci_sphere(count)` |
-| `fit_frames` | function | `readmenator/_graphlayout.py:221` | `def fit_frames(frames, box, margin, trim)` |
-| `forceatlas2_frames` | function | `readmenator/_graphlayout.py:73` | `def forceatlas2_frames(ids, edges, settings)` |
-| `hierarchical_edge_bundling` | function | `readmenator/_graphlayout.py:374` | `def hierarchical_edge_bundling(groups, edges, center, radius, beta, samples, group_gap, inner_ratio)` |
-| `interpolate_frames` | function | `readmenator/_graphlayout.py:266` | `def interpolate_frames(frames, t)` |
-| `normalize_cloud` | function | `readmenator/_graphlayout.py:586` | `def normalize_cloud(points, quantile, max_radius)` |
-| `optimize_bundle_order` | function | `readmenator/_graphlayout.py:702` | `def optimize_bundle_order(groups, edges, sweeps, passes, group_gap)` |
-| `refine_sphere_leaves` | function | `readmenator/_graphlayout.py:804` | `def refine_sphere_leaves(layout, groups, edges, sweeps)` |
-| `spherical_edge_bundling` | function | `readmenator/_graphlayout.py:516` | `def spherical_edge_bundling(groups, edges, radius, beta, samples, inner_ratio, refine_sweeps, affinity_edges)` |
+| `cuda_index` | function | `readmenator/_gpu.py:16` | `def cuda_index(device)` |
+| `cupy_index` | function | `readmenator/_gpu.py:60` | `def cupy_index(enabled, device)` |
+| `encode_args` | function | `readmenator/_gpu.py:156` | `def encode_args(encoder, crf, preset)` |
+| `has_cuda_driver` | function | `readmenator/_gpu.py:84` | `def has_cuda_driver(timeout_s)` |
+| `nvenc_available` | function | `readmenator/_gpu.py:111` | `def nvenc_available(timeout_s)` |
+| `torch_device` | function | `readmenator/_gpu.py:33` | `def torch_device(enabled, device)` |
+| `video_encoder` | function | `readmenator/_gpu.py:136` | `def video_encoder(choice, gpu_enabled, timeout_s)` |
+| `BundleLayout` | class | `readmenator/_graphlayout.py:419` | `class BundleLayout` |
+| `ForceAtlas2Settings` | class | `readmenator/_graphlayout.py:45` | `class ForceAtlas2Settings` |
+| `SphereBundleLayout` | class | `readmenator/_graphlayout.py:599` | `class SphereBundleLayout` |
+| `_ArrayOps` | class | `readmenator/_graphlayout.py:132` | `class _ArrayOps` |
+| `__init__` | method | `readmenator/_graphlayout.py:135` | `def __init__(self, module, kind, device)` |
+| `_angular_distance` | function | `readmenator/_graphlayout.py:786` | `def _angular_distance(a, b)` |
+| `_bspline` | function | `readmenator/_graphlayout.py:439` | `def _bspline(control, samples)` |
+| `_bundle_curves` | function | `readmenator/_graphlayout.py:462` | `def _bundle_curves(leaves, member_group, hub, root, edges, beta, samples)` |
+| `_center_out` | function | `readmenator/_graphlayout.py:814` | `def _center_out(members)` |
+| `_fa2_accelerated` | function | `readmenator/_graphlayout.py:270` | `def _fa2_accelerated(n, pairs, start, cfg)` |
+| `_fa2_array` | function | `readmenator/_graphlayout.py:219` | `def _fa2_array(n, pairs, start, cfg, ops)` |
+| `_fa2_numpy` | function | `readmenator/_graphlayout.py:297` | `def _fa2_numpy(n, pairs, start, cfg)` |
+| `_fa2_python` | function | `readmenator/_graphlayout.py:304` | `def _fa2_python(n, pairs, start, cfg)` |
+| `_group_order_cost` | function | `readmenator/_graphlayout.py:826` | `def _group_order_cost(order, sizes, weights, gap)` |
+| `_initial_positions` | function | `readmenator/_graphlayout.py:77` | `def _initial_positions(n, seed, dims)` |
+| `_snapshot_steps` | function | `readmenator/_graphlayout.py:126` | `def _snapshot_steps(iterations, snapshots)` |
+| `_split_caps` | function | `readmenator/_graphlayout.py:617` | `def _split_caps(labels, sizes, points, lattice, out)` |
+| `_undirected_weights` | function | `readmenator/_graphlayout.py:761` | `def _undirected_weights(groups, edges)` |
+| `_unit` | function | `readmenator/_graphlayout.py:590` | `def _unit(v)` |
+| `add_at` | method | `readmenator/_graphlayout.py:177` | `def add_at(self, target, index, value)` |
+| `array` | method | `readmenator/_graphlayout.py:147` | `def array(self, values)` |
+| `bundle_angular_cost` | function | `readmenator/_graphlayout.py:792` | `def bundle_angular_cost(groups, edges, group_gap)` |
+| `chord_total` | function | `readmenator/_graphlayout.py:967` | `def chord_total(leaves)` |
+| `empty_ints` | method | `readmenator/_graphlayout.py:159` | `def empty_ints(self)` |
+| `fibonacci_sphere` | function | `readmenator/_graphlayout.py:567` | `def fibonacci_sphere(count)` |
+| `fill_diagonal` | method | `readmenator/_graphlayout.py:191` | `def fill_diagonal(self, target)` |
+| `fit_frames` | function | `readmenator/_graphlayout.py:359` | `def fit_frames(frames, box, margin, trim)` |
+| `forceatlas2_frames` | function | `readmenator/_graphlayout.py:84` | `def forceatlas2_frames(ids, edges, settings)` |
+| `hierarchical_edge_bundling` | function | `readmenator/_graphlayout.py:512` | `def hierarchical_edge_bundling(groups, edges, center, radius, beta, samples, group_gap, inner_ratio)` |
+| `interpolate_frames` | function | `readmenator/_graphlayout.py:404` | `def interpolate_frames(frames, t)` |
+| `ints` | method | `readmenator/_graphlayout.py:153` | `def ints(self, values)` |
+| `log1p` | method | `readmenator/_graphlayout.py:202` | `def log1p(self, value)` |
+| `normalize_cloud` | function | `readmenator/_graphlayout.py:724` | `def normalize_cloud(points, quantile, max_radius)` |
+| `ones` | method | `readmenator/_graphlayout.py:163` | `def ones(self, n)` |
+| `ones_like` | method | `readmenator/_graphlayout.py:173` | `def ones_like(self, value)` |
+| `optimize_bundle_order` | function | `readmenator/_graphlayout.py:840` | `def optimize_bundle_order(groups, edges, sweeps, passes, group_gap)` |
+| `refine_sphere_leaves` | function | `readmenator/_graphlayout.py:942` | `def refine_sphere_leaves(layout, groups, edges, sweeps)` |
+| `scalar` | method | `readmenator/_graphlayout.py:206` | `def scalar(self, value)` |
+| `spherical_edge_bundling` | function | `readmenator/_graphlayout.py:654` | `def spherical_edge_bundling(groups, edges, radius, beta, samples, inner_ratio, refine_sweeps, affinity_edges)` |
+| `sqrt` | method | `readmenator/_graphlayout.py:198` | `def sqrt(self, value)` |
+| `to_list` | method | `readmenator/_graphlayout.py:212` | `def to_list(self, value)` |
+| `zeros_like` | method | `readmenator/_graphlayout.py:169` | `def zeros_like(self, value)` |
 | `Bm25Index` | class | `readmenator/_graphrag.py:267` | `class Bm25Index` |
 | `GraphRagBuilder` | class | `readmenator/_graphrag.py:345` | `class GraphRagBuilder` |
 | `GraphRagIndex` | class | `readmenator/_graphrag.py:169` | `class GraphRagIndex` |
@@ -473,28 +496,5 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `MCPPrompt` | class | `readmenator/_mcp_server.py:128` | `class MCPPrompt` |
 | `MCPRequest` | class | `readmenator/_mcp_server.py:80` | `class MCPRequest` |
 | `MCPResource` | class | `readmenator/_mcp_server.py:152` | `class MCPResource` |
-| `MCPServer` | class | `readmenator/_mcp_server.py:179` | `class MCPServer` |
-| `MCPTool` | class | `readmenator/_mcp_server.py:101` | `class MCPTool` |
-| `__init__` | method | `readmenator/_mcp_server.py:68` | `def __init__(self, code, message, data)` |
-| `__init__` | method | `readmenator/_mcp_server.py:81` | `def __init__(self, msg)` |
-| `__init__` | method | `readmenator/_mcp_server.py:102` | `def __init__(self, name, description, handler, input_schema)` |
-| `__init__` | method | `readmenator/_mcp_server.py:129` | `def __init__(self, name, description, arguments, handler)` |
-| `__init__` | method | `readmenator/_mcp_server.py:153` | `def __init__(self, uri, name, description, mime_type, handler)` |
-| `__init__` | method | `readmenator/_mcp_server.py:180` | `def __init__(self, app, target_dir)` |
-| `_ensure_kb` | method | `readmenator/_mcp_server.py:198` | `def _ensure_kb(self)` |
-| `_get_query_engine` | method | `readmenator/_mcp_server.py:1259` | `def _get_query_engine(self, nodes, edges, resolved)` |
-| `_handle_call_tool` | method | `readmenator/_mcp_server.py:230` | `def _handle_call_tool(self, req)` |
-| `_handle_get_prompt` | method | `readmenator/_mcp_server.py:260` | `def _handle_get_prompt(self, req)` |
-| `_handle_initialize` | method | `readmenator/_mcp_server.py:210` | `def _handle_initialize(self, req)` |
-| `_handle_list_prompts` | method | `readmenator/_mcp_server.py:257` | `def _handle_list_prompts(self, req)` |
-| `_handle_list_resources` | method | `readmenator/_mcp_server.py:252` | `def _handle_list_resources(self, req)` |
-| `_handle_list_tools` | method | `readmenator/_mcp_server.py:225` | `def _handle_list_tools(self, req)` |
-| `_handle_read_resource` | method | `readmenator/_mcp_server.py:270` | `def _handle_read_resource(self, req)` |
-| `_prompt_ask` | method | `readmenator/_mcp_server.py:739` | `def _prompt_ask(self, question)` |
-| `_prompt_deploy_pages` | method | `readmenator/_mcp_server.py:728` | `def _prompt_deploy_pages(self)` |
-| `_prompt_orient` | method | `readmenator/_mcp_server.py:705` | `def _prompt_orient(self)` |
-| `_prompt_safe_change` | method | `readmenator/_mcp_server.py:717` | `def _prompt_safe_change(self, target)` |
-| `_register_all` | method | `readmenator/_mcp_server.py:338` | `def _register_all(self)` |
-| `_resource_analysis` | method | `readmenator/_mcp_server.py:1164` | `def _resource_analysis(self)` |
 
 Next: [SYMBOLS_p3.md](SYMBOLS_p3.md)

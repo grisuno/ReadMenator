@@ -359,6 +359,22 @@ Previous: [KB_tests.md](KB_tests.md)
   - `broken` (function, line 171) `def broken(args, root, stdin_file, stdout_file)`
 - Depends on: `readmenator/_config.py`, `readmenator/_githistory.py`, `readmenator/_gitmeta.py`
 
+## tests/test_gpu.py
+- Doc: Contract tests for optional GPU detection, layout and video encoder selection.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestGpuContract` (class, line 23) `class TestGpuContract(TestCase)`
+  - `test_gpu_device_parsing` (method, line 26) `def test_gpu_device_parsing(self)`
+  - `test_gpu_disabled_never_selects_device` (method, line 33) `def test_gpu_disabled_never_selects_device(self)`
+  - `test_nvenc_probe_returns_boolean` (method, line 40) `def test_nvenc_probe_returns_boolean(self)`
+  - `test_video_encoder_resolution` (method, line 45) `def test_video_encoder_resolution(self)`
+  - `test_encode_args_per_encoder` (method, line 52) `def test_encode_args_per_encoder(self)`
+  - `test_gpu_config_defaults` (method, line 64) `def test_gpu_config_defaults(self)`
+  - `test_layout_gpu_request_falls_back` (method, line 75) `def test_layout_gpu_request_falls_back(self)`
+  - `test_command_selects_requested_encoder` (method, line 88) `def test_command_selects_requested_encoder(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_gpu.py`, `readmenator/_graphlayout.py`, `readmenator/_video.py`
+
 ## tests/test_graphlayout.py
 - Doc: Contract tests for ForceAtlas2 and hierarchical edge bundling layouts.
 - Layer: testing

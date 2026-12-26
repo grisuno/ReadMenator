@@ -2,6 +2,13 @@
 Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Internal Dependencies (continued)
+- `tests/test_integration.py` -> `readmenator/_app.py`
+- `tests/test_integration.py` -> `readmenator/_config.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_analytics.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_app.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_config.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_diagrams.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_embed.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_exclusions.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_explorer.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_exporter.py`
@@ -181,7 +188,8 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_gh_wiki.py` -> __future__, dataclasses, logging, pathlib, posixpath, re, shutil, subprocess, tempfile, typing
 - `readmenator/_githistory.py` -> __future__, dataclasses, hashlib, json, logging, pathlib, shutil, subprocess, tempfile, typing
 - `readmenator/_gitmeta.py` -> __future__, os, pathlib, typing
-- `readmenator/_graphlayout.py` -> __future__, dataclasses, math, numpy, random, typing
+- `readmenator/_gpu.py` -> __future__, cupy, os, shutil, subprocess, torch, typing
+- `readmenator/_graphlayout.py` -> __future__, cupy, dataclasses, logging, math, numpy, random, torch, typing
 - `readmenator/_graphrag.py` -> __future__, dataclasses, json, logging, math, pathlib, re, typing
 - `readmenator/_hebbian.py` -> __future__, dataclasses, json, logging, pathlib, re, typing
 - `readmenator/_hotspots.py` -> __future__, collections, typing
@@ -275,6 +283,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_folder_readme.py` -> __future__, dataclasses, pathlib, shutil, tempfile, unittest
 - `tests/test_gh_wiki.py` -> dataclasses, pathlib, subprocess, tempfile, typing, unittest, unittest.mock
 - `tests/test_githistory.py` -> os, pathlib, shutil, subprocess, tempfile, unittest
+- `tests/test_gpu.py` -> __future__, math, tempfile, unittest
 - `tests/test_graphlayout.py` -> __future__, math, unittest
 - `tests/test_graphrag.py` -> __future__, dataclasses, json, pathlib, tempfile, unittest
 - `tests/test_hebbian.py` -> __future__, dataclasses, json, pathlib, tempfile, unittest

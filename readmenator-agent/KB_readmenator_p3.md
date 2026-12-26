@@ -123,17 +123,17 @@ Previous: [KB_readmenator_p2.md](KB_readmenator_p2.md)
   - `vendor_href` (method, line 109) `def vendor_href(self)`
   - `build_payload` (method, line 114) `def build_payload(self, nodes, edges, resolved_edges, analysis, layers, findings, content_map)`
   - `_seed_positions` (method, line 316) `def _seed_positions(self, payload)`
-  - `render` (method, line 359) `def render(self, payload, analytics, title, home_href, live_api)`
-  - `group_colors` (method, line 413) `def group_colors(self, payload)`
-  - `page_settings` (method, line 436) `def page_settings(self, payload, live_api)`
-  - `family_color` (method, line 552) `def family_color(self, name)`
-  - `_family_color` (method, line 563) `def _family_color(self, name)`
-  - `thumbnail_svg` (method, line 580) `def thumbnail_svg(self, payload)`
-  - `write` (method, line 627) `def write(self, output_path, payload, analytics, title, home_href)`
-  - `copy_vendor` (method, line 654) `def copy_vendor(self, dest_dir)`
-  - `_node_doc` (method, line 673) `def _node_doc(self, node)`
-  - `_symbol_list` (method, line 679) `def _symbol_list(self, node)`
-  - `_file_color` (method, line 692) `def _file_color(self, node_id, family, layer, palette)`
+  - `render` (method, line 361) `def render(self, payload, analytics, title, home_href, live_api)`
+  - `group_colors` (method, line 415) `def group_colors(self, payload)`
+  - `page_settings` (method, line 438) `def page_settings(self, payload, live_api)`
+  - `family_color` (method, line 554) `def family_color(self, name)`
+  - `_family_color` (method, line 565) `def _family_color(self, name)`
+  - `thumbnail_svg` (method, line 582) `def thumbnail_svg(self, payload)`
+  - `write` (method, line 633) `def write(self, output_path, payload, analytics, title, home_href)`
+  - `copy_vendor` (method, line 660) `def copy_vendor(self, dest_dir)`
+  - `_node_doc` (method, line 679) `def _node_doc(self, node)`
+  - `_symbol_list` (method, line 685) `def _symbol_list(self, node)`
+  - `_file_color` (method, line 698) `def _file_color(self, node_id, family, layer, palette)`
   - `file_of` (function, line 150) `def file_of(edge_id)`
   - `add_node` (function, line 204) `def add_node(node_id, label, node_type)`
 - Depends on: `readmenator/_config.py`, `readmenator/_forcegraph_page.py`, `readmenator/_graphlayout.py`, `readmenator/_htmlpack.py`, `readmenator/_models.py`, `readmenator/_project_config.py`, `readmenator/_purpose.py`, `readmenator/_rank.py`, `readmenator/_resolver.py`, `readmenator/_sourceview.py`, `readmenator/_viewer_ui.py`
@@ -219,38 +219,69 @@ Previous: [KB_readmenator_p2.md](KB_readmenator_p2.md)
   - `read_git_head` (function, line 101) `def read_git_head(project_root)`
 - Imported by: `readmenator/_agent_output.py`, `readmenator/_app.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`, `readmenator/_docscheck.py`, `readmenator/_gh_wiki.py`, `readmenator/_githistory.py`, `readmenator/_memory.py`, `tests/test_agent_friendliness.py`, `tests/test_githistory.py`
 
+## readmenator/_gpu.py
+- Doc: Optional GPU detection for layout, embeddings and video encoding.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `cuda_index` (function, line 16) `def cuda_index(device)`
+  - `torch_device` (function, line 33) `def torch_device(enabled, device)`
+  - `cupy_index` (function, line 60) `def cupy_index(enabled, device)`
+  - `has_cuda_driver` (function, line 84) `def has_cuda_driver(timeout_s)`
+  - `nvenc_available` (function, line 111) `def nvenc_available(timeout_s)`
+  - `video_encoder` (function, line 136) `def video_encoder(choice, gpu_enabled, timeout_s)`
+  - `encode_args` (function, line 156) `def encode_args(encoder, crf, preset)`
+- Imported by: `readmenator/_embed.py`, `readmenator/_video.py`, `tests/test_gpu.py`
+
 ## readmenator/_graphlayout.py
 - Doc: Deterministic graph layout algorithms for animated renders.
 - Layer: utility
 - Language: py
 - Symbols:
-  - `ForceAtlas2Settings` (class, line 40) `class ForceAtlas2Settings`
-  - `_initial_positions` (function, line 66) `def _initial_positions(n, seed, dims)`
-  - `forceatlas2_frames` (function, line 73) `def forceatlas2_frames(ids, edges, settings)`
-  - `_snapshot_steps` (function, line 113) `def _snapshot_steps(iterations, snapshots)`
-  - `_fa2_numpy` (function, line 119) `def _fa2_numpy(n, pairs, start, cfg)`
-  - `_fa2_python` (function, line 166) `def _fa2_python(n, pairs, start, cfg)`
-  - `fit_frames` (function, line 221) `def fit_frames(frames, box, margin, trim)`
-  - `interpolate_frames` (function, line 266) `def interpolate_frames(frames, t)`
-  - `BundleLayout` (class, line 281) `class BundleLayout`
-  - `_bspline` (function, line 301) `def _bspline(control, samples)`
-  - `_bundle_curves` (function, line 324) `def _bundle_curves(leaves, member_group, hub, root, edges, beta, samples)`
-  - `hierarchical_edge_bundling` (function, line 374) `def hierarchical_edge_bundling(groups, edges, center, radius, beta, samples, group_gap, inner_ratio)`
-  - `fibonacci_sphere` (function, line 429) `def fibonacci_sphere(count)`
-  - `_unit` (function, line 452) `def _unit(v)`
-  - `SphereBundleLayout` (class, line 461) `class SphereBundleLayout`
-  - `_split_caps` (function, line 479) `def _split_caps(labels, sizes, points, lattice, out)`
-  - `spherical_edge_bundling` (function, line 516) `def spherical_edge_bundling(groups, edges, radius, beta, samples, inner_ratio, refine_sweeps, affinity_edges)`
-  - `normalize_cloud` (function, line 586) `def normalize_cloud(points, quantile, max_radius)`
-  - `_undirected_weights` (function, line 623) `def _undirected_weights(groups, edges)`
-  - `_angular_distance` (function, line 648) `def _angular_distance(a, b)`
-  - `bundle_angular_cost` (function, line 654) `def bundle_angular_cost(groups, edges, group_gap)`
-  - `_center_out` (function, line 676) `def _center_out(members)`
-  - `_group_order_cost` (function, line 688) `def _group_order_cost(order, sizes, weights, gap)`
-  - `optimize_bundle_order` (function, line 702) `def optimize_bundle_order(groups, edges, sweeps, passes, group_gap)`
-  - `refine_sphere_leaves` (function, line 804) `def refine_sphere_leaves(layout, groups, edges, sweeps)`
-  - `chord_total` (function, line 829) `def chord_total(leaves)`
-- Imported by: `readmenator/_bundlegraph.py`, `readmenator/_forcegraph.py`, `readmenator/_video.py`, `tests/test_graphlayout.py`, `tests/test_layout_quality.py`
+  - `ForceAtlas2Settings` (class, line 45) `class ForceAtlas2Settings`
+  - `_initial_positions` (function, line 77) `def _initial_positions(n, seed, dims)`
+  - `forceatlas2_frames` (function, line 84) `def forceatlas2_frames(ids, edges, settings)`
+  - `_snapshot_steps` (function, line 126) `def _snapshot_steps(iterations, snapshots)`
+  - `_ArrayOps` (class, line 132) `class _ArrayOps`
+  - `_fa2_array` (function, line 219) `def _fa2_array(n, pairs, start, cfg, ops)`
+  - `_fa2_accelerated` (function, line 270) `def _fa2_accelerated(n, pairs, start, cfg)`
+  - `_fa2_numpy` (function, line 297) `def _fa2_numpy(n, pairs, start, cfg)`
+  - `_fa2_python` (function, line 304) `def _fa2_python(n, pairs, start, cfg)`
+  - `fit_frames` (function, line 359) `def fit_frames(frames, box, margin, trim)`
+  - `interpolate_frames` (function, line 404) `def interpolate_frames(frames, t)`
+  - `BundleLayout` (class, line 419) `class BundleLayout`
+  - `_bspline` (function, line 439) `def _bspline(control, samples)`
+  - `_bundle_curves` (function, line 462) `def _bundle_curves(leaves, member_group, hub, root, edges, beta, samples)`
+  - `hierarchical_edge_bundling` (function, line 512) `def hierarchical_edge_bundling(groups, edges, center, radius, beta, samples, group_gap, inner_ratio)`
+  - `fibonacci_sphere` (function, line 567) `def fibonacci_sphere(count)`
+  - `_unit` (function, line 590) `def _unit(v)`
+  - `SphereBundleLayout` (class, line 599) `class SphereBundleLayout`
+  - `_split_caps` (function, line 617) `def _split_caps(labels, sizes, points, lattice, out)`
+  - `spherical_edge_bundling` (function, line 654) `def spherical_edge_bundling(groups, edges, radius, beta, samples, inner_ratio, refine_sweeps, affinity_edges)`
+  - `normalize_cloud` (function, line 724) `def normalize_cloud(points, quantile, max_radius)`
+  - `_undirected_weights` (function, line 761) `def _undirected_weights(groups, edges)`
+  - `_angular_distance` (function, line 786) `def _angular_distance(a, b)`
+  - `bundle_angular_cost` (function, line 792) `def bundle_angular_cost(groups, edges, group_gap)`
+  - `_center_out` (function, line 814) `def _center_out(members)`
+  - `_group_order_cost` (function, line 826) `def _group_order_cost(order, sizes, weights, gap)`
+  - `optimize_bundle_order` (function, line 840) `def optimize_bundle_order(groups, edges, sweeps, passes, group_gap)`
+  - `refine_sphere_leaves` (function, line 942) `def refine_sphere_leaves(layout, groups, edges, sweeps)`
+  - `__init__` (method, line 135) `def __init__(self, module, kind, device)`
+  - `array` (method, line 147) `def array(self, values)`
+  - `ints` (method, line 153) `def ints(self, values)`
+  - `empty_ints` (method, line 159) `def empty_ints(self)`
+  - `ones` (method, line 163) `def ones(self, n)`
+  - `zeros_like` (method, line 169) `def zeros_like(self, value)`
+  - `ones_like` (method, line 173) `def ones_like(self, value)`
+  - `add_at` (method, line 177) `def add_at(self, target, index, value)`
+  - `fill_diagonal` (method, line 191) `def fill_diagonal(self, target)`
+  - `sqrt` (method, line 198) `def sqrt(self, value)`
+  - `log1p` (method, line 202) `def log1p(self, value)`
+  - `scalar` (method, line 206) `def scalar(self, value)`
+  - `to_list` (method, line 212) `def to_list(self, value)`
+  - `chord_total` (function, line 967) `def chord_total(leaves)`
+- Depends on: `readmenator/__init__.py`
+- Imported by: `readmenator/_bundlegraph.py`, `readmenator/_forcegraph.py`, `readmenator/_video.py`, `tests/test_gpu.py`, `tests/test_graphlayout.py`, `tests/test_layout_quality.py`
 
 ## readmenator/_graphrag.py
 - Doc: Zero-token GraphRAG index and retrieval for AI agents.

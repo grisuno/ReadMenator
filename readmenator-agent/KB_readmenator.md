@@ -6,6 +6,7 @@ Pages: [KB_readmenator.md](KB_readmenator.md), [KB_readmenator_p2.md](KB_readmen
 - Layer: utility
 - Language: py
 - Depends on: `readmenator/_app.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_config.py`, `readmenator/_diagrams.py`, `readmenator/_mcp_server.py`, `readmenator/_models.py`, `readmenator/_ollama.py`, `readmenator/_project_config.py`, `readmenator/_rank.py`, `readmenator/_readme_injector.py`, `readmenator/_symindex.py`, `readmenator/_uml.py`
+- Imported by: `readmenator/_graphlayout.py`
 
 ## readmenator/__main__.py
 - Doc: Command line entry point: argument parsing and subcommand dispatch.

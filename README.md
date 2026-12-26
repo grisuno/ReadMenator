@@ -617,6 +617,13 @@ Supported target languages (12): C++, Java, C#, Python, Go, Rust, PHP, Kotlin, S
 <img width="300" height="124" alt="image" src="https://github.com/user-attachments/assets/e25f889b-aae5-4e53-a397-284ca1988825" />
 
 AGPL-3.0
+<!-- deploynator-footer -->
+
+---
+
+Deployed with [deploynator](https://github.com/grisuno/deploynator)
+
+<!-- /deploynator-footer -->
 
 <!-- readmenator-kb-link -->
 ## Knowledge Base
@@ -625,6 +632,8 @@ This project has been analyzed by [ReadMenator](https://github.com/grisuno/ReadM
 a zero-token polyglot static analysis tool. Regenerate with
 `pip install readmenator && readmenator . --rebuild`. Analysis outputs:
 
+- **[Docs site](https://grisuno.github.io/ReadMenator/)** -- Deployed documentation (GitHub Pages from the `docs` branch): interactive maps, API browser, video, and every document in the drawer.
+  [Gallery](https://grisuno.github.io/ReadMenator/) · [Force graph 2D/3D](https://grisuno.github.io/ReadMenator/maps/graph-force.html) · [Edge bundles](https://grisuno.github.io/ReadMenator/maps/graph-bundle.html) · [Execution flows](https://grisuno.github.io/ReadMenator/maps/flows.html) · [Architecture map](https://grisuno.github.io/ReadMenator/maps/architecture.html) · [Components](https://grisuno.github.io/ReadMenator/maps/components.html) · [API reference](https://grisuno.github.io/ReadMenator/apidocs/index.html) · [Overview video](https://grisuno.github.io/ReadMenator/readmenator.mp4)
 - **[KNOWLEDGE_BASE.md](./KNOWLEDGE_BASE.md)** -- Full architecture reference with all
   classes, functions, imports, dependency graphs, UML class diagrams, security
   audit findings, community analysis, taint paths, hotspots, cycles, and more.
@@ -645,25 +654,25 @@ a zero-token polyglot static analysis tool. Regenerate with
   - `connections.json` -- Typed bridges between communities
   - `queries.md` -- Suggested questions + answer log
   - `REPORT.md` -- Honest audit: coverage, confidence, limits
-- **[readmenator-graphrag/](./readmenator-graphrag/)** -- Zero-token GraphRAG index.
+- **[readmenator-graphrag/](https://grisuno.github.io/ReadMenator/graphrag/index.json)** -- Zero-token GraphRAG index.
   - `index.json` + `REPORTS.md` -- Query with `readmenator . ask "<question>"`
-- **[readmenator-apidocs/](./readmenator-apidocs/)** -- API reference (Sphinx/Doxygen style).
+- **[readmenator-apidocs/](https://grisuno.github.io/ReadMenator/apidocs/index.html)** -- API reference (Sphinx/Doxygen style).
   - `index.md` + `modules/*.md` -- Signatures, parameters, returns, raises, examples, call graphs
   - `architecture.md` -- Tiered architecture + execution flows (control flow, call tree, sequence)
   - `classes.md`, `genindex.md`, `COVERAGE.md` -- Hierarchy, A-Z index, doc coverage + warnings
   - `index.html` + `api/` -- Offline searchable browser and machine-readable model (`api/index.json`, `api/modules/*.jsonl` one entity per line)
-- **[readmenator-maps/](./readmenator-maps/)** -- Interactive gallery (`index.html`).
+- **[readmenator-maps/](https://grisuno.github.io/ReadMenator/)** -- Interactive gallery (`index.html`).
   - 5 system maps: architecture, workflow, sequence, dataflow, lifecycle
   - `graph-force.html` -- Force-graph explorer (2D/3D, reach, paths, lenses)
   - `graph-bundle.html` -- Edge bundle explorer (circle + sphere)
   - `components.html` -- Component diagrams
-- **[docs/](./docs/)** -- Static site (GitHub Pages ready).
+- **[docs/](https://grisuno.github.io/ReadMenator/)** -- Static site (GitHub Pages ready).
   - Gallery copy + `llms.txt` (agent entry point) + `md/` docs + video
-- **[readmenator-diagrams/](./readmenator-diagrams/)** -- Component diagrams.
+- **[readmenator-diagrams/](https://grisuno.github.io/ReadMenator/diagrams/index.html)** -- Component diagrams.
   - `analysis.json` + `graph LR` markdown + per-component pages + `index.html`
 - **[readmenator-rules/](./readmenator-rules/)** -- Suggested Semgrep rules (`*.yml`),
   `yara_rules.yar` (YARA-lite) + `exclusions.yaml` (false-positive blocklist)
-- **[readmenator.mp4](./readmenator.mp4)** -- Cinematic synthwave overview video
+- **[readmenator.mp4](https://grisuno.github.io/ReadMenator/readmenator.mp4)** -- Cinematic synthwave overview video
 - **[.cursorrules](./.cursorrules)** -- Generated AI assistant rules
 - **`readmenator_audit.sarif`** -- SARIF v2.1.0 audit (written when the security scan is on)
 
@@ -674,10 +683,3 @@ AI agents: Read `readmenator-wiki/index.md` first for the big picture, then `rea
 Developers: Read `KNOWLEDGE_BASE.md` for full architecture reference, open `readmenator-maps/index.html` for the visual gallery.
 <!-- /readmenator-kb-link -->
 
-<!-- deploynator-footer -->
-
----
-
-Deployed with [deploynator](https://github.com/grisuno/deploynator)
-
-<!-- /deploynator-footer -->

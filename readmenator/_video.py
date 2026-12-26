@@ -33,6 +33,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from readmenator._config import Config
 from readmenator._flowcharts import build_flow_graphs
 from readmenator._githistory import GitHistoryReader
+from readmenator._gpu import encode_args, video_encoder
 from readmenator._graphlayout import (
     BundleLayout,
     ForceAtlas2Settings,
@@ -51,7 +52,7 @@ from readmenator._soundtrack import SoundtrackComposer
 
 logger = logging.getLogger(__name__)
 
-_RENDERER_SOURCES = ("_video.py", "_videocanvas.py", "_soundtrack.py", "_graphlayout.py")
+_RENDERER_SOURCES = ("_video.py", "_videocanvas.py", "_soundtrack.py", "_graphlayout.py", "_gpu.py")
 
 BG_TOP = (6, 3, 16)
 BG_HORIZON = (34, 6, 52)
@@ -1504,6 +1505,7 @@ class CinematicVideoRenderer:
         settings = ForceAtlas2Settings(
             iterations=c.VIDEO_FA2_ITERATIONS, snapshots=c.VIDEO_FA2_SNAPSHOTS,
             scaling=c.VIDEO_FA2_SCALING, gravity=c.VIDEO_FA2_GRAVITY, linlog=c.VIDEO_FA2_LINLOG,
+            use_gpu=c.GPU_ENABLED, device=c.GPU_DEVICE, gpu_min_nodes=c.GPU_LAYOUT_MIN_NODES,
         )
         raw = forceatlas2_frames(data["graph_nodes"], data["graph_links"], settings)
         return fit_frames(raw, box, 40.0, c.VIDEO_GRAPH_TRIM_FRACTION)
@@ -1548,6 +1550,7 @@ class CinematicVideoRenderer:
         settings = ForceAtlas2Settings(
             iterations=c.VIDEO_ORBIT_FA2_ITERATIONS, snapshots=2, scaling=c.VIDEO_FA2_SCALING,
             gravity=c.VIDEO_FA2_GRAVITY, linlog=c.VIDEO_FA2_LINLOG, dims=3,
+            use_gpu=c.GPU_ENABLED, device=c.GPU_DEVICE, gpu_min_nodes=c.GPU_LAYOUT_MIN_NODES,
         )
         frames = forceatlas2_frames(data["graph_nodes"], data["graph_links"], settings)
         return normalize_cloud(frames[-1]) if frames else {}
@@ -1679,24 +1682,75 @@ class CinematicVideoRenderer:
         self._prepare_layouts(data)
         n_frames = max(1, int(total * cfg.VIDEO_FPS))
         workdir = tempfile.mkdtemp(prefix="readmenator-video-")
+        jobs = cfg.VIDEO_JOBS or (os.cpu_count() or 4)
+        primary = self._resolve_encoder()
+        attempts = [primary] + (["libx264"] if primary != "libx264" else [])
+        encoded = False
         try:
-            cmd = self._encode_command(data, scenes, total, str(output_path), workdir)
-            proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-            jobs = cfg.VIDEO_JOBS or (os.cpu_count() or 4)
-            ctx = multiprocessing.get_context("fork")
-            with ctx.Pool(jobs) as pool:
-                for buf in pool.imap(_render_frame_bytes, range(n_frames), chunksize=4):
-                    proc.stdin.write(buf)
-            proc.stdin.close()
-            if proc.wait() != 0:
-                raise RuntimeError("ffmpeg failed while encoding video")
+            for encoder in attempts:
+                cmd = self._encode_command(
+                    data, scenes, total, str(output_path), workdir, encoder,
+                )
+                if self._stream_encoding(cmd, n_frames, jobs):
+                    encoded = True
+                    break
+                if encoder != "libx264":
+                    logger.warning("Encoder %s failed; retrying with libx264", encoder)
         finally:
             shutil.rmtree(workdir, ignore_errors=True)
+        if not encoded:
+            raise RuntimeError("ffmpeg failed while encoding video")
         return str(output_path)
+
+    def _resolve_encoder(self) -> str:
+        """Resolve the video encoder for this machine, warning on explicit misses."""
+        cfg = self.config
+        choice = cfg.VIDEO_ENCODER.strip().lower()
+        encoder = video_encoder(choice, cfg.GPU_ENABLED, cfg.GPU_PROBE_TIMEOUT_S)
+        if choice in ("nvenc", "h264_nvenc") and encoder != "h264_nvenc":
+            logger.warning("NVENC requested but unavailable; using libx264")
+        return encoder
+
+    def _stream_encoding(self, cmd: List[str], n_frames: int, jobs: int) -> bool:
+        """Stream rendered frames into one ffmpeg process and report success.
+
+        Args:
+            cmd: Complete ffmpeg argument list.
+            n_frames: Number of frames to render and pipe.
+            jobs: Worker pool size for frame rendering.
+
+        Returns:
+            True when ffmpeg consumed every frame and exited successfully.
+        """
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        sink = proc.stdin
+        if sink is None:
+            proc.wait()
+            return False
+        ok = True
+        ctx = multiprocessing.get_context("fork")
+        try:
+            with ctx.Pool(jobs) as pool:
+                for buf in pool.imap(_render_frame_bytes, range(n_frames), chunksize=4):
+                    if proc.poll() is not None:
+                        ok = False
+                        break
+                    try:
+                        sink.write(buf)
+                    except (BrokenPipeError, OSError):
+                        ok = False
+                        break
+        finally:
+            try:
+                sink.close()
+            except (BrokenPipeError, OSError):
+                pass
+            code = proc.wait()
+        return ok and code == 0
 
     def _encode_command(
         self, data: Dict[str, Any], scenes: List[Dict[str, Any]], total: float,
-        output_path: str, workdir: str,
+        output_path: str, workdir: str, encoder: Optional[str] = None,
     ) -> List[str]:
         """Build the ffmpeg argument list: raw frames, score, chapters, encoder.
 
@@ -1706,6 +1760,7 @@ class CinematicVideoRenderer:
             total: Video duration in seconds.
             output_path: Destination mp4 path.
             workdir: Private temporary directory for the score and metadata.
+            encoder: Pre-resolved encoder name; auto-detected when None.
 
         Returns:
             Argument list for subprocess, never a shell string.
@@ -1726,15 +1781,16 @@ class CinematicVideoRenderer:
             cmd += ["-f", "ffmetadata", "-i", str(meta)]
             maps += ["-map_metadata", str(inputs), "-map_chapters", str(inputs)]
         cmd += maps
-        cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", str(cfg.VIDEO_CRF),
-                "-pix_fmt", "yuv420p", "-movflags", "+faststart", output_path]
+        codec = encoder or self._resolve_encoder()
+        cmd += encode_args(codec, cfg.VIDEO_CRF, cfg.VIDEO_NVENC_PRESET)
+        cmd += ["-movflags", "+faststart", output_path]
         return cmd
 
     def fingerprint(self, data: Dict[str, Any]) -> str:
         """Digest everything the rendered video depends on.
 
-        Covers the scene payload, every VIDEO_* setting, and the source of
-        the renderer itself, so a tool upgrade also re-renders.
+        Covers the scene payload, every VIDEO_* and GPU_* setting, and the
+        source of the renderer itself, so a tool upgrade also re-renders.
 
         Args:
             data: Collected scene payload.
@@ -1754,7 +1810,7 @@ class CinematicVideoRenderer:
 
         cfg = self.config
         settings = {key: value for key, value in sorted(vars(cfg).items())
-                    if key.startswith(("VIDEO_", "RANKING_", "PROJECT_"))}
+                    if key.startswith(("VIDEO_", "RANKING_", "PROJECT_", "GPU_"))}
         digest = hashlib.sha256()
         ordered = {key: list(value.items()) if isinstance(value, dict) else value for key, value in data.items()}
         for part in (settings, ordered):

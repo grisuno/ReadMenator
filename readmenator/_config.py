@@ -37,6 +37,14 @@ class Config:
 
     MAX_DIRECTORY_DEPTH: int = 20
 
+    GPU_ENABLED: bool = True
+
+    GPU_DEVICE: str = "auto"
+
+    GPU_PROBE_TIMEOUT_S: int = 10
+
+    GPU_LAYOUT_MIN_NODES: int = 200
+
     DOCSTRING_LOOKBACK_LINES: int = 15
 
     FILE_HEADER_MAX_LINES: int = 30
@@ -540,6 +548,10 @@ class Config:
 
     VIDEO_CRF: str = "20"
 
+    VIDEO_ENCODER: str = "auto"
+
+    VIDEO_NVENC_PRESET: str = "p4"
+
     VIDEO_JOBS: int = 0
 
     VIDEO_TITLE_S: float = 5.0
@@ -702,6 +714,8 @@ class Config:
     EMBED_ENABLED: bool = True
 
     EMBED_MODEL: str = "all-MiniLM-L6-v2"
+
+    EMBED_BATCH_SIZE: int = 32
 
     EMBED_MIN_CLUSTER_SIZE: int = 3
 

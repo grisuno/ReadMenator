@@ -1,52 +1,57 @@
 # readmenator: _diagrams
 
-*Community 3 | 20 files | cohesion 0.41*
+*Community 3 | 24 files | cohesion 0.40*
 
 ## Definition
 
-This community groups 20 file(s) rooted at `readmenator` with dominant language py (cohesion 0.41). Central symbols: `AgentInjector`, `BundleGraphRenderer`, `BundleLayout`, `DocsSitePublisher`, `ForceAtlas2Settings`, `ForceGraphRenderer`, `InteractiveMapRenderer`, `MapDelta`. Core file: `readmenator/_diagrams.py` (98 symbols). Documented purpose: Injects KNOWLEDGE_BASE.md references into AI agent instruction files.  Detects common AI agent configuration files (AGENTS.md, CLAUDE.md, .cursorrules, etc.) an.
+This community groups 24 file(s) rooted at `readmenator` with dominant language py (cohesion 0.40). Central symbols: `AnalyticsBuilder`, `BundleGraphRenderer`, `BundleLayout`, `DocsSitePublisher`, `ExclusionEntry`, `ExclusionList`, `ExplorerState`, `ForceAtlas2Settings`. Core file: `readmenator/_diagrams.py` (98 symbols). Documented purpose: Corpus analytics aggregations for the readmenator knowledge graph.  Computes the explorer dashboard payloads (attribution funnel, distributions, scatter, rule y.
 
 ## Files
 
+### `readmenator` (17 files)
+
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
-| `readmenator/_agent_injector.py` | py | infrastructure | 14 | yes |
+| `readmenator/_analytics.py` | py | utility | 9 | yes |
 | `readmenator/_bundlegraph.py` | py | utility | 8 | yes |
 | `readmenator/_bundlegraph_page.py` | py | presentation | 0 | yes |
 | `readmenator/_diagrams.py` | py | utility | 98 | yes |
+| `readmenator/_exclusions.py` | py | utility | 11 | yes |
+| `readmenator/_explorer.py` | py | utility | 14 | yes |
+| `readmenator/_exporter.py` | py | utility | 16 | yes |
 | `readmenator/_forcegraph.py` | py | utility | 23 | yes |
 | `readmenator/_forcegraph_page.py` | py | presentation | 0 | yes |
-| `readmenator/_graphlayout.py` | py | utility | 26 | yes |
+| `readmenator/_graphlayout.py` | py | utility | 42 | yes |
 | `readmenator/_htmlpack.py` | py | utility | 5 | yes |
 | `readmenator/_project_config.py` | py | infrastructure | 18 | yes |
-| `readmenator/_readme_injector.py` | py | infrastructure | 11 | yes |
-| `readmenator/_sourceview.py` | py | utility | 8 | yes |
-| `readmenator/_viewer_ui.py` | py | presentation | 7 | yes |
-| `tests/test_agent_injector.py` | py | testing | 38 | yes |
-| `tests/test_agent_output.py` | py | testing | 45 | no |
+| `readmenator/_provenance.py` | py | utility | 10 | yes |
+
+### `tests` (7 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
 | `tests/test_bundlegraph.py` | py | testing | 31 | yes |
+| `tests/test_exporter.py` | py | testing | 15 | yes |
 | `tests/test_graphlayout.py` | py | testing | 33 | yes |
+| `tests/test_interactive_graph.py` | py | testing | 73 | yes |
 | `tests/test_layout_quality.py` | py | testing | 16 | yes |
 | `tests/test_project_config.py` | py | testing | 33 | yes |
-| `tests/test_readme_injector.py` | py | testing | 29 | yes |
 | `tests/test_sourceview.py` | py | testing | 23 | yes |
+
+*... and 4 more files in this community.*
+
 
 ## Key Symbols
 
-- `ensure_readmenator_installed` (function, `readmenator/_agent_injector.py:120`) `def ensure_readmenator_installed()` - Check if readmenator is installed via pip; install it if missing.
-- `AgentInjector` (class, `readmenator/_agent_injector.py:142`) `class AgentInjector` - Injects a link to KNOWLEDGE_BASE.md into AI agent instruction files.
-- `__init__` (method, `readmenator/_agent_injector.py:153`) `def __init__(self, kb_filename, agent_output_dir, agent_files, agent_globs, wiki`
-- `inject` (method, `readmenator/_agent_injector.py:173`) `def inject(self, project_root)` - Inject KB reference into all discovered agent files.
-- `remove` (method, `readmenator/_agent_injector.py:191`) `def remove(self, project_root)` - Remove KB injection from all discovered agent files.
-- `find_agent_files` (method, `readmenator/_agent_injector.py:204`) `def find_agent_files(self, project_root)` - Public accessor: return all detected agent files.
-- `_find_agent_files` (method, `readmenator/_agent_injector.py:208`) `def _find_agent_files(self, root)`
-- `_inject_single` (method, `readmenator/_agent_injector.py:222`) `def _inject_single(self, path)`
-- `_extract_current_injection` (method, `readmenator/_agent_injector.py:260`) `def _extract_current_injection(content)`
-- `_remove_old_injection` (method, `readmenator/_agent_injector.py:269`) `def _remove_old_injection(content)`
-- `_remove_single` (method, `readmenator/_agent_injector.py:279`) `def _remove_single(self, path)`
-- `_build_injection` (method, `readmenator/_agent_injector.py:295`) `def _build_injection(self, fmt)`
-- `_build_mdc_injection` (method, `readmenator/_agent_injector.py:318`) `def _build_mdc_injection(self)` - Build Cursor .mdc injection body (frontmatter added separately).
-- `_prepend_mdc_frontmatter` (method, `readmenator/_agent_injector.py:323`) `def _prepend_mdc_frontmatter(content, injection)` - Prepend Cursor frontmatter so the rule is auto-attached.
+- `AnalyticsBuilder` (class, `readmenator/_analytics.py:25`) `class AnalyticsBuilder` - Builds analytics payloads from scanned topology and findings.
+- `__init__` (method, `readmenator/_analytics.py:28`) `def __init__(self, config)` - Initialise with application configuration.
+- `build` (method, `readmenator/_analytics.py:36`) `def build(self, nodes, edges, resolved_edges, analysis, findings, layers, v2, ho` - Build the full analytics payload.
+- `_layer_distribution` (method, `readmenator/_analytics.py:100`) `def _layer_distribution(self, nodes, layers)` - Count files per architectural layer.
+- `_language_distribution` (method, `readmenator/_analytics.py:112`) `def _language_distribution(self, nodes)` - Count files per programming language.
+- `_hotspot_ranking` (method, `readmenator/_analytics.py:120`) `def _hotspot_ranking(self, nodes, fan_in, fan_out, hotspots)` - Rank files by combined symbol and connectivity weight.
+- `_rule_yield` (method, `readmenator/_analytics.py:152`) `def _rule_yield(self, findings)` - Count security findings per rule with severity breakdown.
+- `_size_bands` (method, `readmenator/_analytics.py:164`) `def _size_bands(self, nodes)` - Bucket files by symbol-count bands.
+- `_scatter` (method, `readmenator/_analytics.py:181`) `def _scatter(self, nodes, fan_in, fan_out, layers)` - Build a file scatter of symbols versus connectivity.
 - `_json_script` (function, `readmenator/_bundlegraph.py:39`) `def _json_script(value)` - Serialize a value for an inline script, escaping angle brackets.
 - `BundleGraphRenderer` (class, `readmenator/_bundlegraph.py:51`) `class BundleGraphRenderer` - Builds the bundle payload and renders the edge bundle explorer page.
 - `__init__` (method, `readmenator/_bundlegraph.py:54`) `def __init__(self, config)` - Initialise with application configuration.
@@ -63,24 +68,28 @@ This community groups 20 file(s) rooted at `readmenator` with dominant language 
 - `MapEdge` (class, `readmenator/_diagrams.py:123`) `class MapEdge` - Single authored directed relationship in a system map.
 - `MapView` (class, `readmenator/_diagrams.py:140`) `class MapView` - Single guided chapter over authored topology.
 - `SystemMap` (class, `readmenator/_diagrams.py:157`) `class SystemMap` - Typed intermediate representation of one diagram.
+- `MapDiagnostic` (class, `readmenator/_diagrams.py:178`) `class MapDiagnostic` - Single machine-readable validation diagnostic.
+- `MapReceipt` (class, `readmenator/_diagrams.py:195`) `class MapReceipt` - Deterministic validation receipt for a system map.
+- `MapDelta` (class, `readmenator/_diagrams.py:212`) `class MapDelta` - Before and after comparison between two maps of the same kind.
+- `SystemMapValidator` (class, `readmenator/_diagrams.py:232`) `class SystemMapValidator` - Deterministic validator for system map intermediate representations.
+- `__init__` (method, `readmenator/_diagrams.py:235`) `def __init__(self, config)` - Initialise the validator with application configuration.
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 54
-- Cross-boundary resolved imports (EXTRACTED): 70
+- Internal resolved imports (EXTRACTED): 61
+- Cross-boundary resolved imports (EXTRACTED): 88
 
 ## Connections
 
 - [EXTRACTED] depends_on community 4 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_project_config.py.
+- [EXTRACTED] depends_on community 0 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/__main__.py imports readmenator/_project_config.py.
+- [EXTRACTED] depends_on community 3 <-> 1 (strength 0.9): Extracted import edge crosses communities: readmenator/_analytics.py imports readmenator/_models.py.
 - [EXTRACTED] depends_on community 5 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/_apidocs_page.py imports readmenator/_htmlpack.py.
-- [EXTRACTED] depends_on community 1 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/_app.py imports readmenator/_bundlegraph.py.
-- [EXTRACTED] depends_on community 3 <-> 0 (strength 0.9): Extracted import edge crosses communities: readmenator/_bundlegraph.py imports readmenator/_config.py.
-- [EXTRACTED] depends_on community 3 <-> 2 (strength 0.9): Extracted import edge crosses communities: readmenator/_diagrams.py imports readmenator/_models.py.
+- [EXTRACTED] depends_on community 2 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/_pipeline.py imports readmenator/_analytics.py.
 - [EXTRACTED] depends_on community 6 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/_video.py imports readmenator/_graphlayout.py.
 
 ## Risks
 
-- [taint high] `readmenator/_agent_injector.py` -> `readmenator/_agent_injector.py` via `subprocess` (0 hops)
 - [taint high] `readmenator/_diagrams.py` -> `readmenator/_diagrams.py` via `subprocess` (0 hops)
 - [taint high] `readmenator/_diagrams.py` -> `readmenator/_config.py` via `subprocess` (1 hops)
 - [taint high] `readmenator/_diagrams.py` -> `readmenator/_folder_readme.py` via `subprocess` (1 hops)
@@ -89,6 +98,7 @@ This community groups 20 file(s) rooted at `readmenator` with dominant language 
 - [taint high] `readmenator/_diagrams.py` -> `readmenator/_project_config.py` via `subprocess` (1 hops)
 - [taint high] `readmenator/_diagrams.py` -> `readmenator/_viewer_ui.py` via `subprocess` (1 hops)
 - [taint high] `readmenator/_diagrams.py` -> `readmenator/_category.py` via `subprocess` (2 hops)
+- [cycle] `readmenator/__init__.py` -> `readmenator/_app.py` -> `readmenator/_bundlegraph.py` -> `readmenator/_forcegraph.py` -> `readmenator/_graphlayout.py` -> `readmenator/__init__.py`
 - [layer strict] `tests/test_layout_quality.py` (testing) -> `readmenator/_forcegraph_page.py` (presentation)
 - [layer strict] `tests/test_project_config.py` (testing) -> `readmenator/_viewer_ui.py` (presentation)
 - [layer strict] `tests/test_project_config.py` (testing) -> `readmenator/_viewer_ui.py` (presentation)
@@ -98,30 +108,31 @@ This community groups 20 file(s) rooted at `readmenator` with dominant language 
 
 ## Open Questions
 
-- Why do 1 file(s) lack file-level docs (e.g. `tests/test_agent_output.py`)? What purpose do they serve?
-- Is the dangerous import `subprocess` in `readmenator/_agent_injector.py` still required, or can it be isolated?
+- Can the cycle `readmenator/__init__.py` -> `readmenator/_app.py` -> `readmenator/_bundlegraph.py` -> `readmenator/_forcegraph.py` -> `readmenator/_graphlayout.py` be broken with an interface?
+- Is the dangerous import `subprocess` in `readmenator/_diagrams.py` still required, or can it be isolated?
 - What would break if the most connected file in readmenator: _diagrams changed?
-- Should readmenator: _diagrams be split, given cohesion 0.41?
+- Should readmenator: _diagrams be split, given cohesion 0.40?
 
 ## Sources
 
-- `readmenator/_agent_injector.py`
+- `readmenator/_analytics.py`
 - `readmenator/_bundlegraph.py`
 - `readmenator/_bundlegraph_page.py`
 - `readmenator/_diagrams.py`
+- `readmenator/_exclusions.py`
+- `readmenator/_explorer.py`
+- `readmenator/_exporter.py`
 - `readmenator/_forcegraph.py`
 - `readmenator/_forcegraph_page.py`
 - `readmenator/_graphlayout.py`
 - `readmenator/_htmlpack.py`
 - `readmenator/_project_config.py`
-- `readmenator/_readme_injector.py`
+- `readmenator/_provenance.py`
+- `readmenator/_scantext.py`
 - `readmenator/_sourceview.py`
 - `readmenator/_viewer_ui.py`
-- `tests/test_agent_injector.py`
-- `tests/test_agent_output.py`
+- `readmenator/_yaralite.py`
 - `tests/test_bundlegraph.py`
+- `tests/test_exporter.py`
 - `tests/test_graphlayout.py`
-- `tests/test_layout_quality.py`
-- `tests/test_project_config.py`
-- `tests/test_readme_injector.py`
-- `tests/test_sourceview.py`
+- *... and 4 more*

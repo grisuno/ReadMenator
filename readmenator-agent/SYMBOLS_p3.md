@@ -3,6 +3,29 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `MCPServer` | class | `readmenator/_mcp_server.py:179` | `class MCPServer` |
+| `MCPTool` | class | `readmenator/_mcp_server.py:101` | `class MCPTool` |
+| `__init__` | method | `readmenator/_mcp_server.py:68` | `def __init__(self, code, message, data)` |
+| `__init__` | method | `readmenator/_mcp_server.py:81` | `def __init__(self, msg)` |
+| `__init__` | method | `readmenator/_mcp_server.py:102` | `def __init__(self, name, description, handler, input_schema)` |
+| `__init__` | method | `readmenator/_mcp_server.py:129` | `def __init__(self, name, description, arguments, handler)` |
+| `__init__` | method | `readmenator/_mcp_server.py:153` | `def __init__(self, uri, name, description, mime_type, handler)` |
+| `__init__` | method | `readmenator/_mcp_server.py:180` | `def __init__(self, app, target_dir)` |
+| `_ensure_kb` | method | `readmenator/_mcp_server.py:198` | `def _ensure_kb(self)` |
+| `_get_query_engine` | method | `readmenator/_mcp_server.py:1259` | `def _get_query_engine(self, nodes, edges, resolved)` |
+| `_handle_call_tool` | method | `readmenator/_mcp_server.py:230` | `def _handle_call_tool(self, req)` |
+| `_handle_get_prompt` | method | `readmenator/_mcp_server.py:260` | `def _handle_get_prompt(self, req)` |
+| `_handle_initialize` | method | `readmenator/_mcp_server.py:210` | `def _handle_initialize(self, req)` |
+| `_handle_list_prompts` | method | `readmenator/_mcp_server.py:257` | `def _handle_list_prompts(self, req)` |
+| `_handle_list_resources` | method | `readmenator/_mcp_server.py:252` | `def _handle_list_resources(self, req)` |
+| `_handle_list_tools` | method | `readmenator/_mcp_server.py:225` | `def _handle_list_tools(self, req)` |
+| `_handle_read_resource` | method | `readmenator/_mcp_server.py:270` | `def _handle_read_resource(self, req)` |
+| `_prompt_ask` | method | `readmenator/_mcp_server.py:739` | `def _prompt_ask(self, question)` |
+| `_prompt_deploy_pages` | method | `readmenator/_mcp_server.py:728` | `def _prompt_deploy_pages(self)` |
+| `_prompt_orient` | method | `readmenator/_mcp_server.py:705` | `def _prompt_orient(self)` |
+| `_prompt_safe_change` | method | `readmenator/_mcp_server.py:717` | `def _prompt_safe_change(self, target)` |
+| `_register_all` | method | `readmenator/_mcp_server.py:338` | `def _register_all(self)` |
+| `_resource_analysis` | method | `readmenator/_mcp_server.py:1164` | `def _resource_analysis(self)` |
 | `_resource_analytics` | method | `readmenator/_mcp_server.py:1253` | `def _resource_analytics(self)` |
 | `_resource_concepts` | method | `readmenator/_mcp_server.py:1198` | `def _resource_concepts(self)` |
 | `_resource_findings` | method | `readmenator/_mcp_server.py:1148` | `def _resource_findings(self)` |
@@ -473,28 +496,5 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `__init__` | method | `readmenator/_soundtrack.py:78` | `def __init__(self, config)` |
 | `_all_stems` | method | `readmenator/_soundtrack.py:260` | `def _all_stems(self)` |
 | `_arp` | method | `readmenator/_soundtrack.py:331` | `def _arp(self)` |
-| `_bass` | method | `readmenator/_soundtrack.py:292` | `def _bass(self)` |
-| `_bed` | method | `readmenator/_soundtrack.py:186` | `def _bed(self, scenes, frames)` |
-| `_chords` | method | `readmenator/_soundtrack.py:272` | `def _chords(self)` |
-| `_clamp_pcm` | function | `readmenator/_soundtrack.py:58` | `def _clamp_pcm(value)` |
-| `_drums` | method | `readmenator/_soundtrack.py:310` | `def _drums(self, noise)` |
-| `_event` | method | `readmenator/_soundtrack.py:345` | `def _event(self, cue)` |
-| `_fade` | method | `readmenator/_soundtrack.py:416` | `def _fade(self, track, frames)` |
-| `_impact` | method | `readmenator/_soundtrack.py:353` | `def _impact(self, cue)` |
-| `_loop` | method | `readmenator/_soundtrack.py:238` | `def _loop(self, level)` |
-| `_normalized` | function | `readmenator/_soundtrack.py:63` | `def _normalized(samples)` |
-| `_overlay` | method | `readmenator/_soundtrack.py:402` | `def _overlay(self, track, start, samples)` |
-| `_pad` | method | `readmenator/_soundtrack.py:277` | `def _pad(self)` |
-| `_ping` | method | `readmenator/_soundtrack.py:387` | `def _ping(self, cue)` |
-| `_riser` | method | `readmenator/_soundtrack.py:369` | `def _riser(self, cue)` |
-| `_semitone` | function | `readmenator/_soundtrack.py:53` | `def _semitone(base, offset)` |
-| `_tile` | method | `readmenator/_soundtrack.py:224` | `def _tile(loop, phase, frames)` |
-| `beat_seconds` | method | `readmenator/_soundtrack.py:89` | `def beat_seconds(self)` |
-| `compose` | method | `readmenator/_soundtrack.py:139` | `def compose(self, scenes, total, release_times)` |
-| `cues` | method | `readmenator/_soundtrack.py:105` | `def cues(self, scenes, release_times)` |
-| `level` | method | `readmenator/_soundtrack.py:99` | `def level(self, kind)` |
-| `stem_weight` | method | `readmenator/_soundtrack.py:93` | `def stem_weight(self, name, level)` |
-| `write` | method | `readmenator/_soundtrack.py:168` | `def write(self, path, scenes, total, release_times)` |
-| `SourceEntry` | class | `readmenator/_sourceview.py:20` | `class SourceEntry` |
 
 Next: [SYMBOLS_p4.md](SYMBOLS_p4.md)

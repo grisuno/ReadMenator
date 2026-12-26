@@ -27,10 +27,15 @@ seed and input ordering.
 
 from __future__ import annotations
 
+import logging
 import math
 import random
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from readmenator import _gpu
+
+logger = logging.getLogger(__name__)
 
 Point = Tuple[float, float]
 Point3 = Tuple[float, float, float]
@@ -50,6 +55,9 @@ class ForceAtlas2Settings:
         seed: Random seed for the initial positions.
         fallback_budget: Max n^2 * iterations for the pure Python path.
         dims: Layout dimensions (2 or 3).
+        use_gpu: Allow CuPy or torch CUDA acceleration when installed.
+        device: GPU selector (auto, cpu, cuda or cuda:N).
+        gpu_min_nodes: Minimum node count before the GPU path is attempted.
     """
 
     iterations: int = 300
@@ -61,6 +69,9 @@ class ForceAtlas2Settings:
     seed: int = 7
     fallback_budget: int = 20_000_000
     dims: int = 2
+    use_gpu: bool = True
+    device: str = "auto"
+    gpu_min_nodes: int = 200
 
 
 def _initial_positions(n: int, seed: int, dims: int = 2) -> List[Tuple[float, ...]]:
@@ -102,11 +113,13 @@ def forceatlas2_frames(
     if n == 1:
         origin = tuple(0.0 for _ in range(dims))
         return [{ids[0]: origin}, {ids[0]: origin}]
-    try:
-        import numpy as np  # noqa: F401
-        raw = _fa2_numpy(n, pairs, start, cfg)
-    except ImportError:
-        raw = _fa2_python(n, pairs, start, cfg)
+    raw = _fa2_accelerated(n, pairs, start, cfg)
+    if raw is None:
+        try:
+            import numpy as np  # noqa: F401
+            raw = _fa2_numpy(n, pairs, start, cfg)
+        except ImportError:
+            raw = _fa2_python(n, pairs, start, cfg)
     return [{ids[i]: tuple(float(v) for v in p[i]) for i in range(n)} for p in raw]
 
 
@@ -116,51 +129,176 @@ def _snapshot_steps(iterations: int, snapshots: int) -> List[int]:
     return sorted({round(i * iterations / (count - 1)) for i in range(count)})
 
 
-def _fa2_numpy(n: int, pairs: List[Tuple[int, int]], start: List[Tuple[float, ...]], cfg: ForceAtlas2Settings) -> List[List[Tuple[float, ...]]]:
-    """Vectorised ForceAtlas2 with adaptive global speed."""
-    import numpy as np
+class _ArrayOps:
+    """Minimal array facade shared by numpy, CuPy and torch backends."""
 
-    pos = np.array(start, dtype=float)
-    mass = np.ones(n)
+    def __init__(self, module: Any, kind: str, device: str = "") -> None:
+        """Store the backend module, its kind, and optional torch device.
+
+        Args:
+            module: Imported numpy, cupy or torch module.
+            kind: Backend identifier (``numpy``, ``cupy`` or ``torch``).
+            device: Torch device string such as ``cuda:0``.
+        """
+        self._m = module
+        self._kind = kind
+        self._device = device
+
+    def array(self, values: Sequence[Sequence[float]]) -> Any:
+        """Create a float64 matrix from nested Python sequences."""
+        if self._kind == "torch":
+            return self._m.tensor(values, dtype=self._m.float64, device=self._device)
+        return self._m.array(values, dtype=float)
+
+    def ints(self, values: Sequence[int]) -> Any:
+        """Create an integer index vector from a Python sequence."""
+        if self._kind == "torch":
+            return self._m.tensor(list(values), dtype=self._m.long, device=self._device)
+        return self._m.array(list(values), dtype=int)
+
+    def empty_ints(self) -> Any:
+        """Create an empty integer index vector on the backend device."""
+        return self.ints([])
+
+    def ones(self, n: int) -> Any:
+        """Create a float64 vector of *n* ones."""
+        if self._kind == "torch":
+            return self._m.ones(n, dtype=self._m.float64, device=self._device)
+        return self._m.ones(n)
+
+    def zeros_like(self, value: Any) -> Any:
+        """Return a zero matrix shaped like *value*."""
+        return self._m.zeros_like(value)
+
+    def ones_like(self, value: Any) -> Any:
+        """Return a ones matrix shaped like *value*."""
+        return self._m.ones_like(value)
+
+    def add_at(self, target: Any, index: Any, value: Any) -> None:
+        """Accumulate *value* into *target* rows selected by *index*."""
+        if self._kind == "torch":
+            if isinstance(value, (int, float)):
+                value = self._m.full(
+                    (index.shape[0],),
+                    float(value),
+                    dtype=target.dtype,
+                    device=target.device,
+                )
+            target.index_put_((index,), value, accumulate=True)
+            return
+        self._m.add.at(target, index, value)
+
+    def fill_diagonal(self, target: Any) -> None:
+        """Zero the diagonal of the square matrix *target* in place."""
+        if self._kind == "torch":
+            target.fill_diagonal_(0.0)
+            return
+        self._m.fill_diagonal(target, 0.0)
+
+    def sqrt(self, value: Any) -> Any:
+        """Element-wise square root."""
+        return self._m.sqrt(value)
+
+    def log1p(self, value: Any) -> Any:
+        """Element-wise log(1 + x)."""
+        return self._m.log1p(value)
+
+    def scalar(self, value: Any) -> float:
+        """Reduce a scalar array or tensor to a Python float."""
+        if self._kind == "torch":
+            return float(value.item())
+        return float(value)
+
+    def to_list(self, value: Any) -> List[List[float]]:
+        """Copy a matrix back to nested Python lists."""
+        if self._kind == "torch":
+            return value.detach().cpu().tolist()
+        return value.tolist()
+
+
+def _fa2_array(
+    n: int,
+    pairs: List[Tuple[int, int]],
+    start: List[Tuple[float, ...]],
+    cfg: ForceAtlas2Settings,
+    ops: _ArrayOps,
+) -> List[List[Tuple[float, ...]]]:
+    """Vectorised ForceAtlas2 on a numpy, CuPy or torch array facade."""
+    pos = ops.array(start)
+    mass = ops.ones(n)
     if pairs:
-        src = np.array([a for a, _ in pairs])
-        dst = np.array([b for _, b in pairs])
-        np.add.at(mass, src, 1.0)
-        np.add.at(mass, dst, 1.0)
+        src = ops.ints([a for a, _ in pairs])
+        dst = ops.ints([b for _, b in pairs])
+        ops.add_at(mass, src, 1.0)
+        ops.add_at(mass, dst, 1.0)
     else:
-        src = dst = np.array([], dtype=int)
-    old = np.zeros_like(pos)
+        src = dst = ops.empty_ints()
+    old = ops.zeros_like(pos)
     speed = 1.0
     record = set(_snapshot_steps(cfg.iterations, cfg.snapshots))
     frames: List[List[Tuple[float, ...]]] = []
     for step in range(cfg.iterations + 1):
         if step in record:
-            frames.append([tuple(float(v) for v in row) for row in pos])
+            frames.append([tuple(float(v) for v in row) for row in ops.to_list(pos)])
         if step == cfg.iterations:
             break
         delta = pos[:, None, :] - pos[None, :, :]
         dist2 = (delta ** 2).sum(-1) + 1e-9
         rep = cfg.scaling * (mass[:, None] * mass[None, :]) / dist2
-        np.fill_diagonal(rep, 0.0)
+        ops.fill_diagonal(rep)
         force = (delta * rep[:, :, None]).sum(1)
-        if len(src):
+        if pairs:
             vec = pos[dst] - pos[src]
-            dist = np.sqrt((vec ** 2).sum(-1)) + 1e-9
-            mag = np.log1p(dist) / dist if cfg.linlog else np.ones_like(dist)
+            dist = ops.sqrt((vec ** 2).sum(-1)) + 1e-9
+            mag = ops.log1p(dist) / dist if cfg.linlog else ops.ones_like(dist)
             pull = vec * mag[:, None]
-            np.add.at(force, src, pull)
-            np.add.at(force, dst, -pull)
-        norm = np.sqrt((pos ** 2).sum(-1)) + 1e-9
-        force -= pos / norm[:, None] * (cfg.gravity * mass)[:, None]
-        swing = mass * np.sqrt(((force - old) ** 2).sum(-1))
-        traction = mass * np.sqrt(((force + old) ** 2).sum(-1)) / 2.0
-        total_swing, total_traction = float(swing.sum()), float(traction.sum())
+            ops.add_at(force, src, pull)
+            ops.add_at(force, dst, -pull)
+        norm = ops.sqrt((pos ** 2).sum(-1)) + 1e-9
+        force = force - pos / norm[:, None] * (cfg.gravity * mass)[:, None]
+        swing = mass * ops.sqrt(((force - old) ** 2).sum(-1))
+        traction = mass * ops.sqrt(((force + old) ** 2).sum(-1)) / 2.0
+        total_swing, total_traction = ops.scalar(swing.sum()), ops.scalar(traction.sum())
         target = cfg.tolerance * total_traction / (total_swing + 1e-9)
         speed = speed + min(target - speed, 0.5 * speed)
-        local = speed / (1.0 + np.sqrt(speed * swing))
+        local = speed / (1.0 + ops.sqrt(speed * swing))
         pos = pos + force * local[:, None]
         old = force
     return frames
+
+
+def _fa2_accelerated(
+    n: int,
+    pairs: List[Tuple[int, int]],
+    start: List[Tuple[float, ...]],
+    cfg: ForceAtlas2Settings,
+) -> Optional[List[List[Tuple[float, ...]]]]:
+    """Run ForceAtlas2 on CuPy or torch CUDA, or return None when unavailable."""
+    if not cfg.use_gpu or n < cfg.gpu_min_nodes:
+        return None
+    try:
+        index = _gpu.cupy_index(True, cfg.device)
+        if index is not None:
+            import cupy as cp
+            with cp.cuda.Device(index):
+                return _fa2_array(n, pairs, start, cfg, _ArrayOps(cp, "cupy"))
+    except Exception as exc:
+        logger.debug("CuPy layout fallback: %s", exc)
+    try:
+        device = _gpu.torch_device(True, cfg.device)
+        if device is not None:
+            import torch
+            return _fa2_array(n, pairs, start, cfg, _ArrayOps(torch, "torch", device))
+    except Exception as exc:
+        logger.debug("torch layout fallback: %s", exc)
+    return None
+
+
+def _fa2_numpy(n: int, pairs: List[Tuple[int, int]], start: List[Tuple[float, ...]], cfg: ForceAtlas2Settings) -> List[List[Tuple[float, ...]]]:
+    """Vectorised ForceAtlas2 with numpy on the CPU."""
+    import numpy as np
+
+    return _fa2_array(n, pairs, start, cfg, _ArrayOps(np, "numpy"))
 
 
 def _fa2_python(n: int, pairs: List[Tuple[int, int]], start: List[Tuple[float, ...]], cfg: ForceAtlas2Settings) -> List[List[Tuple[float, ...]]]:

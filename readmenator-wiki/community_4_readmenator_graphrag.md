@@ -1,38 +1,35 @@
-# readmenator: _mcp_server
+# readmenator: _graphrag
 
-*Community 4 | 17 files | cohesion 0.35*
+*Community 4 | 17 files | cohesion 0.31*
 
 ## Definition
 
-This community groups 17 file(s) rooted at `readmenator` with dominant language py (cohesion 0.35). Central symbols: `Bm25Index`, `Category`, `CompositeRanker`, `DocProjection`, `EdgeKind`, `GraphRagBuilder`, `GraphRagIndex`, `GraphRagSearcher`. Core file: `readmenator/_mcp_server.py` (78 symbols). Documented purpose: Launcher shim that runs the readmenator CLI from a source checkout..
+This community groups 17 file(s) rooted at `readmenator` with dominant language py (cohesion 0.31). Central symbols: `Bm25Index`, `Category`, `ComponentDiagramBuilder`, `CompositeRanker`, `ConceptExtractor`, `DocProjection`, `EdgeKind`, `GraphRagBuilder`. Core file: `tests/test_ranking.py` (72 symbols). Documented purpose: ReadMenator -- Zero-token polyglot codebase knowledge graph generator.  Public API: Config, Symbol, Node, Edge, EdgeKind, Morphism, Category, and readmenatorApp.
 
 ## Files
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
-| `readmenator.py` | py | utility | 0 | yes |
 | `readmenator/__init__.py` | py | utility | 0 | yes |
-| `readmenator/__main__.py` | py | utility | 3 | yes |
 | `readmenator/_category.py` | py | utility | 26 | yes |
+| `readmenator/_components.py` | py | presentation | 25 | yes |
+| `readmenator/_concepts.py` | py | utility | 8 | yes |
 | `readmenator/_explain.py` | py | utility | 3 | yes |
 | `readmenator/_graphrag.py` | py | utility | 53 | yes |
-| `readmenator/_mcp_server.py` | py | utility | 78 | yes |
 | `readmenator/_ollama.py` | py | utility | 7 | yes |
 | `readmenator/_projections.py` | py | utility | 15 | yes |
+| `readmenator/_purpose.py` | py | utility | 7 | yes |
 | `readmenator/_query.py` | py | data_access | 17 | yes |
 | `readmenator/_rank.py` | py | utility | 18 | yes |
-| `readmenator/_schemas/__init__.py` | py | utility | 3 | yes |
+| `tests/test_components.py` | py | testing | 37 | yes |
+| `tests/test_concepts.py` | py | testing | 8 | no |
 | `tests/test_graphrag.py` | py | testing | 28 | yes |
 | `tests/test_ollama.py` | py | testing | 4 | yes |
 | `tests/test_query.py` | py | testing | 18 | no |
 | `tests/test_ranking.py` | py | testing | 72 | yes |
-| `tests/test_schemas.py` | py | testing | 7 | yes |
 
 ## Key Symbols
 
-- `build_parser` (function, `readmenator/__main__.py:18`) `def build_parser()`
-- `_run_tests` (function, `readmenator/__main__.py:142`) `def _run_tests()`
-- `main` (function, `readmenator/__main__.py:157`) `def main()`
 - `EdgeKind` (class, `readmenator/_category.py:24`) `class EdgeKind(str, Enum)` - Semantic type of a morphism between two code artifacts.
 - `__str__` (method, `readmenator/_category.py:38`) `def __str__(self)`
 - `Morphism` (class, `readmenator/_category.py:57`) `class Morphism` - A typed directed edge between two code artifacts.
@@ -59,47 +56,54 @@ This community groups 17 file(s) rooted at `readmenator` with dominant language 
 - `stochastic_row` (method, `readmenator/_category.py:221`) `def stochastic_row(self, source)` - Return dict of target -> probability for the row of *source*.
 - `build_category_from_edges` (function, `readmenator/_category.py:236`) `def build_category_from_edges(edges, resolved_edges, node_ids)` - Build a Category from lists of Edge objects.
 - `_infer_edge_kind` (function, `readmenator/_category.py:278`) `def _infer_edge_kind(relation)` - Map a relation string to an EdgeKind.
-- `explain_rank` (function, `readmenator/_explain.py:16`) `def explain_rank(node_id, ranked, category)` - Return a detailed breakdown of why *node_id* has its rank.
+- `sanitize` (function, `readmenator/_components.py:45`) `def sanitize(name)` - Replace non-alphanumerics with underscores for Mermaid node ids.
+- `ComponentDiagramBuilder` (class, `readmenator/_components.py:57`) `class ComponentDiagramBuilder` - Builds component-diagram analysis from readmenator topology.
+- `__init__` (method, `readmenator/_components.py:60`) `def __init__(self, config)` - Initialise with application configuration.
+- `build` (method, `readmenator/_components.py:70`) `def build(self, nodes, edges, resolved_edges, analysis, project_root, content_ma` - Build the full analysis document.
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 24
-- Cross-boundary resolved imports (EXTRACTED): 45
+- Internal resolved imports (EXTRACTED): 26
+- Cross-boundary resolved imports (EXTRACTED): 63
 
 ## Connections
 
-- [EXTRACTED] depends_on community 4 <-> 1 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_app.py.
-- [EXTRACTED] depends_on community 4 <-> 0 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_config.py.
+- [EXTRACTED] depends_on community 4 <-> 0 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_app.py.
 - [EXTRACTED] depends_on community 4 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_project_config.py.
 - [EXTRACTED] depends_on community 4 <-> 5 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_symindex.py.
-- [EXTRACTED] depends_on community 4 <-> 2 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_models.py.
+- [EXTRACTED] depends_on community 4 <-> 1 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_models.py.
+- [EXTRACTED] depends_on community 4 <-> 2 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_readme_injector.py.
 
 ## Risks
 
 - [taint high] `readmenator/_diagrams.py` -> `readmenator/_category.py` via `subprocess` (2 hops)
+- [cycle] `readmenator/__init__.py` -> `readmenator/_app.py` -> `readmenator/_bundlegraph.py` -> `readmenator/_forcegraph.py` -> `readmenator/_graphlayout.py` -> `readmenator/__init__.py`
+- [layer strict] `tests/test_components.py` (testing) -> `readmenator/_components.py` (presentation)
+- [layer strict] `tests/test_folder_readme.py` (testing) -> `readmenator/_components.py` (presentation)
 
 ## Open Questions
 
-- Why do 1 file(s) lack file-level docs (e.g. `tests/test_query.py`)? What purpose do they serve?
-- What would break if the most connected file in readmenator: _mcp_server changed?
-- Should readmenator: _mcp_server be split, given cohesion 0.35?
+- Why do 2 file(s) lack file-level docs (e.g. `tests/test_concepts.py`)? What purpose do they serve?
+- Can the cycle `readmenator/__init__.py` -> `readmenator/_app.py` -> `readmenator/_bundlegraph.py` -> `readmenator/_forcegraph.py` -> `readmenator/_graphlayout.py` be broken with an interface?
+- What would break if the most connected file in readmenator: _graphrag changed?
+- Should readmenator: _graphrag be split, given cohesion 0.31?
 
 ## Sources
 
-- `readmenator.py`
 - `readmenator/__init__.py`
-- `readmenator/__main__.py`
 - `readmenator/_category.py`
+- `readmenator/_components.py`
+- `readmenator/_concepts.py`
 - `readmenator/_explain.py`
 - `readmenator/_graphrag.py`
-- `readmenator/_mcp_server.py`
 - `readmenator/_ollama.py`
 - `readmenator/_projections.py`
+- `readmenator/_purpose.py`
 - `readmenator/_query.py`
 - `readmenator/_rank.py`
-- `readmenator/_schemas/__init__.py`
+- `tests/test_components.py`
+- `tests/test_concepts.py`
 - `tests/test_graphrag.py`
 - `tests/test_ollama.py`
 - `tests/test_query.py`
 - `tests/test_ranking.py`
-- `tests/test_schemas.py`

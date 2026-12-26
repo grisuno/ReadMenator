@@ -3,6 +3,31 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_remove_preserves_original_content` | method | `tests/test_agent_injector.py:193` | `def test_remove_preserves_original_content(self)` |
+| `test_remove_strips_injected_section` | method | `tests/test_agent_injector.py:172` | `def test_remove_strips_injected_section(self)` |
+| `test_remove_without_injection_returns_zero` | method | `tests/test_agent_injector.py:183` | `def test_remove_without_injection_returns_zero(self)` |
+| `test_returns_empty_when_no_files` | method | `tests/test_agent_injector.py:236` | `def test_returns_empty_when_no_files(self)` |
+| `TestAgentOutputContract` | class | `tests/test_agent_output.py:49` | `class TestAgentOutputContract(TestCase)` |
+| `TestApiGeneration` | class | `tests/test_agent_output.py:268` | `class TestApiGeneration(TestCase)` |
+| `TestArchitectureGeneration` | class | `tests/test_agent_output.py:246` | `class TestArchitectureGeneration(TestCase)` |
+| `TestFullGenerate` | class | `tests/test_agent_output.py:362` | `class TestFullGenerate(TestCase)` |
+| `TestGotchasGeneration` | class | `tests/test_agent_output.py:190` | `class TestGotchasGeneration(TestCase)` |
+| `TestIndexGeneration` | class | `tests/test_agent_output.py:117` | `class TestIndexGeneration(TestCase)` |
+| `TestInjectionOutdatedDetection` | class | `tests/test_agent_output.py:434` | `class TestInjectionOutdatedDetection(TestCase)` |
+| `TestRecipesGeneration` | class | `tests/test_agent_output.py:316` | `class TestRecipesGeneration(TestCase)` |
+| `TestSecurityGeneration` | class | `tests/test_agent_output.py:143` | `class TestSecurityGeneration(TestCase)` |
+| `TestSubsystemFileGeneration` | class | `tests/test_agent_output.py:294` | `class TestSubsystemFileGeneration(TestCase)` |
+| `TestSubsystemInference` | class | `tests/test_agent_output.py:63` | `class TestSubsystemInference(TestCase)` |
+| `_make_edge` | function | `tests/test_agent_output.py:30` | `def _make_edge(source, target, relation)` |
+| `_make_finding` | function | `tests/test_agent_output.py:34` | `def _make_finding(file_path, line, severity, rule_id, description, snippet, cwe)` |
+| `_make_node` | function | `tests/test_agent_output.py:19` | `def _make_node(node_id, symbols, doc, language)` |
+| `test_agent_injector_detects_outdated` | method | `tests/test_agent_output.py:435` | `def test_agent_injector_detects_outdated(self)` |
+| `test_agent_injector_skips_identical` | method | `tests/test_agent_output.py:457` | `def test_agent_injector_skips_identical(self)` |
+| `test_all_files_under_500_lines` | method | `tests/test_agent_output.py:394` | `def test_all_files_under_500_lines(self)` |
+| `test_config_defaults` | method | `tests/test_agent_output.py:50` | `def test_config_defaults(self)` |
+| `test_config_immutable` | method | `tests/test_agent_output.py:56` | `def test_config_immutable(self)` |
+| `test_cycle_loop_closed` | method | `tests/test_agent_output.py:230` | `def test_cycle_loop_closed(self)` |
+| `test_cycles_section` | method | `tests/test_agent_output.py:207` | `def test_cycles_section(self)` |
 | `test_empty_findings` | method | `tests/test_agent_output.py:144` | `def test_empty_findings(self)` |
 | `test_empty_gotchas` | method | `tests/test_agent_output.py:224` | `def test_empty_gotchas(self)` |
 | `test_external_imports` | method | `tests/test_agent_output.py:258` | `def test_external_imports(self)` |
@@ -471,30 +496,5 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 | `test_to_html_includes_community_legend_when_analysis` | method | `tests/test_exporter.py:116` | `def test_to_html_includes_community_legend_when_analysis(self)` |
 | `test_to_html_includes_node_data` | method | `tests/test_exporter.py:109` | `def test_to_html_includes_node_data(self)` |
 | `test_to_html_produces_standalone_page` | method | `tests/test_exporter.py:101` | `def test_to_html_produces_standalone_page(self)` |
-| `test_to_json_handles_resolved_edges` | method | `tests/test_exporter.py:160` | `def test_to_json_handles_resolved_edges(self)` |
-| `test_to_json_includes_analysis_metadata` | method | `tests/test_exporter.py:76` | `def test_to_json_includes_analysis_metadata(self)` |
-| `test_to_json_includes_metadata` | method | `tests/test_exporter.py:65` | `def test_to_json_includes_metadata(self)` |
-| `test_to_json_includes_symbol_data` | method | `tests/test_exporter.py:56` | `def test_to_json_includes_symbol_data(self)` |
-| `test_to_json_produces_valid_json` | method | `tests/test_exporter.py:47` | `def test_to_json_produces_valid_json(self)` |
-| `test_to_svg_includes_readmenator_title` | method | `tests/test_exporter.py:154` | `def test_to_svg_includes_readmenator_title(self)` |
-| `test_to_svg_produces_svg_string` | method | `tests/test_exporter.py:138` | `def test_to_svg_produces_svg_string(self)` |
-| `test_to_svg_render_truncation_for_large_graph` | method | `tests/test_exporter.py:145` | `def test_to_svg_render_truncation_for_large_graph(self)` |
-| `TestArchitectureDiagram` | class | `tests/test_flowcharts.py:138` | `class TestArchitectureDiagram(TestCase)` |
-| `TestExecutionFlows` | class | `tests/test_flowcharts.py:190` | `class TestExecutionFlows(TestCase)` |
-| `TestFlowLayoutAndViewer` | class | `tests/test_flowcharts.py:289` | `class TestFlowLayoutAndViewer(TestCase)` |
-| `TestGraphAlgorithms` | class | `tests/test_flowcharts.py:113` | `class TestGraphAlgorithms(TestCase)` |
-| `TestPythonReceiverTypes` | class | `tests/test_flowcharts.py:262` | `class TestPythonReceiverTypes(TestCase)` |
-| `_fixture` | method | `tests/test_flowcharts.py:141` | `def _fixture(self)` |
-| `_project` | function | `tests/test_flowcharts.py:94` | `def _project()` |
-| `setUp` | method | `tests/test_flowcharts.py:265` | `def setUp(self)` |
-| `setUpClass` | method | `tests/test_flowcharts.py:194` | `def setUpClass(cls)` |
-| `setUpClass` | method | `tests/test_flowcharts.py:293` | `def setUpClass(cls)` |
-| `test_flowcharts_architecture_section_markdown` | method | `tests/test_flowcharts.py:181` | `def test_flowcharts_architecture_section_markdown(self)` |
-| `test_flowcharts_architecture_skips_tests_and_vendor` | method | `tests/test_flowcharts.py:171` | `def test_flowcharts_architecture_skips_tests_and_vendor(self)` |
-| `test_flowcharts_architecture_tiers_and_upward` | method | `tests/test_flowcharts.py:159` | `def test_flowcharts_architecture_tiers_and_upward(self)` |
-| `test_flowcharts_call_tree_mermaid` | method | `tests/test_flowcharts.py:218` | `def test_flowcharts_call_tree_mermaid(self)` |
-| `test_flowcharts_control_flow_switch_loop_try` | method | `tests/test_flowcharts.py:227` | `def test_flowcharts_control_flow_switch_loop_try(self)` |
-| `test_flowcharts_eades_lin_smyth_deterministic` | method | `tests/test_flowcharts.py:129` | `def test_flowcharts_eades_lin_smyth_deterministic(self)` |
-| `test_flowcharts_eades_lin_smyth_orders_by_weight` | method | `tests/test_flowcharts.py:124` | `def test_flowcharts_eades_lin_smyth_orders_by_weight(self)` |
 
 Next: [SYMBOLS_p6.md](SYMBOLS_p6.md)

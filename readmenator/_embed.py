@@ -15,6 +15,7 @@ from collections import Counter
 from typing import Any, Dict, List, Tuple
 
 from readmenator._config import Config
+from readmenator._gpu import torch_device
 
 _TOKEN_RE = re.compile(r"[A-Za-z0-9_]{2,}")
 
@@ -58,6 +59,9 @@ class Embedder:
     def encode(self, texts: List[str]) -> List[List[float]]:
         """Encode texts into L2-normalized vectors when available.
 
+        Runs on CUDA when GPU_ENABLED is true and torch reports a GPU,
+        otherwise on the CPU.
+
         Args:
             texts: Scan-text blobs to encode.
 
@@ -68,8 +72,14 @@ class Embedder:
             return []
         from sentence_transformers import SentenceTransformer
 
-        model = SentenceTransformer(self._config.EMBED_MODEL)
-        vectors = model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
+        device = torch_device(self._config.GPU_ENABLED, self._config.GPU_DEVICE) or "cpu"
+        model = SentenceTransformer(self._config.EMBED_MODEL, device=device)
+        vectors = model.encode(
+            texts,
+            batch_size=self._config.EMBED_BATCH_SIZE,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
         return [[float(value) for value in row] for row in vectors]
 
     def near_jaccard(

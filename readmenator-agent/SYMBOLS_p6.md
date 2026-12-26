@@ -3,6 +3,31 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_to_json_handles_resolved_edges` | method | `tests/test_exporter.py:160` | `def test_to_json_handles_resolved_edges(self)` |
+| `test_to_json_includes_analysis_metadata` | method | `tests/test_exporter.py:76` | `def test_to_json_includes_analysis_metadata(self)` |
+| `test_to_json_includes_metadata` | method | `tests/test_exporter.py:65` | `def test_to_json_includes_metadata(self)` |
+| `test_to_json_includes_symbol_data` | method | `tests/test_exporter.py:56` | `def test_to_json_includes_symbol_data(self)` |
+| `test_to_json_produces_valid_json` | method | `tests/test_exporter.py:47` | `def test_to_json_produces_valid_json(self)` |
+| `test_to_svg_includes_readmenator_title` | method | `tests/test_exporter.py:154` | `def test_to_svg_includes_readmenator_title(self)` |
+| `test_to_svg_produces_svg_string` | method | `tests/test_exporter.py:138` | `def test_to_svg_produces_svg_string(self)` |
+| `test_to_svg_render_truncation_for_large_graph` | method | `tests/test_exporter.py:145` | `def test_to_svg_render_truncation_for_large_graph(self)` |
+| `TestArchitectureDiagram` | class | `tests/test_flowcharts.py:138` | `class TestArchitectureDiagram(TestCase)` |
+| `TestExecutionFlows` | class | `tests/test_flowcharts.py:190` | `class TestExecutionFlows(TestCase)` |
+| `TestFlowLayoutAndViewer` | class | `tests/test_flowcharts.py:289` | `class TestFlowLayoutAndViewer(TestCase)` |
+| `TestGraphAlgorithms` | class | `tests/test_flowcharts.py:113` | `class TestGraphAlgorithms(TestCase)` |
+| `TestPythonReceiverTypes` | class | `tests/test_flowcharts.py:262` | `class TestPythonReceiverTypes(TestCase)` |
+| `_fixture` | method | `tests/test_flowcharts.py:141` | `def _fixture(self)` |
+| `_project` | function | `tests/test_flowcharts.py:94` | `def _project()` |
+| `setUp` | method | `tests/test_flowcharts.py:265` | `def setUp(self)` |
+| `setUpClass` | method | `tests/test_flowcharts.py:194` | `def setUpClass(cls)` |
+| `setUpClass` | method | `tests/test_flowcharts.py:293` | `def setUpClass(cls)` |
+| `test_flowcharts_architecture_section_markdown` | method | `tests/test_flowcharts.py:181` | `def test_flowcharts_architecture_section_markdown(self)` |
+| `test_flowcharts_architecture_skips_tests_and_vendor` | method | `tests/test_flowcharts.py:171` | `def test_flowcharts_architecture_skips_tests_and_vendor(self)` |
+| `test_flowcharts_architecture_tiers_and_upward` | method | `tests/test_flowcharts.py:159` | `def test_flowcharts_architecture_tiers_and_upward(self)` |
+| `test_flowcharts_call_tree_mermaid` | method | `tests/test_flowcharts.py:218` | `def test_flowcharts_call_tree_mermaid(self)` |
+| `test_flowcharts_control_flow_switch_loop_try` | method | `tests/test_flowcharts.py:227` | `def test_flowcharts_control_flow_switch_loop_try(self)` |
+| `test_flowcharts_eades_lin_smyth_deterministic` | method | `tests/test_flowcharts.py:129` | `def test_flowcharts_eades_lin_smyth_deterministic(self)` |
+| `test_flowcharts_eades_lin_smyth_orders_by_weight` | method | `tests/test_flowcharts.py:124` | `def test_flowcharts_eades_lin_smyth_orders_by_weight(self)` |
 | `test_flowcharts_entry_points_scored` | method | `tests/test_flowcharts.py:204` | `def test_flowcharts_entry_points_scored(self)` |
 | `test_flowcharts_mermaid_text_escapes` | method | `tests/test_flowcharts.py:133` | `def test_flowcharts_mermaid_text_escapes(self)` |
 | `test_flowcharts_section_and_kb_integration` | method | `tests/test_flowcharts.py:247` | `def test_flowcharts_section_and_kb_integration(self)` |
@@ -81,6 +106,15 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 | `test_githistory_unavailable_paths_are_empty` | method | `tests/test_githistory.py:133` | `def test_githistory_unavailable_paths_are_empty(self)` |
 | `test_githistory_untagged_first_commit_is_genesis` | method | `tests/test_githistory.py:77` | `def test_githistory_untagged_first_commit_is_genesis(self)` |
 | `test_githistory_version_label_normalises_tags` | method | `tests/test_githistory.py:145` | `def test_githistory_version_label_normalises_tags(self)` |
+| `TestGpuContract` | class | `tests/test_gpu.py:23` | `class TestGpuContract(TestCase)` |
+| `test_command_selects_requested_encoder` | method | `tests/test_gpu.py:88` | `def test_command_selects_requested_encoder(self)` |
+| `test_encode_args_per_encoder` | method | `tests/test_gpu.py:52` | `def test_encode_args_per_encoder(self)` |
+| `test_gpu_config_defaults` | method | `tests/test_gpu.py:64` | `def test_gpu_config_defaults(self)` |
+| `test_gpu_device_parsing` | method | `tests/test_gpu.py:26` | `def test_gpu_device_parsing(self)` |
+| `test_gpu_disabled_never_selects_device` | method | `tests/test_gpu.py:33` | `def test_gpu_disabled_never_selects_device(self)` |
+| `test_layout_gpu_request_falls_back` | method | `tests/test_gpu.py:75` | `def test_layout_gpu_request_falls_back(self)` |
+| `test_nvenc_probe_returns_boolean` | method | `tests/test_gpu.py:40` | `def test_nvenc_probe_returns_boolean(self)` |
+| `test_video_encoder_resolution` | method | `tests/test_gpu.py:45` | `def test_video_encoder_resolution(self)` |
 | `TestEdgeBundlingContract` | class | `tests/test_graphlayout.py:88` | `class TestEdgeBundlingContract(TestCase)` |
 | `TestForceAtlas2Contract` | class | `tests/test_graphlayout.py:31` | `class TestForceAtlas2Contract(TestCase)` |
 | `TestForceAtlas2ThreeDContract` | class | `tests/test_graphlayout.py:126` | `class TestForceAtlas2ThreeDContract(TestCase)` |
@@ -462,39 +496,5 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 | `test_extracts_async_function` | method | `tests/test_parsers.py:114` | `def test_extracts_async_function(self)` |
 | `test_extracts_class` | method | `tests/test_parsers.py:99` | `def test_extracts_class(self)` |
 | `test_extracts_class` | method | `tests/test_parsers.py:256` | `def test_extracts_class(self)` |
-| `test_extracts_class` | method | `tests/test_parsers.py:281` | `def test_extracts_class(self)` |
-| `test_extracts_class` | method | `tests/test_parsers.py:313` | `def test_extracts_class(self)` |
-| `test_extracts_class` | method | `tests/test_parsers.py:372` | `def test_extracts_class(self)` |
-| `test_extracts_class` | method | `tests/test_parsers.py:391` | `def test_extracts_class(self)` |
-| `test_extracts_class_with_bases` | method | `tests/test_parsers.py:147` | `def test_extracts_class_with_bases(self)` |
-| `test_extracts_define` | method | `tests/test_parsers.py:47` | `def test_extracts_define(self)` |
-| `test_extracts_extends` | method | `tests/test_parsers.py:423` | `def test_extracts_extends(self)` |
-| `test_extracts_function` | method | `tests/test_parsers.py:26` | `def test_extracts_function(self)` |
-| `test_extracts_function` | method | `tests/test_parsers.py:92` | `def test_extracts_function(self)` |
-| `test_extracts_function` | method | `tests/test_parsers.py:161` | `def test_extracts_function(self)` |
-| `test_extracts_function` | method | `tests/test_parsers.py:204` | `def test_extracts_function(self)` |
-| `test_extracts_function` | method | `tests/test_parsers.py:242` | `def test_extracts_function(self)` |
-| `test_extracts_function` | method | `tests/test_parsers.py:365` | `def test_extracts_function(self)` |
-| `test_extracts_function` | method | `tests/test_parsers.py:398` | `def test_extracts_function(self)` |
-| `test_extracts_function` | method | `tests/test_parsers.py:416` | `def test_extracts_function(self)` |
-| `test_extracts_function_keyword` | method | `tests/test_parsers.py:353` | `def test_extracts_function_keyword(self)` |
-| `test_extracts_function_with_parentheses` | method | `tests/test_parsers.py:346` | `def test_extracts_function_with_parentheses(self)` |
-| `test_extracts_import` | method | `tests/test_parsers.py:295` | `def test_extracts_import(self)` |
-| `test_extracts_import` | method | `tests/test_parsers.py:405` | `def test_extracts_import(self)` |
-| `test_extracts_import` | method | `tests/test_parsers.py:448` | `def test_extracts_import(self)` |
-| `test_extracts_import_and_require` | method | `tests/test_parsers.py:263` | `def test_extracts_import_and_require(self)` |
-| `test_extracts_import_block` | method | `tests/test_parsers.py:175` | `def test_extracts_import_block(self)` |
-| `test_extracts_imports` | method | `tests/test_parsers.py:106` | `def test_extracts_imports(self)` |
-| `test_extracts_include` | method | `tests/test_parsers.py:40` | `def test_extracts_include(self)` |
-| `test_extracts_includes` | method | `tests/test_parsers.py:475` | `def test_extracts_includes(self)` |
-| `test_extracts_label` | method | `tests/test_parsers.py:460` | `def test_extracts_label(self)` |
-| `test_extracts_method` | method | `tests/test_parsers.py:288` | `def test_extracts_method(self)` |
-| `test_extracts_method` | method | `tests/test_parsers.py:320` | `def test_extracts_method(self)` |
-| `test_extracts_method_receiver` | method | `tests/test_parsers.py:168` | `def test_extracts_method_receiver(self)` |
-| `test_extracts_multiple_labels` | method | `tests/test_parsers.py:467` | `def test_extracts_multiple_labels(self)` |
-| `test_extracts_proc` | method | `tests/test_parsers.py:434` | `def test_extracts_proc(self)` |
-| `test_extracts_pub_function` | method | `tests/test_parsers.py:211` | `def test_extracts_pub_function(self)` |
-| `test_extracts_signature_with_params` | method | `tests/test_parsers.py:139` | `def test_extracts_signature_with_params(self)` |
-| `test_extracts_single_import` | method | `tests/test_parsers.py:182` | `def test_extracts_single_import(self)` |
 
 Next: [SYMBOLS_p7.md](SYMBOLS_p7.md)

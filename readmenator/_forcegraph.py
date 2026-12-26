@@ -341,6 +341,8 @@ class ForceGraphRenderer:
             frames = forceatlas2_frames(ids, links, ForceAtlas2Settings(
                 iterations=cfg.FORCEGRAPH_SEED_ITERATIONS, snapshots=2, linlog=True,
                 gravity=cfg.FORCEGRAPH_SEED_GRAVITY, dims=dims,
+                use_gpu=cfg.GPU_ENABLED, device=cfg.GPU_DEVICE,
+                gpu_min_nodes=cfg.GPU_LAYOUT_MIN_NODES,
             ))
             if not frames:
                 return
@@ -608,7 +610,11 @@ class ForceGraphRenderer:
             key=lambda e: (-float(by_id[e[0]].get("rank", 0.0)) - float(by_id[e[1]].get("rank", 0.0)), e),
         )[: cfg.FORCEGRAPH_THUMB_MAX_EDGES]
         w, h = cfg.FORCEGRAPH_THUMB_WIDTH, cfg.FORCEGRAPH_THUMB_HEIGHT
-        frames = forceatlas2_frames(ids, links, ForceAtlas2Settings(iterations=cfg.FORCEGRAPH_THUMB_ITERATIONS, snapshots=2))
+        frames = forceatlas2_frames(ids, links, ForceAtlas2Settings(
+            iterations=cfg.FORCEGRAPH_THUMB_ITERATIONS, snapshots=2,
+            use_gpu=cfg.GPU_ENABLED, device=cfg.GPU_DEVICE,
+            gpu_min_nodes=cfg.GPU_LAYOUT_MIN_NODES,
+        ))
         pos = fit_frames(frames, (0, 0, w, h), 8.0, 0.02)[-1]
         top_rank = max([1e-9] + [float(n.get("rank", 0.0)) for n in kept])
         parts = [f'<svg class="thumb" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">']

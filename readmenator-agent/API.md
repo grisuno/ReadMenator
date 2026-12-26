@@ -327,16 +327,16 @@ Imported by: `readmenator/_pipeline.py`, `tests/test_documentation.py`, `tests/t
 - `DocumentationGenerator.generate` (method) `readmenator/_documentation.py:100` `def generate(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, ranked, content_map)` -- Render KNOWLEDGE_BASE.md.
 
 ## readmenator/_embed.py
-Depends on: `readmenator/_config.py`
+Depends on: `readmenator/_config.py`, `readmenator/_gpu.py`
 Imported by: `readmenator/_pipeline.py`, `tests/test_interactive_graph.py`
-- `Embedder.__init__` (method) `readmenator/_embed.py:42` `def __init__(self, config)` -- Initialise with application configuration.
-- `Embedder.dependencies_available` (method) `readmenator/_embed.py:50` `def dependencies_available(self)` -- Return True when sentence-transformers is importable.
-- `Embedder.encode` (method) `readmenator/_embed.py:58` `def encode(self, texts)` -- Encode texts into L2-normalized vectors when available.
-- `Embedder.near_jaccard` (method) `readmenator/_embed.py:75` `def near_jaccard(self, query, corpus, top_k)` -- Find nearest neighbors with offline Jaccard similarity.
-- `Embedder.cluster_jaccard` (method) `readmenator/_embed.py:99` `def cluster_jaccard(self, corpus, threshold)` -- Group files into similarity clusters with union-find.
-- `find` (function) `readmenator/_embed.py:115` `def find(item)` -- Find the union-find root for an item.
-- `union` (function) `readmenator/_embed.py:122` `def union(left, right)` -- Merge two union-find sets.
-- `Embedder.project_jaccard` (method) `readmenator/_embed.py:138` `def project_jaccard(self, corpus)` -- Project files to 2D with a deterministic radial layout.
+- `Embedder.__init__` (method) `readmenator/_embed.py:43` `def __init__(self, config)` -- Initialise with application configuration.
+- `Embedder.dependencies_available` (method) `readmenator/_embed.py:51` `def dependencies_available(self)` -- Return True when sentence-transformers is importable.
+- `Embedder.encode` (method) `readmenator/_embed.py:59` `def encode(self, texts)` -- Encode texts into L2-normalized vectors when available.
+- `Embedder.near_jaccard` (method) `readmenator/_embed.py:85` `def near_jaccard(self, query, corpus, top_k)` -- Find nearest neighbors with offline Jaccard similarity.
+- `Embedder.cluster_jaccard` (method) `readmenator/_embed.py:109` `def cluster_jaccard(self, corpus, threshold)` -- Group files into similarity clusters with union-find.
+- `find` (function) `readmenator/_embed.py:125` `def find(item)` -- Find the union-find root for an item.
+- `union` (function) `readmenator/_embed.py:132` `def union(left, right)` -- Merge two union-find sets.
+- `Embedder.project_jaccard` (method) `readmenator/_embed.py:148` `def project_jaccard(self, corpus)` -- Project files to 2D with a deterministic radial layout.
 
 ## readmenator/_exclusions.py
 Depends on: `readmenator/_config.py`
@@ -456,13 +456,13 @@ Imported by: `readmenator/_bundlegraph.py`, `readmenator/_documentation.py`, `re
 - `ForceGraphRenderer.build_payload` (method) `readmenator/_forcegraph.py:114` `def build_payload(self, nodes, edges, resolved_edges, analysis, layers, findings, content_map)` -- Build a heterogeneous graph payload for the explorer.
 - `file_of` (function) `readmenator/_forcegraph.py:150` `def file_of(edge_id)` -- Map a symbol-scoped edge endpoint to its file identifier.
 - `add_node` (function) `readmenator/_forcegraph.py:204` `def add_node(node_id, label, node_type)` -- Insert a node unless already present.
-- `ForceGraphRenderer.render` (method) `readmenator/_forcegraph.py:359` `def render(self, payload, analytics, title, home_href, live_api)` -- Render the standalone force-graph explorer HTML document.
-- `ForceGraphRenderer.group_colors` (method) `readmenator/_forcegraph.py:413` `def group_colors(self, payload)` -- Return stable colors for the layer and language groupings in a payload.
-- `ForceGraphRenderer.page_settings` (method) `readmenator/_forcegraph.py:436` `def page_settings(self, payload, live_api)` -- Collect the explorer page settings serialized into the HTML.
-- `ForceGraphRenderer.family_color` (method) `readmenator/_forcegraph.py:552` `def family_color(self, name)` -- Return the configured stable hash color for a group name.
-- `ForceGraphRenderer.thumbnail_svg` (method) `readmenator/_forcegraph.py:580` `def thumbnail_svg(self, payload)` -- Render a small ForceAtlas2 preview of the file graph as inline SVG.
-- `ForceGraphRenderer.write` (method) `readmenator/_forcegraph.py:627` `def write(self, output_path, payload, analytics, title, home_href)` -- Write the explorer HTML plus the vendored engine beside it.
-- `ForceGraphRenderer.copy_vendor` (method) `readmenator/_forcegraph.py:654` `def copy_vendor(self, dest_dir)` -- Copy the vendored 2D engine next to an exported page.
+- `ForceGraphRenderer.render` (method) `readmenator/_forcegraph.py:361` `def render(self, payload, analytics, title, home_href, live_api)` -- Render the standalone force-graph explorer HTML document.
+- `ForceGraphRenderer.group_colors` (method) `readmenator/_forcegraph.py:415` `def group_colors(self, payload)` -- Return stable colors for the layer and language groupings in a payload.
+- `ForceGraphRenderer.page_settings` (method) `readmenator/_forcegraph.py:438` `def page_settings(self, payload, live_api)` -- Collect the explorer page settings serialized into the HTML.
+- `ForceGraphRenderer.family_color` (method) `readmenator/_forcegraph.py:554` `def family_color(self, name)` -- Return the configured stable hash color for a group name.
+- `ForceGraphRenderer.thumbnail_svg` (method) `readmenator/_forcegraph.py:582` `def thumbnail_svg(self, payload)` -- Render a small ForceAtlas2 preview of the file graph as inline SVG.
+- `ForceGraphRenderer.write` (method) `readmenator/_forcegraph.py:633` `def write(self, output_path, payload, analytics, title, home_href)` -- Write the explorer HTML plus the vendored engine beside it.
+- `ForceGraphRenderer.copy_vendor` (method) `readmenator/_forcegraph.py:660` `def copy_vendor(self, dest_dir)` -- Copy the vendored 2D engine next to an exported page.
 
 ## readmenator/_gh_wiki.py
 Depends on: `readmenator/_config.py`, `readmenator/_folder_readme.py`, `readmenator/_gitmeta.py`

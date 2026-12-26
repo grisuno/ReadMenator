@@ -1,19 +1,43 @@
 # API (page 2 of 3)
 Previous: [API.md](API.md)
 
+## readmenator/_gpu.py
+Imported by: `readmenator/_embed.py`, `readmenator/_video.py`, `tests/test_gpu.py`
+- `cuda_index` (function) `readmenator/_gpu.py:16` `def cuda_index(device)` -- Return the CUDA device index encoded in *device*.
+- `torch_device` (function) `readmenator/_gpu.py:33` `def torch_device(enabled, device)` -- Return a torch CUDA device string when enabled and available.
+- `cupy_index` (function) `readmenator/_gpu.py:60` `def cupy_index(enabled, device)` -- Return a usable CuPy device index when enabled and available.
+- `has_cuda_driver` (function) `readmenator/_gpu.py:84` `def has_cuda_driver(timeout_s)` -- Return True when an NVIDIA driver exposes at least one GPU.
+- `nvenc_available` (function) `readmenator/_gpu.py:111` `def nvenc_available(timeout_s)` -- Return True when ffmpeg exposes h264_nvenc and a CUDA GPU exists.
+- `video_encoder` (function) `readmenator/_gpu.py:136` `def video_encoder(choice, gpu_enabled, timeout_s)` -- Resolve the mp4 video encoder from Config.
+- `encode_args` (function) `readmenator/_gpu.py:156` `def encode_args(encoder, crf, preset)` -- Return the ffmpeg video codec arguments for *encoder*.
+
 ## readmenator/_graphlayout.py
-Imported by: `readmenator/_bundlegraph.py`, `readmenator/_forcegraph.py`, `readmenator/_video.py`, `tests/test_graphlayout.py`, `tests/test_layout_quality.py`
-- `forceatlas2_frames` (function) `readmenator/_graphlayout.py:73` `def forceatlas2_frames(ids, edges, settings)` -- Run ForceAtlas2 and return evenly spaced layout snapshots.
-- `fit_frames` (function) `readmenator/_graphlayout.py:221` `def fit_frames(frames, box, margin, trim)` -- Map raw snapshots into a pixel box using the final layout's bounds.
-- `interpolate_frames` (function) `readmenator/_graphlayout.py:266` `def interpolate_frames(frames, t)` -- Linear interpolation between snapshots for a progress t in [0, 1].
-- `hierarchical_edge_bundling` (function) `readmenator/_graphlayout.py:374` `def hierarchical_edge_bundling(groups, edges, center, radius, beta, samples, group_gap, inner_ratio)` -- Lay leaves on a circle by group and bundle edges through the hierarchy.
-- `fibonacci_sphere` (function) `readmenator/_graphlayout.py:429` `def fibonacci_sphere(count)` -- Return count nearly uniform unit vectors on a golden-angle spiral.
-- `spherical_edge_bundling` (function) `readmenator/_graphlayout.py:516` `def spherical_edge_bundling(groups, edges, radius, beta, samples, inner_ratio, refine_sweeps, affinity_edges)` -- Lay leaves on a sphere in community caps and bundle edges through the hierarchy.
-- `normalize_cloud` (function) `readmenator/_graphlayout.py:586` `def normalize_cloud(points, quantile, max_radius)` -- Center a 3D point cloud, scale a radius quantile to 1, and pull outliers in.
-- `bundle_angular_cost` (function) `readmenator/_graphlayout.py:654` `def bundle_angular_cost(groups, edges, group_gap)` -- Total angular length of all edges for a circular group layout.
-- `optimize_bundle_order` (function) `readmenator/_graphlayout.py:702` `def optimize_bundle_order(groups, edges, sweeps, passes, group_gap)` -- Reorder groups and members to shorten bundled edges (fewer crossings).
-- `refine_sphere_leaves` (function) `readmenator/_graphlayout.py:804` `def refine_sphere_leaves(layout, groups, edges, sweeps)` -- Reassign leaves inside each cap so members face their neighbours.
-- `chord_total` (function) `readmenator/_graphlayout.py:829` `def chord_total(leaves)` -- Sum of straight-line edge lengths.
+Depends on: `readmenator/__init__.py`
+Imported by: `readmenator/_bundlegraph.py`, `readmenator/_forcegraph.py`, `readmenator/_video.py`, `tests/test_gpu.py`, `tests/test_graphlayout.py`, `tests/test_layout_quality.py`
+- `forceatlas2_frames` (function) `readmenator/_graphlayout.py:84` `def forceatlas2_frames(ids, edges, settings)` -- Run ForceAtlas2 and return evenly spaced layout snapshots.
+- `_ArrayOps.__init__` (method) `readmenator/_graphlayout.py:135` `def __init__(self, module, kind, device)` -- Store the backend module, its kind, and optional torch device.
+- `_ArrayOps.array` (method) `readmenator/_graphlayout.py:147` `def array(self, values)` -- Create a float64 matrix from nested Python sequences.
+- `_ArrayOps.ints` (method) `readmenator/_graphlayout.py:153` `def ints(self, values)` -- Create an integer index vector from a Python sequence.
+- `_ArrayOps.empty_ints` (method) `readmenator/_graphlayout.py:159` `def empty_ints(self)` -- Create an empty integer index vector on the backend device.
+- `_ArrayOps.ones` (method) `readmenator/_graphlayout.py:163` `def ones(self, n)` -- Create a float64 vector of *n* ones.
+- `_ArrayOps.zeros_like` (method) `readmenator/_graphlayout.py:169` `def zeros_like(self, value)` -- Return a zero matrix shaped like *value*.
+- `_ArrayOps.ones_like` (method) `readmenator/_graphlayout.py:173` `def ones_like(self, value)` -- Return a ones matrix shaped like *value*.
+- `_ArrayOps.add_at` (method) `readmenator/_graphlayout.py:177` `def add_at(self, target, index, value)` -- Accumulate *value* into *target* rows selected by *index*.
+- `_ArrayOps.fill_diagonal` (method) `readmenator/_graphlayout.py:191` `def fill_diagonal(self, target)` -- Zero the diagonal of the square matrix *target* in place.
+- `_ArrayOps.sqrt` (method) `readmenator/_graphlayout.py:198` `def sqrt(self, value)` -- Element-wise square root.
+- `_ArrayOps.log1p` (method) `readmenator/_graphlayout.py:202` `def log1p(self, value)` -- Element-wise log(1 + x).
+- `_ArrayOps.scalar` (method) `readmenator/_graphlayout.py:206` `def scalar(self, value)` -- Reduce a scalar array or tensor to a Python float.
+- `_ArrayOps.to_list` (method) `readmenator/_graphlayout.py:212` `def to_list(self, value)` -- Copy a matrix back to nested Python lists.
+- `fit_frames` (function) `readmenator/_graphlayout.py:359` `def fit_frames(frames, box, margin, trim)` -- Map raw snapshots into a pixel box using the final layout's bounds.
+- `interpolate_frames` (function) `readmenator/_graphlayout.py:404` `def interpolate_frames(frames, t)` -- Linear interpolation between snapshots for a progress t in [0, 1].
+- `hierarchical_edge_bundling` (function) `readmenator/_graphlayout.py:512` `def hierarchical_edge_bundling(groups, edges, center, radius, beta, samples, group_gap, inner_ratio)` -- Lay leaves on a circle by group and bundle edges through the hierarchy.
+- `fibonacci_sphere` (function) `readmenator/_graphlayout.py:567` `def fibonacci_sphere(count)` -- Return count nearly uniform unit vectors on a golden-angle spiral.
+- `spherical_edge_bundling` (function) `readmenator/_graphlayout.py:654` `def spherical_edge_bundling(groups, edges, radius, beta, samples, inner_ratio, refine_sweeps, affinity_edges)` -- Lay leaves on a sphere in community caps and bundle edges through the hierarchy.
+- `normalize_cloud` (function) `readmenator/_graphlayout.py:724` `def normalize_cloud(points, quantile, max_radius)` -- Center a 3D point cloud, scale a radius quantile to 1, and pull outliers in.
+- `bundle_angular_cost` (function) `readmenator/_graphlayout.py:792` `def bundle_angular_cost(groups, edges, group_gap)` -- Total angular length of all edges for a circular group layout.
+- `optimize_bundle_order` (function) `readmenator/_graphlayout.py:840` `def optimize_bundle_order(groups, edges, sweeps, passes, group_gap)` -- Reorder groups and members to shorten bundled edges (fewer crossings).
+- `refine_sphere_leaves` (function) `readmenator/_graphlayout.py:942` `def refine_sphere_leaves(layout, groups, edges, sweeps)` -- Reassign leaves inside each cap so members face their neighbours.
+- `chord_total` (function) `readmenator/_graphlayout.py:967` `def chord_total(leaves)` -- Sum of straight-line edge lengths.
 
 ## readmenator/_graphrag.py
 Depends on: `readmenator/_analyzer.py`, `readmenator/_category.py`, `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_purpose.py`, `readmenator/_rank.py`, `readmenator/_resolver.py`
@@ -466,31 +490,6 @@ Imported by: `readmenator/__init__.py`, `readmenator/_apidocs.py`, `readmenator/
 - `_Visitor.visit_FunctionDef` (method) `readmenator/_symindex.py:386` `def visit_FunctionDef(self, node)` -- Visit a function body within its scope.
 - `_Visitor.visit_AsyncFunctionDef` (method) `readmenator/_symindex.py:392` `def visit_AsyncFunctionDef(self, node)` -- Visit an async function body within its scope.
 - `_Visitor.visit_Call` (method) `readmenator/_symindex.py:398` `def visit_Call(self, node)` -- Record a call with its source location.
-
-## readmenator/_taint.py
-Depends on: `readmenator/_config.py`, `readmenator/_models.py`
-Imported by: `readmenator/_pipeline.py`, `tests/test_taint.py`, `tests/test_taint_bdd.py`
-- `TaintAnalyzer.__init__` (method) `readmenator/_taint.py:73` `def __init__(self, config)`
-- `TaintAnalyzer.analyze` (method) `readmenator/_taint.py:77` `def analyze(self, nodes, edges, resolved_edges)` -- Run taint propagation analysis on the codebase.
-
-## readmenator/_uml.py
-Depends on: `readmenator/_config.py`, `readmenator/_models.py`
-Imported by: `readmenator/__init__.py`, `readmenator/_documentation.py`, `readmenator/_pipeline.py`, `tests/test_uml.py`
-- `UmlGenerator.__init__` (method) `readmenator/_uml.py:36` `def __init__(self, config)`
-- `UmlGenerator.render_mermaid_class_diagram` (method) `readmenator/_uml.py:39` `def render_mermaid_class_diagram(self, nodes, edges)`
-- `UmlGenerator.generate_code` (method) `readmenator/_uml.py:129` `def generate_code(self, nodes, edges, target_language)`
-
-## readmenator/_uncertainty.py
-Depends on: `readmenator/_config.py`, `readmenator/_receipts.py`
-Imported by: `readmenator/_app.py`, `tests/test_receipts.py`
-- `featurize` (function) `readmenator/_uncertainty.py:83` `def featurize(edge, known_observed)`
-- `HeuristicScorer.score` (method) `readmenator/_uncertainty.py:129` `def score(self, features)`
-- `RandomForestScorer.__init__` (method) `readmenator/_uncertainty.py:143` `def __init__(self, n_estimators, random_state)`
-- `RandomForestScorer.available` (method) `readmenator/_uncertainty.py:149` `def available()`
-- `RandomForestScorer.fit` (method) `readmenator/_uncertainty.py:156` `def fit(self, x, y)`
-- `RandomForestScorer.score` (method) `readmenator/_uncertainty.py:171` `def score(self, features)`
-- `predict_uncertain_edges` (function) `readmenator/_uncertainty.py:187` `def predict_uncertain_edges(candidate_edges, known_observed, config, min_confidence, scorer)` -- Predict outcome probabilities for candidate edges.
-- `prediction_edges` (function) `readmenator/_uncertainty.py:214` `def prediction_edges(predictions, provenance_version)` -- Convert predictions into EdgeInfo records (kind=predicted).
 
 
 Next: [API_p3.md](API_p3.md)
