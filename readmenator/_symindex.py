@@ -18,6 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 from readmenator._config import Config
 from readmenator._models import Edge, Node
+from readmenator._session import shared
 
 CALL_CONFIDENCE_ORDER: Tuple[str, ...] = (
     "BUILTIN",
@@ -229,7 +230,7 @@ class SymbolIndex:
         """
         budget = max(1, int(self._config.SYMINDEX_MAX_CALL_SITES))
         if language == "py":
-            sites = self._python_call_sites(file_id, content)
+            sites = shared("call_sites", (file_id, content), lambda: self._python_call_sites(file_id, content))
         else:
             sites = self._regex_call_sites(file_id, content, symbols or [])
         return sites[:budget]

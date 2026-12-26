@@ -1,10 +1,10 @@
 # readmenator: _flowcharts
 
-*Community 5 | 16 files | cohesion 0.40*
+*Community 5 | 17 files | cohesion 0.41*
 
 ## Definition
 
-This community groups 16 file(s) rooted at `readmenator` with dominant language py (cohesion 0.40). Central symbols: `ApiDocsWriter`, `ApiEntity`, `ApiLinker`, `ApiMarkdownRenderer`, `ApiParam`, `ApiReference`, `ApiReferenceBuilder`, `ArchitectureDiagramBuilder`. Core file: `readmenator/_flowcharts.py` (54 symbols). Documented purpose: Deterministic API reference model: extraction, cross-references, coverage.  Builds a Sphinx / Doxygen style API reference from the scanned graph with zero token.
+This community groups 17 file(s) rooted at `readmenator` with dominant language py (cohesion 0.41). Central symbols: `ApiDocsWriter`, `ApiEntity`, `ApiLinker`, `ApiMarkdownRenderer`, `ApiParam`, `ApiReference`, `ApiReferenceBuilder`, `ArchitectureDiagramBuilder`. Core file: `readmenator/_flowcharts.py` (55 symbols). Documented purpose: Deterministic API reference model: extraction, cross-references, coverage.  Builds a Sphinx / Doxygen style API reference from the scanned graph with zero token.
 
 ## Files
 
@@ -15,17 +15,18 @@ This community groups 16 file(s) rooted at `readmenator` with dominant language 
 | `readmenator/_apidocs_render.py` | py | presentation | 45 | yes |
 | `readmenator/_docstrings.py` | py | utility | 30 | yes |
 | `readmenator/_documentation.py` | py | utility | 31 | yes |
-| `readmenator/_flowcharts.py` | py | utility | 54 | yes |
+| `readmenator/_flowcharts.py` | py | utility | 55 | yes |
 | `readmenator/_flowlayout.py` | py | utility | 11 | yes |
 | `readmenator/_flowpage.py` | py | utility | 3 | yes |
+| `readmenator/_linter.py` | py | utility | 8 | yes |
 | `readmenator/_pytypes.py` | py | utility | 16 | yes |
+| `readmenator/_session.py` | py | utility | 9 | yes |
 | `readmenator/_symindex.py` | py | utility | 22 | yes |
-| `readmenator/_uml.py` | py | utility | 25 | yes |
 | `tests/test_apidocs.py` | py | testing | 48 | yes |
 | `tests/test_documentation.py` | py | testing | 29 | no |
 | `tests/test_flowcharts.py` | py | testing | 36 | yes |
+| `tests/test_linter.py` | py | testing | 14 | yes |
 | `tests/test_symindex.py` | py | testing | 10 | yes |
-| `tests/test_uml.py` | py | testing | 49 | yes |
 
 ## Key Symbols
 
@@ -62,27 +63,20 @@ This community groups 16 file(s) rooted at `readmenator` with dominant language 
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 32
-- Cross-boundary resolved imports (EXTRACTED): 53
+- Internal resolved imports (EXTRACTED): 34
+- Cross-boundary resolved imports (EXTRACTED): 54
 
 ## Connections
 
-- [EXTRACTED] depends_on community 1 <-> 5 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_symindex.py.
+- [EXTRACTED] depends_on community 2 <-> 5 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_symindex.py.
 - [EXTRACTED] depends_on community 5 <-> 0 (strength 0.9): Extracted import edge crosses communities: readmenator/_apidocs.py imports readmenator/_config.py.
-- [EXTRACTED] depends_on community 5 <-> 2 (strength 0.9): Extracted import edge crosses communities: readmenator/_apidocs.py imports readmenator/_models.py.
+- [EXTRACTED] depends_on community 5 <-> 1 (strength 0.9): Extracted import edge crosses communities: readmenator/_apidocs.py imports readmenator/_models.py.
 - [EXTRACTED] depends_on community 5 <-> 4 (strength 0.9): Extracted import edge crosses communities: readmenator/_apidocs_page.py imports readmenator/_htmlpack.py.
 - [EXTRACTED] depends_on community 3 <-> 5 (strength 0.9): Extracted import edge crosses communities: readmenator/_components.py imports readmenator/_symindex.py.
 
 ## Risks
 
 - [taint high] `readmenator/_documentation.py` -> `readmenator/_documentation.py` via `subprocess` (0 hops)
-- [taint high] `readmenator/_documentation.py` -> `readmenator/_uml.py` via `subprocess` (1 hops)
-- [taint high] `readmenator/_documentation.py` -> `readmenator/_analytics.py` via `subprocess` (1 hops)
-- [taint high] `readmenator/_documentation.py` -> `readmenator/_cpg.py` via `subprocess` (1 hops)
-- [taint high] `readmenator/_documentation.py` -> `readmenator/_forcegraph.py` via `subprocess` (1 hops)
-- [taint high] `readmenator/_documentation.py` -> `readmenator/_mermaid.py` via `subprocess` (1 hops)
-- [taint high] `readmenator/_documentation.py` -> `readmenator/_rank.py` via `subprocess` (1 hops)
-- [taint high] `readmenator/_documentation.py` -> `readmenator/_config.py` via `subprocess` (1 hops)
 - [layer strict] `tests/test_apidocs.py` (testing) -> `readmenator/_apidocs_page.py` (presentation)
 - [layer strict] `tests/test_apidocs.py` (testing) -> `readmenator/_apidocs_render.py` (presentation)
 - [layer strict] `tests/test_flowcharts.py` (testing) -> `readmenator/_apidocs_page.py` (presentation)
@@ -92,7 +86,7 @@ This community groups 16 file(s) rooted at `readmenator` with dominant language 
 - Why do 1 file(s) lack file-level docs (e.g. `tests/test_documentation.py`)? What purpose do they serve?
 - Is the dangerous import `subprocess` in `readmenator/_documentation.py` still required, or can it be isolated?
 - What would break if the most connected file in readmenator: _flowcharts changed?
-- Should readmenator: _flowcharts be split, given cohesion 0.40?
+- Should readmenator: _flowcharts be split, given cohesion 0.41?
 
 ## Sources
 
@@ -104,11 +98,12 @@ This community groups 16 file(s) rooted at `readmenator` with dominant language 
 - `readmenator/_flowcharts.py`
 - `readmenator/_flowlayout.py`
 - `readmenator/_flowpage.py`
+- `readmenator/_linter.py`
 - `readmenator/_pytypes.py`
+- `readmenator/_session.py`
 - `readmenator/_symindex.py`
-- `readmenator/_uml.py`
 - `tests/test_apidocs.py`
 - `tests/test_documentation.py`
 - `tests/test_flowcharts.py`
+- `tests/test_linter.py`
 - `tests/test_symindex.py`
-- `tests/test_uml.py`

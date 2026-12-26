@@ -1,6 +1,20 @@
 # API (page 2 of 3)
 Previous: [API.md](API.md)
 
+## readmenator/_graphlayout.py
+Imported by: `readmenator/_bundlegraph.py`, `readmenator/_forcegraph.py`, `readmenator/_video.py`, `tests/test_graphlayout.py`, `tests/test_layout_quality.py`
+- `forceatlas2_frames` (function) `readmenator/_graphlayout.py:73` `def forceatlas2_frames(ids, edges, settings)` -- Run ForceAtlas2 and return evenly spaced layout snapshots.
+- `fit_frames` (function) `readmenator/_graphlayout.py:221` `def fit_frames(frames, box, margin, trim)` -- Map raw snapshots into a pixel box using the final layout's bounds.
+- `interpolate_frames` (function) `readmenator/_graphlayout.py:266` `def interpolate_frames(frames, t)` -- Linear interpolation between snapshots for a progress t in [0, 1].
+- `hierarchical_edge_bundling` (function) `readmenator/_graphlayout.py:374` `def hierarchical_edge_bundling(groups, edges, center, radius, beta, samples, group_gap, inner_ratio)` -- Lay leaves on a circle by group and bundle edges through the hierarchy.
+- `fibonacci_sphere` (function) `readmenator/_graphlayout.py:429` `def fibonacci_sphere(count)` -- Return count nearly uniform unit vectors on a golden-angle spiral.
+- `spherical_edge_bundling` (function) `readmenator/_graphlayout.py:516` `def spherical_edge_bundling(groups, edges, radius, beta, samples, inner_ratio, refine_sweeps, affinity_edges)` -- Lay leaves on a sphere in community caps and bundle edges through the hierarchy.
+- `normalize_cloud` (function) `readmenator/_graphlayout.py:586` `def normalize_cloud(points, quantile, max_radius)` -- Center a 3D point cloud, scale a radius quantile to 1, and pull outliers in.
+- `bundle_angular_cost` (function) `readmenator/_graphlayout.py:654` `def bundle_angular_cost(groups, edges, group_gap)` -- Total angular length of all edges for a circular group layout.
+- `optimize_bundle_order` (function) `readmenator/_graphlayout.py:702` `def optimize_bundle_order(groups, edges, sweeps, passes, group_gap)` -- Reorder groups and members to shorten bundled edges (fewer crossings).
+- `refine_sphere_leaves` (function) `readmenator/_graphlayout.py:804` `def refine_sphere_leaves(layout, groups, edges, sweeps)` -- Reassign leaves inside each cap so members face their neighbours.
+- `chord_total` (function) `readmenator/_graphlayout.py:829` `def chord_total(leaves)` -- Sum of straight-line edge lengths.
+
 ## readmenator/_graphrag.py
 Depends on: `readmenator/_analyzer.py`, `readmenator/_category.py`, `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_purpose.py`, `readmenator/_rank.py`, `readmenator/_resolver.py`
 Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_graphrag.py`, `tests/test_hebbian.py`, `tests/test_memory.py`
@@ -79,6 +93,10 @@ Imported by: `readmenator/_app.py`, `tests/test_linter.py`
 - `ArchitectureLinter.__init__` (method) `readmenator/_linter.py:34` `def __init__(self, config)`
 - `ArchitectureLinter.lint` (method) `readmenator/_linter.py:37` `def lint(self, nodes, edges, resolved_edges, layers, content_map)` -- Run all linter rules and return violations.
 
+## readmenator/_markedblock.py
+Imported by: `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`
+- `ensure_marked_block` (function) `readmenator/_markedblock.py:16` `def ensure_marked_block(target, begin, end, lines)` -- Create or refresh the block between two marker lines.
+
 ## readmenator/_mcp_server.py
 Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_layers.py`, `readmenator/_query.py`, `readmenator/_schemas/__init__.py`
 Imported by: `readmenator/__init__.py`, `readmenator/__main__.py`, `tests/test_mcp_server.py`
@@ -127,7 +145,7 @@ Imported by: `readmenator/_documentation.py`, `tests/test_mermaid.py`
 
 ## readmenator/_models.py
 Depends on: `readmenator/_category.py`
-Imported by: `readmenator/__init__.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_app.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_cpg.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_dataflow.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`, `readmenator/_documentation.py`, `readmenator/_explorer.py`, `readmenator/_exporter.py`, `readmenator/_flowcharts.py`, `readmenator/_forcegraph.py`, `readmenator/_graphrag.py`, `readmenator/_hotspots.py`, `readmenator/_layer_rules.py`, `readmenator/_layers.py`, `readmenator/_linter.py`, `readmenator/_memory.py`, `readmenator/_mermaid.py`, `readmenator/_pipeline.py`, `readmenator/_projections.py`, `readmenator/_provenance.py`, `readmenator/_purpose.py`, `readmenator/_query.py`, `readmenator/_refactorizer.py`, `readmenator/_rule_gen.py`, `readmenator/_sarif.py`, `readmenator/_scanner.py`, `readmenator/_scantext.py`, `readmenator/_security.py`, `readmenator/_sourceview.py`, `readmenator/_symindex.py`, `readmenator/_taint.py`, `readmenator/_uml.py`, `readmenator/_video.py`, `readmenator/_wiki.py`, `readmenator/parsers/_assembly.py`, `readmenator/parsers/_base.py`, `readmenator/parsers/_c.py`, `readmenator/parsers/_csharp.py`, `readmenator/parsers/_dart.py`, `readmenator/parsers/_elixir.py`, `readmenator/parsers/_gdscript.py`, `readmenator/parsers/_go.py`, `readmenator/parsers/_java.py`, `readmenator/parsers/_javascript.py`, `readmenator/parsers/_kotlin.py`, `readmenator/parsers/_lua.py`, `readmenator/parsers/_nim.py`, `readmenator/parsers/_php.py`, `readmenator/parsers/_python.py`, `readmenator/parsers/_ruby.py`, `readmenator/parsers/_rust.py`, `readmenator/parsers/_scala.py`, `readmenator/parsers/_shell.py`, `readmenator/parsers/_swift.py`, `tests/test_agent_friendliness.py`, `tests/test_agent_output.py`, `tests/test_analyzer.py`, `tests/test_apidocs.py`, `tests/test_bundlegraph.py`, `tests/test_components.py`, `tests/test_concepts.py`, `tests/test_cpg.py`, `tests/test_cursorrules.py`, `tests/test_dataflow.py`, `tests/test_dead_code.py`, `tests/test_diagrams.py`, `tests/test_documentation.py`, `tests/test_exporter.py`, `tests/test_flowcharts.py`, `tests/test_graphrag.py`, `tests/test_hotspots.py`, `tests/test_interactive_graph.py`, `tests/test_layer_rules.py`, `tests/test_layout_quality.py`, `tests/test_linter.py`, `tests/test_memory.py`, `tests/test_mermaid.py`, `tests/test_models.py`, `tests/test_parsers_property.py`, `tests/test_query.py`, `tests/test_ranking.py`, `tests/test_refactorizer.py`, `tests/test_rule_gen.py`, `tests/test_sarif.py`, `tests/test_scanner.py`, `tests/test_security.py`, `tests/test_sourceview.py`, `tests/test_symindex.py`, `tests/test_taint.py`, `tests/test_taint_bdd.py`, `tests/test_uml.py`, `tests/test_video.py`, `tests/test_wiki.py`
+Imported by: `readmenator/__init__.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_app.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_cpg.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_dataflow.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`, `readmenator/_documentation.py`, `readmenator/_explorer.py`, `readmenator/_exporter.py`, `readmenator/_flowcharts.py`, `readmenator/_forcegraph.py`, `readmenator/_githistory.py`, `readmenator/_graphrag.py`, `readmenator/_hotspots.py`, `readmenator/_layer_rules.py`, `readmenator/_layers.py`, `readmenator/_linter.py`, `readmenator/_memory.py`, `readmenator/_mermaid.py`, `readmenator/_pipeline.py`, `readmenator/_projections.py`, `readmenator/_provenance.py`, `readmenator/_purpose.py`, `readmenator/_query.py`, `readmenator/_refactorizer.py`, `readmenator/_rule_gen.py`, `readmenator/_sarif.py`, `readmenator/_scanner.py`, `readmenator/_scantext.py`, `readmenator/_security.py`, `readmenator/_sourceview.py`, `readmenator/_symindex.py`, `readmenator/_taint.py`, `readmenator/_uml.py`, `readmenator/_video.py`, `readmenator/_wiki.py`, `readmenator/parsers/_assembly.py`, `readmenator/parsers/_base.py`, `readmenator/parsers/_c.py`, `readmenator/parsers/_csharp.py`, `readmenator/parsers/_dart.py`, `readmenator/parsers/_elixir.py`, `readmenator/parsers/_gdscript.py`, `readmenator/parsers/_go.py`, `readmenator/parsers/_java.py`, `readmenator/parsers/_javascript.py`, `readmenator/parsers/_kotlin.py`, `readmenator/parsers/_lua.py`, `readmenator/parsers/_nim.py`, `readmenator/parsers/_php.py`, `readmenator/parsers/_python.py`, `readmenator/parsers/_ruby.py`, `readmenator/parsers/_rust.py`, `readmenator/parsers/_scala.py`, `readmenator/parsers/_shell.py`, `readmenator/parsers/_swift.py`, `tests/test_agent_friendliness.py`, `tests/test_agent_output.py`, `tests/test_analyzer.py`, `tests/test_apidocs.py`, `tests/test_bundlegraph.py`, `tests/test_components.py`, `tests/test_concepts.py`, `tests/test_cpg.py`, `tests/test_cursorrules.py`, `tests/test_dataflow.py`, `tests/test_dead_code.py`, `tests/test_diagrams.py`, `tests/test_documentation.py`, `tests/test_exporter.py`, `tests/test_flowcharts.py`, `tests/test_graphrag.py`, `tests/test_hotspots.py`, `tests/test_interactive_graph.py`, `tests/test_layer_rules.py`, `tests/test_layout_quality.py`, `tests/test_linter.py`, `tests/test_memory.py`, `tests/test_mermaid.py`, `tests/test_models.py`, `tests/test_parsers_property.py`, `tests/test_query.py`, `tests/test_ranking.py`, `tests/test_refactorizer.py`, `tests/test_rule_gen.py`, `tests/test_sarif.py`, `tests/test_scanner.py`, `tests/test_security.py`, `tests/test_sourceview.py`, `tests/test_symindex.py`, `tests/test_taint.py`, `tests/test_taint_bdd.py`, `tests/test_uml.py`, `tests/test_video.py`, `tests/test_wiki.py`
 - `pluralize_symbol_kind` (function) `readmenator/_models.py:101` `def pluralize_symbol_kind(kind, plural_map)` -- Return the plural form of *kind* according to *plural_map*.
 
 ## readmenator/_ollama.py
@@ -142,7 +160,7 @@ Imported by: `readmenator/__init__.py`, `readmenator/_components.py`, `readmenat
 
 ## readmenator/_pages.py
 Depends on: `readmenator/_config.py`
-Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_pages.py`
+Imported by: `readmenator/_app.py`, `readmenator/_docmigrate.py`, `readmenator/_pipeline.py`, `tests/test_docbranch.py`, `tests/test_pages.py`
 - `PagesPublisher.__init__` (method) `readmenator/_pages.py:60` `def __init__(self, config, runner)` -- Store configuration and the subprocess runner.
 - `PagesPublisher.workflow_path` (method) `readmenator/_pages.py:70` `def workflow_path(self, project_root)` -- Return the workflow file path for a project.
 - `PagesPublisher.render_workflow` (method) `readmenator/_pages.py:81` `def render_workflow(self)` -- Render the GitHub Actions Pages workflow.
@@ -157,78 +175,79 @@ Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_page
 - `PagesPublisher.publish` (method) `readmenator/_pages.py:414` `def publish(self, project_root, enable, watch, domain, dry_run)` -- Prepare the workflow/site files and deploy through gh.
 
 ## readmenator/_pipeline.py
-Depends on: `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_bundlegraph.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_config.py`, `readmenator/_cpg.py`, `readmenator/_dataflow.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docscheck.py`, `readmenator/_documentation.py`, `readmenator/_embed.py`, `readmenator/_exclusions.py`, `readmenator/_exporter.py`, `readmenator/_folder_readme.py`, `readmenator/_forcegraph.py`, `readmenator/_gh_wiki.py`, `readmenator/_graphrag.py`, `readmenator/_hebbian.py`, `readmenator/_hotspots.py`, `readmenator/_layer_rules.py`, `readmenator/_layers.py`, `readmenator/_memory.py`, `readmenator/_models.py`, `readmenator/_ollama.py`, `readmenator/_pages.py`, `readmenator/_provenance.py`, `readmenator/_rank.py`, `readmenator/_readme_injector.py`, `readmenator/_rule_gen.py`, `readmenator/_sarif.py`, `readmenator/_scanner.py`, `readmenator/_scantext.py`, `readmenator/_security.py`, `readmenator/_skill_installer.py`, `readmenator/_sourceview.py`, `readmenator/_symindex.py`, `readmenator/_taint.py`, `readmenator/_uml.py`, `readmenator/_video.py`, `readmenator/_wiki.py`
+Depends on: `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_bundlegraph.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_config.py`, `readmenator/_cpg.py`, `readmenator/_dataflow.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`, `readmenator/_docscheck.py`, `readmenator/_documentation.py`, `readmenator/_embed.py`, `readmenator/_exclusions.py`, `readmenator/_exporter.py`, `readmenator/_folder_readme.py`, `readmenator/_forcegraph.py`, `readmenator/_gh_wiki.py`, `readmenator/_graphrag.py`, `readmenator/_hebbian.py`, `readmenator/_hotspots.py`, `readmenator/_layer_rules.py`, `readmenator/_layers.py`, `readmenator/_memory.py`, `readmenator/_models.py`, `readmenator/_ollama.py`, `readmenator/_pages.py`, `readmenator/_provenance.py`, `readmenator/_rank.py`, `readmenator/_readme_injector.py`, `readmenator/_rule_gen.py`, `readmenator/_sarif.py`, `readmenator/_scanner.py`, `readmenator/_scantext.py`, `readmenator/_security.py`, `readmenator/_skill_installer.py`, `readmenator/_sourceview.py`, `readmenator/_symindex.py`, `readmenator/_taint.py`, `readmenator/_uml.py`, `readmenator/_video.py`, `readmenator/_wiki.py`
 Imported by: `readmenator/_app.py`
-- `AnalyzerFactory.__init__` (method) `readmenator/_pipeline.py:79` `def __init__(self, config)`
-- `AnalyzerFactory.scanner` (method) `readmenator/_pipeline.py:133` `def scanner(self)`
-- `AnalyzerFactory.generator` (method) `readmenator/_pipeline.py:139` `def generator(self)`
-- `AnalyzerFactory.analyzer` (method) `readmenator/_pipeline.py:145` `def analyzer(self)`
-- `AnalyzerFactory.security` (method) `readmenator/_pipeline.py:151` `def security(self)`
-- `AnalyzerFactory.exporter` (method) `readmenator/_pipeline.py:157` `def exporter(self)`
-- `AnalyzerFactory.taint` (method) `readmenator/_pipeline.py:163` `def taint(self)`
-- `AnalyzerFactory.dataflow` (method) `readmenator/_pipeline.py:169` `def dataflow(self)` -- Return the lazily initialised dataflow analyzer.
-- `AnalyzerFactory.hotspots` (method) `readmenator/_pipeline.py:176` `def hotspots(self)`
-- `AnalyzerFactory.layer_rules` (method) `readmenator/_pipeline.py:182` `def layer_rules(self)`
-- `AnalyzerFactory.rule_gen` (method) `readmenator/_pipeline.py:188` `def rule_gen(self)`
-- `AnalyzerFactory.sarif` (method) `readmenator/_pipeline.py:194` `def sarif(self)`
-- `AnalyzerFactory.cpg` (method) `readmenator/_pipeline.py:200` `def cpg(self)`
-- `AnalyzerFactory.layer_detector` (method) `readmenator/_pipeline.py:209` `def layer_detector(self)`
-- `AnalyzerFactory.uml` (method) `readmenator/_pipeline.py:215` `def uml(self)`
-- `AnalyzerFactory.wiki` (method) `readmenator/_pipeline.py:221` `def wiki(self)` -- Return the lazily initialised agent wiki generator.
-- `AnalyzerFactory.readme_injector` (method) `readmenator/_pipeline.py:228` `def readme_injector(self)`
-- `AnalyzerFactory.agent_injector` (method) `readmenator/_pipeline.py:258` `def agent_injector(self)`
-- `AnalyzerFactory.gh_wiki` (method) `readmenator/_pipeline.py:271` `def gh_wiki(self)` -- Return the lazily initialised GitHub wiki publisher.
-- `AnalyzerFactory.agent_output` (method) `readmenator/_pipeline.py:278` `def agent_output(self)`
-- `AnalyzerFactory.diagram_builder` (method) `readmenator/_pipeline.py:284` `def diagram_builder(self)` -- Return the lazily initialised system map builder.
-- `AnalyzerFactory.diagram_renderer` (method) `readmenator/_pipeline.py:291` `def diagram_renderer(self)` -- Return the lazily initialised interactive map renderer.
-- `AnalyzerFactory.diagram_validator` (method) `readmenator/_pipeline.py:298` `def diagram_validator(self)` -- Return the lazily initialised system map validator.
-- `AnalyzerFactory.diagram_publisher` (method) `readmenator/_pipeline.py:305` `def diagram_publisher(self)` -- Return the lazily initialised documentation site publisher.
-- `AnalyzerFactory.vis_renderer` (method) `readmenator/_pipeline.py:312` `def vis_renderer(self)` -- Return the lazily initialised vis.js network renderer.
-- `AnalyzerFactory.video` (method) `readmenator/_pipeline.py:319` `def video(self)` -- Return the lazily initialised cinematic video renderer.
-- `AnalyzerFactory.concepts` (method) `readmenator/_pipeline.py:326` `def concepts(self)` -- Return the lazily initialised semantic concept extractor.
-- `AnalyzerFactory.forcegraph` (method) `readmenator/_pipeline.py:333` `def forcegraph(self)` -- Return the lazily initialised force-graph renderer.
-- `AnalyzerFactory.bundlegraph` (method) `readmenator/_pipeline.py:340` `def bundlegraph(self)` -- Return the lazily initialised edge bundle explorer renderer.
-- `AnalyzerFactory.analytics` (method) `readmenator/_pipeline.py:347` `def analytics(self)` -- Return the lazily initialised corpus analytics builder.
-- `AnalyzerFactory.scantext` (method) `readmenator/_pipeline.py:354` `def scantext(self)` -- Return the lazily initialised scan-text builder.
-- `AnalyzerFactory.provenance` (method) `readmenator/_pipeline.py:361` `def provenance(self)` -- Return the lazily initialised provenance auditor.
-- `AnalyzerFactory.exclusions` (method) `readmenator/_pipeline.py:368` `def exclusions(self)` -- Return the lazily initialised FP exclusion list.
-- `AnalyzerFactory.embedder` (method) `readmenator/_pipeline.py:375` `def embedder(self)` -- Return the lazily initialised semantic embedder.
-- `AnalyzerFactory.graphrag` (method) `readmenator/_pipeline.py:382` `def graphrag(self)` -- Return the lazily initialised GraphRAG index builder.
-- `AnalyzerFactory.graphrag_store` (method) `readmenator/_pipeline.py:389` `def graphrag_store(self)` -- Return the lazily initialised GraphRAG index store.
-- `AnalyzerFactory.memory` (method) `readmenator/_pipeline.py:396` `def memory(self)` -- Return the lazily initialised project memory.
-- `AnalyzerFactory.hebbian` (method) `readmenator/_pipeline.py:403` `def hebbian(self)` -- Return the lazily initialised zero-inference recall engine.
-- `AnalyzerFactory.docbranch` (method) `readmenator/_pipeline.py:410` `def docbranch(self)` -- Return the lazily initialised documentation branch publisher.
-- `AnalyzerFactory.pages` (method) `readmenator/_pipeline.py:417` `def pages(self)` -- Return the lazily initialised GitHub Pages publisher.
-- `AnalyzerFactory.docscheck` (method) `readmenator/_pipeline.py:424` `def docscheck(self)` -- Return the lazily initialised documentation quality checker.
-- `AnalyzerFactory.skills` (method) `readmenator/_pipeline.py:431` `def skills(self)` -- Return the lazily initialised agent skill installer.
-- `AnalyzerFactory.sourceview` (method) `readmenator/_pipeline.py:438` `def sourceview(self)` -- Return the lazily initialised source viewer builder.
-- `AnalyzerFactory.symindex` (method) `readmenator/_pipeline.py:445` `def symindex(self)` -- Return the lazily initialised symbol index.
-- `AnalyzerFactory.components` (method) `readmenator/_pipeline.py:452` `def components(self)` -- Return the lazily initialised component diagram builder.
-- `AnalyzerFactory.folder_readme` (method) `readmenator/_pipeline.py:459` `def folder_readme(self)` -- Return the lazily initialised per-folder README writer.
-- `AnalyzerFactory.apidocs` (method) `readmenator/_pipeline.py:466` `def apidocs(self)` -- Return the lazily initialised API reference builder.
-- `AnalyzerFactory.apidocs_writer` (method) `readmenator/_pipeline.py:473` `def apidocs_writer(self)` -- Return the lazily initialised API reference writer.
-- `AnalyzerFactory.ollama` (method) `readmenator/_pipeline.py:480` `def ollama(self)` -- Return the lazily initialised local Ollama client.
-- `AnalyzerFactory.build_typed_graph` (method) `readmenator/_pipeline.py:486` `def build_typed_graph(self, nodes, edges, resolved_edges)`
-- `AnalyzerFactory.make_ranker` (method) `readmenator/_pipeline.py:496` `def make_ranker(self, typed_graph)` -- Create a CompositeRanker for the given typed graph.
-- `AnalyzerFactory.last_category` (method) `readmenator/_pipeline.py:513` `def last_category(self)`
-- `AnalyzerFactory.last_typed_graph` (method) `readmenator/_pipeline.py:517` `def last_typed_graph(self)`
-- `DeepAnalysisRunner.__init__` (method) `readmenator/_pipeline.py:530` `def __init__(self, factory)`
-- `DeepAnalysisRunner.run` (method) `readmenator/_pipeline.py:533` `def run(self, nodes, edges, resolved_edges, layers, content_map)`
+- `AnalyzerFactory.__init__` (method) `readmenator/_pipeline.py:80` `def __init__(self, config)`
+- `AnalyzerFactory.scanner` (method) `readmenator/_pipeline.py:135` `def scanner(self)`
+- `AnalyzerFactory.generator` (method) `readmenator/_pipeline.py:141` `def generator(self)`
+- `AnalyzerFactory.analyzer` (method) `readmenator/_pipeline.py:147` `def analyzer(self)`
+- `AnalyzerFactory.security` (method) `readmenator/_pipeline.py:153` `def security(self)`
+- `AnalyzerFactory.exporter` (method) `readmenator/_pipeline.py:159` `def exporter(self)`
+- `AnalyzerFactory.taint` (method) `readmenator/_pipeline.py:165` `def taint(self)`
+- `AnalyzerFactory.dataflow` (method) `readmenator/_pipeline.py:171` `def dataflow(self)` -- Return the lazily initialised dataflow analyzer.
+- `AnalyzerFactory.hotspots` (method) `readmenator/_pipeline.py:178` `def hotspots(self)`
+- `AnalyzerFactory.layer_rules` (method) `readmenator/_pipeline.py:184` `def layer_rules(self)`
+- `AnalyzerFactory.rule_gen` (method) `readmenator/_pipeline.py:190` `def rule_gen(self)`
+- `AnalyzerFactory.sarif` (method) `readmenator/_pipeline.py:196` `def sarif(self)`
+- `AnalyzerFactory.cpg` (method) `readmenator/_pipeline.py:202` `def cpg(self)`
+- `AnalyzerFactory.layer_detector` (method) `readmenator/_pipeline.py:211` `def layer_detector(self)`
+- `AnalyzerFactory.uml` (method) `readmenator/_pipeline.py:217` `def uml(self)`
+- `AnalyzerFactory.wiki` (method) `readmenator/_pipeline.py:223` `def wiki(self)` -- Return the lazily initialised agent wiki generator.
+- `AnalyzerFactory.readme_injector` (method) `readmenator/_pipeline.py:230` `def readme_injector(self)`
+- `AnalyzerFactory.agent_injector` (method) `readmenator/_pipeline.py:263` `def agent_injector(self)`
+- `AnalyzerFactory.gh_wiki` (method) `readmenator/_pipeline.py:276` `def gh_wiki(self)` -- Return the lazily initialised GitHub wiki publisher.
+- `AnalyzerFactory.agent_output` (method) `readmenator/_pipeline.py:283` `def agent_output(self)`
+- `AnalyzerFactory.diagram_builder` (method) `readmenator/_pipeline.py:289` `def diagram_builder(self)` -- Return the lazily initialised system map builder.
+- `AnalyzerFactory.diagram_renderer` (method) `readmenator/_pipeline.py:296` `def diagram_renderer(self)` -- Return the lazily initialised interactive map renderer.
+- `AnalyzerFactory.diagram_validator` (method) `readmenator/_pipeline.py:303` `def diagram_validator(self)` -- Return the lazily initialised system map validator.
+- `AnalyzerFactory.diagram_publisher` (method) `readmenator/_pipeline.py:310` `def diagram_publisher(self)` -- Return the lazily initialised documentation site publisher.
+- `AnalyzerFactory.vis_renderer` (method) `readmenator/_pipeline.py:317` `def vis_renderer(self)` -- Return the lazily initialised vis.js network renderer.
+- `AnalyzerFactory.video` (method) `readmenator/_pipeline.py:324` `def video(self)` -- Return the lazily initialised cinematic video renderer.
+- `AnalyzerFactory.concepts` (method) `readmenator/_pipeline.py:331` `def concepts(self)` -- Return the lazily initialised semantic concept extractor.
+- `AnalyzerFactory.forcegraph` (method) `readmenator/_pipeline.py:338` `def forcegraph(self)` -- Return the lazily initialised force-graph renderer.
+- `AnalyzerFactory.bundlegraph` (method) `readmenator/_pipeline.py:345` `def bundlegraph(self)` -- Return the lazily initialised edge bundle explorer renderer.
+- `AnalyzerFactory.analytics` (method) `readmenator/_pipeline.py:352` `def analytics(self)` -- Return the lazily initialised corpus analytics builder.
+- `AnalyzerFactory.scantext` (method) `readmenator/_pipeline.py:359` `def scantext(self)` -- Return the lazily initialised scan-text builder.
+- `AnalyzerFactory.provenance` (method) `readmenator/_pipeline.py:366` `def provenance(self)` -- Return the lazily initialised provenance auditor.
+- `AnalyzerFactory.exclusions` (method) `readmenator/_pipeline.py:373` `def exclusions(self)` -- Return the lazily initialised FP exclusion list.
+- `AnalyzerFactory.embedder` (method) `readmenator/_pipeline.py:380` `def embedder(self)` -- Return the lazily initialised semantic embedder.
+- `AnalyzerFactory.graphrag` (method) `readmenator/_pipeline.py:387` `def graphrag(self)` -- Return the lazily initialised GraphRAG index builder.
+- `AnalyzerFactory.graphrag_store` (method) `readmenator/_pipeline.py:394` `def graphrag_store(self)` -- Return the lazily initialised GraphRAG index store.
+- `AnalyzerFactory.memory` (method) `readmenator/_pipeline.py:401` `def memory(self)` -- Return the lazily initialised project memory.
+- `AnalyzerFactory.hebbian` (method) `readmenator/_pipeline.py:408` `def hebbian(self)` -- Return the lazily initialised zero-inference recall engine.
+- `AnalyzerFactory.docbranch` (method) `readmenator/_pipeline.py:415` `def docbranch(self)` -- Return the lazily initialised documentation branch publisher.
+- `AnalyzerFactory.docmigrate` (method) `readmenator/_pipeline.py:422` `def docmigrate(self)` -- Return the lazily initialised docs migration helper.
+- `AnalyzerFactory.pages` (method) `readmenator/_pipeline.py:429` `def pages(self)` -- Return the lazily initialised GitHub Pages publisher.
+- `AnalyzerFactory.docscheck` (method) `readmenator/_pipeline.py:436` `def docscheck(self)` -- Return the lazily initialised documentation quality checker.
+- `AnalyzerFactory.skills` (method) `readmenator/_pipeline.py:443` `def skills(self)` -- Return the lazily initialised agent skill installer.
+- `AnalyzerFactory.sourceview` (method) `readmenator/_pipeline.py:450` `def sourceview(self)` -- Return the lazily initialised source viewer builder.
+- `AnalyzerFactory.symindex` (method) `readmenator/_pipeline.py:457` `def symindex(self)` -- Return the lazily initialised symbol index.
+- `AnalyzerFactory.components` (method) `readmenator/_pipeline.py:464` `def components(self)` -- Return the lazily initialised component diagram builder.
+- `AnalyzerFactory.folder_readme` (method) `readmenator/_pipeline.py:471` `def folder_readme(self)` -- Return the lazily initialised per-folder README writer.
+- `AnalyzerFactory.apidocs` (method) `readmenator/_pipeline.py:478` `def apidocs(self)` -- Return the lazily initialised API reference builder.
+- `AnalyzerFactory.apidocs_writer` (method) `readmenator/_pipeline.py:485` `def apidocs_writer(self)` -- Return the lazily initialised API reference writer.
+- `AnalyzerFactory.ollama` (method) `readmenator/_pipeline.py:492` `def ollama(self)` -- Return the lazily initialised local Ollama client.
+- `AnalyzerFactory.build_typed_graph` (method) `readmenator/_pipeline.py:498` `def build_typed_graph(self, nodes, edges, resolved_edges)`
+- `AnalyzerFactory.make_ranker` (method) `readmenator/_pipeline.py:508` `def make_ranker(self, typed_graph)` -- Create a CompositeRanker for the given typed graph.
+- `AnalyzerFactory.last_category` (method) `readmenator/_pipeline.py:525` `def last_category(self)`
+- `AnalyzerFactory.last_typed_graph` (method) `readmenator/_pipeline.py:529` `def last_typed_graph(self)`
+- `DeepAnalysisRunner.__init__` (method) `readmenator/_pipeline.py:542` `def __init__(self, factory)`
+- `DeepAnalysisRunner.run` (method) `readmenator/_pipeline.py:545` `def run(self, nodes, edges, resolved_edges, layers, content_map)`
 
 ## readmenator/_project_config.py
 Depends on: `readmenator/_config.py`
 Imported by: `readmenator/__init__.py`, `readmenator/__main__.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_diagrams.py`, `readmenator/_flowpage.py`, `readmenator/_forcegraph.py`, `readmenator/_viewer_ui.py`, `tests/test_project_config.py`
-- `template_text` (function) `readmenator/_project_config.py:165` `def template_text(config)` -- Render the example ``readmenator.toml`` content from Config defaults.
-- `config_path` (function) `readmenator/_project_config.py:300` `def config_path(project_root, config)` -- Return the readmenator.toml path for a project root.
-- `ensure_project_config` (function) `readmenator/_project_config.py:314` `def ensure_project_config(project_root, config)` -- Create ``readmenator.toml`` from the template when missing.
-- `parse_toml` (function) `readmenator/_project_config.py:464` `def parse_toml(text)` -- Parse TOML text with the stdlib when available, else the mini parser.
-- `load_project_config` (function) `readmenator/_project_config.py:558` `def load_project_config(project_root, base)` -- Load ``readmenator.toml`` over a base Config (CLI flags win).
-- `display_name` (function) `readmenator/_project_config.py:609` `def display_name(config, fallback)` -- Return the configured project name, falling back to a default.
-- `safe_url` (function) `readmenator/_project_config.py:623` `def safe_url(url)` -- Return a URL only when it is an absolute http(s) link.
-- `safe_color` (function) `readmenator/_project_config.py:638` `def safe_color(value, fallback)` -- Return a hex color only when it matches #rgb/#rrggbb/#rrggbbaa.
-- `branding_css` (function) `readmenator/_project_config.py:656` `def branding_css(config)` -- Return a CSS override block with the configured accent colors.
-- `viewer_config_dict` (function) `readmenator/_project_config.py:677` `def viewer_config_dict(config, project_root)` -- Return the viewer-facing subset of Config for maps pages + config.json.
-- `write_viewer_config` (function) `readmenator/_project_config.py:731` `def write_viewer_config(maps_dir, config, project_root)` -- Write ``config.json`` beside the maps gallery (never fatal).
+- `template_text` (function) `readmenator/_project_config.py:168` `def template_text(config)` -- Render the example ``readmenator.toml`` content from Config defaults.
+- `config_path` (function) `readmenator/_project_config.py:309` `def config_path(project_root, config)` -- Return the readmenator.toml path for a project root.
+- `ensure_project_config` (function) `readmenator/_project_config.py:323` `def ensure_project_config(project_root, config)` -- Create ``readmenator.toml`` from the template when missing.
+- `parse_toml` (function) `readmenator/_project_config.py:473` `def parse_toml(text)` -- Parse TOML text with the stdlib when available, else the mini parser.
+- `load_project_config` (function) `readmenator/_project_config.py:567` `def load_project_config(project_root, base)` -- Load ``readmenator.toml`` over a base Config (CLI flags win).
+- `display_name` (function) `readmenator/_project_config.py:618` `def display_name(config, fallback)` -- Return the configured project name, falling back to a default.
+- `safe_url` (function) `readmenator/_project_config.py:632` `def safe_url(url)` -- Return a URL only when it is an absolute http(s) link.
+- `safe_color` (function) `readmenator/_project_config.py:647` `def safe_color(value, fallback)` -- Return a hex color only when it matches #rgb/#rrggbb/#rrggbbaa.
+- `branding_css` (function) `readmenator/_project_config.py:665` `def branding_css(config)` -- Return a CSS override block with the configured accent colors.
+- `viewer_config_dict` (function) `readmenator/_project_config.py:686` `def viewer_config_dict(config, project_root)` -- Return the viewer-facing subset of Config for maps pages + config.json.
+- `write_viewer_config` (function) `readmenator/_project_config.py:740` `def write_viewer_config(maps_dir, config, project_root)` -- Write ``config.json`` beside the maps gallery (never fatal).
 
 ## readmenator/_projections.py
 Depends on: `readmenator/_category.py`, `readmenator/_models.py`
@@ -306,8 +325,8 @@ Imported by: `readmenator/__init__.py`, `readmenator/_app.py`, `readmenator/_com
 ## readmenator/_readme_injector.py
 Imported by: `readmenator/__init__.py`, `readmenator/_pipeline.py`, `tests/test_agent_output.py`, `tests/test_project_config.py`, `tests/test_readme_injector.py`
 - `ReadmeInjector.__init__` (method) `readmenator/_readme_injector.py:145` `def __init__(self, kb_filename, agent_output_dir, wiki_output_dir, graphrag_output_dir, maps_output_dir, pages_dir...` -- Initialise the injector with output locations.
-- `ReadmeInjector.inject` (method) `readmenator/_readme_injector.py:222` `def inject(self, project_root, docs_site_url)` -- Inject or refresh the knowledge base section in the README.
-- `ReadmeInjector.remove` (method) `readmenator/_readme_injector.py:318` `def remove(self, project_root)` -- Remove the injected section from the README.
+- `ReadmeInjector.inject` (method) `readmenator/_readme_injector.py:231` `def inject(self, project_root, docs_site_url)` -- Inject or refresh the knowledge base section in the README.
+- `ReadmeInjector.remove` (method) `readmenator/_readme_injector.py:327` `def remove(self, project_root)` -- Remove the injected section from the README.
 
 ## readmenator/_receipts.py
 Depends on: `readmenator/_config.py`
@@ -335,8 +354,8 @@ Imported by: `readmenator/_app.py`, `tests/test_refactorizer.py`
 Depends on: `readmenator/_config.py`
 Imported by: `readmenator/_agent_output.py`, `readmenator/_app.py`, `readmenator/_forcegraph.py`, `readmenator/_githistory.py`, `readmenator/_graphrag.py`, `tests/test_agent_friendliness.py`, `tests/test_resolver.py`, `tests/test_taint_bdd.py`
 - `ImportResolver.__init__` (method) `readmenator/_resolver.py:61` `def __init__(self, file_ids, root, extensions, include_dirs)` -- Initialise the resolver with all known file paths.
-- `ImportResolver.resolve` (method) `readmenator/_resolver.py:110` `def resolve(self, import_str, source_file)` -- Resolve an import string to a concrete project file path.
-- `ImportResolver.resolve_all` (method) `readmenator/_resolver.py:163` `def resolve_all(self, import_str, source_file)` -- Resolve *import_str* to all possible matching project file paths.
+- `ImportResolver.resolve` (method) `readmenator/_resolver.py:114` `def resolve(self, import_str, source_file)` -- Resolve an import string to a concrete project file path.
+- `ImportResolver.resolve_all` (method) `readmenator/_resolver.py:184` `def resolve_all(self, import_str, source_file)` -- Resolve *import_str* to all possible matching project file paths.
 
 ## readmenator/_rule_gen.py
 Depends on: `readmenator/_config.py`, `readmenator/_models.py`
@@ -352,13 +371,13 @@ Imported by: `readmenator/_pipeline.py`, `tests/test_sarif.py`
 - `SarifExporter.export` (method) `readmenator/_sarif.py:33` `def export(self, findings, project_name)` -- Generate a SARIF v2.1.0 JSON string from security findings.
 
 ## readmenator/_scanner.py
-Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/parsers/__init__.py`
+Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_walk.py`, `readmenator/parsers/__init__.py`
 Imported by: `readmenator/_githistory.py`, `readmenator/_pipeline.py`, `tests/test_agent_friendliness.py`, `tests/test_scanner.py`, `tests/test_taint_bdd.py`
-- `PolyglotScanner.__init__` (method) `readmenator/_scanner.py:39` `def __init__(self, config)` -- Initialise the scanner with application configuration.
-- `PolyglotScanner.is_generated` (method) `readmenator/_scanner.py:57` `def is_generated(self, rel_path)` -- Return ``True`` for artifacts readmenator itself wrote into the project.
-- `PolyglotScanner.scan` (method) `readmenator/_scanner.py:262` `def scan(self, root)` -- Walk *root* recursively and produce (nodes, edges) for the graph.
-- `PolyglotScanner.scan_with_content` (method) `readmenator/_scanner.py:276` `def scan_with_content(self, root)` -- Scan and also return raw file contents for deeper analysis.
-- `PolyglotScanner.scan_contents` (method) `readmenator/_scanner.py:360` `def scan_contents(self, contents)` -- Scan an in-memory file map instead of the filesystem.
+- `PolyglotScanner.__init__` (method) `readmenator/_scanner.py:42` `def __init__(self, config)` -- Initialise the scanner with application configuration.
+- `PolyglotScanner.is_generated` (method) `readmenator/_scanner.py:64` `def is_generated(self, rel_path)` -- Return ``True`` for artifacts readmenator itself wrote into the project.
+- `PolyglotScanner.scan` (method) `readmenator/_scanner.py:270` `def scan(self, root)` -- Walk *root* recursively and produce (nodes, edges) for the graph.
+- `PolyglotScanner.scan_with_content` (method) `readmenator/_scanner.py:284` `def scan_with_content(self, root)` -- Scan and also return raw file contents for deeper analysis.
+- `PolyglotScanner.scan_contents` (method) `readmenator/_scanner.py:368` `def scan_contents(self, contents)` -- Scan an in-memory file map instead of the filesystem.
 
 ## readmenator/_scantext.py
 Depends on: `readmenator/_config.py`, `readmenator/_models.py`
@@ -374,12 +393,22 @@ Imported by: `readmenator/_mcp_server.py`, `tests/test_schemas.py`
 - `schema_index` (function) `readmenator/_schemas/__init__.py:46` `def schema_index()` -- Return a stable name-to-filename index of the packaged schemas.
 
 ## readmenator/_security.py
-Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_walk.py`
 Imported by: `readmenator/_agent_output.py`, `readmenator/_pipeline.py`, `readmenator/_wiki.py`, `tests/test_security.py`
-- `SecurityAnalyzer.__init__` (method) `readmenator/_security.py:496` `def __init__(self, config)`
-- `SecurityAnalyzer.scan` (method) `readmenator/_security.py:513` `def scan(self, root)`
-- `SecurityAnalyzer.summary` (method) `readmenator/_security.py:572` `def summary(self, findings)`
-- `fix_hint_for` (function) `readmenator/_security.py:620` `def fix_hint_for(finding)` -- Return a one-line remediation hint for a security finding.
+- `SecurityAnalyzer.__init__` (method) `readmenator/_security.py:497` `def __init__(self, config)`
+- `SecurityAnalyzer.scan` (method) `readmenator/_security.py:514` `def scan(self, root)`
+- `SecurityAnalyzer.summary` (method) `readmenator/_security.py:574` `def summary(self, findings)`
+- `fix_hint_for` (function) `readmenator/_security.py:622` `def fix_hint_for(finding)` -- Return a one-line remediation hint for a security finding.
+
+## readmenator/_session.py
+Imported by: `readmenator/_app.py`, `readmenator/_flowcharts.py`, `readmenator/_symindex.py`
+- `BuildSession.__init__` (method) `readmenator/_session.py:49` `def __init__(self, root)` -- Open an empty session.
+- `BuildSession.recall` (method) `readmenator/_session.py:60` `def recall(self, name, inputs, build)` -- Return the result for *name* and *inputs*, building it on first use.
+- `BuildSession.mark` (method) `readmenator/_session.py:77` `def mark(self, step)` -- Record that an output step finished in this session.
+- `BuildSession.is_done` (method) `readmenator/_session.py:85` `def is_done(self, step)` -- Return whether *step* already finished in this session.
+- `current_session` (function) `readmenator/_session.py:100` `def current_session()` -- Return the open build session, or None outside a run.
+- `build_session` (function) `readmenator/_session.py:106` `def build_session(root)` -- Open a session for *root*, or join the one already open for it.
+- `shared` (function) `readmenator/_session.py:130` `def shared(name, inputs, build)` -- Compute a result once per open session, or directly without one.
 
 ## readmenator/_skill_installer.py
 Depends on: `readmenator/_config.py`
@@ -412,17 +441,17 @@ Imported by: `readmenator/_explorer.py`, `readmenator/_forcegraph.py`, `readmena
 - `SourceViewBuilder.to_payload` (method) `readmenator/_sourceview.py:149` `def to_payload(self, sources)` -- Serialise source entries to JSON-safe payload records.
 
 ## readmenator/_symindex.py
-Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_session.py`
 Imported by: `readmenator/__init__.py`, `readmenator/_apidocs.py`, `readmenator/_components.py`, `readmenator/_flowcharts.py`, `readmenator/_linter.py`, `readmenator/_pipeline.py`, `tests/test_symindex.py`
-- `SymbolIndex.__init__` (method) `readmenator/_symindex.py:135` `def __init__(self, config)` -- Initialise with application configuration.
-- `SymbolIndex.build` (method) `readmenator/_symindex.py:144` `def build(self, nodes, content_map)` -- Index every symbol with its file span.
-- `SymbolIndex.methods_index` (method) `readmenator/_symindex.py:184` `def methods_index(self, index)` -- Serialise definitions to component-diagram methods_index entries.
-- `SymbolIndex.extract_call_sites` (method) `readmenator/_symindex.py:212` `def extract_call_sites(self, file_id, content, language, symbols)` -- Find call sites with line numbers in one file.
-- `SymbolIndex.resolve` (method) `readmenator/_symindex.py:237` `def resolve(self, nodes, edges, resolved_edges, content_map)` -- Resolve every call to its best definition candidate.
-- `_Visitor.visit_ClassDef` (method) `readmenator/_symindex.py:379` `def visit_ClassDef(self, node)` -- Visit a class body within its scope.
-- `_Visitor.visit_FunctionDef` (method) `readmenator/_symindex.py:385` `def visit_FunctionDef(self, node)` -- Visit a function body within its scope.
-- `_Visitor.visit_AsyncFunctionDef` (method) `readmenator/_symindex.py:391` `def visit_AsyncFunctionDef(self, node)` -- Visit an async function body within its scope.
-- `_Visitor.visit_Call` (method) `readmenator/_symindex.py:397` `def visit_Call(self, node)` -- Record a call with its source location.
+- `SymbolIndex.__init__` (method) `readmenator/_symindex.py:136` `def __init__(self, config)` -- Initialise with application configuration.
+- `SymbolIndex.build` (method) `readmenator/_symindex.py:145` `def build(self, nodes, content_map)` -- Index every symbol with its file span.
+- `SymbolIndex.methods_index` (method) `readmenator/_symindex.py:185` `def methods_index(self, index)` -- Serialise definitions to component-diagram methods_index entries.
+- `SymbolIndex.extract_call_sites` (method) `readmenator/_symindex.py:213` `def extract_call_sites(self, file_id, content, language, symbols)` -- Find call sites with line numbers in one file.
+- `SymbolIndex.resolve` (method) `readmenator/_symindex.py:238` `def resolve(self, nodes, edges, resolved_edges, content_map)` -- Resolve every call to its best definition candidate.
+- `_Visitor.visit_ClassDef` (method) `readmenator/_symindex.py:380` `def visit_ClassDef(self, node)` -- Visit a class body within its scope.
+- `_Visitor.visit_FunctionDef` (method) `readmenator/_symindex.py:386` `def visit_FunctionDef(self, node)` -- Visit a function body within its scope.
+- `_Visitor.visit_AsyncFunctionDef` (method) `readmenator/_symindex.py:392` `def visit_AsyncFunctionDef(self, node)` -- Visit an async function body within its scope.
+- `_Visitor.visit_Call` (method) `readmenator/_symindex.py:398` `def visit_Call(self, node)` -- Record a call with its source location.
 
 ## readmenator/_taint.py
 Depends on: `readmenator/_config.py`, `readmenator/_models.py`
@@ -448,36 +477,6 @@ Imported by: `readmenator/_app.py`, `tests/test_receipts.py`
 - `RandomForestScorer.score` (method) `readmenator/_uncertainty.py:171` `def score(self, features)`
 - `predict_uncertain_edges` (function) `readmenator/_uncertainty.py:187` `def predict_uncertain_edges(candidate_edges, known_observed, config, min_confidence, scorer)` -- Predict outcome probabilities for candidate edges.
 - `prediction_edges` (function) `readmenator/_uncertainty.py:214` `def prediction_edges(predictions, provenance_version)` -- Convert predictions into EdgeInfo records (kind=predicted).
-
-## readmenator/_vendor/force-graph.min.js
-- `t` (function) `readmenator/_vendor/force-graph.min.js:2` -- Version 1.52.0 force-graph - https://github.com/vasturiano/force-graph
-- `n` (function) `readmenator/_vendor/force-graph.min.js:2` -- Version 1.52.0 force-graph - https://github.com/vasturiano/force-graph
-- `cr` (function) `readmenator/_vendor/force-graph.min.js:2` -- Version 1.52.0 force-graph - https://github.com/vasturiano/force-graph
-- `y` (function) `readmenator/_vendor/force-graph.min.js:2` -- Version 1.52.0 force-graph - https://github.com/vasturiano/force-graph
-- `Sr` (function) `readmenator/_vendor/force-graph.min.js:2` -- Version 1.52.0 force-graph - https://github.com/vasturiano/force-graph
-- `e` (function) `readmenator/_vendor/force-graph.min.js:2` -- Version 1.52.0 force-graph - https://github.com/vasturiano/force-graph
-- `e` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `h` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `s` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `l` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `Lo` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `b` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `h` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `u` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `f` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `i` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `Ha` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `o` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `e` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `n` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `n` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `xo` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `r` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `n` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `Ia` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `La` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `i` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
-- `s` (function) `readmenator/_vendor/force-graph.min.js:5` -- <http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef (WCAG Version 2) Analyze the 2 colors and returns...
 
 
 Next: [API_p3.md](API_p3.md)

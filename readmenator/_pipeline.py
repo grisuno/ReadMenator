@@ -24,6 +24,7 @@ from readmenator._dataflow import DataflowAnalyzer
 from readmenator._bundlegraph import BundleGraphRenderer
 from readmenator._diagrams import DocsSitePublisher, InteractiveMapRenderer, SystemMapBuilder, SystemMapValidator, VisNetworkRenderer
 from readmenator._docbranch import DocsBranchPublisher
+from readmenator._docmigrate import DocsMigrator
 from readmenator._docscheck import DocsQualityChecker
 from readmenator._pages import PagesPublisher
 from readmenator._documentation import DocumentationGenerator
@@ -116,6 +117,7 @@ class AnalyzerFactory:
         self._memory: ProjectMemory | None = None
         self._hebbian: HebbianMemory | None = None
         self._docbranch: DocsBranchPublisher | None = None
+        self._docmigrate: DocsMigrator | None = None
         self._pages: PagesPublisher | None = None
         self._docscheck: DocsQualityChecker | None = None
         self._skills: SkillInstaller | None = None
@@ -251,6 +253,9 @@ class AnalyzerFactory:
                 readme_developers_line=self._config.MSG_README_DEVELOPERS_LINE,
                 readme_regen_command=self._config.MSG_README_REGEN_COMMAND,
                 docs_branch=self._config.DOC_BRANCH_NAME,
+                flows_output=self._config.FLOWS_OUTPUT,
+                maps_subdir=self._config.DIAGRAM_MAPS_SUBDIR,
+                site_video=self._config.SITE_VIDEO_FILENAME,
             )
         return self._readme_injector
 
@@ -412,6 +417,13 @@ class AnalyzerFactory:
         if self._docbranch is None:
             self._docbranch = DocsBranchPublisher(self._config)
         return self._docbranch
+
+    @property
+    def docmigrate(self) -> DocsMigrator:
+        """Return the lazily initialised docs migration helper."""
+        if self._docmigrate is None:
+            self._docmigrate = DocsMigrator(self._config)
+        return self._docmigrate
 
     @property
     def pages(self) -> PagesPublisher:

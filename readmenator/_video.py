@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import colorsys
 import hashlib
+import json
 import logging
 import math
 import multiprocessing
@@ -25,7 +26,7 @@ import shutil
 import subprocess
 import tempfile
 import textwrap
-from dataclasses import dataclass
+from dataclasses import dataclass, is_dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -49,6 +50,8 @@ from readmenator._rank import file_pagerank
 from readmenator._soundtrack import SoundtrackComposer
 
 logger = logging.getLogger(__name__)
+
+_RENDERER_SOURCES = ("_video.py", "_videocanvas.py", "_soundtrack.py", "_graphlayout.py")
 
 BG_TOP = (6, 3, 16)
 BG_HORIZON = (34, 6, 52)
@@ -1227,7 +1230,7 @@ class CinematicVideoRenderer:
         if analysis and analysis.communities:
             for index, community in enumerate(analysis.communities):
                 community_labels.append(community.label)
-                for fid in community.file_ids:
+                for fid in sorted(community.file_ids):
                     membership[fid] = index
         rank = file_pagerank([n.node_id for n in nodes], link_set,
                              self.config.RANKING_ALPHA, self.config.RANKING_MAX_ITER,
@@ -1726,6 +1729,44 @@ class CinematicVideoRenderer:
         cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", str(cfg.VIDEO_CRF),
                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", output_path]
         return cmd
+
+    def fingerprint(self, data: Dict[str, Any]) -> str:
+        """Digest everything the rendered video depends on.
+
+        Covers the scene payload, every VIDEO_* setting, and the source of
+        the renderer itself, so a tool upgrade also re-renders.
+
+        Args:
+            data: Collected scene payload.
+
+        Returns:
+            Hex digest, equal only when a render would show the same frames.
+        """
+        def plain(value: Any) -> Any:
+            """Convert payload objects to canonical JSON values."""
+            if is_dataclass(value) and not isinstance(value, type):
+                return vars(value)
+            if isinstance(value, (bytes, bytearray)):
+                return value.hex()
+            if isinstance(value, (set, frozenset)):
+                return sorted(value, key=str)
+            return str(value)
+
+        cfg = self.config
+        settings = {key: value for key, value in sorted(vars(cfg).items())
+                    if key.startswith(("VIDEO_", "RANKING_", "PROJECT_"))}
+        digest = hashlib.sha256()
+        ordered = {key: list(value.items()) if isinstance(value, dict) else value for key, value in data.items()}
+        for part in (settings, ordered):
+            digest.update(json.dumps(part, sort_keys=False, default=plain).encode("utf-8"))
+        for name in _RENDERER_SOURCES:
+            source = Path(__file__).with_name(name)
+            if source.is_file():
+                digest.update(source.read_bytes())
+        music = cfg.VIDEO_MUSIC_PATH or os.environ.get("READMENATOR_MUSIC", "")
+        if music and Path(music).is_file():
+            digest.update(Path(music).read_bytes())
+        return digest.hexdigest()
 
     def audio_track(
         self, data: Dict[str, Any], scenes: List[Dict[str, Any]], total: float, workdir: str,

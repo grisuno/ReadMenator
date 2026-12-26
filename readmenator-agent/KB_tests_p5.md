@@ -1,6 +1,64 @@
 # Subsystem: tests (page 5 of 5)
 Previous: [KB_tests_p4.md](KB_tests_p4.md)
 
+## tests/test_soundtrack.py
+- Doc: Contract tests for the procedural video soundtrack and chapter marks.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_config` (function, line 32) `def _config()`
+  - `_scenes` (function, line 39) `def _scenes()`
+  - `_frames` (function, line 49) `def _frames(blob)`
+  - `_rms` (function, line 57) `def _rms(samples, rate, start, end)`
+  - `TestSoundtrackContract` (class, line 63) `class TestSoundtrackContract(TestCase)`
+  - `TestVideoAudioWiringContract` (class, line 152) `class TestVideoAudioWiringContract(TestCase)`
+  - `_hook_data` (function, line 211) `def _hook_data()`
+  - `TestVideoColdOpenContract` (class, line 220) `class TestVideoColdOpenContract(TestCase)`
+  - `TestVideoScoreSyncContract` (class, line 263) `class TestVideoScoreSyncContract(TestCase)`
+  - `TestVideoImpactFramesContract` (class, line 305) `class TestVideoImpactFramesContract(TestCase)`
+  - `TestVideoGlowContract` (class, line 344) `class TestVideoGlowContract(TestCase)`
+  - `test_soundtrack_wav_shape_matches_video_duration` (method, line 64) `def test_soundtrack_wav_shape_matches_video_duration(self)`
+  - `test_soundtrack_is_deterministic` (method, line 72) `def test_soundtrack_is_deterministic(self)`
+  - `test_soundtrack_seed_changes_noise` (method, line 77) `def test_soundtrack_seed_changes_noise(self)`
+  - `test_soundtrack_acts_are_louder_than_cards` (method, line 82) `def test_soundtrack_acts_are_louder_than_cards(self)`
+  - `test_soundtrack_never_clips_past_pcm_range` (method, line 90) `def test_soundtrack_never_clips_past_pcm_range(self)`
+  - `test_soundtrack_master_fades_reach_silence` (method, line 96) `def test_soundtrack_master_fades_reach_silence(self)`
+  - `test_soundtrack_cues_follow_scene_cuts` (method, line 103) `def test_soundtrack_cues_follow_scene_cuts(self)`
+  - `test_soundtrack_pings_rise_along_the_scale` (method, line 113) `def test_soundtrack_pings_rise_along_the_scale(self)`
+  - `test_soundtrack_impact_adds_energy_on_the_cut` (method, line 120) `def test_soundtrack_impact_adds_energy_on_the_cut(self)`
+  - `test_soundtrack_beat_restarts_on_every_act` (method, line 128) `def test_soundtrack_beat_restarts_on_every_act(self)`
+  - `test_soundtrack_empty_timeline_is_valid_silence` (method, line 135) `def test_soundtrack_empty_timeline_is_valid_silence(self)`
+  - `test_soundtrack_unknown_cue_is_ignored` (method, line 140) `def test_soundtrack_unknown_cue_is_ignored(self)`
+  - `test_soundtrack_level_is_clamped` (method, line 144) `def test_soundtrack_level_is_clamped(self)`
+  - `test_video_audio_track_composes_score_in_workdir` (method, line 153) `def test_video_audio_track_composes_score_in_workdir(self)`
+  - `test_video_audio_disabled_yields_silent_video` (method, line 161) `def test_video_audio_disabled_yields_silent_video(self)`
+  - `test_video_user_music_wins_over_generated_score` (method, line 169) `def test_video_user_music_wins_over_generated_score(self)`
+  - `test_video_encode_command_maps_audio_and_chapters` (method, line 177) `def test_video_encode_command_maps_audio_and_chapters(self)`
+  - `test_video_chapters_cover_the_timeline_from_each_card` (method, line 188) `def test_video_chapters_cover_the_timeline_from_each_card(self)`
+  - `test_video_chapter_titles_escape_metadata_syntax` (method, line 198) `def test_video_chapter_titles_escape_metadata_syntax(self)`
+  - `test_video_growth_release_times_span_the_growing_phase` (method, line 202) `def test_video_growth_release_times_span_the_growing_phase(self)`
+  - `test_video_hook_lines_state_measured_facts` (method, line 221) `def test_video_hook_lines_state_measured_facts(self)`
+  - `test_video_hook_lines_skip_missing_facts` (method, line 228) `def test_video_hook_lines_skip_missing_facts(self)`
+  - `test_video_hook_scene_opens_the_timeline_with_accents` (method, line 233) `def test_video_hook_scene_opens_the_timeline_with_accents(self)`
+  - `test_video_hook_disabled_or_empty_starts_on_title` (method, line 243) `def test_video_hook_disabled_or_empty_starts_on_title(self)`
+  - `test_video_ping_times_cover_hook_lines_then_releases` (method, line 249) `def test_video_ping_times_cover_hook_lines_then_releases(self)`
+  - `test_video_chapters_fold_the_hook_into_the_overview` (method, line 256) `def test_video_chapters_fold_the_hook_into_the_overview(self)`
+  - `setUp` (method, line 264) `def setUp(self)`
+  - `test_video_beat_peaks_on_the_downbeat_of_an_act` (method, line 269) `def test_video_beat_peaks_on_the_downbeat_of_an_act(self)`
+  - `test_video_beat_is_silent_where_the_drums_are` (method, line 278) `def test_video_beat_is_silent_where_the_drums_are(self)`
+  - `test_video_punch_decays_from_every_scored_cut` (method, line 282) `def test_video_punch_decays_from_every_scored_cut(self)`
+  - `test_video_sync_is_off_without_a_generated_score` (method, line 293) `def test_video_sync_is_off_without_a_generated_score(self)`
+  - `test_soundtrack_stem_weight_follows_thresholds` (method, line 298) `def test_soundtrack_stem_weight_follows_thresholds(self)`
+  - `test_video_impact_punch_keeps_size_and_brightens` (method, line 306) `def test_video_impact_punch_keeps_size_and_brightens(self)`
+  - `test_video_stars_turn_with_the_camera_and_stay_in_the_box` (method, line 316) `def test_video_stars_turn_with_the_camera_and_stay_in_the_box(self)`
+  - `test_video_stars_behind_the_camera_are_culled` (method, line 332) `def test_video_stars_behind_the_camera_are_culled(self)`
+  - `test_video_glow_adds_light_around_an_emitter_only` (method, line 345) `def test_video_glow_adds_light_around_an_emitter_only(self)`
+  - `test_video_glow_draws_beams_and_fog` (method, line 355) `def test_video_glow_draws_beams_and_fog(self)`
+  - `test_video_glow_disabled_or_empty_returns_the_frame` (method, line 365) `def test_video_glow_disabled_or_empty_returns_the_frame(self)`
+  - `test_video_emitters_record_only_inside_a_glow_pass` (method, line 373) `def test_video_emitters_record_only_inside_a_glow_pass(self)`
+  - `field` (function, line 319) `def field(yaw)`
+- Depends on: `readmenator/_config.py`, `readmenator/_soundtrack.py`, `readmenator/_video.py`
+
 ## tests/test_sourceview.py
 - Doc: Contract tests for the source viewer (View drawer in explorers).
 - Layer: testing

@@ -87,69 +87,69 @@ Imported by: `readmenator/_pipeline.py`, `tests/test_apidocs.py`
 - `ApiDocsWriter.write` (method) `readmenator/_apidocs_render.py:835` `def write(self, reference, project_root, project_name, architecture_markdown, flow_graphs)` -- Write every page and prune stale module pages.
 
 ## readmenator/_app.py
-Depends on: `readmenator/_apidocs.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_config.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docscheck.py`, `readmenator/_explorer.py`, `readmenator/_flowcharts.py`, `readmenator/_flowlayout.py`, `readmenator/_flowpage.py`, `readmenator/_gh_wiki.py`, `readmenator/_gitmeta.py`, `readmenator/_graphrag.py`, `readmenator/_hebbian.py`, `readmenator/_layers.py`, `readmenator/_linter.py`, `readmenator/_models.py`, `readmenator/_pages.py`, `readmenator/_pipeline.py`, `readmenator/_project_config.py`, `readmenator/_query.py`, `readmenator/_rank.py`, `readmenator/_receipts.py`, `readmenator/_refactorizer.py`, `readmenator/_resolver.py`, `readmenator/_uncertainty.py`, `readmenator/_video.py`, `readmenator/_watcher.py`, `readmenator/_yaralite.py`
+Depends on: `readmenator/_apidocs.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_config.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docscheck.py`, `readmenator/_explorer.py`, `readmenator/_flowcharts.py`, `readmenator/_flowlayout.py`, `readmenator/_flowpage.py`, `readmenator/_gh_wiki.py`, `readmenator/_gitmeta.py`, `readmenator/_graphrag.py`, `readmenator/_hebbian.py`, `readmenator/_layers.py`, `readmenator/_linter.py`, `readmenator/_models.py`, `readmenator/_pages.py`, `readmenator/_pipeline.py`, `readmenator/_project_config.py`, `readmenator/_query.py`, `readmenator/_rank.py`, `readmenator/_receipts.py`, `readmenator/_refactorizer.py`, `readmenator/_resolver.py`, `readmenator/_session.py`, `readmenator/_uncertainty.py`, `readmenator/_video.py`, `readmenator/_watcher.py`, `readmenator/_yaralite.py`
 Imported by: `readmenator/__init__.py`, `readmenator/__main__.py`, `readmenator/_mcp_server.py`, `tests/test_agent_friendliness.py`, `tests/test_apidocs.py`, `tests/test_bundlegraph.py`, `tests/test_components.py`, `tests/test_diagrams.py`, `tests/test_docbranch.py`, `tests/test_folder_readme.py`, `tests/test_gh_wiki.py`, `tests/test_htmlpack.py`, `tests/test_integration.py`, `tests/test_interactive_graph.py`, `tests/test_mcp_server.py`, `tests/test_sourceview.py`, `tests/test_video.py`
-- `readmenatorApplication.__init__` (method) `readmenator/_app.py:59` `def __init__(self, config)`
-- `readmenatorApplication.ingest_receipts` (method) `readmenator/_app.py:68` `def ingest_receipts(self, target_dir, receipts_dir)` -- Ingest deploynator release receipts into the release layer.
-- `readmenatorApplication.run` (method) `readmenator/_app.py:183` `def run(self, target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis)`
-- `readmenatorApplication.check_freshness` (method) `readmenator/_app.py:337` `def check_freshness(self, target_dir)` -- Compare the MANIFEST source fingerprint against the current sources.
-- `readmenatorApplication.publish_github_wiki` (method) `readmenator/_app.py:400` `def publish_github_wiki(self, target_dir, dry_run)` -- Mirror the generated wiki, agent docs, and knowledge base to the GitHub wiki.
-- `readmenatorApplication.generate_uml_code` (method) `readmenator/_app.py:473` `def generate_uml_code(self, target_dir, language, output_path)`
-- `readmenatorApplication.update` (method) `readmenator/_app.py:540` `def update(self, target_dir, run_security)`
-- `readmenatorApplication.query` (method) `readmenator/_app.py:674` `def query(self, target_dir, question)`
-- `readmenatorApplication.explain` (method) `readmenator/_app.py:679` `def explain(self, target_dir, symbol_name)`
-- `readmenatorApplication.find_path` (method) `readmenator/_app.py:691` `def find_path(self, target_dir, symbol_a, symbol_b)`
-- `readmenatorApplication.summary` (method) `readmenator/_app.py:704` `def summary(self, target_dir)`
-- `readmenatorApplication.rank_query` (method) `readmenator/_app.py:709` `def rank_query(self, target_dir, query, top_n)` -- Run a ranked query against the knowledge graph.
-- `readmenatorApplication.rebuild` (method) `readmenator/_app.py:739` `def rebuild(self, target_dir, run_security)`
-- `readmenatorApplication.analyze` (method) `readmenator/_app.py:742` `def analyze(self, target_dir)`
-- `readmenatorApplication.export_json` (method) `readmenator/_app.py:746` `def export_json(self, target_dir, output_path)`
-- `readmenatorApplication.export_html` (method) `readmenator/_app.py:763` `def export_html(self, target_dir, output_path)`
-- `readmenatorApplication.export_svg` (method) `readmenator/_app.py:774` `def export_svg(self, target_dir, output_path)`
-- `readmenatorApplication.export` (method) `readmenator/_app.py:785` `def export(self, target_dir)`
-- `readmenatorApplication.export_forcegraph` (method) `readmenator/_app.py:1050` `def export_forcegraph(self, target_dir, output_path)` -- Export the force-graph explorer HTML document.
-- `readmenatorApplication.export_bundlegraph` (method) `readmenator/_app.py:1069` `def export_bundlegraph(self, target_dir, output_path)` -- Export the edge bundle explorer HTML document (circle and sphere views).
-- `readmenatorApplication.export_components` (method) `readmenator/_app.py:1095` `def export_components(self, target_dir, output_dir)` -- Export component diagrams (analysis.json + graph LR markdown + index.html).
-- `readmenatorApplication.build_api_reference` (method) `readmenator/_app.py:1231` `def build_api_reference(self, target_dir)` -- Scan *target_dir* and build its API reference without writing it.
-- `readmenatorApplication.export_apidocs` (method) `readmenator/_app.py:1243` `def export_apidocs(self, target_dir)` -- Generate the API reference tree (Markdown, api.json, index.html).
-- `readmenatorApplication.export_flows` (method) `readmenator/_app.py:1265` `def export_flows(self, target_dir)` -- Write the standalone interactive architecture and flow page into the maps directory.
-- `readmenatorApplication.explorer_state` (method) `readmenator/_app.py:1282` `def explorer_state(self, target_dir)` -- Build explorer state for the local HTTP server.
-- `readmenatorApplication.serve_explorer` (method) `readmenator/_app.py:1298` `def serve_explorer(self, target_dir, open_browser)` -- Serve the local explorer UI until interrupted.
-- `readmenatorApplication.analytics` (method) `readmenator/_app.py:1311` `def analytics(self, target_dir)` -- Compute the corpus analytics payload.
-- `readmenatorApplication.scan_texts` (method) `readmenator/_app.py:1328` `def scan_texts(self, target_dir)` -- Build scan-text blobs for every file in the project.
-- `readmenatorApplication.near` (method) `readmenator/_app.py:1340` `def near(self, target_dir, query, top_k)` -- Find semantically similar files for a query file or text.
-- `readmenatorApplication.audit_provenance` (method) `readmenator/_app.py:1354` `def audit_provenance(self, target_dir)` -- Audit security findings by evidence provenance.
-- `readmenatorApplication.validate_yaralite` (method) `readmenator/_app.py:1377` `def validate_yaralite(self, target_dir)` -- Validate the project YARA-lite rules file.
-- `readmenatorApplication.export_graphml` (method) `readmenator/_app.py:1391` `def export_graphml(self, target_dir, output_path)`
-- `readmenatorApplication.export_cypher` (method) `readmenator/_app.py:1402` `def export_cypher(self, target_dir, output_path)`
-- `readmenatorApplication.export_obsidian` (method) `readmenator/_app.py:1418` `def export_obsidian(self, target_dir, output_dir)`
-- `readmenatorApplication.export_wiki` (method) `readmenator/_app.py:1433` `def export_wiki(self, target_dir, output_dir)` -- Generate the navigable agent wiki for the target project.
-- `readmenatorApplication.lint_wiki` (method) `readmenator/_app.py:1457` `def lint_wiki(self, target_dir)` -- Check wiki health and log reported issues.
-- `readmenatorApplication.export_diagrams` (method) `readmenator/_app.py:1475` `def export_diagrams(self, target_dir, output_dir, full)` -- Export all five interactive system maps plus a gallery index.
-- `readmenatorApplication.export_diagram` (method) `readmenator/_app.py:1544` `def export_diagram(self, target_dir, kind, output_path, full)` -- Export a single interactive system map as standalone HTML.
-- `readmenatorApplication.export_pages` (method) `readmenator/_app.py:1583` `def export_pages(self, target_dir, output_dir, full)` -- Publish all system maps plus a gallery index as a static site.
-- `readmenatorApplication.export_video` (method) `readmenator/_app.py:1636` `def export_video(self, target_dir, output_path)` -- Render the cinematic overview video for the target project.
-- `readmenatorApplication.memory` (method) `readmenator/_app.py:1871` `def memory(self, target_dir)` -- Return MEMORY.md, generating it first when missing.
-- `readmenatorApplication.remember` (method) `readmenator/_app.py:1894` `def remember(self, target_dir, note, kind, sem)` -- Append a note to the preserved MEMORY.md session log.
-- `readmenatorApplication.recall` (method) `readmenator/_app.py:1912` `def recall(self, target_dir, query, top_k, reinforce_winners)` -- Zero-inference recall over the preserved session log.
-- `readmenatorApplication.publish_doc_branch` (method) `readmenator/_app.py:1933` `def publish_doc_branch(self, target_dir, push, dry_run)` -- Stage the static site into the dedicated docs branch.
-- `readmenatorApplication.publish_pages` (method) `readmenator/_app.py:1959` `def publish_pages(self, target_dir, enable, watch, domain, dry_run)` -- Prepare and deploy the documentation site on GitHub Pages via gh.
-- `readmenatorApplication.check_docs` (method) `readmenator/_app.py:1984` `def check_docs(self, target_dir, include_generated, write_manifest, include_site)` -- Lint the documentation corpus and optionally refresh DOCS.json.
-- `readmenatorApplication.search_docs` (method) `readmenator/_app.py:2010` `def search_docs(self, target_dir, query, limit)` -- Search the documentation corpus by substring.
-- `readmenatorApplication.install_skills` (method) `readmenator/_app.py:2023` `def install_skills(self, target_dir, target)` -- Install the packaged agent skills into the project.
-- `readmenatorApplication.build_graphrag` (method) `readmenator/_app.py:2035` `def build_graphrag(self, target_dir)` -- Scan, analyse, and write the GraphRAG index for a project.
-- `readmenatorApplication.graphrag_search` (method) `readmenator/_app.py:2059` `def graphrag_search(self, target_dir, query, mode, budget_tokens)` -- Answer a question with GraphRAG retrieval over the persisted index.
-- `readmenatorApplication.watch` (method) `readmenator/_app.py:2080` `def watch(self, target_dir)`
-- `on_change` (function) `readmenator/_app.py:2084` `def on_change()`
-- `readmenatorApplication.audit` (method) `readmenator/_app.py:2090` `def audit(self, target_dir)`
-- `readmenatorApplication.audit_deep` (method) `readmenator/_app.py:2097` `def audit_deep(self, target_dir)`
-- `readmenatorApplication.export_sarif` (method) `readmenator/_app.py:2117` `def export_sarif(self, target_dir, output_path)`
-- `readmenatorApplication.export_rules` (method) `readmenator/_app.py:2127` `def export_rules(self, target_dir, output_dir)`
-- `readmenatorApplication.detect_layers` (method) `readmenator/_app.py:2138` `def detect_layers(self, target_dir)`
-- `readmenatorApplication.lint` (method) `readmenator/_app.py:2148` `def lint(self, target_dir)`
-- `readmenatorApplication.strip_dead_code` (method) `readmenator/_app.py:2161` `def strip_dead_code(self, target_dir)`
-- `readmenatorApplication.generate_cursorrules` (method) `readmenator/_app.py:2171` `def generate_cursorrules(self, target_dir)`
-- `readmenatorApplication.refactor_monolith` (method) `readmenator/_app.py:2186` `def refactor_monolith(self, target_dir)`
+- `readmenatorApplication.__init__` (method) `readmenator/_app.py:60` `def __init__(self, config)`
+- `readmenatorApplication.ingest_receipts` (method) `readmenator/_app.py:69` `def ingest_receipts(self, target_dir, receipts_dir)` -- Ingest deploynator release receipts into the release layer.
+- `readmenatorApplication.run` (method) `readmenator/_app.py:243` `def run(self, target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis)` -- Rebuild every output from a single scan of the project.
+- `readmenatorApplication.check_freshness` (method) `readmenator/_app.py:420` `def check_freshness(self, target_dir)` -- Compare the MANIFEST source fingerprint against the current sources.
+- `readmenatorApplication.publish_github_wiki` (method) `readmenator/_app.py:519` `def publish_github_wiki(self, target_dir, dry_run)` -- Mirror the generated wiki, agent docs, and knowledge base to the GitHub wiki.
+- `readmenatorApplication.generate_uml_code` (method) `readmenator/_app.py:594` `def generate_uml_code(self, target_dir, language, output_path)`
+- `readmenatorApplication.update` (method) `readmenator/_app.py:661` `def update(self, target_dir, run_security)`
+- `readmenatorApplication.query` (method) `readmenator/_app.py:795` `def query(self, target_dir, question)`
+- `readmenatorApplication.explain` (method) `readmenator/_app.py:800` `def explain(self, target_dir, symbol_name)`
+- `readmenatorApplication.find_path` (method) `readmenator/_app.py:812` `def find_path(self, target_dir, symbol_a, symbol_b)`
+- `readmenatorApplication.summary` (method) `readmenator/_app.py:825` `def summary(self, target_dir)`
+- `readmenatorApplication.rank_query` (method) `readmenator/_app.py:830` `def rank_query(self, target_dir, query, top_n)` -- Run a ranked query against the knowledge graph.
+- `readmenatorApplication.rebuild` (method) `readmenator/_app.py:860` `def rebuild(self, target_dir, run_security)`
+- `readmenatorApplication.analyze` (method) `readmenator/_app.py:863` `def analyze(self, target_dir)`
+- `readmenatorApplication.export_json` (method) `readmenator/_app.py:867` `def export_json(self, target_dir, output_path)`
+- `readmenatorApplication.export_html` (method) `readmenator/_app.py:884` `def export_html(self, target_dir, output_path)`
+- `readmenatorApplication.export_svg` (method) `readmenator/_app.py:895` `def export_svg(self, target_dir, output_path)`
+- `readmenatorApplication.export` (method) `readmenator/_app.py:906` `def export(self, target_dir)`
+- `readmenatorApplication.export_forcegraph` (method) `readmenator/_app.py:1229` `def export_forcegraph(self, target_dir, output_path)` -- Export the force-graph explorer HTML document.
+- `readmenatorApplication.export_bundlegraph` (method) `readmenator/_app.py:1248` `def export_bundlegraph(self, target_dir, output_path)` -- Export the edge bundle explorer HTML document (circle and sphere views).
+- `readmenatorApplication.export_components` (method) `readmenator/_app.py:1274` `def export_components(self, target_dir, output_dir)` -- Export component diagrams (analysis.json + graph LR markdown + index.html).
+- `readmenatorApplication.build_api_reference` (method) `readmenator/_app.py:1409` `def build_api_reference(self, target_dir)` -- Scan *target_dir* and build its API reference without writing it.
+- `readmenatorApplication.export_apidocs` (method) `readmenator/_app.py:1421` `def export_apidocs(self, target_dir)` -- Generate the API reference tree (Markdown, api.json, index.html).
+- `readmenatorApplication.export_flows` (method) `readmenator/_app.py:1443` `def export_flows(self, target_dir)` -- Write the standalone interactive architecture and flow page into the maps directory.
+- `readmenatorApplication.explorer_state` (method) `readmenator/_app.py:1460` `def explorer_state(self, target_dir)` -- Build explorer state for the local HTTP server.
+- `readmenatorApplication.serve_explorer` (method) `readmenator/_app.py:1476` `def serve_explorer(self, target_dir, open_browser)` -- Serve the local explorer UI until interrupted.
+- `readmenatorApplication.analytics` (method) `readmenator/_app.py:1489` `def analytics(self, target_dir)` -- Compute the corpus analytics payload.
+- `readmenatorApplication.scan_texts` (method) `readmenator/_app.py:1506` `def scan_texts(self, target_dir)` -- Build scan-text blobs for every file in the project.
+- `readmenatorApplication.near` (method) `readmenator/_app.py:1518` `def near(self, target_dir, query, top_k)` -- Find semantically similar files for a query file or text.
+- `readmenatorApplication.audit_provenance` (method) `readmenator/_app.py:1532` `def audit_provenance(self, target_dir)` -- Audit security findings by evidence provenance.
+- `readmenatorApplication.validate_yaralite` (method) `readmenator/_app.py:1555` `def validate_yaralite(self, target_dir)` -- Validate the project YARA-lite rules file.
+- `readmenatorApplication.export_graphml` (method) `readmenator/_app.py:1569` `def export_graphml(self, target_dir, output_path)`
+- `readmenatorApplication.export_cypher` (method) `readmenator/_app.py:1580` `def export_cypher(self, target_dir, output_path)`
+- `readmenatorApplication.export_obsidian` (method) `readmenator/_app.py:1596` `def export_obsidian(self, target_dir, output_dir)`
+- `readmenatorApplication.export_wiki` (method) `readmenator/_app.py:1611` `def export_wiki(self, target_dir, output_dir)` -- Generate the navigable agent wiki for the target project.
+- `readmenatorApplication.lint_wiki` (method) `readmenator/_app.py:1635` `def lint_wiki(self, target_dir)` -- Check wiki health and log reported issues.
+- `readmenatorApplication.export_diagrams` (method) `readmenator/_app.py:1653` `def export_diagrams(self, target_dir, output_dir, full)` -- Export all five interactive system maps plus a gallery index.
+- `readmenatorApplication.export_diagram` (method) `readmenator/_app.py:1725` `def export_diagram(self, target_dir, kind, output_path, full)` -- Export a single interactive system map as standalone HTML.
+- `readmenatorApplication.export_pages` (method) `readmenator/_app.py:1764` `def export_pages(self, target_dir, output_dir, full)` -- Publish all system maps plus a gallery index as a static site.
+- `readmenatorApplication.export_video` (method) `readmenator/_app.py:1821` `def export_video(self, target_dir, output_path)` -- Render the cinematic overview video for the target project.
+- `readmenatorApplication.memory` (method) `readmenator/_app.py:2106` `def memory(self, target_dir)` -- Return MEMORY.md, generating it first when missing.
+- `readmenatorApplication.remember` (method) `readmenator/_app.py:2129` `def remember(self, target_dir, note, kind, sem)` -- Append a note to the preserved MEMORY.md session log.
+- `readmenatorApplication.recall` (method) `readmenator/_app.py:2147` `def recall(self, target_dir, query, top_k, reinforce_winners)` -- Zero-inference recall over the preserved session log.
+- `readmenatorApplication.publish_doc_branch` (method) `readmenator/_app.py:2168` `def publish_doc_branch(self, target_dir, push, dry_run, enable_pages)` -- Stage the static site into the dedicated docs branch.
+- `readmenatorApplication.publish_pages` (method) `readmenator/_app.py:2204` `def publish_pages(self, target_dir, enable, watch, domain, dry_run)` -- Prepare and deploy the documentation site on GitHub Pages via gh.
+- `readmenatorApplication.check_docs` (method) `readmenator/_app.py:2229` `def check_docs(self, target_dir, include_generated, write_manifest, include_site)` -- Lint the documentation corpus and optionally refresh DOCS.json.
+- `readmenatorApplication.search_docs` (method) `readmenator/_app.py:2255` `def search_docs(self, target_dir, query, limit)` -- Search the documentation corpus by substring.
+- `readmenatorApplication.install_skills` (method) `readmenator/_app.py:2268` `def install_skills(self, target_dir, target)` -- Install the packaged agent skills into the project.
+- `readmenatorApplication.build_graphrag` (method) `readmenator/_app.py:2280` `def build_graphrag(self, target_dir)` -- Scan, analyse, and write the GraphRAG index for a project.
+- `readmenatorApplication.graphrag_search` (method) `readmenator/_app.py:2304` `def graphrag_search(self, target_dir, query, mode, budget_tokens)` -- Answer a question with GraphRAG retrieval over the persisted index.
+- `readmenatorApplication.watch` (method) `readmenator/_app.py:2325` `def watch(self, target_dir)`
+- `on_change` (function) `readmenator/_app.py:2329` `def on_change()`
+- `readmenatorApplication.audit` (method) `readmenator/_app.py:2335` `def audit(self, target_dir)`
+- `readmenatorApplication.audit_deep` (method) `readmenator/_app.py:2342` `def audit_deep(self, target_dir)`
+- `readmenatorApplication.export_sarif` (method) `readmenator/_app.py:2362` `def export_sarif(self, target_dir, output_path)`
+- `readmenatorApplication.export_rules` (method) `readmenator/_app.py:2372` `def export_rules(self, target_dir, output_dir)`
+- `readmenatorApplication.detect_layers` (method) `readmenator/_app.py:2383` `def detect_layers(self, target_dir)`
+- `readmenatorApplication.lint` (method) `readmenator/_app.py:2393` `def lint(self, target_dir)`
+- `readmenatorApplication.strip_dead_code` (method) `readmenator/_app.py:2406` `def strip_dead_code(self, target_dir)`
+- `readmenatorApplication.generate_cursorrules` (method) `readmenator/_app.py:2416` `def generate_cursorrules(self, target_dir)`
+- `readmenatorApplication.refactor_monolith` (method) `readmenator/_app.py:2431` `def refactor_monolith(self, target_dir)`
 
 ## readmenator/_bundlegraph.py
 Depends on: `readmenator/_bundlegraph_page.py`, `readmenator/_config.py`, `readmenator/_forcegraph.py`, `readmenator/_graphlayout.py`, `readmenator/_htmlpack.py`, `readmenator/_project_config.py`, `readmenator/_viewer_ui.py`
@@ -270,15 +270,29 @@ Imported by: `readmenator/__init__.py`, `readmenator/_app.py`, `readmenator/_pip
 - `doc_order` (function) `readmenator/_diagrams.py:4033` `def doc_order(base)` -- Entry points first, then alphabetical.
 
 ## readmenator/_docbranch.py
-Depends on: `readmenator/_config.py`, `readmenator/_gitmeta.py`
+Depends on: `readmenator/_config.py`, `readmenator/_gitmeta.py`, `readmenator/_markedblock.py`
 Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_docbranch.py`
-- `DocsBranchPublisher.__init__` (method) `readmenator/_docbranch.py:75` `def __init__(self, config, runner)` -- Store configuration and the subprocess runner (injectable for tests).
-- `DocsBranchPublisher.generated_paths` (method) `readmenator/_docbranch.py:85` `def generated_paths(self)` -- Return project-relative output paths that count as generated.
-- `DocsBranchPublisher.ensure_gitattributes` (method) `readmenator/_docbranch.py:119` `def ensure_gitattributes(self, project_root)` -- Add or refresh the linguist-generated block in .gitattributes.
-- `DocsBranchPublisher.origin` (method) `readmenator/_docbranch.py:162` `def origin(self, project_root)` -- Return the origin remote URL ("" when unknown).
-- `DocsBranchPublisher.pages_url` (method) `readmenator/_docbranch.py:170` `def pages_url(self, project_root)` -- Configured Pages URL, else the one inferred from the origin remote.
-- `DocsBranchPublisher.infer_pages_url` (method) `readmenator/_docbranch.py:178` `def infer_pages_url(remote)` -- Infer a GitHub/GitLab Pages URL from a remote URL.
-- `DocsBranchPublisher.publish` (method) `readmenator/_docbranch.py:229` `def publish(self, project_root, push, dry_run)` -- Stage the static site into the docs branch and optionally push.
+- `DocsBranchPublisher.__init__` (method) `readmenator/_docbranch.py:84` `def __init__(self, config, runner)` -- Store configuration and the subprocess runner (injectable for tests).
+- `DocsBranchPublisher.generated_paths` (method) `readmenator/_docbranch.py:110` `def generated_paths(self)` -- Return project-relative output paths that count as generated.
+- `DocsBranchPublisher.ensure_gitattributes` (method) `readmenator/_docbranch.py:114` `def ensure_gitattributes(self, project_root)` -- Add or refresh the linguist-generated block in .gitattributes.
+- `DocsBranchPublisher.origin` (method) `readmenator/_docbranch.py:131` `def origin(self, project_root)` -- Return the origin URL when it has a recognised hosted form, else "".
+- `DocsBranchPublisher.pages_url` (method) `readmenator/_docbranch.py:140` `def pages_url(self, project_root)` -- Configured Pages URL, else the one inferred from the origin remote.
+- `DocsBranchPublisher.published_url` (method) `readmenator/_docbranch.py:148` `def published_url(self, project_root)` -- Return the Pages URL once the docs branch is known to be on the remote.
+- `DocsBranchPublisher.active` (method) `readmenator/_docbranch.py:168` `def active(self, project_root)` -- Return whether rebuilds of this project feed the docs branch.
+- `DocsBranchPublisher.infer_pages_url` (method) `readmenator/_docbranch.py:177` `def infer_pages_url(remote)` -- Infer a GitHub/GitLab Pages URL from a remote URL.
+- `DocsBranchPublisher.site_dir` (method) `readmenator/_docbranch.py:197` `def site_dir(self, project_root)` -- Return where the static site is built for this project.
+- `DocsBranchPublisher.commit` (method) `readmenator/_docbranch.py:298` `def commit(self, project_root)` -- Snapshot the generated documentation into the local docs branch.
+- `DocsBranchPublisher.push` (method) `readmenator/_docbranch.py:376` `def push(self, project_root)` -- Push the docs branch to origin with a lease.
+- `DocsBranchPublisher.publish` (method) `readmenator/_docbranch.py:409` `def publish(self, project_root, push, dry_run)` -- Commit the documentation to the docs branch and optionally push it.
+- `DocsBranchPublisher.refresh` (method) `readmenator/_docbranch.py:436` `def refresh(self, project_root)` -- Update the branch during a rebuild, pushing only a known remote branch.
+- `DocsBranchPublisher.enable_pages` (method) `readmenator/_docbranch.py:480` `def enable_pages(self, project_root)` -- Make GitHub Pages serve the docs branch directly, through ``gh``.
+
+## readmenator/_docmigrate.py
+Depends on: `readmenator/_config.py`, `readmenator/_folder_readme.py`, `readmenator/_gitmeta.py`, `readmenator/_markedblock.py`, `readmenator/_pages.py`
+Imported by: `readmenator/_pipeline.py`, `tests/test_docbranch.py`
+- `DocsMigrator.__init__` (method) `readmenator/_docmigrate.py:51` `def __init__(self, config, runner)` -- Store configuration and the subprocess runner (injectable for tests).
+- `DocsMigrator.moved_paths` (method) `readmenator/_docmigrate.py:61` `def moved_paths(self)` -- Return the outputs that leave the code branch, relative to the root.
+- `DocsMigrator.migrate` (method) `readmenator/_docmigrate.py:88` `def migrate(self, project_root)` -- Untrack moved outputs, ignore them, and retire the old workflow.
 
 ## readmenator/_docscheck.py
 Depends on: `readmenator/_config.py`, `readmenator/_folder_readme.py`, `readmenator/_gitmeta.py`
@@ -309,8 +323,8 @@ Imported by: `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `tests
 ## readmenator/_documentation.py
 Depends on: `readmenator/_analytics.py`, `readmenator/_config.py`, `readmenator/_cpg.py`, `readmenator/_flowcharts.py`, `readmenator/_forcegraph.py`, `readmenator/_mermaid.py`, `readmenator/_models.py`, `readmenator/_rank.py`, `readmenator/_uml.py`
 Imported by: `readmenator/_pipeline.py`, `tests/test_documentation.py`, `tests/test_flowcharts.py`
-- `DocumentationGenerator.__init__` (method) `readmenator/_documentation.py:48` `def __init__(self, config)`
-- `DocumentationGenerator.generate` (method) `readmenator/_documentation.py:99` `def generate(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, ranked, content_map)` -- Render KNOWLEDGE_BASE.md.
+- `DocumentationGenerator.__init__` (method) `readmenator/_documentation.py:49` `def __init__(self, config)`
+- `DocumentationGenerator.generate` (method) `readmenator/_documentation.py:100` `def generate(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, ranked, content_map)` -- Render KNOWLEDGE_BASE.md.
 
 ## readmenator/_embed.py
 Depends on: `readmenator/_config.py`
@@ -367,43 +381,43 @@ Imported by: `readmenator/_pipeline.py`, `tests/test_exporter.py`, `tests/test_i
 - `GraphExporter.to_forcegraph` (method) `readmenator/_exporter.py:1020` `def to_forcegraph(self, nodes, edges, resolved_edges, analysis, layers, findings, analytics)` -- Generate the force-graph explorer HTML document.
 
 ## readmenator/_flowcharts.py
-Depends on: `readmenator/_apidocs.py`, `readmenator/_config.py`, `readmenator/_flowlayout.py`, `readmenator/_models.py`, `readmenator/_pytypes.py`, `readmenator/_symindex.py`
+Depends on: `readmenator/_apidocs.py`, `readmenator/_config.py`, `readmenator/_flowlayout.py`, `readmenator/_models.py`, `readmenator/_pytypes.py`, `readmenator/_session.py`, `readmenator/_symindex.py`
 Imported by: `readmenator/_app.py`, `readmenator/_documentation.py`, `readmenator/_video.py`, `tests/test_flowcharts.py`
-- `mermaid_id` (function) `readmenator/_flowcharts.py:67` `def mermaid_id(text, prefix)` -- Return a Mermaid-safe identifier for *text*.
-- `mermaid_text` (function) `readmenator/_flowcharts.py:72` `def mermaid_text(text, limit)` -- Escape *text* for a quoted Mermaid label, optionally truncating it.
-- `tarjan_scc` (function) `readmenator/_flowcharts.py:80` `def tarjan_scc(vertices, adjacency)` -- Return strongly connected components (iterative Tarjan, deterministic order).
-- `transitive_reduction` (function) `readmenator/_flowcharts.py:134` `def transitive_reduction(adjacency)` -- Return the transitive reduction of a DAG.
-- `reachable` (function) `readmenator/_flowcharts.py:149` `def reachable(vertex)` -- Return every vertex reachable from *vertex* (memoised, iterative).
-- `eades_lin_smyth` (function) `readmenator/_flowcharts.py:185` `def eades_lin_smyth(vertices, weight)` -- Order vertices so that heavy dependencies point forward (weighted ELS heuristic).
-- `live` (function) `readmenator/_flowcharts.py:211` `def live(table)` -- Sum the weights of edges to vertices still remaining.
-- `ArchitectureDiagramBuilder.__init__` (method) `readmenator/_flowcharts.py:262` `def __init__(self, config)` -- Initialise with application configuration.
-- `ArchitectureDiagramBuilder.components` (method) `readmenator/_flowcharts.py:270` `def components(self, nodes, analysis, layers)` -- Group files into components with dominant layers.
-- `ArchitectureDiagramBuilder.model` (method) `readmenator/_flowcharts.py:335` `def model(self, nodes, resolved_edges, analysis, layers)` -- Build the tiered architecture diagram as a FlowGraph.
-- `ArchitectureDiagramBuilder.render` (method) `readmenator/_flowcharts.py:476` `def render(self, nodes, resolved_edges, analysis, layers)` -- Render the tiered architecture as Mermaid (see model()).
-- `EntryPoint.key` (method) `readmenator/_flowcharts.py:517` `def key(self)` -- Return the call-graph key of this entry point.
-- `ExecutionFlowBuilder.__init__` (method) `readmenator/_flowcharts.py:546` `def __init__(self, config)` -- Initialise with application configuration.
-- `ExecutionFlowBuilder.call_graph` (method) `readmenator/_flowcharts.py:564` `def call_graph(self, nodes, edges, resolved_edges, content_map)` -- Build the ordered call graph keyed by ``file::name``.
-- `caller_key` (function) `readmenator/_flowcharts.py:596` `def caller_key(site_file, site_line, caller)` -- Return the definition key of the scope making a call.
-- `ExecutionFlowBuilder.entry_points` (method) `readmenator/_flowcharts.py:645` `def entry_points(self, nodes, graph, defs, content_map)` -- Score candidate entry points and return the strongest ones.
-- `bump` (function) `readmenator/_flowcharts.py:668` `def bump(file_id, name, line, points, reason)` -- Add *points* and evidence to a candidate.
-- `ExecutionFlowBuilder.walk` (method) `readmenator/_flowcharts.py:723` `def walk(self, graph, start)` -- Depth-first walk in call-site order, bounded by depth and steps.
-- `visit` (function) `readmenator/_flowcharts.py:738` `def visit(caller, depth, path)` -- Emit the calls of *caller* recursively.
-- `ExecutionFlowBuilder.call_tree_model` (method) `readmenator/_flowcharts.py:779` `def call_tree_model(self, entry, steps, defs)` -- Build the execution call tree of one entry point.
-- `add` (function) `readmenator/_flowcharts.py:800` `def add(key, tone)` -- Declare *key* once.
-- `ExecutionFlowBuilder.call_tree_mermaid` (method) `readmenator/_flowcharts.py:827` `def call_tree_mermaid(self, entry, steps, defs)` -- Render an execution call tree as ``flowchart LR``.
-- `ExecutionFlowBuilder.sequence_model` (method) `readmenator/_flowcharts.py:831` `def sequence_model(self, entry, steps, defs)` -- Build the cross-file sequence of one walk (None when it never leaves the entry file).
-- `ExecutionFlowBuilder.sequence_mermaid` (method) `readmenator/_flowcharts.py:862` `def sequence_mermaid(self, entry, steps, defs)` -- Render the cross-file part of a walk as ``sequenceDiagram``.
-- `ExecutionFlowBuilder.control_flow_model` (method) `readmenator/_flowcharts.py:877` `def control_flow_model(self, content, entry, project_names, defs, call_graph)` -- Build the control-flow flowchart of a Python entry function (or ``__main__`` block).
-- `ExecutionFlowBuilder.control_flow_mermaid` (method) `readmenator/_flowcharts.py:921` `def control_flow_mermaid(self, content, entry, project_names)` -- Render a Python entry function (or ``__main__`` block) as a Mermaid flowchart.
-- `_ControlFlowBuilder.__init__` (method) `readmenator/_flowcharts.py:948` `def __init__(self, config, project_names, summaries, file_id)` -- Initialise with budgets, project callable names, and doc summaries.
-- `_ControlFlowBuilder.build` (method) `readmenator/_flowcharts.py:994` `def build(self, body, title)` -- Build the graph for *body*.
-- `flush` (function) `readmenator/_flowcharts.py:1022` `def flush()` -- Emit collapsed straight-line calls as one step.
-- `to_mermaid` (function) `readmenator/_flowcharts.py:1170` `def to_mermaid(graph, direction)` -- Convert a FlowGraph into Mermaid ``flowchart`` source.
-- `label` (function) `readmenator/_flowcharts.py:1182` `def label(node)` -- Node label: title plus detail lines.
-- `declare` (function) `readmenator/_flowcharts.py:1187` `def declare(node, indent)` -- Emit one node declaration.
-- `build_flow_graphs` (function) `readmenator/_flowcharts.py:1231` `def build_flow_graphs(config, nodes, edges, resolved_edges, content_map, analysis, layers)` -- Build and lay out every architecture and execution-flow diagram.
-- `render_architecture_section` (function) `readmenator/_flowcharts.py:1287` `def render_architecture_section(config, nodes, resolved_edges, analysis, layers)` -- Return Markdown lines for the Architecture Overview section.
-- `render_flows_section` (function) `readmenator/_flowcharts.py:1319` `def render_flows_section(config, nodes, edges, resolved_edges, content_map)` -- Return Markdown lines for the Execution Flows section.
+- `mermaid_id` (function) `readmenator/_flowcharts.py:68` `def mermaid_id(text, prefix)` -- Return a Mermaid-safe identifier for *text*.
+- `mermaid_text` (function) `readmenator/_flowcharts.py:73` `def mermaid_text(text, limit)` -- Escape *text* for a quoted Mermaid label, optionally truncating it.
+- `tarjan_scc` (function) `readmenator/_flowcharts.py:81` `def tarjan_scc(vertices, adjacency)` -- Return strongly connected components (iterative Tarjan, deterministic order).
+- `transitive_reduction` (function) `readmenator/_flowcharts.py:135` `def transitive_reduction(adjacency)` -- Return the transitive reduction of a DAG.
+- `reachable` (function) `readmenator/_flowcharts.py:150` `def reachable(vertex)` -- Return every vertex reachable from *vertex* (memoised, iterative).
+- `eades_lin_smyth` (function) `readmenator/_flowcharts.py:186` `def eades_lin_smyth(vertices, weight)` -- Order vertices so that heavy dependencies point forward (weighted ELS heuristic).
+- `live` (function) `readmenator/_flowcharts.py:212` `def live(table)` -- Sum the weights of edges to vertices still remaining.
+- `ArchitectureDiagramBuilder.__init__` (method) `readmenator/_flowcharts.py:263` `def __init__(self, config)` -- Initialise with application configuration.
+- `ArchitectureDiagramBuilder.components` (method) `readmenator/_flowcharts.py:271` `def components(self, nodes, analysis, layers)` -- Group files into components with dominant layers.
+- `ArchitectureDiagramBuilder.model` (method) `readmenator/_flowcharts.py:336` `def model(self, nodes, resolved_edges, analysis, layers)` -- Build the tiered architecture diagram as a FlowGraph.
+- `ArchitectureDiagramBuilder.render` (method) `readmenator/_flowcharts.py:477` `def render(self, nodes, resolved_edges, analysis, layers)` -- Render the tiered architecture as Mermaid (see model()).
+- `EntryPoint.key` (method) `readmenator/_flowcharts.py:518` `def key(self)` -- Return the call-graph key of this entry point.
+- `ExecutionFlowBuilder.__init__` (method) `readmenator/_flowcharts.py:547` `def __init__(self, config)` -- Initialise with application configuration.
+- `ExecutionFlowBuilder.call_graph` (method) `readmenator/_flowcharts.py:565` `def call_graph(self, nodes, edges, resolved_edges, content_map)` -- Build the ordered call graph keyed by ``file::name``.
+- `caller_key` (function) `readmenator/_flowcharts.py:615` `def caller_key(site_file, site_line, caller)` -- Return the definition key of the scope making a call.
+- `ExecutionFlowBuilder.entry_points` (method) `readmenator/_flowcharts.py:664` `def entry_points(self, nodes, graph, defs, content_map)` -- Score candidate entry points and return the strongest ones.
+- `bump` (function) `readmenator/_flowcharts.py:687` `def bump(file_id, name, line, points, reason)` -- Add *points* and evidence to a candidate.
+- `ExecutionFlowBuilder.walk` (method) `readmenator/_flowcharts.py:742` `def walk(self, graph, start)` -- Depth-first walk in call-site order, bounded by depth and steps.
+- `visit` (function) `readmenator/_flowcharts.py:757` `def visit(caller, depth, path)` -- Emit the calls of *caller* recursively.
+- `ExecutionFlowBuilder.call_tree_model` (method) `readmenator/_flowcharts.py:798` `def call_tree_model(self, entry, steps, defs)` -- Build the execution call tree of one entry point.
+- `add` (function) `readmenator/_flowcharts.py:819` `def add(key, tone)` -- Declare *key* once.
+- `ExecutionFlowBuilder.call_tree_mermaid` (method) `readmenator/_flowcharts.py:846` `def call_tree_mermaid(self, entry, steps, defs)` -- Render an execution call tree as ``flowchart LR``.
+- `ExecutionFlowBuilder.sequence_model` (method) `readmenator/_flowcharts.py:850` `def sequence_model(self, entry, steps, defs)` -- Build the cross-file sequence of one walk (None when it never leaves the entry file).
+- `ExecutionFlowBuilder.sequence_mermaid` (method) `readmenator/_flowcharts.py:881` `def sequence_mermaid(self, entry, steps, defs)` -- Render the cross-file part of a walk as ``sequenceDiagram``.
+- `ExecutionFlowBuilder.control_flow_model` (method) `readmenator/_flowcharts.py:896` `def control_flow_model(self, content, entry, project_names, defs, call_graph)` -- Build the control-flow flowchart of a Python entry function (or ``__main__`` block).
+- `ExecutionFlowBuilder.control_flow_mermaid` (method) `readmenator/_flowcharts.py:940` `def control_flow_mermaid(self, content, entry, project_names)` -- Render a Python entry function (or ``__main__`` block) as a Mermaid flowchart.
+- `_ControlFlowBuilder.__init__` (method) `readmenator/_flowcharts.py:967` `def __init__(self, config, project_names, summaries, file_id)` -- Initialise with budgets, project callable names, and doc summaries.
+- `_ControlFlowBuilder.build` (method) `readmenator/_flowcharts.py:1013` `def build(self, body, title)` -- Build the graph for *body*.
+- `flush` (function) `readmenator/_flowcharts.py:1041` `def flush()` -- Emit collapsed straight-line calls as one step.
+- `to_mermaid` (function) `readmenator/_flowcharts.py:1189` `def to_mermaid(graph, direction)` -- Convert a FlowGraph into Mermaid ``flowchart`` source.
+- `label` (function) `readmenator/_flowcharts.py:1201` `def label(node)` -- Node label: title plus detail lines.
+- `declare` (function) `readmenator/_flowcharts.py:1206` `def declare(node, indent)` -- Emit one node declaration.
+- `build_flow_graphs` (function) `readmenator/_flowcharts.py:1250` `def build_flow_graphs(config, nodes, edges, resolved_edges, content_map, analysis, layers)` -- Build and lay out every architecture and execution-flow diagram.
+- `render_architecture_section` (function) `readmenator/_flowcharts.py:1306` `def render_architecture_section(config, nodes, resolved_edges, analysis, layers)` -- Return Markdown lines for the Architecture Overview section.
+- `render_flows_section` (function) `readmenator/_flowcharts.py:1338` `def render_flows_section(config, nodes, edges, resolved_edges, content_map)` -- Return Markdown lines for the Execution Flows section.
 
 ## readmenator/_flowlayout.py
 Imported by: `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_flowcharts.py`, `readmenator/_flowpage.py`, `tests/test_flowcharts.py`
@@ -422,7 +436,7 @@ Imported by: `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `
 
 ## readmenator/_folder_readme.py
 Depends on: `readmenator/_config.py`
-Imported by: `readmenator/_agent_output.py`, `readmenator/_diagrams.py`, `readmenator/_docscheck.py`, `readmenator/_gh_wiki.py`, `readmenator/_pipeline.py`, `tests/test_folder_readme.py`, `tests/test_project_config.py`
+Imported by: `readmenator/_agent_output.py`, `readmenator/_diagrams.py`, `readmenator/_docmigrate.py`, `readmenator/_docscheck.py`, `readmenator/_gh_wiki.py`, `readmenator/_pipeline.py`, `tests/test_folder_readme.py`, `tests/test_project_config.py`
 - `is_generated_folder_readme` (function) `readmenator/_folder_readme.py:45` `def is_generated_folder_readme(path, config)` -- Return True when path is a README written by FolderReadmeWriter.
 - `FolderReadmeWriter.__init__` (method) `readmenator/_folder_readme.py:68` `def __init__(self, config)` -- Initialise with application configuration.
 - `FolderReadmeWriter.specs` (method) `readmenator/_folder_readme.py:76` `def specs(self)` -- Return the folder descriptions built from Config names.
@@ -464,29 +478,16 @@ Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_fold
 - `GitHubWikiPublisher.publish` (method) `readmenator/_gh_wiki.py:314` `def publish(self, project_root, dry_run)` -- Render pages and push them to the GitHub wiki (or a local folder).
 
 ## readmenator/_githistory.py
-Depends on: `readmenator/_config.py`, `readmenator/_resolver.py`, `readmenator/_scanner.py`
+Depends on: `readmenator/_config.py`, `readmenator/_gitmeta.py`, `readmenator/_models.py`, `readmenator/_resolver.py`, `readmenator/_scanner.py`
 Imported by: `readmenator/_video.py`, `tests/test_githistory.py`
-- `GitHistoryReader.__init__` (method) `readmenator/_githistory.py:76` `def __init__(self, config, runner)` -- Initialise the reader with configuration and optional runner.
-- `GitHistoryReader.available` (method) `readmenator/_githistory.py:81` `def available(self, project_root)` -- Return ``True`` when the target looks like a readable git checkout.
-- `GitHistoryReader.timeline` (method) `readmenator/_githistory.py:100` `def timeline(self, project_root)` -- Build the ordered release timeline of a repository.
+- `GitHistoryReader.__init__` (method) `readmenator/_githistory.py:86` `def __init__(self, config, runner)` -- Initialise the reader with configuration and optional runner.
+- `GitHistoryReader.available` (method) `readmenator/_githistory.py:93` `def available(self, project_root)` -- Return ``True`` when the target looks like a readable git checkout.
+- `GitHistoryReader.timeline` (method) `readmenator/_githistory.py:112` `def timeline(self, project_root)` -- Build the ordered release timeline of a repository.
 
 ## readmenator/_gitmeta.py
-Imported by: `readmenator/_agent_output.py`, `readmenator/_app.py`, `readmenator/_docbranch.py`, `readmenator/_docscheck.py`, `readmenator/_gh_wiki.py`, `readmenator/_memory.py`, `tests/test_agent_friendliness.py`
-- `read_git_head` (function) `readmenator/_gitmeta.py:84` `def read_git_head(project_root)` -- Return the current commit and branch of a project, when available.
-
-## readmenator/_graphlayout.py
-Imported by: `readmenator/_bundlegraph.py`, `readmenator/_forcegraph.py`, `readmenator/_video.py`, `tests/test_graphlayout.py`, `tests/test_layout_quality.py`
-- `forceatlas2_frames` (function) `readmenator/_graphlayout.py:73` `def forceatlas2_frames(ids, edges, settings)` -- Run ForceAtlas2 and return evenly spaced layout snapshots.
-- `fit_frames` (function) `readmenator/_graphlayout.py:221` `def fit_frames(frames, box, margin, trim)` -- Map raw snapshots into a pixel box using the final layout's bounds.
-- `interpolate_frames` (function) `readmenator/_graphlayout.py:266` `def interpolate_frames(frames, t)` -- Linear interpolation between snapshots for a progress t in [0, 1].
-- `hierarchical_edge_bundling` (function) `readmenator/_graphlayout.py:374` `def hierarchical_edge_bundling(groups, edges, center, radius, beta, samples, group_gap, inner_ratio)` -- Lay leaves on a circle by group and bundle edges through the hierarchy.
-- `fibonacci_sphere` (function) `readmenator/_graphlayout.py:429` `def fibonacci_sphere(count)` -- Return count nearly uniform unit vectors on a golden-angle spiral.
-- `spherical_edge_bundling` (function) `readmenator/_graphlayout.py:516` `def spherical_edge_bundling(groups, edges, radius, beta, samples, inner_ratio, refine_sweeps, affinity_edges)` -- Lay leaves on a sphere in community caps and bundle edges through the hierarchy.
-- `normalize_cloud` (function) `readmenator/_graphlayout.py:586` `def normalize_cloud(points, quantile, max_radius)` -- Center a 3D point cloud, scale a radius quantile to 1, and pull outliers in.
-- `bundle_angular_cost` (function) `readmenator/_graphlayout.py:654` `def bundle_angular_cost(groups, edges, group_gap)` -- Total angular length of all edges for a circular group layout.
-- `optimize_bundle_order` (function) `readmenator/_graphlayout.py:702` `def optimize_bundle_order(groups, edges, sweeps, passes, group_gap)` -- Reorder groups and members to shorten bundled edges (fewer crossings).
-- `refine_sphere_leaves` (function) `readmenator/_graphlayout.py:804` `def refine_sphere_leaves(layout, groups, edges, sweeps)` -- Reassign leaves inside each cap so members face their neighbours.
-- `chord_total` (function) `readmenator/_graphlayout.py:829` `def chord_total(leaves)` -- Sum of straight-line edge lengths.
+Imported by: `readmenator/_agent_output.py`, `readmenator/_app.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`, `readmenator/_docscheck.py`, `readmenator/_gh_wiki.py`, `readmenator/_githistory.py`, `readmenator/_memory.py`, `tests/test_agent_friendliness.py`, `tests/test_githistory.py`
+- `clean_git_env` (function) `readmenator/_gitmeta.py:24` `def clean_git_env()` -- Return the environment for git calls without repository overrides.
+- `read_git_head` (function) `readmenator/_gitmeta.py:101` `def read_git_head(project_root)` -- Return the current commit and branch of a project, when available.
 
 
 Next: [API_p2.md](API_p2.md)

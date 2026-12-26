@@ -3,6 +3,86 @@ Previous: [SYMBOLS_p7.md](SYMBOLS_p7.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `_chain_when` | function | `tests/test_taint_bdd.py:148` | `def _chain_when(_taint_result)` |
+| `_check_direct_path` | function | `tests/test_taint_bdd.py:130` | `def _check_direct_path(_taint_result)` |
+| `_check_has_path` | function | `tests/test_taint_bdd.py:125` | `def _check_has_path(_taint_result)` |
+| `_check_js_dangerous` | function | `tests/test_taint_bdd.py:186` | `def _check_js_dangerous(_taint_result)` |
+| `_check_js_source` | function | `tests/test_taint_bdd.py:192` | `def _check_js_source(_taint_result)` |
+| `_check_long_path` | function | `tests/test_taint_bdd.py:152` | `def _check_long_path(_taint_result)` |
+| `_check_shallow` | function | `tests/test_taint_bdd.py:171` | `def _check_shallow(_taint_result)` |
+| `_check_sink` | function | `tests/test_taint_bdd.py:139` | `def _check_sink(_taint_result)` |
+| `_check_src` | function | `tests/test_taint_bdd.py:135` | `def _check_src(_taint_result)` |
+| `_direct_given` | function | `tests/test_taint_bdd.py:117` | `def _direct_given()` |
+| `_direct_when` | function | `tests/test_taint_bdd.py:121` | `def _direct_when(_taint_result)` |
+| `_js_given` | function | `tests/test_taint_bdd.py:178` | `def _js_given()` |
+| `_js_when` | function | `tests/test_taint_bdd.py:182` | `def _js_when(_taint_result)` |
+| `_run_shallow` | function | `tests/test_taint_bdd.py:167` | `def _run_shallow(_shallow_cfg)` |
+| `_run_taint` | function | `tests/test_taint_bdd.py:54` | `def _run_taint(files, cfg)` |
+| `_scan_project` | function | `tests/test_taint_bdd.py:36` | `def _scan_project(root, cfg)` |
+| `_shallow_cfg` | function | `tests/test_taint_bdd.py:159` | `def _shallow_cfg()` |
+| `test_bdd_skipped` | function | `tests/test_taint_bdd.py:87` | `def test_bdd_skipped()` |
+| `test_cross_language_taint` | function | `tests/test_taint_bdd.py:83` | `def test_cross_language_taint()` |
+| `test_direct_dangerous_import` | function | `tests/test_taint_bdd.py:71` | `def test_direct_dangerous_import()` |
+| `test_taint_max_depth` | function | `tests/test_taint_bdd.py:79` | `def test_taint_max_depth()` |
+| `test_taint_propagates_chain` | function | `tests/test_taint_bdd.py:75` | `def test_taint_propagates_chain()` |
+| `TestUmlCodeGenerationCSharp` | class | `tests/test_uml.py:281` | `class TestUmlCodeGenerationCSharp(TestCase)` |
+| `TestUmlCodeGenerationCpp` | class | `tests/test_uml.py:181` | `class TestUmlCodeGenerationCpp(TestCase)` |
+| `TestUmlCodeGenerationGo` | class | `tests/test_uml.py:306` | `class TestUmlCodeGenerationGo(TestCase)` |
+| `TestUmlCodeGenerationJava` | class | `tests/test_uml.py:239` | `class TestUmlCodeGenerationJava(TestCase)` |
+| `TestUmlCodeGenerationKotlinScalaSwiftDartRuby` | class | `tests/test_uml.py:427` | `class TestUmlCodeGenerationKotlinScalaSwiftDartRuby(TestCase)` |
+| `TestUmlCodeGenerationPhp` | class | `tests/test_uml.py:387` | `class TestUmlCodeGenerationPhp(TestCase)` |
+| `TestUmlCodeGenerationRust` | class | `tests/test_uml.py:347` | `class TestUmlCodeGenerationRust(TestCase)` |
+| `TestUmlMermaidDiagram` | class | `tests/test_uml.py:16` | `class TestUmlMermaidDiagram(TestCase)` |
+| `TestUmlSanitizeId` | class | `tests/test_uml.py:157` | `class TestUmlSanitizeId(TestCase)` |
+| `_make_class_node` | method | `tests/test_uml.py:434` | `def _make_class_node(self, name, lang, kind)` |
+| `setUp` | method | `tests/test_uml.py:19` | `def setUp(self)` |
+| `setUp` | method | `tests/test_uml.py:160` | `def setUp(self)` |
+| `setUp` | method | `tests/test_uml.py:184` | `def setUp(self)` |
+| `setUp` | method | `tests/test_uml.py:242` | `def setUp(self)` |
+| `setUp` | method | `tests/test_uml.py:284` | `def setUp(self)` |
+| `setUp` | method | `tests/test_uml.py:309` | `def setUp(self)` |
+| `setUp` | method | `tests/test_uml.py:350` | `def setUp(self)` |
+| `setUp` | method | `tests/test_uml.py:390` | `def setUp(self)` |
+| `setUp` | method | `tests/test_uml.py:430` | `def setUp(self)` |
+| `test_generate_cpp_produces_valid_code` | method | `tests/test_uml.py:188` | `def test_generate_cpp_produces_valid_code(self)` |
+| `test_generate_cpp_unknown_language_returns_error_message` | method | `tests/test_uml.py:223` | `def test_generate_cpp_unknown_language_returns_error_message(self)` |
+| `test_generate_cpp_with_empty_classes` | method | `tests/test_uml.py:208` | `def test_generate_cpp_with_empty_classes(self)` |
+| `test_generate_csharp_produces_valid_code` | method | `tests/test_uml.py:288` | `def test_generate_csharp_produces_valid_code(self)` |
+| `test_generate_dart_produces_valid_code` | method | `tests/test_uml.py:474` | `def test_generate_dart_produces_valid_code(self)` |
+| `test_generate_go_interface_produces_valid_code` | method | `tests/test_uml.py:330` | `def test_generate_go_interface_produces_valid_code(self)` |
+| `test_generate_go_struct_produces_valid_code` | method | `tests/test_uml.py:313` | `def test_generate_go_struct_produces_valid_code(self)` |
+| `test_generate_java_class_produces_valid_code` | method | `tests/test_uml.py:246` | `def test_generate_java_class_produces_valid_code(self)` |
+| `test_generate_java_interface_produces_interface` | method | `tests/test_uml.py:265` | `def test_generate_java_interface_produces_interface(self)` |
+| `test_generate_kotlin_produces_valid_code` | method | `tests/test_uml.py:446` | `def test_generate_kotlin_produces_valid_code(self)` |
+| `test_generate_php_class_produces_valid_code` | method | `tests/test_uml.py:394` | `def test_generate_php_class_produces_valid_code(self)` |
+| `test_generate_php_interface_produces_valid_code` | method | `tests/test_uml.py:411` | `def test_generate_php_interface_produces_valid_code(self)` |
+| `test_generate_ruby_produces_valid_code` | method | `tests/test_uml.py:480` | `def test_generate_ruby_produces_valid_code(self)` |
+| `test_generate_rust_struct_produces_valid_code` | method | `tests/test_uml.py:354` | `def test_generate_rust_struct_produces_valid_code(self)` |
+| `test_generate_rust_trait_produces_valid_code` | method | `tests/test_uml.py:370` | `def test_generate_rust_trait_produces_valid_code(self)` |
+| `test_generate_scala_produces_valid_code` | method | `tests/test_uml.py:452` | `def test_generate_scala_produces_valid_code(self)` |
+| `test_generate_scala_trait_produces_valid_code` | method | `tests/test_uml.py:458` | `def test_generate_scala_trait_produces_valid_code(self)` |
+| `test_generate_swift_produces_valid_code` | method | `tests/test_uml.py:463` | `def test_generate_swift_produces_valid_code(self)` |
+| `test_generate_swift_protocol_produces_valid_code` | method | `tests/test_uml.py:469` | `def test_generate_swift_protocol_produces_valid_code(self)` |
+| `test_render_empty_nodes_returns_empty_string` | method | `tests/test_uml.py:23` | `def test_render_empty_nodes_returns_empty_string(self)` |
+| `test_render_multiple_classes_from_different_files` | method | `tests/test_uml.py:62` | `def test_render_multiple_classes_from_different_files(self)` |
+| `test_render_no_class_symbols_returns_empty_string` | method | `tests/test_uml.py:27` | `def test_render_no_class_symbols_returns_empty_string(self)` |
+| `test_render_respects_max_classes_limit` | method | `tests/test_uml.py:119` | `def test_render_respects_max_classes_limit(self)` |
+| `test_render_single_class_produces_mermaid_class_diagram` | method | `tests/test_uml.py:42` | `def test_render_single_class_produces_mermaid_class_diagram(self)` |
+| `test_render_with_import_edges_produces_relationships` | method | `tests/test_uml.py:90` | `def test_render_with_import_edges_produces_relationships(self)` |
+| `test_render_with_structs_interfaces_traits` | method | `tests/test_uml.py:137` | `def test_render_with_structs_interfaces_traits(self)` |
+| `test_sanitize_handles_empty_string` | method | `tests/test_uml.py:176` | `def test_sanitize_handles_empty_string(self)` |
+| `test_sanitize_prefixes_digit_start` | method | `tests/test_uml.py:172` | `def test_sanitize_prefixes_digit_start(self)` |
+| `test_sanitize_preserves_alphanumeric` | method | `tests/test_uml.py:164` | `def test_sanitize_preserves_alphanumeric(self)` |
+| `test_sanitize_replaces_special_chars` | method | `tests/test_uml.py:168` | `def test_sanitize_replaces_special_chars(self)` |
+| `TestVideoContract` | class | `tests/test_video.py:38` | `class TestVideoContract(TestCase)` |
+| `TestVideoFlowActs` | class | `tests/test_video.py:396` | `class TestVideoFlowActs(TestCase)` |
+| `TestVideoGrowthAct` | class | `tests/test_video.py:277` | `class TestVideoGrowthAct(TestCase)` |
+| `_analysis` | function | `tests/test_video.py:26` | `def _analysis()` |
+| `_growth_data` | function | `tests/test_video.py:266` | `def _growth_data(renderer, config)` |
+| `_growth_payload` | function | `tests/test_video.py:240` | `def _growth_payload()` |
+| `_nodes` | function | `tests/test_video.py:18` | `def _nodes()` |
+| `test_video_all_scenes_render_small_canvas` | method | `tests/test_video.py:93` | `def test_video_all_scenes_render_small_canvas(self)` |
+| `test_video_build_scenes_durations` | method | `tests/test_video.py:81` | `def test_video_build_scenes_durations(self)` |
 | `test_video_collect_counts` | method | `tests/test_video.py:39` | `def test_video_collect_counts(self)` |
 | `test_video_collect_empty_project` | method | `tests/test_video.py:51` | `def test_video_collect_empty_project(self)` |
 | `test_video_collect_enriched_fields` | method | `tests/test_video.py:61` | `def test_video_collect_enriched_fields(self)` |

@@ -10,10 +10,11 @@ from __future__ import annotations
 import logging
 import re
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, FrozenSet, List, Optional, Set, Tuple
 
 from readmenator._config import Config
 from readmenator._models import Edge, Node, Symbol
+from readmenator._walk import walk_files
 from readmenator.parsers import create_parser
 
 logger = logging.getLogger(__name__)
@@ -23,6 +24,8 @@ _PREPROC_DIRECTIVES = frozenset({
     "define", "undef", "include", "pragma", "error",
     "warning", "line",
 })
+
+_ALWAYS_IGNORED = frozenset({".git", "__pycache__", ".pytest_cache", ".readmenator_cache"})
 
 
 class PolyglotScanner:
@@ -47,12 +50,16 @@ class PolyglotScanner:
         self.last_skip_counts: Dict[str, int] = {}
         self.last_gitignored_examples: List[str] = []
 
+    def _ignored_names(self) -> FrozenSet[str]:
+        """Return the directory names excluded under the current SCAN_MODE."""
+        if self._config.SCAN_MODE == "all":
+            return _ALWAYS_IGNORED
+        return frozenset(self._config.IGNORE_DIRS)
+
     def _is_ignored(self, path: Path) -> bool:
         """Return ``True`` if any path component matches IGNORE_DIRS."""
-        if self._config.SCAN_MODE == "all":
-            always = {".git", "__pycache__", ".pytest_cache", ".readmenator_cache"}
-            return any(part in always for part in path.parts)
-        return any(part in self._config.IGNORE_DIRS for part in path.parts)
+        names = self._ignored_names()
+        return any(part in names for part in path.parts)
 
     def is_generated(self, rel_path: Path) -> bool:
         """Return ``True`` for artifacts readmenator itself wrote into the project.
@@ -105,10 +112,9 @@ class PolyglotScanner:
     @staticmethod
     def _gitignore_glob_to_regex(pattern: str) -> str:
         """Convert a .gitignore glob pattern to a regex pattern."""
-        if pattern.startswith("/"):
-            pattern = pattern[1:]
-        if pattern.endswith("/"):
-            pattern = pattern.rstrip("/")
+        pattern = pattern.rstrip("/")
+        anchored = "/" in pattern and not pattern.startswith("**/")
+        pattern = pattern.lstrip("/")
         regex_parts: List[str] = []
         i = 0
         while i < len(pattern):
@@ -140,8 +146,10 @@ class PolyglotScanner:
             else:
                 regex_parts.append(re.escape(c))
                 i += 1
-        result = "".join(regex_parts)
-        return f"(^|/){result}"
+        if not regex_parts:
+            return ""
+        prefix = "^" if anchored else "(^|/)"
+        return f"{prefix}{''.join(regex_parts)}(/|$)"
 
     def _is_gitignored(self, rel_path: str) -> bool:
         """Check if a relative path matches any .gitignore pattern."""
@@ -419,7 +427,8 @@ class PolyglotScanner:
         }
         gitignored_examples: List[str] = []
 
-        for file_path in sorted(root.rglob("*")):
+        file_paths, skip_counts["ignored_dir"] = walk_files(root, self._ignored_names())
+        for file_path in file_paths:
             if not file_path.is_file():
                 continue
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import subprocess
 from collections import Counter
+from dataclasses import replace
 from typing import Dict, List, Optional, Set
 
 from readmenator._analytics import AnalyticsBuilder
@@ -683,7 +684,8 @@ class DocumentationGenerator:
         """Build the force-graph explorer section with payload stats."""
         if not self._config.FORCEGRAPH_ENABLED:
             return []
-        payload = ForceGraphRenderer(self._config).build_payload(
+        unseeded = replace(self._config, FORCEGRAPH_SEED_LAYOUT=False)
+        payload = ForceGraphRenderer(unseeded).build_payload(
             nodes, edges, resolved_edges, analysis, layers, findings
         )
         type_counts: Dict[str, int] = {}

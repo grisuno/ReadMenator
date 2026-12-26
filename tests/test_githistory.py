@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from readmenator._config import Config
+from readmenator._gitmeta import clean_git_env
 from readmenator._githistory import GitHistoryReader
 
 
@@ -176,7 +177,7 @@ class TestGitHistoryParsing(unittest.TestCase):
 
     def test_githistory_git_environment_is_sanitised(self) -> None:
         """Repository overrides never reach the git plumbing calls."""
-        env = GitHistoryReader._git_env()
+        env = clean_git_env()
         for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
             self.assertNotIn(key, env)
 

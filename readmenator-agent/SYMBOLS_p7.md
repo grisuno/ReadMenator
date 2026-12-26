@@ -3,6 +3,86 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `TestSwiftParserContract` | class | `tests/test_parsers_new.py:45` | `class TestSwiftParserContract(TestCase)` |
+| `setUp` | method | `tests/test_parsers_new.py:16` | `def setUp(self)` |
+| `setUp` | method | `tests/test_parsers_new.py:46` | `def setUp(self)` |
+| `setUp` | method | `tests/test_parsers_new.py:69` | `def setUp(self)` |
+| `setUp` | method | `tests/test_parsers_new.py:86` | `def setUp(self)` |
+| `setUp` | method | `tests/test_parsers_new.py:103` | `def setUp(self)` |
+| `setUp` | method | `tests/test_parsers_new.py:118` | `def setUp(self)` |
+| `setUp` | method | `tests/test_parsers_new.py:135` | `def setUp(self)` |
+| `setUp` | method | `tests/test_parsers_new.py:152` | `def setUp(self)` |
+| `test_extracts_class` | method | `tests/test_parsers_new.py:49` | `def test_extracts_class(self)` |
+| `test_extracts_class` | method | `tests/test_parsers_new.py:72` | `def test_extracts_class(self)` |
+| `test_extracts_class_inheritance` | method | `tests/test_parsers_new.py:155` | `def test_extracts_class_inheritance(self)` |
+| `test_extracts_class_with_inheritance` | method | `tests/test_parsers_new.py:19` | `def test_extracts_class_with_inheritance(self)` |
+| `test_extracts_def` | method | `tests/test_parsers_new.py:95` | `def test_extracts_def(self)` |
+| `test_extracts_defmodule` | method | `tests/test_parsers_new.py:121` | `def test_extracts_defmodule(self)` |
+| `test_extracts_fun` | method | `tests/test_parsers_new.py:78` | `def test_extracts_fun(self)` |
+| `test_extracts_function` | method | `tests/test_parsers_new.py:55` | `def test_extracts_function(self)` |
+| `test_extracts_function` | method | `tests/test_parsers_new.py:106` | `def test_extracts_function(self)` |
+| `test_extracts_function` | method | `tests/test_parsers_new.py:127` | `def test_extracts_function(self)` |
+| `test_extracts_function_calls` | method | `tests/test_parsers_new.py:160` | `def test_extracts_function_calls(self)` |
+| `test_extracts_method` | method | `tests/test_parsers_new.py:33` | `def test_extracts_method(self)` |
+| `test_extracts_module` | method | `tests/test_parsers_new.py:27` | `def test_extracts_module(self)` |
+| `test_extracts_object` | method | `tests/test_parsers_new.py:89` | `def test_extracts_object(self)` |
+| `test_extracts_protocol` | method | `tests/test_parsers_new.py:61` | `def test_extracts_protocol(self)` |
+| `test_extracts_require` | method | `tests/test_parsers_new.py:39` | `def test_extracts_require(self)` |
+| `test_extracts_require` | method | `tests/test_parsers_new.py:111` | `def test_extracts_require(self)` |
+| `test_kotlin_extension_maps_correctly` | method | `tests/test_parsers_new.py:146` | `def test_kotlin_extension_maps_correctly(self)` |
+| `test_ruby_extension_maps_correctly` | method | `tests/test_parsers_new.py:138` | `def test_ruby_extension_maps_correctly(self)` |
+| `test_swift_extension_maps_correctly` | method | `tests/test_parsers_new.py:142` | `def test_swift_extension_maps_correctly(self)` |
+| `TestParserHypothesisContract` | class | `tests/test_parsers_property.py:155` | `class TestParserHypothesisContract(TestCase)` |
+| `TestPythonParserProperty` | class | `tests/test_parsers_property.py:288` | `class TestPythonParserProperty(TestCase)` |
+| `_StrategyPlaceholder` | class | `tests/test_parsers_property.py:45` | `class _StrategyPlaceholder` |
+| `_UnavailableStrategies` | class | `tests/test_parsers_property.py:60` | `class _UnavailableStrategies` |
+| `__getattr__` | method | `tests/test_parsers_property.py:63` | `def __getattr__(self, name)` |
+| `__or__` | method | `tests/test_parsers_property.py:48` | `def __or__(self, other)` |
+| `__ror__` | method | `tests/test_parsers_property.py:52` | `def __ror__(self, other)` |
+| `_assert_valid_symbols` | method | `tests/test_parsers_property.py:275` | `def _assert_valid_symbols(self, symbols)` |
+| `_create_parser` | function | `tests/test_parsers_property.py:142` | `def _create_parser(ext)` |
+| `_generate_multiline_code` | function | `tests/test_parsers_property.py:105` | `def _generate_multiline_code(lines, line_strategy)` |
+| `builder` | function | `tests/test_parsers_property.py:65` | `def builder()` |
+| `given` | function | `tests/test_parsers_property.py:69` | `def given()` |
+| `map` | method | `tests/test_parsers_property.py:56` | `def map(self)` |
+| `setUp` | method | `tests/test_parsers_property.py:291` | `def setUp(self)` |
+| `settings` | function | `tests/test_parsers_property.py:75` | `def settings()` |
+| `test_empty_code_returns_empty_or_valid` | method | `tests/test_parsers_property.py:198` | `def test_empty_code_returns_empty_or_valid(self, ext)` |
+| `test_never_crashes_on_malformed_code` | method | `tests/test_parsers_property.py:162` | `def test_never_crashes_on_malformed_code(self, ext, code)` |
+| `test_never_crashes_on_many_lines` | method | `tests/test_parsers_property.py:220` | `def test_never_crashes_on_many_lines(self, ext, lines)` |
+| `test_never_crashes_on_unicode_code` | method | `tests/test_parsers_property.py:180` | `def test_never_crashes_on_unicode_code(self, ext, code)` |
+| `test_parser_imports_is_list_of_strings` | method | `tests/test_parsers_property.py:257` | `def test_parser_imports_is_list_of_strings(self, ext)` |
+| `test_python_never_crashes_on_any_text` | method | `tests/test_parsers_property.py:310` | `def test_python_never_crashes_on_any_text(self, code)` |
+| `test_python_never_crashes_on_weird_ascii` | method | `tests/test_parsers_property.py:296` | `def test_python_never_crashes_on_weird_ascii(self, code)` |
+| `test_repeated_keywords_no_crash` | method | `tests/test_parsers_property.py:238` | `def test_repeated_keywords_no_crash(self, ext)` |
+| `test_unknown_extension_returns_none` | method | `tests/test_parsers_property.py:269` | `def test_unknown_extension_returns_none(self)` |
+| `test_whitespace_code_returns_empty_or_valid` | method | `tests/test_parsers_property.py:208` | `def test_whitespace_code_returns_empty_or_valid(self, ext)` |
+| `wrapper` | function | `tests/test_parsers_property.py:71` | `def wrapper(fn)` |
+| `wrapper` | function | `tests/test_parsers_property.py:77` | `def wrapper(fn)` |
+| `TestProjectConfigContract` | class | `tests/test_project_config.py:25` | `class TestProjectConfigContract(TestCase)` |
+| `TestViewerModalBehavior` | class | `tests/test_project_config.py:280` | `class TestViewerModalBehavior(TestCase)` |
+| `test_agent_injector_message_overrides` | method | `tests/test_project_config.py:246` | `def test_agent_injector_message_overrides(self)` |
+| `test_bundlegraph_embeds_config_modal` | method | `tests/test_project_config.py:132` | `def test_bundlegraph_embeds_config_modal(self)` |
+| `test_bundlegraph_hook_rebuilds_labels_and_busts_ink` | method | `tests/test_project_config.py:311` | `def test_bundlegraph_hook_rebuilds_labels_and_busts_ink(self)` |
+| `test_cli_flags_win_over_toml` | method | `tests/test_project_config.py:81` | `def test_cli_flags_win_over_toml(self)` |
+| `test_ensure_creates_but_never_overwrites` | method | `tests/test_project_config.py:45` | `def test_ensure_creates_but_never_overwrites(self)` |
+| `test_ensure_refuses_symlink` | method | `tests/test_project_config.py:55` | `def test_ensure_refuses_symlink(self)` |
+| `test_example_toml_matches_template` | method | `tests/test_project_config.py:171` | `def test_example_toml_matches_template(self)` |
+| `test_flows_embeds_config_modal` | method | `tests/test_project_config.py:138` | `def test_flows_embeds_config_modal(self)` |
+| `test_flows_hook_uses_global_draw` | method | `tests/test_project_config.py:317` | `def test_flows_hook_uses_global_draw(self)` |
+| `test_folder_readme_notice_override` | method | `tests/test_project_config.py:265` | `def test_folder_readme_notice_override(self)` |
+| `test_forcegraph_embeds_config_modal` | method | `tests/test_project_config.py:123` | `def test_forcegraph_embeds_config_modal(self)` |
+| `test_forcegraph_hook_maps_modal_keys_and_busts_ink_cache` | method | `tests/test_project_config.py:298` | `def test_forcegraph_hook_maps_modal_keys_and_busts_ink_cache(self)` |
+| `test_gallery_config_button_matches_theme_style` | method | `tests/test_project_config.py:281` | `def test_gallery_config_button_matches_theme_style(self)` |
+| `test_gallery_embeds_config_modal` | method | `tests/test_project_config.py:143` | `def test_gallery_embeds_config_modal(self)` |
+| `test_load_applies_toml_over_defaults` | method | `tests/test_project_config.py:68` | `def test_load_applies_toml_over_defaults(self)` |
+| `test_load_ignores_broken_toml` | method | `tests/test_project_config.py:91` | `def test_load_ignores_broken_toml(self)` |
+| `test_maps_budgets_load_from_toml` | method | `tests/test_project_config.py:149` | `def test_maps_budgets_load_from_toml(self)` |
+| `test_messages_load_from_toml_with_multiline` | method | `tests/test_project_config.py:194` | `def test_messages_load_from_toml_with_multiline(self)` |
+| `test_mini_parser_keeps_hash_inside_quotes` | method | `tests/test_project_config.py:205` | `def test_mini_parser_keeps_hash_inside_quotes(self)` |
+| `test_modal_applies_only_dirty_keys_with_honest_status` | method | `tests/test_project_config.py:286` | `def test_modal_applies_only_dirty_keys_with_honest_status(self)` |
+| `test_modal_reset_asks_for_confirmation` | method | `tests/test_project_config.py:293` | `def test_modal_reset_asks_for_confirmation(self)` |
+| `test_modal_schema_covers_maps_and_messages` | method | `tests/test_project_config.py:178` | `def test_modal_schema_covers_maps_and_messages(self)` |
 | `test_readme_injector_message_overrides` | method | `tests/test_project_config.py:211` | `def test_readme_injector_message_overrides(self)` |
 | `test_readme_injector_rst_underline_matches_heading` | method | `tests/test_project_config.py:234` | `def test_readme_injector_rst_underline_matches_heading(self)` |
 | `test_template_has_maps_and_messages_sections` | method | `tests/test_project_config.py:160` | `def test_template_has_maps_and_messages_sections(self)` |
@@ -416,85 +496,5 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 | `_build_project_files` | function | `tests/test_taint_bdd.py:29` | `def _build_project_files(project, root)` |
 | `_chain_given` | function | `tests/test_taint_bdd.py:144` | `def _chain_given()` |
 | `_chain_given2` | function | `tests/test_taint_bdd.py:163` | `def _chain_given2()` |
-| `_chain_when` | function | `tests/test_taint_bdd.py:148` | `def _chain_when(_taint_result)` |
-| `_check_direct_path` | function | `tests/test_taint_bdd.py:130` | `def _check_direct_path(_taint_result)` |
-| `_check_has_path` | function | `tests/test_taint_bdd.py:125` | `def _check_has_path(_taint_result)` |
-| `_check_js_dangerous` | function | `tests/test_taint_bdd.py:186` | `def _check_js_dangerous(_taint_result)` |
-| `_check_js_source` | function | `tests/test_taint_bdd.py:192` | `def _check_js_source(_taint_result)` |
-| `_check_long_path` | function | `tests/test_taint_bdd.py:152` | `def _check_long_path(_taint_result)` |
-| `_check_shallow` | function | `tests/test_taint_bdd.py:171` | `def _check_shallow(_taint_result)` |
-| `_check_sink` | function | `tests/test_taint_bdd.py:139` | `def _check_sink(_taint_result)` |
-| `_check_src` | function | `tests/test_taint_bdd.py:135` | `def _check_src(_taint_result)` |
-| `_direct_given` | function | `tests/test_taint_bdd.py:117` | `def _direct_given()` |
-| `_direct_when` | function | `tests/test_taint_bdd.py:121` | `def _direct_when(_taint_result)` |
-| `_js_given` | function | `tests/test_taint_bdd.py:178` | `def _js_given()` |
-| `_js_when` | function | `tests/test_taint_bdd.py:182` | `def _js_when(_taint_result)` |
-| `_run_shallow` | function | `tests/test_taint_bdd.py:167` | `def _run_shallow(_shallow_cfg)` |
-| `_run_taint` | function | `tests/test_taint_bdd.py:54` | `def _run_taint(files, cfg)` |
-| `_scan_project` | function | `tests/test_taint_bdd.py:36` | `def _scan_project(root, cfg)` |
-| `_shallow_cfg` | function | `tests/test_taint_bdd.py:159` | `def _shallow_cfg()` |
-| `test_bdd_skipped` | function | `tests/test_taint_bdd.py:87` | `def test_bdd_skipped()` |
-| `test_cross_language_taint` | function | `tests/test_taint_bdd.py:83` | `def test_cross_language_taint()` |
-| `test_direct_dangerous_import` | function | `tests/test_taint_bdd.py:71` | `def test_direct_dangerous_import()` |
-| `test_taint_max_depth` | function | `tests/test_taint_bdd.py:79` | `def test_taint_max_depth()` |
-| `test_taint_propagates_chain` | function | `tests/test_taint_bdd.py:75` | `def test_taint_propagates_chain()` |
-| `TestUmlCodeGenerationCSharp` | class | `tests/test_uml.py:281` | `class TestUmlCodeGenerationCSharp(TestCase)` |
-| `TestUmlCodeGenerationCpp` | class | `tests/test_uml.py:181` | `class TestUmlCodeGenerationCpp(TestCase)` |
-| `TestUmlCodeGenerationGo` | class | `tests/test_uml.py:306` | `class TestUmlCodeGenerationGo(TestCase)` |
-| `TestUmlCodeGenerationJava` | class | `tests/test_uml.py:239` | `class TestUmlCodeGenerationJava(TestCase)` |
-| `TestUmlCodeGenerationKotlinScalaSwiftDartRuby` | class | `tests/test_uml.py:427` | `class TestUmlCodeGenerationKotlinScalaSwiftDartRuby(TestCase)` |
-| `TestUmlCodeGenerationPhp` | class | `tests/test_uml.py:387` | `class TestUmlCodeGenerationPhp(TestCase)` |
-| `TestUmlCodeGenerationRust` | class | `tests/test_uml.py:347` | `class TestUmlCodeGenerationRust(TestCase)` |
-| `TestUmlMermaidDiagram` | class | `tests/test_uml.py:16` | `class TestUmlMermaidDiagram(TestCase)` |
-| `TestUmlSanitizeId` | class | `tests/test_uml.py:157` | `class TestUmlSanitizeId(TestCase)` |
-| `_make_class_node` | method | `tests/test_uml.py:434` | `def _make_class_node(self, name, lang, kind)` |
-| `setUp` | method | `tests/test_uml.py:19` | `def setUp(self)` |
-| `setUp` | method | `tests/test_uml.py:160` | `def setUp(self)` |
-| `setUp` | method | `tests/test_uml.py:184` | `def setUp(self)` |
-| `setUp` | method | `tests/test_uml.py:242` | `def setUp(self)` |
-| `setUp` | method | `tests/test_uml.py:284` | `def setUp(self)` |
-| `setUp` | method | `tests/test_uml.py:309` | `def setUp(self)` |
-| `setUp` | method | `tests/test_uml.py:350` | `def setUp(self)` |
-| `setUp` | method | `tests/test_uml.py:390` | `def setUp(self)` |
-| `setUp` | method | `tests/test_uml.py:430` | `def setUp(self)` |
-| `test_generate_cpp_produces_valid_code` | method | `tests/test_uml.py:188` | `def test_generate_cpp_produces_valid_code(self)` |
-| `test_generate_cpp_unknown_language_returns_error_message` | method | `tests/test_uml.py:223` | `def test_generate_cpp_unknown_language_returns_error_message(self)` |
-| `test_generate_cpp_with_empty_classes` | method | `tests/test_uml.py:208` | `def test_generate_cpp_with_empty_classes(self)` |
-| `test_generate_csharp_produces_valid_code` | method | `tests/test_uml.py:288` | `def test_generate_csharp_produces_valid_code(self)` |
-| `test_generate_dart_produces_valid_code` | method | `tests/test_uml.py:474` | `def test_generate_dart_produces_valid_code(self)` |
-| `test_generate_go_interface_produces_valid_code` | method | `tests/test_uml.py:330` | `def test_generate_go_interface_produces_valid_code(self)` |
-| `test_generate_go_struct_produces_valid_code` | method | `tests/test_uml.py:313` | `def test_generate_go_struct_produces_valid_code(self)` |
-| `test_generate_java_class_produces_valid_code` | method | `tests/test_uml.py:246` | `def test_generate_java_class_produces_valid_code(self)` |
-| `test_generate_java_interface_produces_interface` | method | `tests/test_uml.py:265` | `def test_generate_java_interface_produces_interface(self)` |
-| `test_generate_kotlin_produces_valid_code` | method | `tests/test_uml.py:446` | `def test_generate_kotlin_produces_valid_code(self)` |
-| `test_generate_php_class_produces_valid_code` | method | `tests/test_uml.py:394` | `def test_generate_php_class_produces_valid_code(self)` |
-| `test_generate_php_interface_produces_valid_code` | method | `tests/test_uml.py:411` | `def test_generate_php_interface_produces_valid_code(self)` |
-| `test_generate_ruby_produces_valid_code` | method | `tests/test_uml.py:480` | `def test_generate_ruby_produces_valid_code(self)` |
-| `test_generate_rust_struct_produces_valid_code` | method | `tests/test_uml.py:354` | `def test_generate_rust_struct_produces_valid_code(self)` |
-| `test_generate_rust_trait_produces_valid_code` | method | `tests/test_uml.py:370` | `def test_generate_rust_trait_produces_valid_code(self)` |
-| `test_generate_scala_produces_valid_code` | method | `tests/test_uml.py:452` | `def test_generate_scala_produces_valid_code(self)` |
-| `test_generate_scala_trait_produces_valid_code` | method | `tests/test_uml.py:458` | `def test_generate_scala_trait_produces_valid_code(self)` |
-| `test_generate_swift_produces_valid_code` | method | `tests/test_uml.py:463` | `def test_generate_swift_produces_valid_code(self)` |
-| `test_generate_swift_protocol_produces_valid_code` | method | `tests/test_uml.py:469` | `def test_generate_swift_protocol_produces_valid_code(self)` |
-| `test_render_empty_nodes_returns_empty_string` | method | `tests/test_uml.py:23` | `def test_render_empty_nodes_returns_empty_string(self)` |
-| `test_render_multiple_classes_from_different_files` | method | `tests/test_uml.py:62` | `def test_render_multiple_classes_from_different_files(self)` |
-| `test_render_no_class_symbols_returns_empty_string` | method | `tests/test_uml.py:27` | `def test_render_no_class_symbols_returns_empty_string(self)` |
-| `test_render_respects_max_classes_limit` | method | `tests/test_uml.py:119` | `def test_render_respects_max_classes_limit(self)` |
-| `test_render_single_class_produces_mermaid_class_diagram` | method | `tests/test_uml.py:42` | `def test_render_single_class_produces_mermaid_class_diagram(self)` |
-| `test_render_with_import_edges_produces_relationships` | method | `tests/test_uml.py:90` | `def test_render_with_import_edges_produces_relationships(self)` |
-| `test_render_with_structs_interfaces_traits` | method | `tests/test_uml.py:137` | `def test_render_with_structs_interfaces_traits(self)` |
-| `test_sanitize_handles_empty_string` | method | `tests/test_uml.py:176` | `def test_sanitize_handles_empty_string(self)` |
-| `test_sanitize_prefixes_digit_start` | method | `tests/test_uml.py:172` | `def test_sanitize_prefixes_digit_start(self)` |
-| `test_sanitize_preserves_alphanumeric` | method | `tests/test_uml.py:164` | `def test_sanitize_preserves_alphanumeric(self)` |
-| `test_sanitize_replaces_special_chars` | method | `tests/test_uml.py:168` | `def test_sanitize_replaces_special_chars(self)` |
-| `TestVideoContract` | class | `tests/test_video.py:38` | `class TestVideoContract(TestCase)` |
-| `TestVideoFlowActs` | class | `tests/test_video.py:396` | `class TestVideoFlowActs(TestCase)` |
-| `TestVideoGrowthAct` | class | `tests/test_video.py:277` | `class TestVideoGrowthAct(TestCase)` |
-| `_analysis` | function | `tests/test_video.py:26` | `def _analysis()` |
-| `_growth_data` | function | `tests/test_video.py:266` | `def _growth_data(renderer, config)` |
-| `_growth_payload` | function | `tests/test_video.py:240` | `def _growth_payload()` |
-| `_nodes` | function | `tests/test_video.py:18` | `def _nodes()` |
-| `test_video_all_scenes_render_small_canvas` | method | `tests/test_video.py:93` | `def test_video_all_scenes_render_small_canvas(self)` |
-| `test_video_build_scenes_durations` | method | `tests/test_video.py:81` | `def test_video_build_scenes_durations(self)` |
 
 Next: [SYMBOLS_p8.md](SYMBOLS_p8.md)

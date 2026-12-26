@@ -64,6 +64,12 @@ recall_top_k = 5
 doc_branch_enabled = true
 doc_branch_name = "docs"
 doc_pages_url = ""
+# doc_branch_on_rebuild commits the generated docs to doc_branch_name on every
+# rebuild; doc_branch_auto_push also pushes it once the branch exists on origin;
+# doc_branch_migrate stops tracking those outputs in the code branch.
+doc_branch_on_rebuild = true
+doc_branch_auto_push = true
+doc_branch_migrate = true
 gitattributes_enabled = true
 skills_enabled = true
 concept_enabled = true

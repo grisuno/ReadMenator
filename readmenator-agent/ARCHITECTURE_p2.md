@@ -2,6 +2,23 @@
 Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Internal Dependencies (continued)
+- `tests/test_interactive_graph.py` -> `readmenator/_htmlpack.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_models.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_provenance.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_scantext.py`
+- `tests/test_interactive_graph.py` -> `readmenator/_yaralite.py`
+- `tests/test_layer_rules.py` -> `readmenator/_config.py`
+- `tests/test_layer_rules.py` -> `readmenator/_layer_rules.py`
+- `tests/test_layer_rules.py` -> `readmenator/_models.py`
+- `tests/test_layout_quality.py` -> `readmenator/_bundlegraph.py`
+- `tests/test_layout_quality.py` -> `readmenator/_config.py`
+- `tests/test_layout_quality.py` -> `readmenator/_forcegraph.py`
+- `tests/test_layout_quality.py` -> `readmenator/_forcegraph_page.py`
+- `tests/test_layout_quality.py` -> `readmenator/_graphlayout.py`
+- `tests/test_layout_quality.py` -> `readmenator/_models.py`
+- `tests/test_linter.py` -> `readmenator/_config.py`
+- `tests/test_linter.py` -> `readmenator/_linter.py`
+- `tests/test_linter.py` -> `readmenator/_models.py`
 - `tests/test_mcp_server.py` -> `readmenator/_app.py`
 - `tests/test_mcp_server.py` -> `readmenator/_config.py`
 - `tests/test_mcp_server.py` -> `readmenator/_mcp_server.py`
@@ -137,9 +154,10 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_dead_code.py` -> __future__, collections, typing
 - `readmenator/_diagrams.py` -> __future__, dataclasses, html, json, pathlib, re, shutil, subprocess, typing
 - `readmenator/_docbranch.py` -> __future__, dataclasses, logging, pathlib, re, shutil, subprocess, tempfile, typing
+- `readmenator/_docmigrate.py` -> __future__, dataclasses, logging, pathlib, subprocess, typing
 - `readmenator/_docscheck.py` -> __future__, dataclasses, hashlib, json, logging, pathlib, re, typing
 - `readmenator/_docstrings.py` -> __future__, dataclasses, re, typing
-- `readmenator/_documentation.py` -> __future__, collections, subprocess, typing
+- `readmenator/_documentation.py` -> __future__, collections, dataclasses, subprocess, typing
 - `readmenator/_embed.py` -> __future__, collections, math, re, sentence_transformers, typing
 - `readmenator/_exclusions.py` -> __future__, dataclasses, fnmatch, pathlib, typing
 - `readmenator/_explain.py` -> __future__, typing
@@ -152,8 +170,8 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_forcegraph.py` -> __future__, html, json, logging, math, pathlib, re, shutil, typing
 - `readmenator/_forcegraph_page.py` -> __future__
 - `readmenator/_gh_wiki.py` -> __future__, dataclasses, logging, pathlib, posixpath, re, shutil, subprocess, tempfile, typing
-- `readmenator/_githistory.py` -> __future__, dataclasses, logging, os, pathlib, shutil, subprocess, tempfile, typing
-- `readmenator/_gitmeta.py` -> __future__, pathlib, typing
+- `readmenator/_githistory.py` -> __future__, dataclasses, hashlib, json, logging, pathlib, shutil, subprocess, tempfile, typing
+- `readmenator/_gitmeta.py` -> __future__, os, pathlib, typing
 - `readmenator/_graphlayout.py` -> __future__, dataclasses, math, numpy, random, typing
 - `readmenator/_graphrag.py` -> __future__, dataclasses, json, logging, math, pathlib, re, typing
 - `readmenator/_hebbian.py` -> __future__, dataclasses, json, logging, pathlib, re, typing
@@ -163,6 +181,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_layer_rules.py` -> __future__, typing
 - `readmenator/_layers.py` -> __future__, collections, re, typing
 - `readmenator/_linter.py` -> __future__, pathlib, typing
+- `readmenator/_markedblock.py` -> __future__, logging, pathlib, typing
 - `readmenator/_mcp_server.py` -> __future__, json, logging, pathlib, sys, typing
 - `readmenator/_memory.py` -> __future__, dataclasses, datetime, json, pathlib, re, typing
 - `readmenator/_mermaid.py` -> __future__, re, typing
@@ -187,6 +206,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_scantext.py` -> __future__, typing
 - `readmenator/_schemas/__init__.py` -> __future__, json, pathlib, typing
 - `readmenator/_security.py` -> __future__, dataclasses, pathlib, re, typing
+- `readmenator/_session.py` -> __future__, contextlib, contextvars, pathlib, typing
 - `readmenator/_skill_installer.py` -> __future__, logging, pathlib, typing
 - `readmenator/_soundtrack.py` -> __future__, array, dataclasses, io, math, pathlib, random, sys, typing, wave
 - `readmenator/_sourceview.py` -> __future__, dataclasses, typing
@@ -194,8 +214,9 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_taint.py` -> __future__, collections, typing
 - `readmenator/_uml.py` -> __future__, collections, enum, typing
 - `readmenator/_uncertainty.py` -> __future__, dataclasses, math, sklearn, sklearn.ensemble, typing
-- `readmenator/_video.py` -> PIL, __future__, colorsys, dataclasses, hashlib, logging, math, multiprocessing, networkx, os, pathlib, shutil, subprocess, tempfile, textwrap, typing
+- `readmenator/_video.py` -> PIL, __future__, colorsys, dataclasses, hashlib, json, logging, math, multiprocessing, networkx, os, pathlib, shutil, subprocess, tempfile, textwrap, typing
 - `readmenator/_viewer_ui.py` -> __future__, html, json, typing
+- `readmenator/_walk.py` -> __future__, os, pathlib, typing
 - `readmenator/_watcher.py` -> __future__, hashlib, logging, pathlib, time, typing
 - `readmenator/_wiki.py` -> __future__, collections, json, logging, os, pathlib, re, time, typing
 - `readmenator/_yaralite.py` -> __future__, dataclasses, re, typing
@@ -236,7 +257,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_dataflow.py` -> dataclasses, unittest
 - `tests/test_dead_code.py` -> __future__, unittest
 - `tests/test_diagrams.py` -> __future__, dataclasses, json, pathlib, re, tempfile, unittest
-- `tests/test_docbranch.py` -> __future__, dataclasses, pathlib, subprocess, tempfile, typing, unittest
+- `tests/test_docbranch.py` -> __future__, dataclasses, os, pathlib, shutil, subprocess, tempfile, typing, unittest
 - `tests/test_docscheck.py` -> __future__, json, pathlib, tempfile, unittest
 - `tests/test_documentation.py` -> __future__, unittest
 - `tests/test_exporter.py` -> __future__, json, unittest

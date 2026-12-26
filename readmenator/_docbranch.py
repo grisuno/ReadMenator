@@ -1,23 +1,22 @@
-"""Documentation branch publisher: artifacts live in their own git branch.
+"""Documentation branch publisher: generated docs live in their own git branch.
 
-Generated artifacts (maps, site, video, agent docs, wiki) change the
-language GitHub reports for a project -- a C repository can show up as
-"HTML" once the generated pages are committed. Two fixes ship here:
+Committed HTML, JSON, and video bloat a repository and change the language
+GitHub reports for it. This module keeps the code branches free of them:
 
-1. ``ensure_gitattributes`` marks every generated output directory as
-   ``linguist-generated`` so language statistics always describe the
-   source tree, no matter where artifacts live.
-2. ``publish`` stages the static site (``readmenator . pages`` output)
-   into an orphan git branch (``DOC_BRANCH_NAME``) and pushes it, so
-   GitHub Pages can deploy "from branch" and the main branch stays free
-   of generated artifacts entirely.
+1. ``commit`` writes the static site plus the API reference, component, and
+   GraphRAG folders to ``DOC_BRANCH_NAME`` through git plumbing: a private
+   index, no checkout, no change to the work tree or to the user's index.
+   Every snapshot is a parentless commit, so old renders are garbage
+   collected instead of piling up in the history.
+2. ``push`` sends that branch to origin with a lease, never overwriting a
+   branch ReadMenator did not create.
+3. ``enable_pages`` makes GitHub Pages serve the branch directly.
+4. ``ensure_gitattributes`` marks whatever generated output stays in the
+   code branch as ``linguist-generated``.
 
-The Pages URL is inferred from the origin remote (``github.com/user/repo``
--> ``https://user.github.io/repo/``), overridable via ``DOC_PAGES_URL``,
-and is what the README injection links so following a link from the
-README lands on the deployed documentation instead of a dead repo path.
-Git is driven with argument lists only (no shell), bounded timeouts, and
-an injectable runner for tests.
+Git runs with argument lists only (no shell), bounded timeouts, and an
+injectable runner for tests. Moving already tracked outputs out of the code
+branch is the job of ``_docmigrate``.
 """
 
 from __future__ import annotations
@@ -29,38 +28,48 @@ import subprocess
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, List, Optional
+from typing import Callable, Dict, List, Optional, Tuple
 
 from readmenator._config import Config
-from readmenator._gitmeta import read_git_head
+from readmenator._gitmeta import clean_git_env, read_git_head
+from readmenator._markedblock import ensure_marked_block
 
 logger = logging.getLogger(__name__)
 
 Runner = Callable[..., subprocess.CompletedProcess]
 
 _REMOTE_RE = re.compile(r"^(?:https://|ssh://git@|git@)([^/:]+)[/:]([\w.\-]+)/([\w.\-]+?)(?:\.git)?/?$")
-_GITHUB_WEB_RE = re.compile(r"^https://github\.com/[\w.\-]+/[\w.\-]+/?$")
+_GITHUB_HOSTS = ("github.com", "www.github.com", "ssh.github.com")
 _GA_BEGIN = "# readmenator:gitattributes:begin"
 _GA_END = "# readmenator:gitattributes:end"
+_ORIGIN = "origin"
+_NOJEKYLL = ".nojekyll"
+_FILE_MODE = "100644"
+_IDENTITY = {
+    "GIT_AUTHOR_NAME": "readmenator", "GIT_AUTHOR_EMAIL": "readmenator@local",
+    "GIT_COMMITTER_NAME": "readmenator", "GIT_COMMITTER_EMAIL": "readmenator@local",
+}
 
 
 @dataclass
 class DocsBranchResult:
-    """Outcome of a documentation branch publish.
+    """Outcome of a documentation branch operation.
 
     Attributes:
         branch: Branch name the site was committed to.
-        files: Site files staged (relative to the branch root).
-        pushed: Whether the commit was pushed to the remote.
-        remote: Remote URL used ("" in dry runs without a remote).
+        files: Files in the snapshot (relative to the branch root).
+        committed: Whether the local branch holds the current snapshot.
+        pushed: Whether the branch was pushed to the remote.
+        remote: Remote name used ("" when nothing was pushed).
         pages_url: Inferred or configured Pages URL ("" when unknown).
-        output_dir: Directory holding the staged site.
+        output_dir: Directory holding the staged site (dry runs only).
         commit: Source commit the snapshot was generated from.
         message: Human-readable status line.
     """
 
     branch: str = ""
     files: List[str] = field(default_factory=list)
+    committed: bool = False
     pushed: bool = False
     remote: str = ""
     pages_url: str = ""
@@ -70,7 +79,7 @@ class DocsBranchResult:
 
 
 class DocsBranchPublisher:
-    """Stages the static site into a dedicated git branch for Pages."""
+    """Writes the generated documentation to a dedicated git branch."""
 
     def __init__(self, config: Config, runner: Optional[Runner] = None) -> None:
         """Store configuration and the subprocess runner (injectable for tests).
@@ -82,39 +91,25 @@ class DocsBranchPublisher:
         self._config = config
         self._run = runner or subprocess.run
 
-    def generated_paths(self) -> List[str]:
-        """Return project-relative output paths that count as generated."""
+    def _generated_dirs(self) -> List[str]:
+        """Return the sorted top-level generated directories."""
         cfg = self._config
-        dirs = [
+        names = (
             cfg.AGENT_OUTPUT_DIR, cfg.WIKI_OUTPUT_DIR, cfg.RULE_GEN_OUTPUT_DIR,
             cfg.DIAGRAM_OUTPUT_DIR, cfg.SITE_DIR, cfg.CACHE_DIR,
             cfg.GRAPHRAG_OUTPUT_DIR, cfg.COMPONENTS_OUTPUT_DIR, cfg.APIDOCS_OUTPUT_DIR,
             cfg.DIAGRAM_PAGES_DIR, cfg.DOC_DRY_RUN_DIR,
-        ]
-        paths = [d.strip("/") for d in dirs if d.strip("/") and "/" not in d.strip("/")]
-        files = [p for p in (cfg.SITE_VIDEO_FILENAME, cfg.SITE_VIDEO_POSTER_FILENAME) if p.strip()]
-        return sorted(set(paths + files))
+        )
+        return sorted({n.strip("/") for n in names if n.strip("/") and "/" not in n.strip("/")})
 
-    def _gitattributes_block(self) -> List[str]:
-        """Render the linguist-generated block lines."""
+    def _generated_files(self) -> List[str]:
+        """Return the generated top-level files (video and poster)."""
         cfg = self._config
-        dirs = sorted({
-            d.strip("/")
-            for d in (
-                cfg.AGENT_OUTPUT_DIR, cfg.WIKI_OUTPUT_DIR, cfg.RULE_GEN_OUTPUT_DIR,
-                cfg.DIAGRAM_OUTPUT_DIR, cfg.SITE_DIR, cfg.CACHE_DIR,
-                cfg.GRAPHRAG_OUTPUT_DIR, cfg.COMPONENTS_OUTPUT_DIR, cfg.APIDOCS_OUTPUT_DIR,
-                cfg.DIAGRAM_PAGES_DIR, cfg.DOC_DRY_RUN_DIR,
-            ) if d.strip("/") and "/" not in d.strip("/")
-        })
-        lines = [_GA_BEGIN, "# Generated by readmenator; excluded from language statistics."]
-        for directory in dirs:
-            lines.append(f"/{directory}/** linguist-generated=true")
-        for path in (cfg.SITE_VIDEO_FILENAME, cfg.SITE_VIDEO_POSTER_FILENAME):
-            if path.strip():
-                lines.append(f"/{path.strip('/')} linguist-generated=true")
-        lines.append(_GA_END)
-        return lines
+        return [p.strip("/") for p in (cfg.SITE_VIDEO_FILENAME, cfg.SITE_VIDEO_POSTER_FILENAME) if p.strip()]
+
+    def generated_paths(self) -> List[str]:
+        """Return project-relative output paths that count as generated."""
+        return sorted(set(self._generated_dirs() + self._generated_files()))
 
     def ensure_gitattributes(self, project_root: str) -> bool:
         """Add or refresh the linguist-generated block in .gitattributes.
@@ -127,52 +122,56 @@ class DocsBranchPublisher:
         """
         if not self._config.GITATTRIBUTES_ENABLED:
             return False
+        lines = ["# Generated by readmenator; excluded from language statistics."]
+        lines += [f"/{name}/** linguist-generated=true" for name in self._generated_dirs()]
+        lines += [f"/{name} linguist-generated=true" for name in self._generated_files()]
         target = Path(project_root) / self._config.GITATTRIBUTES_FILENAME
-        if target.is_symlink():
-            logger.warning("Refusing to write through symlink: %s", target)
-            return False
-        block = self._gitattributes_block()
-        current = ""
-        try:
-            if target.is_file():
-                current = target.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            return False
-        start = current.find(_GA_BEGIN)
-        end = current.find(_GA_END)
-        if start >= 0 and end > start:
-            before = current[:start].rstrip("\n")
-            after = current[end + len(_GA_END):].lstrip("\n")
-            rebuilt = "\n".join(
-                part for part in (before, "\n".join(block), after) if part
-            ) + "\n"
-        else:
-            prefix = current.rstrip("\n") + "\n\n" if current.strip() else ""
-            rebuilt = prefix + "\n".join(block) + "\n"
-        if rebuilt == current:
-            return False
-        try:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(rebuilt, encoding="utf-8")
-        except OSError:
-            logger.warning("Could not write %s", target, exc_info=True)
-            return False
-        return True
+        return ensure_marked_block(target, _GA_BEGIN, _GA_END, lines)
 
     def origin(self, project_root: str) -> str:
-        """Return the origin remote URL ("" when unknown)."""
-        out = self._call(["git", "remote", "get-url", "origin"], cwd=project_root)
-        if out is None:
-            return ""
-        url = out.strip()
+        """Return the origin URL when it has a recognised hosted form, else ""."""
+        url = (self._call(["git", "remote", "get-url", _ORIGIN], cwd=project_root) or "").strip()
         return url if _REMOTE_RE.match(url) else ""
+
+    def _has_origin(self, project_root: str) -> bool:
+        """Return whether an origin remote of any kind is configured."""
+        return bool((self._call(["git", "remote", "get-url", _ORIGIN], cwd=project_root) or "").strip())
 
     def pages_url(self, project_root: str) -> str:
         """Configured Pages URL, else the one inferred from the origin remote."""
-        override = self._config.DOC_PAGES_URL.strip()
+        cfg = self._config
+        override = cfg.DOC_PAGES_URL.strip() or cfg.PROJECT_PAGES_URL.strip()
         if override:
             return override.rstrip("/") + "/"
         return self.infer_pages_url(self.origin(project_root))
+
+    def published_url(self, project_root: str) -> str:
+        """Return the Pages URL once the docs branch is known to be on the remote.
+
+        Until the first push, links to the deployed site would be dead, so
+        callers keep repository paths instead. An explicit DOC_PAGES_URL is
+        always trusted.
+
+        Args:
+            project_root: Project root directory.
+
+        Returns:
+            Deployed site URL with a trailing slash, or "".
+        """
+        cfg = self._config
+        if cfg.DOC_PAGES_URL.strip():
+            return self.pages_url(project_root)
+        if not self.active(project_root) or not self._remote_tip(project_root):
+            return ""
+        return self.pages_url(project_root)
+
+    def active(self, project_root: str) -> bool:
+        """Return whether rebuilds of this project feed the docs branch."""
+        cfg = self._config
+        return bool(
+            cfg.DOC_BRANCH_ENABLED and cfg.DOC_BRANCH_ON_REBUILD
+            and read_git_head(project_root)["commit"]
+        )
 
     @staticmethod
     def infer_pages_url(remote: str) -> str:
@@ -187,130 +186,315 @@ class DocsBranchPublisher:
         match = _REMOTE_RE.match(remote or "")
         if not match:
             return ""
-        host, owner, repo = match.group(1), match.group(2), match.group(3)
-        host = host.lower()
-        if host in ("github.com", "www.github.com", "ssh.github.com"):
-            return f"https://{owner}.github.io/{repo}/"
+        host, owner, repo = match.group(1).lower(), match.group(2), match.group(3)
+        if host in _GITHUB_HOSTS:
+            base = f"https://{owner.lower()}.github.io/"
+            return base if repo.lower() == f"{owner.lower()}.github.io" else f"{base}{repo}/"
         if host == "gitlab.com":
             return f"https://{owner}.gitlab.io/{repo}/"
         return ""
 
-    def _call(self, command: List[str], cwd: str) -> Optional[str]:
+    def site_dir(self, project_root: str) -> Path:
+        """Return where the static site is built for this project.
+
+        ``DIAGRAM_PAGES_DIR`` when it already holds a readmenator gallery;
+        otherwise ``SITE_DIR``, so a hand-written docs folder is never taken over.
+
+        Args:
+            project_root: Project root directory.
+
+        Returns:
+            Absolute site directory (it may not exist yet).
+        """
+        cfg = self._config
+        root = Path(project_root).resolve()
+        pages = root / cfg.DIAGRAM_PAGES_DIR
+        maps = pages / cfg.DIAGRAM_MAPS_SUBDIR.strip().strip("/")
+        if (pages / "index.html").is_file() and maps.is_dir():
+            return pages
+        return root / cfg.SITE_DIR
+
+    def _call(
+        self, command: List[str], cwd: str, stdin: Optional[str] = None, extra_env: Optional[Dict[str, str]] = None,
+    ) -> Optional[str]:
         """Run a command without a shell and return stdout, or None on failure."""
         try:
             result = self._run(
-                command, cwd=cwd, capture_output=True, text=True,
+                command, cwd=cwd, capture_output=True, text=True, input=stdin,
                 timeout=self._config.DOC_BRANCH_TIMEOUT_S, check=False,
+                env={**clean_git_env(), **(extra_env or {})},
             )
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, ValueError, subprocess.SubprocessError):
             return None
         if result.returncode != 0:
             logger.debug("Command failed (%s): %s", result.returncode, " ".join(command))
             return None
         return result.stdout or ""
 
-    def _stage_site(self, site_dir: Path, target: Path) -> List[str]:
-        """Copy the site tree into the staging directory, refusing symlinks."""
-        staged: List[str] = []
-        for path in sorted(site_dir.rglob("*")):
-            if path.is_symlink():
-                logger.warning("Skipping symlink in site tree: %s", path)
-                continue
-            rel = path.relative_to(site_dir)
-            dest = target / rel
-            if path.is_dir():
-                dest.mkdir(parents=True, exist_ok=True)
-            elif path.is_file():
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(path, dest)
-                staged.append(rel.as_posix())
-        return staged
-
-    def publish(self, project_root: str, push: bool = True, dry_run: bool = False) -> DocsBranchResult:
-        """Stage the static site into the docs branch and optionally push.
+    def _collect(self, root: Path, site: Path) -> Dict[str, Path]:
+        """Map branch paths to regular files, refusing symlinks.
 
         Args:
-            project_root: Project root holding ``DIAGRAM_PAGES_DIR``.
-            push: Push the branch to the remote (ignored in dry runs).
+            root: Project root directory.
+            site: Static site directory, published at the branch root.
+
+        Returns:
+            Branch-relative path to source file, sorted by path.
+        """
+        cfg = self._config
+        sources: List[Tuple[Path, str]] = [(site, "")]
+        for field_name, folder in cfg.DOC_BRANCH_FOLDERS:
+            sources.append((root / str(getattr(cfg, field_name)), folder.strip("/") + "/"))
+        found: Dict[str, Path] = {}
+        for base, prefix in sources:
+            if base.is_symlink() or not base.is_dir():
+                continue
+            for path in base.rglob("*"):
+                rel = path.relative_to(base).as_posix()
+                if path.is_symlink() or not path.is_file() or any(char in rel for char in "\n\t\""):
+                    continue
+                if any(parent.is_symlink() for parent in path.parents if base in parent.parents):
+                    continue
+                found.setdefault(prefix + rel, path)
+        return dict(sorted(found.items()))
+
+    def _local_tip(self, root: str) -> str:
+        """Return the commit of the local docs branch ("" when absent)."""
+        return self._rev(root, f"refs/heads/{self._config.DOC_BRANCH_NAME}")
+
+    def _remote_tip(self, root: str) -> str:
+        """Return the last known commit of the remote docs branch ("" when absent)."""
+        return self._rev(root, f"refs/remotes/{_ORIGIN}/{self._config.DOC_BRANCH_NAME}")
+
+    def _rev(self, root: str, ref: str) -> str:
+        """Resolve a full ref name to a commit id, or ""."""
+        return (self._call(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], cwd=root) or "").strip()
+
+    def _owned(self, root: str, commit: str) -> bool:
+        """Return whether ReadMenator created *commit* (every snapshot starts with its message)."""
+        subject = self._call(["git", "log", "-1", "--format=%s", commit], cwd=root)
+        return bool(subject) and subject.startswith(self._config.DOC_BRANCH_COMMIT_MESSAGE)
+
+    def _branch_problem(self, root: str) -> str:
+        """Explain why the docs branch must not be written, or return "".
+
+        Refuses invalid names, a branch checked out in any work tree, and a
+        local or remote branch ReadMenator did not create.
+        """
+        name = self._config.DOC_BRANCH_NAME
+        if name.startswith("-") or self._call(["git", "check-ref-format", f"refs/heads/{name}"], cwd=root) is None:
+            return f"'{name}' is not a valid branch name"
+        worktrees = self._call(["git", "worktree", "list", "--porcelain"], cwd=root) or ""
+        if f"branch refs/heads/{name}" in worktrees.splitlines():
+            return f"branch '{name}' is checked out; set doc_branch_name to another branch"
+        for where, tip in (("local", self._local_tip(root)), ("remote", self._remote_tip(root))):
+            if tip and not self._owned(root, tip):
+                return (
+                    f"the {where} branch '{name}' was not created by readmenator; "
+                    "set doc_branch_name in readmenator.toml to another name"
+                )
+        return ""
+
+    def commit(self, project_root: str) -> DocsBranchResult:
+        """Snapshot the generated documentation into the local docs branch.
+
+        The work tree and the user's index are never touched. An unchanged
+        tree keeps the existing commit.
+
+        Args:
+            project_root: Project root of a git checkout.
+
+        Returns:
+            DocsBranchResult with ``committed`` set on success.
+        """
+        cfg = self._config
+        root = Path(project_root).resolve()
+        cwd = str(root)
+        result = DocsBranchResult(branch=cfg.DOC_BRANCH_NAME)
+        site = self.site_dir(cwd)
+        if site.is_symlink() or not (site / "index.html").is_file():
+            result.message = (
+                f"No site in {site.relative_to(root).as_posix()}/index.html yet: run `readmenator . pages` first"
+            )
+            return result
+        result.commit = (read_git_head(cwd).get("commit") or "")[:12]
+        result.pages_url = self.pages_url(cwd)
+        problem = self._branch_problem(cwd)
+        if problem:
+            result.message = f"Docs branch skipped: {problem}"
+            return result
+        files = self._collect(root, site)
+        tree = self._write_tree(cwd, files)
+        if not tree:
+            result.message = "Docs branch staging failed: git could not store the site"
+            return result
+        ref = f"refs/heads/{cfg.DOC_BRANCH_NAME}"
+        tip = self._local_tip(cwd)
+        if not tip or (self._call(["git", "rev-parse", f"{tip}^{{tree}}"], cwd=cwd) or "").strip() != tree:
+            message = cfg.DOC_BRANCH_COMMIT_MESSAGE + (f" ({result.commit})" if result.commit else "")
+            created = self._call(["git", "commit-tree", tree, "-m", message], cwd=cwd, extra_env=_IDENTITY)
+            if not created or self._call(
+                ["git", "update-ref", ref, created.strip(), tip or "0" * len(created.strip())], cwd=cwd,
+            ) is None:
+                result.message = f"Docs branch commit failed: could not update {cfg.DOC_BRANCH_NAME}"
+                return result
+        result.files = sorted({*files, _NOJEKYLL})
+        result.committed = True
+        result.message = f"Docs branch '{cfg.DOC_BRANCH_NAME}': {len(result.files)} files committed locally"
+        return result
+
+    def _write_tree(self, root: str, files: Dict[str, Path]) -> str:
+        """Store files as git objects and return the tree id ("" on failure).
+
+        Args:
+            root: Project root directory.
+            files: Branch path to source file.
+
+        Returns:
+            Tree object id.
+        """
+        hashed = self._call(
+            ["git", "hash-object", "-w", "--no-filters", "--stdin-paths"], cwd=root,
+            stdin="".join(f"{path}\n" for path in files.values()),
+        )
+        empty = self._call(["git", "hash-object", "-w", "--stdin"], cwd=root, stdin="")
+        ids = (hashed or "").split()
+        if not empty or len(ids) != len(files):
+            return ""
+        entries = dict(zip(files, ids))
+        entries.setdefault(_NOJEKYLL, empty.strip())
+        workdir = Path(tempfile.mkdtemp(prefix="readmenator-docbranch-"))
+        try:
+            env = {"GIT_INDEX_FILE": str(workdir / "index")}
+            listing = "".join(f"{_FILE_MODE} {sha}\t{path}\n" for path, sha in entries.items())
+            if self._call(["git", "update-index", "--add", "--index-info"], cwd=root, stdin=listing, extra_env=env) is None:
+                return ""
+            return (self._call(["git", "write-tree"], cwd=root, extra_env=env) or "").strip()
+        finally:
+            shutil.rmtree(workdir, ignore_errors=True)
+
+    def push(self, project_root: str) -> Tuple[bool, str]:
+        """Push the docs branch to origin with a lease.
+
+        The remote branch is looked up first: one that ReadMenator did not
+        create is fetched, recognised, and left alone.
+
+        Args:
+            project_root: Project root directory.
+
+        Returns:
+            Tuple of (pushed, status message).
+        """
+        name = self._config.DOC_BRANCH_NAME
+        ref = f"refs/heads/{name}"
+        if not self._has_origin(project_root):
+            return False, "Docs branch not pushed: no origin remote"
+        listing = self._call(["git", "ls-remote", _ORIGIN, ref], cwd=project_root)
+        if listing is None:
+            return False, "Docs branch not pushed: origin is unreachable (check credentials or `gh auth status`)"
+        live = listing.split()[0] if listing.split() else ""
+        if live and live != self._remote_tip(project_root):
+            if self._call(["git", "fetch", "--quiet", "--no-tags", _ORIGIN, f"+{ref}:refs/remotes/{_ORIGIN}/{name}"],
+                          cwd=project_root) is None:
+                return False, f"Docs branch not pushed: could not read the remote branch '{name}'"
+        if live and not self._owned(project_root, live):
+            return False, f"Docs branch not pushed: the remote branch '{name}' was not created by readmenator"
+        if live and live == self._local_tip(project_root):
+            return True, "remote already up to date"
+        if self._call(["git", "push", "--quiet", "--no-verify", f"--force-with-lease={ref}:{live}", _ORIGIN,
+                       f"{ref}:{ref}"], cwd=project_root) is None:
+            return False, "Docs branch committed, but the push to origin failed (check credentials or `gh auth status`)"
+        return True, "pushed to origin"
+
+    def publish(self, project_root: str, push: bool = True, dry_run: bool = False) -> DocsBranchResult:
+        """Commit the documentation to the docs branch and optionally push it.
+
+        Args:
+            project_root: Project root directory.
+            push: Push the branch to origin (ignored in dry runs).
             dry_run: Stage into DOC_DRY_RUN_DIR without any git calls.
 
         Returns:
-            DocsBranchResult describing what was staged and pushed.
+            DocsBranchResult describing what was committed and pushed.
         """
+        if dry_run:
+            return self._dry_run(Path(project_root).resolve())
+        result = self.commit(project_root)
+        if not result.committed or not push:
+            return result
+        result.pushed, detail = self.push(project_root)
+        if not result.pushed:
+            result.message = detail
+            return result
+        result.remote = _ORIGIN
+        result.message = (
+            f"Docs branch '{result.branch}': {len(result.files)} files, {detail}"
+            + (f"; Pages URL {result.pages_url}" if result.pages_url else "")
+        )
+        return result
+
+    def refresh(self, project_root: str) -> DocsBranchResult:
+        """Update the branch during a rebuild, pushing only a known remote branch.
+
+        Args:
+            project_root: Project root directory.
+
+        Returns:
+            DocsBranchResult of the commit and, when allowed, the push.
+        """
+        push = self._config.DOC_BRANCH_AUTO_PUSH and bool(self._remote_tip(project_root))
+        return self.publish(project_root, push=push)
+
+    def _dry_run(self, root: Path) -> DocsBranchResult:
+        """Copy the branch content into DOC_DRY_RUN_DIR without git calls."""
         cfg = self._config
         result = DocsBranchResult(branch=cfg.DOC_BRANCH_NAME)
-        root = Path(project_root).resolve()
-        site_dir = root / cfg.DIAGRAM_PAGES_DIR
-        if not (site_dir / "index.html").is_file():
-            result.message = (
-                f"No site in {cfg.DIAGRAM_PAGES_DIR}/index.html yet: run `readmenator . pages` first"
-            )
+        override = cfg.DOC_PAGES_URL.strip()
+        result.pages_url = override.rstrip("/") + "/" if override else ""
+        site = self.site_dir(str(root))
+        if site.is_symlink() or not (site / "index.html").is_file():
+            result.message = "No site yet: run `readmenator . pages` first"
             return result
-        self.ensure_gitattributes(str(root))
-        head = read_git_head(str(root))
-        result.commit = (head.get("commit") or "")[:12]
-        if dry_run:
-            result.pages_url = self._config.DOC_PAGES_URL.strip().rstrip("/") + "/" \
-                if self._config.DOC_PAGES_URL.strip() else ""
-            out = root / cfg.DOC_DRY_RUN_DIR
-            if out.is_symlink():
-                result.message = f"Refusing symlinked dry-run dir: {out}"
-                return result
-            try:
-                if out.exists():
-                    shutil.rmtree(out)
-                out.mkdir(parents=True)
-            except OSError:
-                result.message = f"Could not prepare dry-run dir: {out}"
-                return result
-            result.files = self._stage_site(site_dir, out)
-            result.output_dir = str(out)
-            result.message = (
-                f"Dry run: {len(result.files)} site files staged into {out}; "
-                f"branch would be '{cfg.DOC_BRANCH_NAME}'"
-                + (f", Pages URL {result.pages_url}" if result.pages_url else "")
-            )
+        out = root / cfg.DOC_DRY_RUN_DIR
+        if out.is_symlink():
+            result.message = f"Refusing symlinked dry-run dir: {out}"
             return result
-        result.pages_url = self.pages_url(str(root))
-        result.remote = self.origin(str(root)) if push else ""
-        if push and not result.remote:
-            result.message = (
-                "Docs branch skipped: no origin remote (add one, or set DOC_PAGES_URL for the README link)"
-            )
-            return result
-        workdir = Path(tempfile.mkdtemp(prefix="readmenator-docbranch-"))
         try:
-            stage = workdir / "site"
-            stage.mkdir()
-            result.files = self._stage_site(site_dir, stage)
-            if not result.files:
-                result.message = "Docs branch skipped: site tree is empty"
-                return result
-            if self._call(["git", "init", "-q"], cwd=str(stage)) is None:
-                result.message = "Docs branch staging failed: git init"
-                return result
-            (stage / ".nojekyll").touch(exist_ok=True)
-            if self._call(["git", "add", "-A"], cwd=str(stage)) is None:
-                result.message = "Docs branch staging failed: git add"
-                return result
-            message = cfg.DOC_BRANCH_COMMIT_MESSAGE + (f" ({result.commit})" if result.commit else "")
-            if self._call(["git", "-c", "user.name=readmenator", "-c", "user.email=readmenator@local",
-                           "commit", "-q", "-m", message], cwd=str(stage)) is None:
-                result.message = "Docs branch commit failed (git needs user.name/user.email or staged changes)"
-                return result
-            if push and self._call(["git", "push", "--force", result.remote,
-                                    f"+HEAD:refs/heads/{cfg.DOC_BRANCH_NAME}"], cwd=str(stage)) is None:
-                result.message = (
-                    f"Docs branch commit ready but push to {result.remote} failed "
-                    "(check credentials or `gh auth status`)"
-                )
-                return result
-            result.pushed = bool(push)
-            result.message = (
-                f"Docs branch '{cfg.DOC_BRANCH_NAME}': {len(result.files)} files "
-                f"{'pushed to ' + result.remote if result.pushed else 'committed locally'}"
-                + (f"; Pages URL {result.pages_url}" if result.pages_url else "")
-            )
+            if out.exists():
+                shutil.rmtree(out)
+            files = self._collect(root, site)
+            for name, source in files.items():
+                (out / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, out / name)
+            (out / _NOJEKYLL).touch(exist_ok=True)
+        except OSError:
+            result.message = f"Could not prepare dry-run dir: {out}"
             return result
-        finally:
-            shutil.rmtree(workdir, ignore_errors=True)
+        result.files = sorted({*files, _NOJEKYLL})
+        result.output_dir = str(out)
+        result.message = (
+            f"Dry run: {len(result.files)} files staged into {out}; branch would be '{cfg.DOC_BRANCH_NAME}'"
+        )
+        return result
+
+    def enable_pages(self, project_root: str) -> Tuple[bool, str]:
+        """Make GitHub Pages serve the docs branch directly, through ``gh``.
+
+        Args:
+            project_root: Project root directory.
+
+        Returns:
+            Tuple of (enabled, status message).
+        """
+        match = _REMOTE_RE.match(self.origin(project_root))
+        if not match or match.group(1).lower() not in _GITHUB_HOSTS:
+            return False, "Pages not enabled: origin is not a GitHub repository"
+        endpoint = f"repos/{match.group(2)}/{match.group(3)}/pages"
+        exists = self._call(["gh", "api", endpoint], cwd=project_root) is not None
+        command = [
+            "gh", "api", "--method", "PUT" if exists else "POST", endpoint, "-f", "build_type=legacy",
+            "-f", f"source[branch]={self._config.DOC_BRANCH_NAME}", "-f", "source[path]=/",
+        ]
+        if self._call(command, cwd=project_root) is None:
+            return False, "Pages not enabled: check `gh auth status` and your permissions on the repository"
+        return True, f"Pages now serves the '{self._config.DOC_BRANCH_NAME}' branch at {self.pages_url(project_root)}"

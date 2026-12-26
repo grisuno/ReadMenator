@@ -18,6 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 from readmenator._config import Config
 from readmenator._models import SecurityFinding
+from readmenator._walk import walk_files
 
 
 @dataclass
@@ -515,7 +516,8 @@ class SecurityAnalyzer:
         if not root.is_dir():
             raise ValueError(f"Path is not a valid directory: {root}")
         root = root.resolve()
-        for file_path in sorted(root.rglob("*")):
+        file_paths, _ = walk_files(root, self._config.IGNORE_DIRS)
+        for file_path in file_paths:
             if not file_path.is_file():
                 continue
             if not self._validate_path(file_path, root):

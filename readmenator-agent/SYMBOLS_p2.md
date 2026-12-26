@@ -3,20 +3,55 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `order` | function | `readmenator/_diagrams.py:3625` | `def order(entry)` |
+| `publish` | method | `readmenator/_diagrams.py:3277` | `def publish(self, maps, project_name, output_dir, stats, renderer, project_root, video_rel, doc_entries, extra_cards)` |
+| `publish_assets` | method | `readmenator/_diagrams.py:3405` | `def publish_assets(self, project_root, output_dir)` |
+| `render` | method | `readmenator/_diagrams.py:1554` | `def render(self, system_map)` |
+| `render` | method | `readmenator/_diagrams.py:2249` | `def render(self, system_map)` |
+| `render_index` | method | `readmenator/_diagrams.py:3710` | `def render_index(self, project_name, maps, stats, href_prefix, video_rel, doc_entries, poster_rel, extra_cards)` |
+| `render_llms_full_txt` | method | `readmenator/_diagrams.py:3653` | `def render_llms_full_txt(self, project_name, doc_entries, site_root)` |
+| `render_llms_txt` | method | `readmenator/_diagrams.py:3574` | `def render_llms_txt(self, project_name, maps, stats, href_prefix, doc_entries)` |
+| `supported_kinds` | method | `readmenator/_diagrams.py:494` | `def supported_kinds(self)` |
+| `validate` | method | `readmenator/_diagrams.py:264` | `def validate(self, system_map)` |
 | `write` | method | `readmenator/_diagrams.py:1649` | `def write(self, system_map, output_path)` |
 | `write` | method | `readmenator/_diagrams.py:2375` | `def write(self, system_map, output_path)` |
-| `DocsBranchPublisher` | class | `readmenator/_docbranch.py:72` | `class DocsBranchPublisher` |
-| `DocsBranchResult` | class | `readmenator/_docbranch.py:48` | `class DocsBranchResult` |
-| `__init__` | method | `readmenator/_docbranch.py:75` | `def __init__(self, config, runner)` |
-| `_call` | method | `readmenator/_docbranch.py:198` | `def _call(self, command, cwd)` |
-| `_gitattributes_block` | method | `readmenator/_docbranch.py:98` | `def _gitattributes_block(self)` |
-| `_stage_site` | method | `readmenator/_docbranch.py:212` | `def _stage_site(self, site_dir, target)` |
-| `ensure_gitattributes` | method | `readmenator/_docbranch.py:119` | `def ensure_gitattributes(self, project_root)` |
-| `generated_paths` | method | `readmenator/_docbranch.py:85` | `def generated_paths(self)` |
-| `infer_pages_url` | method | `readmenator/_docbranch.py:178` | `def infer_pages_url(remote)` |
-| `origin` | method | `readmenator/_docbranch.py:162` | `def origin(self, project_root)` |
-| `pages_url` | method | `readmenator/_docbranch.py:170` | `def pages_url(self, project_root)` |
-| `publish` | method | `readmenator/_docbranch.py:229` | `def publish(self, project_root, push, dry_run)` |
+| `DocsBranchPublisher` | class | `readmenator/_docbranch.py:81` | `class DocsBranchPublisher` |
+| `DocsBranchResult` | class | `readmenator/_docbranch.py:55` | `class DocsBranchResult` |
+| `__init__` | method | `readmenator/_docbranch.py:84` | `def __init__(self, config, runner)` |
+| `_branch_problem` | method | `readmenator/_docbranch.py:278` | `def _branch_problem(self, root)` |
+| `_call` | method | `readmenator/_docbranch.py:217` | `def _call(self, command, cwd, stdin, extra_env)` |
+| `_collect` | method | `readmenator/_docbranch.py:234` | `def _collect(self, root, site)` |
+| `_dry_run` | method | `readmenator/_docbranch.py:448` | `def _dry_run(self, root)` |
+| `_generated_dirs` | method | `readmenator/_docbranch.py:94` | `def _generated_dirs(self)` |
+| `_generated_files` | method | `readmenator/_docbranch.py:105` | `def _generated_files(self)` |
+| `_has_origin` | method | `readmenator/_docbranch.py:136` | `def _has_origin(self, project_root)` |
+| `_local_tip` | method | `readmenator/_docbranch.py:261` | `def _local_tip(self, root)` |
+| `_owned` | method | `readmenator/_docbranch.py:273` | `def _owned(self, root, commit)` |
+| `_remote_tip` | method | `readmenator/_docbranch.py:265` | `def _remote_tip(self, root)` |
+| `_rev` | method | `readmenator/_docbranch.py:269` | `def _rev(self, root, ref)` |
+| `_write_tree` | method | `readmenator/_docbranch.py:346` | `def _write_tree(self, root, files)` |
+| `active` | method | `readmenator/_docbranch.py:168` | `def active(self, project_root)` |
+| `commit` | method | `readmenator/_docbranch.py:298` | `def commit(self, project_root)` |
+| `enable_pages` | method | `readmenator/_docbranch.py:480` | `def enable_pages(self, project_root)` |
+| `ensure_gitattributes` | method | `readmenator/_docbranch.py:114` | `def ensure_gitattributes(self, project_root)` |
+| `generated_paths` | method | `readmenator/_docbranch.py:110` | `def generated_paths(self)` |
+| `infer_pages_url` | method | `readmenator/_docbranch.py:177` | `def infer_pages_url(remote)` |
+| `origin` | method | `readmenator/_docbranch.py:131` | `def origin(self, project_root)` |
+| `pages_url` | method | `readmenator/_docbranch.py:140` | `def pages_url(self, project_root)` |
+| `publish` | method | `readmenator/_docbranch.py:409` | `def publish(self, project_root, push, dry_run)` |
+| `published_url` | method | `readmenator/_docbranch.py:148` | `def published_url(self, project_root)` |
+| `push` | method | `readmenator/_docbranch.py:376` | `def push(self, project_root)` |
+| `refresh` | method | `readmenator/_docbranch.py:436` | `def refresh(self, project_root)` |
+| `site_dir` | method | `readmenator/_docbranch.py:197` | `def site_dir(self, project_root)` |
+| `DocsMigrator` | class | `readmenator/_docmigrate.py:48` | `class DocsMigrator` |
+| `MigrationResult` | class | `readmenator/_docmigrate.py:32` | `class MigrationResult` |
+| `__init__` | method | `readmenator/_docmigrate.py:51` | `def __init__(self, config, runner)` |
+| `_call` | method | `readmenator/_docmigrate.py:170` | `def _call(self, command, root, stdin)` |
+| `_hand_written` | method | `readmenator/_docmigrate.py:136` | `def _hand_written(self, root, path)` |
+| `_moved_here` | method | `readmenator/_docmigrate.py:128` | `def _moved_here(self, root)` |
+| `_retire_workflow` | method | `readmenator/_docmigrate.py:144` | `def _retire_workflow(self, root)` |
+| `migrate` | method | `readmenator/_docmigrate.py:88` | `def migrate(self, project_root)` |
+| `moved_paths` | method | `readmenator/_docmigrate.py:61` | `def moved_paths(self)` |
 | `DocsIssue` | class | `readmenator/_docscheck.py:44` | `class DocsIssue` |
 | `DocsManifest` | class | `readmenator/_docscheck.py:72` | `class DocsManifest` |
 | `DocsQualityChecker` | class | `readmenator/_docscheck.py:99` | `class DocsQualityChecker` |
@@ -64,37 +99,37 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `split_summary` | function | `readmenator/_docstrings.py:293` | `def split_summary(text)` |
 | `to_dict` | method | `readmenator/_docstrings.py:150` | `def to_dict(self)` |
 | `to_dict` | method | `readmenator/_docstrings.py:211` | `def to_dict(self)` |
-| `DocumentationGenerator` | class | `readmenator/_documentation.py:36` | `class DocumentationGenerator` |
-| `__init__` | method | `readmenator/_documentation.py:48` | `def __init__(self, config)` |
-| `_apply_context_budget` | method | `readmenator/_documentation.py:217` | `def _apply_context_budget(self, content, nodes, edges, resolved_edges, analysis, analysis_v2, findings)` |
-| `_build_analytics_section` | method | `readmenator/_documentation.py:711` | `def _build_analytics_section(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2)` |
-| `_build_architecture_reference` | method | `readmenator/_documentation.py:1275` | `def _build_architecture_reference(self, nodes, edges)` |
-| `_build_change_impact` | method | `readmenator/_documentation.py:1056` | `def _build_change_impact(self, analysis_v2)` |
-| `_build_community_analysis` | method | `readmenator/_documentation.py:600` | `def _build_community_analysis(self, analysis, nodes)` |
-| `_build_concept_graph` | method | `readmenator/_documentation.py:988` | `def _build_concept_graph(self, analysis_v2)` |
-| `_build_cpg_block` | method | `readmenator/_documentation.py:1249` | `def _build_cpg_block(self, nodes, edges, resolved_edges, analysis)` |
-| `_build_dashboard` | method | `readmenator/_documentation.py:492` | `def _build_dashboard(self, nodes, edges, resolved_edges)` |
-| `_build_dataflow_analysis` | method | `readmenator/_documentation.py:957` | `def _build_dataflow_analysis(self, analysis_v2)` |
-| `_build_dependency_cycles` | method | `readmenator/_documentation.py:1035` | `def _build_dependency_cycles(self, analysis_v2)` |
-| `_build_forcegraph_section` | method | `readmenator/_documentation.py:674` | `def _build_forcegraph_section(self, nodes, edges, resolved_edges, analysis, layers, findings)` |
-| `_build_god_nodes` | method | `readmenator/_documentation.py:572` | `def _build_god_nodes(self, analysis, ranked)` |
-| `_build_hotspots` | method | `readmenator/_documentation.py:919` | `def _build_hotspots(self, analysis_v2, ranked)` |
-| `_build_layer_violations` | method | `readmenator/_documentation.py:1081` | `def _build_layer_violations(self, analysis_v2)` |
-| `_build_layers` | method | `readmenator/_documentation.py:458` | `def _build_layers(self, layers, nodes)` |
-| `_build_mermaid_section` | method | `readmenator/_documentation.py:1181` | `def _build_mermaid_section(self, graph_output, is_truncated)` |
-| `_build_orphans` | method | `readmenator/_documentation.py:792` | `def _build_orphans(self, nodes, analysis_v2, ranked)` |
-| `_build_query_recipes` | method | `readmenator/_documentation.py:842` | `def _build_query_recipes(self)` |
-| `_build_ranked_context` | method | `readmenator/_documentation.py:746` | `def _build_ranked_context(self, ranked)` |
-| `_build_security_findings` | method | `readmenator/_documentation.py:1134` | `def _build_security_findings(self, findings)` |
-| `_build_suggested_questions` | method | `readmenator/_documentation.py:658` | `def _build_suggested_questions(self, analysis)` |
-| `_build_suggested_rules` | method | `readmenator/_documentation.py:1109` | `def _build_suggested_rules(self, analysis_v2)` |
-| `_build_surprising_connections` | method | `readmenator/_documentation.py:633` | `def _build_surprising_connections(self, analysis, nodes)` |
-| `_build_taint_analysis` | method | `readmenator/_documentation.py:884` | `def _build_taint_analysis(self, analysis_v2)` |
-| `_build_toc` | method | `readmenator/_documentation.py:355` | `def _build_toc(self, nodes, analysis, layers, findings, analysis_v2, is_truncated, ranked, extra_sections)` |
-| `_build_uml_diagram` | method | `readmenator/_documentation.py:1204` | `def _build_uml_diagram(self, nodes, edges)` |
-| `_get_git_commit` | method | `readmenator/_documentation.py:89` | `def _get_git_commit()` |
-| `_ranking_version` | method | `readmenator/_documentation.py:71` | `def _ranking_version(self)` |
-| `generate` | method | `readmenator/_documentation.py:99` | `def generate(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, ranked, content_map)` |
+| `DocumentationGenerator` | class | `readmenator/_documentation.py:37` | `class DocumentationGenerator` |
+| `__init__` | method | `readmenator/_documentation.py:49` | `def __init__(self, config)` |
+| `_apply_context_budget` | method | `readmenator/_documentation.py:218` | `def _apply_context_budget(self, content, nodes, edges, resolved_edges, analysis, analysis_v2, findings)` |
+| `_build_analytics_section` | method | `readmenator/_documentation.py:713` | `def _build_analytics_section(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2)` |
+| `_build_architecture_reference` | method | `readmenator/_documentation.py:1277` | `def _build_architecture_reference(self, nodes, edges)` |
+| `_build_change_impact` | method | `readmenator/_documentation.py:1058` | `def _build_change_impact(self, analysis_v2)` |
+| `_build_community_analysis` | method | `readmenator/_documentation.py:601` | `def _build_community_analysis(self, analysis, nodes)` |
+| `_build_concept_graph` | method | `readmenator/_documentation.py:990` | `def _build_concept_graph(self, analysis_v2)` |
+| `_build_cpg_block` | method | `readmenator/_documentation.py:1251` | `def _build_cpg_block(self, nodes, edges, resolved_edges, analysis)` |
+| `_build_dashboard` | method | `readmenator/_documentation.py:493` | `def _build_dashboard(self, nodes, edges, resolved_edges)` |
+| `_build_dataflow_analysis` | method | `readmenator/_documentation.py:959` | `def _build_dataflow_analysis(self, analysis_v2)` |
+| `_build_dependency_cycles` | method | `readmenator/_documentation.py:1037` | `def _build_dependency_cycles(self, analysis_v2)` |
+| `_build_forcegraph_section` | method | `readmenator/_documentation.py:675` | `def _build_forcegraph_section(self, nodes, edges, resolved_edges, analysis, layers, findings)` |
+| `_build_god_nodes` | method | `readmenator/_documentation.py:573` | `def _build_god_nodes(self, analysis, ranked)` |
+| `_build_hotspots` | method | `readmenator/_documentation.py:921` | `def _build_hotspots(self, analysis_v2, ranked)` |
+| `_build_layer_violations` | method | `readmenator/_documentation.py:1083` | `def _build_layer_violations(self, analysis_v2)` |
+| `_build_layers` | method | `readmenator/_documentation.py:459` | `def _build_layers(self, layers, nodes)` |
+| `_build_mermaid_section` | method | `readmenator/_documentation.py:1183` | `def _build_mermaid_section(self, graph_output, is_truncated)` |
+| `_build_orphans` | method | `readmenator/_documentation.py:794` | `def _build_orphans(self, nodes, analysis_v2, ranked)` |
+| `_build_query_recipes` | method | `readmenator/_documentation.py:844` | `def _build_query_recipes(self)` |
+| `_build_ranked_context` | method | `readmenator/_documentation.py:748` | `def _build_ranked_context(self, ranked)` |
+| `_build_security_findings` | method | `readmenator/_documentation.py:1136` | `def _build_security_findings(self, findings)` |
+| `_build_suggested_questions` | method | `readmenator/_documentation.py:659` | `def _build_suggested_questions(self, analysis)` |
+| `_build_suggested_rules` | method | `readmenator/_documentation.py:1111` | `def _build_suggested_rules(self, analysis_v2)` |
+| `_build_surprising_connections` | method | `readmenator/_documentation.py:634` | `def _build_surprising_connections(self, analysis, nodes)` |
+| `_build_taint_analysis` | method | `readmenator/_documentation.py:886` | `def _build_taint_analysis(self, analysis_v2)` |
+| `_build_toc` | method | `readmenator/_documentation.py:356` | `def _build_toc(self, nodes, analysis, layers, findings, analysis_v2, is_truncated, ranked, extra_sections)` |
+| `_build_uml_diagram` | method | `readmenator/_documentation.py:1206` | `def _build_uml_diagram(self, nodes, edges)` |
+| `_get_git_commit` | method | `readmenator/_documentation.py:90` | `def _get_git_commit()` |
+| `_ranking_version` | method | `readmenator/_documentation.py:72` | `def _ranking_version(self)` |
+| `generate` | method | `readmenator/_documentation.py:100` | `def generate(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, ranked, content_map)` |
 | `Embedder` | class | `readmenator/_embed.py:39` | `class Embedder` |
 | `__init__` | method | `readmenator/_embed.py:42` | `def __init__(self, config)` |
 | `_jaccard` | function | `readmenator/_embed.py:27` | `def _jaccard(left, right)` |
@@ -150,60 +185,61 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `to_json` | method | `readmenator/_exporter.py:44` | `def to_json(self, nodes, edges, resolved_edges, analysis, findings, concept_graph)` |
 | `to_obsidian` | method | `readmenator/_exporter.py:895` | `def to_obsidian(self, nodes, edges, output_dir, analysis, concept_graph)` |
 | `to_svg` | method | `readmenator/_exporter.py:482` | `def to_svg(self, nodes, edges, resolved_edges, analysis)` |
-| `ArchitectureDiagramBuilder` | class | `readmenator/_flowcharts.py:259` | `class ArchitectureDiagramBuilder` |
-| `Component` | class | `readmenator/_flowcharts.py:237` | `class Component` |
-| `EntryPoint` | class | `readmenator/_flowcharts.py:499` | `class EntryPoint` |
-| `ExecutionFlowBuilder` | class | `readmenator/_flowcharts.py:543` | `class ExecutionFlowBuilder` |
-| `FlowStep` | class | `readmenator/_flowcharts.py:523` | `class FlowStep` |
-| `_ControlFlowBuilder` | class | `readmenator/_flowcharts.py:936` | `class _ControlFlowBuilder` |
-| `__init__` | method | `readmenator/_flowcharts.py:262` | `def __init__(self, config)` |
-| `__init__` | method | `readmenator/_flowcharts.py:546` | `def __init__(self, config)` |
-| `__init__` | method | `readmenator/_flowcharts.py:948` | `def __init__(self, config, project_names, summaries, file_id)` |
-| `_block` | method | `readmenator/_flowcharts.py:1017` | `def _block(self, body, tails)` |
-| `_call_lines` | method | `readmenator/_flowcharts.py:987` | `def _call_lines(self, calls)` |
-| `_calls` | method | `readmenator/_flowcharts.py:973` | `def _calls(self, node)` |
-| `_case_of` | method | `readmenator/_flowcharts.py:1074` | `def _case_of(test)` |
-| `_compound` | method | `readmenator/_flowcharts.py:1094` | `def _compound(self, stmt, tails)` |
-| `_connect` | method | `readmenator/_flowcharts.py:1012` | `def _connect(self, tails, target)` |
-| `_definition_detail` | method | `readmenator/_flowcharts.py:764` | `def _definition_detail(self, key, defs)` |
-| `_first_sentence` | function | `readmenator/_flowcharts.py:927` | `def _first_sentence(text)` |
-| `_heavy_threshold` | method | `readmenator/_flowcharts.py:490` | `def _heavy_threshold(counts)` |
-| `_is_test` | method | `readmenator/_flowcharts.py:555` | `def _is_test(self, file_id)` |
-| `_link` | method | `readmenator/_flowcharts.py:969` | `def _link(self, src, dst, label, style)` |
-| `_new` | method | `readmenator/_flowcharts.py:958` | `def _new(self, shape, title, lines, tone, line, calls)` |
-| `_short` | method | `readmenator/_flowcharts.py:754` | `def _short(self, key)` |
-| `add` | function | `readmenator/_flowcharts.py:800` | `def add(key, tone)` |
-| `build` | method | `readmenator/_flowcharts.py:994` | `def build(self, body, title)` |
-| `build_flow_graphs` | function | `readmenator/_flowcharts.py:1231` | `def build_flow_graphs(config, nodes, edges, resolved_edges, content_map, analysis, layers)` |
-| `bump` | function | `readmenator/_flowcharts.py:668` | `def bump(file_id, name, line, points, reason)` |
-| `call_graph` | method | `readmenator/_flowcharts.py:564` | `def call_graph(self, nodes, edges, resolved_edges, content_map)` |
-| `call_tree_mermaid` | method | `readmenator/_flowcharts.py:827` | `def call_tree_mermaid(self, entry, steps, defs)` |
-| `call_tree_model` | method | `readmenator/_flowcharts.py:779` | `def call_tree_model(self, entry, steps, defs)` |
-| `caller_key` | function | `readmenator/_flowcharts.py:596` | `def caller_key(site_file, site_line, caller)` |
-| `components` | method | `readmenator/_flowcharts.py:270` | `def components(self, nodes, analysis, layers)` |
-| `control_flow_mermaid` | method | `readmenator/_flowcharts.py:921` | `def control_flow_mermaid(self, content, entry, project_names)` |
-| `control_flow_model` | method | `readmenator/_flowcharts.py:877` | `def control_flow_model(self, content, entry, project_names, defs, call_graph)` |
-| `declare` | function | `readmenator/_flowcharts.py:1187` | `def declare(node, indent)` |
-| `eades_lin_smyth` | function | `readmenator/_flowcharts.py:185` | `def eades_lin_smyth(vertices, weight)` |
-| `entry_points` | method | `readmenator/_flowcharts.py:645` | `def entry_points(self, nodes, graph, defs, content_map)` |
-| `flush` | function | `readmenator/_flowcharts.py:1022` | `def flush()` |
-| `key` | method | `readmenator/_flowcharts.py:517` | `def key(self)` |
-| `label` | function | `readmenator/_flowcharts.py:1182` | `def label(node)` |
-| `live` | function | `readmenator/_flowcharts.py:211` | `def live(table)` |
-| `mermaid_id` | function | `readmenator/_flowcharts.py:67` | `def mermaid_id(text, prefix)` |
-| `mermaid_text` | function | `readmenator/_flowcharts.py:72` | `def mermaid_text(text, limit)` |
-| `model` | method | `readmenator/_flowcharts.py:335` | `def model(self, nodes, resolved_edges, analysis, layers)` |
-| `reachable` | function | `readmenator/_flowcharts.py:149` | `def reachable(vertex)` |
-| `render` | method | `readmenator/_flowcharts.py:476` | `def render(self, nodes, resolved_edges, analysis, layers)` |
-| `render_architecture_section` | function | `readmenator/_flowcharts.py:1287` | `def render_architecture_section(config, nodes, resolved_edges, analysis, layers)` |
-| `render_flows_section` | function | `readmenator/_flowcharts.py:1319` | `def render_flows_section(config, nodes, edges, resolved_edges, content_map)` |
-| `sequence_mermaid` | method | `readmenator/_flowcharts.py:862` | `def sequence_mermaid(self, entry, steps, defs)` |
-| `sequence_model` | method | `readmenator/_flowcharts.py:831` | `def sequence_model(self, entry, steps, defs)` |
-| `tarjan_scc` | function | `readmenator/_flowcharts.py:80` | `def tarjan_scc(vertices, adjacency)` |
-| `to_mermaid` | function | `readmenator/_flowcharts.py:1170` | `def to_mermaid(graph, direction)` |
-| `transitive_reduction` | function | `readmenator/_flowcharts.py:134` | `def transitive_reduction(adjacency)` |
-| `visit` | function | `readmenator/_flowcharts.py:738` | `def visit(caller, depth, path)` |
-| `walk` | method | `readmenator/_flowcharts.py:723` | `def walk(self, graph, start)` |
+| `ArchitectureDiagramBuilder` | class | `readmenator/_flowcharts.py:260` | `class ArchitectureDiagramBuilder` |
+| `Component` | class | `readmenator/_flowcharts.py:238` | `class Component` |
+| `EntryPoint` | class | `readmenator/_flowcharts.py:500` | `class EntryPoint` |
+| `ExecutionFlowBuilder` | class | `readmenator/_flowcharts.py:544` | `class ExecutionFlowBuilder` |
+| `FlowStep` | class | `readmenator/_flowcharts.py:524` | `class FlowStep` |
+| `_ControlFlowBuilder` | class | `readmenator/_flowcharts.py:955` | `class _ControlFlowBuilder` |
+| `__init__` | method | `readmenator/_flowcharts.py:263` | `def __init__(self, config)` |
+| `__init__` | method | `readmenator/_flowcharts.py:547` | `def __init__(self, config)` |
+| `__init__` | method | `readmenator/_flowcharts.py:967` | `def __init__(self, config, project_names, summaries, file_id)` |
+| `_block` | method | `readmenator/_flowcharts.py:1036` | `def _block(self, body, tails)` |
+| `_build_call_graph` | method | `readmenator/_flowcharts.py:584` | `def _build_call_graph(self, nodes, edges, resolved_edges, content_map)` |
+| `_call_lines` | method | `readmenator/_flowcharts.py:1006` | `def _call_lines(self, calls)` |
+| `_calls` | method | `readmenator/_flowcharts.py:992` | `def _calls(self, node)` |
+| `_case_of` | method | `readmenator/_flowcharts.py:1093` | `def _case_of(test)` |
+| `_compound` | method | `readmenator/_flowcharts.py:1113` | `def _compound(self, stmt, tails)` |
+| `_connect` | method | `readmenator/_flowcharts.py:1031` | `def _connect(self, tails, target)` |
+| `_definition_detail` | method | `readmenator/_flowcharts.py:783` | `def _definition_detail(self, key, defs)` |
+| `_first_sentence` | function | `readmenator/_flowcharts.py:946` | `def _first_sentence(text)` |
+| `_heavy_threshold` | method | `readmenator/_flowcharts.py:491` | `def _heavy_threshold(counts)` |
+| `_is_test` | method | `readmenator/_flowcharts.py:556` | `def _is_test(self, file_id)` |
+| `_link` | method | `readmenator/_flowcharts.py:988` | `def _link(self, src, dst, label, style)` |
+| `_new` | method | `readmenator/_flowcharts.py:977` | `def _new(self, shape, title, lines, tone, line, calls)` |
+| `_short` | method | `readmenator/_flowcharts.py:773` | `def _short(self, key)` |
+| `add` | function | `readmenator/_flowcharts.py:819` | `def add(key, tone)` |
+| `build` | method | `readmenator/_flowcharts.py:1013` | `def build(self, body, title)` |
+| `build_flow_graphs` | function | `readmenator/_flowcharts.py:1250` | `def build_flow_graphs(config, nodes, edges, resolved_edges, content_map, analysis, layers)` |
+| `bump` | function | `readmenator/_flowcharts.py:687` | `def bump(file_id, name, line, points, reason)` |
+| `call_graph` | method | `readmenator/_flowcharts.py:565` | `def call_graph(self, nodes, edges, resolved_edges, content_map)` |
+| `call_tree_mermaid` | method | `readmenator/_flowcharts.py:846` | `def call_tree_mermaid(self, entry, steps, defs)` |
+| `call_tree_model` | method | `readmenator/_flowcharts.py:798` | `def call_tree_model(self, entry, steps, defs)` |
+| `caller_key` | function | `readmenator/_flowcharts.py:615` | `def caller_key(site_file, site_line, caller)` |
+| `components` | method | `readmenator/_flowcharts.py:271` | `def components(self, nodes, analysis, layers)` |
+| `control_flow_mermaid` | method | `readmenator/_flowcharts.py:940` | `def control_flow_mermaid(self, content, entry, project_names)` |
+| `control_flow_model` | method | `readmenator/_flowcharts.py:896` | `def control_flow_model(self, content, entry, project_names, defs, call_graph)` |
+| `declare` | function | `readmenator/_flowcharts.py:1206` | `def declare(node, indent)` |
+| `eades_lin_smyth` | function | `readmenator/_flowcharts.py:186` | `def eades_lin_smyth(vertices, weight)` |
+| `entry_points` | method | `readmenator/_flowcharts.py:664` | `def entry_points(self, nodes, graph, defs, content_map)` |
+| `flush` | function | `readmenator/_flowcharts.py:1041` | `def flush()` |
+| `key` | method | `readmenator/_flowcharts.py:518` | `def key(self)` |
+| `label` | function | `readmenator/_flowcharts.py:1201` | `def label(node)` |
+| `live` | function | `readmenator/_flowcharts.py:212` | `def live(table)` |
+| `mermaid_id` | function | `readmenator/_flowcharts.py:68` | `def mermaid_id(text, prefix)` |
+| `mermaid_text` | function | `readmenator/_flowcharts.py:73` | `def mermaid_text(text, limit)` |
+| `model` | method | `readmenator/_flowcharts.py:336` | `def model(self, nodes, resolved_edges, analysis, layers)` |
+| `reachable` | function | `readmenator/_flowcharts.py:150` | `def reachable(vertex)` |
+| `render` | method | `readmenator/_flowcharts.py:477` | `def render(self, nodes, resolved_edges, analysis, layers)` |
+| `render_architecture_section` | function | `readmenator/_flowcharts.py:1306` | `def render_architecture_section(config, nodes, resolved_edges, analysis, layers)` |
+| `render_flows_section` | function | `readmenator/_flowcharts.py:1338` | `def render_flows_section(config, nodes, edges, resolved_edges, content_map)` |
+| `sequence_mermaid` | method | `readmenator/_flowcharts.py:881` | `def sequence_mermaid(self, entry, steps, defs)` |
+| `sequence_model` | method | `readmenator/_flowcharts.py:850` | `def sequence_model(self, entry, steps, defs)` |
+| `tarjan_scc` | function | `readmenator/_flowcharts.py:81` | `def tarjan_scc(vertices, adjacency)` |
+| `to_mermaid` | function | `readmenator/_flowcharts.py:1189` | `def to_mermaid(graph, direction)` |
+| `transitive_reduction` | function | `readmenator/_flowcharts.py:135` | `def transitive_reduction(adjacency)` |
+| `visit` | function | `readmenator/_flowcharts.py:757` | `def visit(caller, depth, path)` |
+| `walk` | method | `readmenator/_flowcharts.py:742` | `def walk(self, graph, start)` |
 | `FlowEdge` | class | `readmenator/_flowlayout.py:67` | `class FlowEdge` |
 | `FlowGraph` | class | `readmenator/_flowlayout.py:86` | `class FlowGraph` |
 | `FlowNode` | class | `readmenator/_flowlayout.py:36` | `class FlowNode` |
@@ -266,33 +302,39 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `render` | method | `readmenator/_gh_wiki.py:180` | `def render(self, project_root, remote)` |
 | `rewrite` | method | `readmenator/_gh_wiki.py:130` | `def rewrite(self, text, rel_path, names, project_root, blob_base)` |
 | `wiki_remote` | method | `readmenator/_gh_wiki.py:250` | `def wiki_remote(self, project_root)` |
-| `GitHistoryReader` | class | `readmenator/_githistory.py:67` | `class GitHistoryReader` |
-| `HistoryRelease` | class | `readmenator/_githistory.py:43` | `class HistoryRelease` |
-| `__init__` | method | `readmenator/_githistory.py:76` | `def __init__(self, config, runner)` |
-| `_blobs` | method | `readmenator/_githistory.py:279` | `def _blobs(self, root, shas)` |
-| `_commit_date` | method | `readmenator/_githistory.py:198` | `def _commit_date(self, root, commit)` |
-| `_entries` | method | `readmenator/_githistory.py:139` | `def _entries(self, root)` |
-| `_genesis` | method | `readmenator/_githistory.py:162` | `def _genesis(self, root)` |
-| `_git` | method | `readmenator/_githistory.py:296` | `def _git(self, root, args)` |
-| `_git_bytes` | method | `readmenator/_githistory.py:301` | `def _git_bytes(self, root, args)` |
-| `_git_env` | method | `readmenator/_githistory.py:333` | `def _git_env()` |
-| `_head` | method | `readmenator/_githistory.py:191` | `def _head(self, root)` |
-| `_is_source` | method | `readmenator/_githistory.py:261` | `def _is_source(self, path, scanner)` |
-| `_parse_blobs` | method | `readmenator/_githistory.py:367` | `def _parse_blobs(payload)` |
-| `_parse_tree` | method | `readmenator/_githistory.py:353` | `def _parse_tree(raw)` |
-| `_resolve_links` | method | `readmenator/_githistory.py:233` | `def _resolve_links(self, file_ids, edges, root)` |
-| `_run` | method | `readmenator/_githistory.py:308` | `def _run(self, root, args, stdin_file, stdout_file)` |
-| `_snapshot` | method | `readmenator/_githistory.py:202` | `def _snapshot(self, root, label, ref, commit, date)` |
-| `_source_files` | method | `readmenator/_githistory.py:247` | `def _source_files(self, tree)` |
-| `_tags` | method | `readmenator/_githistory.py:171` | `def _tags(self, root)` |
-| `_tree` | method | `readmenator/_githistory.py:274` | `def _tree(self, root, commit)` |
-| `_version_label` | method | `readmenator/_githistory.py:341` | `def _version_label(ref)` |
-| `available` | method | `readmenator/_githistory.py:81` | `def available(self, project_root)` |
-| `timeline` | method | `readmenator/_githistory.py:100` | `def timeline(self, project_root)` |
-| `_git_dir` | function | `readmenator/_gitmeta.py:38` | `def _git_dir(root)` |
-| `_packed_ref` | function | `readmenator/_gitmeta.py:59` | `def _packed_ref(git_dir, ref)` |
-| `_read_small` | function | `readmenator/_gitmeta.py:19` | `def _read_small(path)` |
-| `read_git_head` | function | `readmenator/_gitmeta.py:84` | `def read_git_head(project_root)` |
+| `GitHistoryReader` | class | `readmenator/_githistory.py:77` | `class GitHistoryReader` |
+| `HistoryRelease` | class | `readmenator/_githistory.py:41` | `class HistoryRelease` |
+| `ParsedBlob` | class | `readmenator/_githistory.py:65` | `class ParsedBlob(NamedTuple)` |
+| `__init__` | method | `readmenator/_githistory.py:86` | `def __init__(self, config, runner)` |
+| `_blobs` | method | `readmenator/_githistory.py:383` | `def _blobs(self, root, shas)` |
+| `_cache_key` | method | `readmenator/_githistory.py:162` | `def _cache_key(self)` |
+| `_cache_path` | method | `readmenator/_githistory.py:154` | `def _cache_path(self, root)` |
+| `_commit_date` | method | `readmenator/_githistory.py:283` | `def _commit_date(self, root, commit)` |
+| `_entries` | method | `readmenator/_githistory.py:224` | `def _entries(self, root)` |
+| `_genesis` | method | `readmenator/_githistory.py:247` | `def _genesis(self, root)` |
+| `_git` | method | `readmenator/_githistory.py:400` | `def _git(self, root, args)` |
+| `_git_bytes` | method | `readmenator/_githistory.py:405` | `def _git_bytes(self, root, args)` |
+| `_head` | method | `readmenator/_githistory.py:276` | `def _head(self, root)` |
+| `_is_source` | method | `readmenator/_githistory.py:365` | `def _is_source(self, path, scanner)` |
+| `_load_parsed` | method | `readmenator/_githistory.py:173` | `def _load_parsed(self, root)` |
+| `_parse_blobs` | method | `readmenator/_githistory.py:463` | `def _parse_blobs(payload)` |
+| `_parse_new` | method | `readmenator/_githistory.py:312` | `def _parse_new(self, root, sources)` |
+| `_parse_tree` | method | `readmenator/_githistory.py:449` | `def _parse_tree(raw)` |
+| `_resolve_links` | method | `readmenator/_githistory.py:337` | `def _resolve_links(self, file_ids, edges, root)` |
+| `_run` | method | `readmenator/_githistory.py:412` | `def _run(self, root, args, stdin_file, stdout_file)` |
+| `_save_parsed` | method | `readmenator/_githistory.py:203` | `def _save_parsed(self, root)` |
+| `_snapshot` | method | `readmenator/_githistory.py:287` | `def _snapshot(self, root, label, ref, commit, date)` |
+| `_source_files` | method | `readmenator/_githistory.py:351` | `def _source_files(self, tree)` |
+| `_tags` | method | `readmenator/_githistory.py:256` | `def _tags(self, root)` |
+| `_tree` | method | `readmenator/_githistory.py:378` | `def _tree(self, root, commit)` |
+| `_version_label` | method | `readmenator/_githistory.py:437` | `def _version_label(ref)` |
+| `available` | method | `readmenator/_githistory.py:93` | `def available(self, project_root)` |
+| `timeline` | method | `readmenator/_githistory.py:112` | `def timeline(self, project_root)` |
+| `_git_dir` | function | `readmenator/_gitmeta.py:55` | `def _git_dir(root)` |
+| `_packed_ref` | function | `readmenator/_gitmeta.py:76` | `def _packed_ref(git_dir, ref)` |
+| `_read_small` | function | `readmenator/_gitmeta.py:36` | `def _read_small(path)` |
+| `clean_git_env` | function | `readmenator/_gitmeta.py:24` | `def clean_git_env()` |
+| `read_git_head` | function | `readmenator/_gitmeta.py:101` | `def read_git_head(project_root)` |
 | `BundleLayout` | class | `readmenator/_graphlayout.py:281` | `class BundleLayout` |
 | `ForceAtlas2Settings` | class | `readmenator/_graphlayout.py:40` | `class ForceAtlas2Settings` |
 | `SphereBundleLayout` | class | `readmenator/_graphlayout.py:461` | `class SphereBundleLayout` |
@@ -425,6 +467,7 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `_check_unresolved_calls` | method | `readmenator/_linter.py:195` | `def _check_unresolved_calls(self, nodes, edges, resolved_edges, content_map)` |
 | `_dfs` | function | `readmenator/_linter.py:153` | `def _dfs(current)` |
 | `lint` | method | `readmenator/_linter.py:37` | `def lint(self, nodes, edges, resolved_edges, layers, content_map)` |
+| `ensure_marked_block` | function | `readmenator/_markedblock.py:16` | `def ensure_marked_block(target, begin, end, lines)` |
 | `MCPError` | class | `readmenator/_mcp_server.py:67` | `class MCPError(Exception)` |
 | `MCPPrompt` | class | `readmenator/_mcp_server.py:128` | `class MCPPrompt` |
 | `MCPRequest` | class | `readmenator/_mcp_server.py:80` | `class MCPRequest` |
@@ -453,48 +496,5 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `_register_all` | method | `readmenator/_mcp_server.py:338` | `def _register_all(self)` |
 | `_resource_analysis` | method | `readmenator/_mcp_server.py:1164` | `def _resource_analysis(self)` |
 | `_resource_analytics` | method | `readmenator/_mcp_server.py:1253` | `def _resource_analytics(self)` |
-| `_resource_concepts` | method | `readmenator/_mcp_server.py:1198` | `def _resource_concepts(self)` |
-| `_resource_findings` | method | `readmenator/_mcp_server.py:1148` | `def _resource_findings(self)` |
-| `_resource_forcegraph` | method | `readmenator/_mcp_server.py:1225` | `def _resource_forcegraph(self)` |
-| `_resource_graph` | method | `readmenator/_mcp_server.py:1129` | `def _resource_graph(self)` |
-| `_resource_graphrag` | method | `readmenator/_mcp_server.py:1245` | `def _resource_graphrag(self)` |
-| `_resource_kb` | method | `readmenator/_mcp_server.py:1194` | `def _resource_kb(self)` |
-| `_resource_schemas` | method | `readmenator/_mcp_server.py:1231` | `def _resource_schemas(self)` |
-| `_resource_summary` | method | `readmenator/_mcp_server.py:1112` | `def _resource_summary(self)` |
-| `_scan` | method | `readmenator/_mcp_server.py:752` | `def _scan(self)` |
-| `_scan_deep` | method | `readmenator/_mcp_server.py:758` | `def _scan_deep(self)` |
-| `_tool_analytics` | method | `readmenator/_mcp_server.py:1012` | `def _tool_analytics(self)` |
-| `_tool_communities` | method | `readmenator/_mcp_server.py:915` | `def _tool_communities(self)` |
-| `_tool_concepts` | method | `readmenator/_mcp_server.py:986` | `def _tool_concepts(self)` |
-| `_tool_cycles` | method | `readmenator/_mcp_server.py:904` | `def _tool_cycles(self)` |
-| `_tool_docs` | method | `readmenator/_mcp_server.py:1094` | `def _tool_docs(self, query, limit)` |
-| `_tool_explain` | method | `readmenator/_mcp_server.py:809` | `def _tool_explain(self, name)` |
-| `_tool_export_json` | method | `readmenator/_mcp_server.py:982` | `def _tool_export_json(self)` |
-| `_tool_findings` | method | `readmenator/_mcp_server.py:832` | `def _tool_findings(self, min_severity)` |
-| `_tool_forcegraph` | method | `readmenator/_mcp_server.py:1062` | `def _tool_forcegraph(self)` |
-| `_tool_graphrag` | method | `readmenator/_mcp_server.py:1101` | `def _tool_graphrag(self, query, mode, budget_tokens)` |
-| `_tool_hotspots` | method | `readmenator/_mcp_server.py:888` | `def _tool_hotspots(self, top_n)` |
-| `_tool_layer_violations` | method | `readmenator/_mcp_server.py:948` | `def _tool_layer_violations(self)` |
-| `_tool_layers` | method | `readmenator/_mcp_server.py:930` | `def _tool_layers(self)` |
-| `_tool_memory` | method | `readmenator/_mcp_server.py:1076` | `def _tool_memory(self)` |
-| `_tool_near` | method | `readmenator/_mcp_server.py:1032` | `def _tool_near(self, query, top_k)` |
-| `_tool_path` | method | `readmenator/_mcp_server.py:821` | `def _tool_path(self, symbol_a, symbol_b)` |
-| `_tool_provenance` | method | `readmenator/_mcp_server.py:1049` | `def _tool_provenance(self)` |
-| `_tool_query` | method | `readmenator/_mcp_server.py:804` | `def _tool_query(self, text)` |
-| `_tool_rebuild` | method | `readmenator/_mcp_server.py:964` | `def _tool_rebuild(self)` |
-| `_tool_recall` | method | `readmenator/_mcp_server.py:1087` | `def _tool_recall(self, query, top_k)` |
-| `_tool_remember` | method | `readmenator/_mcp_server.py:1080` | `def _tool_remember(self, note, kind, sem)` |
-| `_tool_security_summary` | method | `readmenator/_mcp_server.py:862` | `def _tool_security_summary(self)` |
-| `_tool_summary` | method | `readmenator/_mcp_server.py:766` | `def _tool_summary(self)` |
-| `_tool_taint` | method | `readmenator/_mcp_server.py:867` | `def _tool_taint(self)` |
-| `_tool_update` | method | `readmenator/_mcp_server.py:974` | `def _tool_update(self)` |
-| `call` | method | `readmenator/_mcp_server.py:124` | `def call(self, arguments)` |
-| `definition` | method | `readmenator/_mcp_server.py:117` | `def definition(self)` |
-| `definition` | method | `readmenator/_mcp_server.py:135` | `def definition(self)` |
-| `definition` | method | `readmenator/_mcp_server.py:167` | `def definition(self)` |
-| `dispatch` | method | `readmenator/_mcp_server.py:292` | `def dispatch(self, req)` |
-| `error` | method | `readmenator/_mcp_server.py:94` | `def error(self, code, message, data)` |
-| `is_notification` | method | `readmenator/_mcp_server.py:88` | `def is_notification(self)` |
-| `main` | function | `readmenator/_mcp_server.py:1264` | `def main()` |
 
 Next: [SYMBOLS_p3.md](SYMBOLS_p3.md)

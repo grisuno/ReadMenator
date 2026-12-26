@@ -79,6 +79,10 @@ class ImportResolver:
         self._include_dirs: Tuple[str, ...] = include_dirs or Config().SCAN_INCLUDE_DIRS
         self._stem_index: Dict[str, List[str]] = self._build_stem_index(file_ids)
         self._dir_index: Dict[str, Set[str]] = self._build_dir_index(file_ids)
+        self._basename_index: Dict[str, List[str]] = {}
+        for fid in sorted(self._file_ids):
+            self._basename_index.setdefault(fid.split("/")[-1], []).append(fid)
+        self._resolved: Dict[Tuple[str, str], Optional[str]] = {}
 
     def _build_stem_index(self, file_ids: List[str]) -> Dict[str, List[str]]:
         """Map file stems (without extension) to their full paths."""
@@ -119,7 +123,24 @@ class ImportResolver:
         """
         if not import_str:
             return None
+        key = (import_str, posixpath.dirname(source_file) if source_file else "")
+        if key not in self._resolved:
+            self._resolved[key] = self._resolve_uncached(import_str, source_file)
+        return self._resolved[key]
 
+    def _resolve_uncached(self, import_str: str, source_file: str) -> Optional[str]:
+        """Try every resolution strategy in precedence order.
+
+        Only the directory of *source_file* takes part in resolution, which
+        is what makes the per-directory memo of resolve() exact.
+
+        Args:
+            import_str: Non-empty raw import string.
+            source_file: The file that contains the import.
+
+        Returns:
+            Matching file node ID or ``None``.
+        """
         raw = import_str[4:] if import_str.startswith("sys:") else import_str
 
         candidate = self._resolve_include_dirs(raw)
@@ -298,7 +319,8 @@ class ImportResolver:
         if "/" not in import_str:
             return None
         wanted = "/" + import_str.lstrip("/")
-        matches = sorted([fid for fid in self._file_ids if fid.endswith(wanted)])
+        siblings = self._basename_index.get(wanted.split("/")[-1], [])
+        matches = [fid for fid in siblings if fid.endswith(wanted)]
         if len(matches) == 1:
             return matches[0]
         return None
@@ -314,9 +336,7 @@ class ImportResolver:
         clean = import_str.split("/")[-1]
         if "." not in clean:
             return None
-        matches = sorted(
-            fid for fid in self._file_ids if fid.split("/")[-1] == clean
-        )
+        matches = self._basename_index.get(clean, [])
         if len(matches) == 1:
             return matches[0]
         return None

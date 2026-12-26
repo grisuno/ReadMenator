@@ -32,6 +32,7 @@ from readmenator._config import Config
 from readmenator._flowlayout import FlowEdge, FlowGraph, FlowNode, LayoutMetrics, layout_flow, layout_sequence
 from readmenator._models import AnalysisResult, Edge, Node
 from readmenator._pytypes import PythonReceiverTypes
+from readmenator._session import shared
 from readmenator._symindex import ResolvedCall, SymbolDef, SymbolIndex
 
 LAYER_ORDER: Tuple[str, ...] = (
@@ -574,6 +575,24 @@ class ExecutionFlowBuilder:
             Tuple of (caller -> ordered (line, callee) list, definitions by
             key, all resolved calls).
         """
+        graph, defs, calls, self._owners = shared(
+            "call_graph", (self._config, nodes, edges, resolved_edges, content_map),
+            lambda: self._build_call_graph(nodes, edges, resolved_edges, content_map),
+        )
+        return graph, defs, calls
+
+    def _build_call_graph(
+        self,
+        nodes: List[Node],
+        edges: List[Edge],
+        resolved_edges: Optional[List[Edge]],
+        content_map: Optional[Dict[str, str]],
+    ) -> Tuple[Dict[str, List[Tuple[int, str]]], Dict[str, SymbolDef], List[ResolvedCall], Dict[str, str]]:
+        """Compute the call graph plus the owning class of every method.
+
+        Returns:
+            The call_graph() tuple followed by definition key -> owner class.
+        """
         index = SymbolIndex(self._config)
         defs: Dict[str, SymbolDef] = {}
         at_line: Dict[Tuple[str, int], str] = {}
@@ -589,7 +608,7 @@ class ExecutionFlowBuilder:
         calls = index.resolve(nodes, edges, resolved_edges, content_map)
         language = {n.node_id: n.language for n in nodes}
         types = PythonReceiverTypes(content_map or {}, language)
-        self._owners = {
+        owners = {
             key: types.owner_of(d.file, d.line) for key, d in defs.items() if types.owner_of(d.file, d.line)
         }
 
@@ -640,7 +659,7 @@ class ExecutionFlowBuilder:
                     seen.add(callee)
                     ordered.append((line, callee))
             graph[key] = ordered
-        return graph, defs, calls
+        return graph, defs, calls, owners
 
     def entry_points(
         self,

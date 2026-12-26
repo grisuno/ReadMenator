@@ -181,7 +181,7 @@ class TaintAnalyzer:
             current, path, depth = queue.popleft()
             if depth >= max_depth:
                 continue
-            for neighbor in adj.get(current, set()):
+            for neighbor in sorted(adj.get(current, set())):
                 if neighbor not in node_ids:
                     continue
                 if neighbor in visited and neighbor != source_node_id:

@@ -49,6 +49,7 @@ from readmenator._pipeline import AnalyzerFactory, DeepAnalysisRunner
 from readmenator._query import QueryEngine
 from readmenator._rank import RankedResult
 from readmenator._refactorizer import MonolithRefactorizer
+from readmenator._session import build_session, current_session, shared
 from readmenator._resolver import ImportResolver
 from readmenator._yaralite import validate_yaralite_rules
 
@@ -105,16 +106,75 @@ class readmenatorApplication:
     def _scan_with_content(
         self, target_dir: str
     ) -> Tuple[List[Node], List[Edge], Dict[str, str]]:
+        """Scan the project with contents and resolve its imports.
+
+        Inside a build session the scan happens once and every generator
+        receives the same objects.
+
+        Args:
+            target_dir: Project root directory.
+
+        Returns:
+            Tuple of (nodes, edges, content map).
+        """
         root = Path(target_dir).resolve()
-        nodes, edges, content_map = self._factory.scanner.scan_with_content(root)
+        nodes, edges, content_map = shared(
+            "scan", (self._config, str(root)), lambda: self._factory.scanner.scan_with_content(root),
+        )
         self._last_nodes = nodes
         self._last_edges = edges
         self._last_resolved_edges = self._resolve_imports(nodes, edges, target_dir)
         return nodes, edges, content_map
 
+    def _analyze_graph(
+        self, nodes: List[Node], edges: List[Edge], resolved_edges: Optional[List[Edge]],
+    ) -> AnalysisResult:
+        """Run the graph analysis, shared by every consumer of one build session.
+
+        Args:
+            nodes: Scanned file nodes.
+            edges: Import edges.
+            resolved_edges: Resolved-import edges.
+
+        Returns:
+            Communities, god nodes, and surprising connections.
+        """
+        return shared(
+            "analysis", (self._config, nodes, edges, resolved_edges),
+            lambda: self._factory.analyzer.analyze(nodes, edges, resolved_edges),
+        )
+
+    @staticmethod
+    def _detect_layers(nodes: List[Node], edges: List[Edge]) -> Dict[str, str]:
+        """Map files to layers, shared by every consumer of one build session.
+
+        Args:
+            nodes: Scanned file nodes.
+            edges: Import edges.
+
+        Returns:
+            File id to layer name.
+        """
+        return shared("layers", (nodes, edges), lambda: LayerDetector().detect(nodes, edges))
+
     def _resolve_imports(
         self, nodes: List[Node], edges: List[Edge], target_dir: str
     ) -> List[Edge]:
+        """Link raw import strings to project files.
+
+        Args:
+            nodes: Scanned file nodes.
+            edges: Raw edges.
+            target_dir: Project root directory.
+
+        Returns:
+            One EXTRACTED ``resolved_imports`` edge per resolvable edge.
+        """
+        return shared("resolved", (nodes, edges), lambda: self._link_imports(nodes, edges, target_dir))
+
+    @staticmethod
+    def _link_imports(nodes: List[Node], edges: List[Edge], target_dir: str) -> List[Edge]:
+        """Compute the edges returned by _resolve_imports()."""
         file_ids = [n.node_id for n in nodes]
         resolver = ImportResolver(file_ids, target_dir)
         resolved: List[Edge] = []
@@ -188,11 +248,30 @@ class readmenatorApplication:
         run_security: Optional[bool] = None,
         run_v2_analysis: Optional[bool] = None,
     ) -> None:
+        """Rebuild every output from a single scan of the project.
+
+        Args:
+            target_dir: Project root directory.
+            resolve_imports: Link imports to project files.
+            run_analysis: Run community and centrality analysis.
+            run_security: Run the pattern scan (None = SECURITY_ENABLED).
+            run_v2_analysis: Run taint, hotspots, cycles and rules (None = yes).
+        """
         self._apply_project_config(target_dir)
+        with build_session(Path(target_dir)):
+            self._run_outputs(target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis)
+
+    def _run_outputs(
+        self,
+        target_dir: str,
+        resolve_imports: bool,
+        run_analysis: bool,
+        run_security: Optional[bool],
+        run_v2_analysis: Optional[bool],
+    ) -> None:
+        """Write every output of run() inside the open build session."""
         root = Path(target_dir).resolve()
-        nodes, edges, content_map = self._factory.scanner.scan_with_content(root)
-        self._last_nodes = nodes
-        self._last_edges = edges
+        nodes, edges, content_map = self._scan_with_content(target_dir)
 
         resolved_edges: Optional[List[Edge]] = None
         if resolve_imports:
@@ -201,16 +280,16 @@ class readmenatorApplication:
 
         analysis: Optional[AnalysisResult] = None
         if run_analysis:
-            analysis = self._factory.analyzer.analyze(nodes, edges, resolved_edges)
+            analysis = self._analyze_graph(nodes, edges, resolved_edges)
 
         if run_security is None:
             run_security = self._config.SECURITY_ENABLED
         findings: List[SecurityFinding] = []
         if run_security:
             findings = self._factory.security.scan(root)
-            self._last_findings = findings
+        self._last_findings = findings
 
-        layers = LayerDetector().detect(nodes, edges)
+        layers = self._detect_layers(nodes, edges)
         layer_summary = LayerDetector.layer_summary(layers)
 
         if run_v2_analysis is None:
@@ -320,7 +399,10 @@ class readmenatorApplication:
 
         if self._config.COMPONENTS_ENABLED:
             try:
-                self.export_components(str(root))
+                self._write_components(
+                    root / self._config.COMPONENTS_OUTPUT_DIR, root, nodes, edges,
+                    resolved_edges, analysis, content_map,
+                )
             except Exception:
                 logger.debug("Component diagrams skipped", exc_info=True)
 
@@ -329,6 +411,7 @@ class readmenatorApplication:
         self._inject_readme_link(root)
         self._inject_agent_files(root)
         self._maybe_refresh_pages(root)
+        self._maybe_update_docs_branch(root)
         self._maybe_publish_github_wiki(root)
         self._log_summary(
             nodes, edges, root, resolved_edges, analysis, layer_summary, analysis_v2, findings,
@@ -362,22 +445,58 @@ class readmenatorApplication:
         return True, f"fresh: docs match {len(nodes)} source files"
 
     def _maybe_refresh_pages(self, root: Path) -> None:
-        """Refresh the static docs site when a previous ``pages`` run created it.
+        """Refresh the static docs site that Pages and the docs branch publish.
 
-        The site directory is only rewritten when it already holds a
-        readmenator gallery (index plus maps subdirectory), so a user's own
-        docs folder is never taken over by a plain rebuild.
+        ``DIAGRAM_PAGES_DIR`` is only rewritten when it already holds a
+        readmenator gallery, so a user's own docs folder is never taken over.
+        Otherwise a git checkout with an active docs branch gets its site
+        built in ``SITE_DIR``.
         """
-        if not self._config.SITE_REFRESH_ON_REBUILD:
-            return
-        site = root / self._config.DIAGRAM_PAGES_DIR
-        maps_dir = site / self._config.DIAGRAM_MAPS_SUBDIR.strip().strip("/")
-        if not (site / "index.html").is_file() or not maps_dir.is_dir():
+        site = self._factory.docbranch.site_dir(str(root))
+        existing = site == root / self._config.DIAGRAM_PAGES_DIR
+        wanted = self._config.SITE_REFRESH_ON_REBUILD if existing else self._factory.docbranch.active(str(root))
+        if not wanted:
             return
         try:
-            self.export_pages(str(root), full=True)
+            self.export_pages(str(root), output_dir=str(site), full=True)
         except Exception:
             logger.warning("Documentation site refresh failed", exc_info=True)
+
+    def _maybe_update_docs_branch(self, root: Path) -> None:
+        """Commit the documentation to its branch and untrack it here (never fatal).
+
+        Runs only in git checkouts. The migration needs a successful commit
+        first, so a failure can never leave the documentation without a home.
+
+        Args:
+            root: Project root directory.
+        """
+        if not self._factory.docbranch.active(str(root)):
+            return
+        try:
+            result = self._factory.docbranch.refresh(str(root))
+            logger.info("%s", result.message)
+            if not result.committed:
+                return
+            self._migrate_docs(root)
+            if not self._factory.docbranch.published_url(str(root)):
+                logger.info("Publish it on GitHub Pages with `readmenator . doc-branch --enable-pages`")
+        except Exception:
+            logger.warning("Docs branch update failed", exc_info=True)
+
+    def _migrate_docs(self, root: Path) -> None:
+        """Stop tracking generated documentation the docs branch already holds.
+
+        Args:
+            root: Project root directory.
+        """
+        if not self._config.DOC_BRANCH_MIGRATE:
+            return
+        moved = self._factory.docmigrate.migrate(str(root))
+        if moved.message:
+            logger.info("%s", moved.message)
+        if moved.workflow_retired:
+            logger.info("Removed the generated Pages workflow: Pages can serve the docs branch directly")
 
     def _maybe_publish_github_wiki(self, root: Path) -> None:
         """Publish generated docs to the GitHub wiki on every run of a git checkout.
@@ -458,7 +577,9 @@ class readmenatorApplication:
         if not self._config.README_INJECTION_ENABLED:
             return
         try:
-            self._factory.readme_injector.inject(str(root), self._config.DOC_PAGES_URL)
+            self._factory.readme_injector.inject(
+                str(root), self._factory.docbranch.published_url(str(root)),
+            )
         except Exception:
             logger.debug("README injection skipped", exc_info=True)
 
@@ -554,13 +675,13 @@ class readmenatorApplication:
         needs_reanalysis = cache.has_changed_since_last_analysis(file_paths)
 
         if needs_reanalysis or cached_analysis is None:
-            analysis = self._factory.analyzer.analyze(nodes, edges, resolved_edges)
+            analysis = self._analyze_graph(nodes, edges, resolved_edges)
             analysis_v2 = self._deep_runner.run(
                 nodes, edges, resolved_edges,
-                LayerDetector().detect(nodes, edges),
+                self._detect_layers(nodes, edges),
                 {n.node_id: "" for n in nodes},
             )
-            layers = LayerDetector().detect(nodes, edges)
+            layers = self._detect_layers(nodes, edges)
             cache.save_analysis("analysis_v2", {
                 "god_nodes": [(nid, s) for nid, s in (analysis.god_nodes or [])],
                 "communities": [
@@ -741,11 +862,11 @@ class readmenatorApplication:
 
     def analyze(self, target_dir: str) -> AnalysisResult:
         nodes, edges = self._scan(target_dir)
-        return self._factory.analyzer.analyze(nodes, edges, self._last_resolved_edges)
+        return self._analyze_graph(nodes, edges, self._last_resolved_edges)
 
     def export_json(self, target_dir: str, output_path: Optional[str] = None) -> str:
         nodes, edges = self._scan(target_dir)
-        analysis = self._factory.analyzer.analyze(nodes, edges, self._last_resolved_edges)
+        analysis = self._analyze_graph(nodes, edges, self._last_resolved_edges)
         concepts = self._factory.concepts.extract(
             nodes, edges, self._last_resolved_edges
         )
@@ -762,7 +883,7 @@ class readmenatorApplication:
 
     def export_html(self, target_dir: str, output_path: Optional[str] = None) -> str:
         nodes, edges = self._scan(target_dir)
-        analysis = self._factory.analyzer.analyze(nodes, edges, self._last_resolved_edges)
+        analysis = self._analyze_graph(nodes, edges, self._last_resolved_edges)
         data = self._factory.exporter.to_html(nodes, edges, self._last_resolved_edges, analysis)
         if output_path is None:
             root = Path(target_dir).resolve()
@@ -773,7 +894,7 @@ class readmenatorApplication:
 
     def export_svg(self, target_dir: str, output_path: Optional[str] = None) -> str:
         nodes, edges = self._scan(target_dir)
-        analysis = self._factory.analyzer.analyze(nodes, edges, self._last_resolved_edges)
+        analysis = self._analyze_graph(nodes, edges, self._last_resolved_edges)
         data = self._factory.exporter.to_svg(nodes, edges, self._last_resolved_edges, analysis)
         if output_path is None:
             root = Path(target_dir).resolve()
@@ -840,8 +961,15 @@ class readmenatorApplication:
             from readmenator._project_config import display_name
 
             renderer = self._factory.forcegraph
-            payload = renderer.build_payload(nodes, edges, resolved, analysis, layers, findings, content_map)
-            analytics = self._factory.analytics.build(nodes, edges, resolved, analysis, findings, layers)
+            inputs = (self._config, nodes, edges, resolved, analysis, layers, findings, content_map)
+            payload = shared(
+                "force_payload", inputs,
+                lambda: renderer.build_payload(nodes, edges, resolved, analysis, layers, findings, content_map),
+            )
+            analytics = shared(
+                "analytics", inputs,
+                lambda: self._factory.analytics.build(nodes, edges, resolved, analysis, findings, layers),
+            )
             brand = display_name(self._config, "")
             renderer.write(
                 str(dest), payload, analytics, home_href=home_href,
@@ -849,7 +977,11 @@ class readmenatorApplication:
             )
             logger.info("Force-graph explorer: %s", dest)
             counts: Dict[str, object] = {"nodes": len(payload["nodes"]), "edges": len(payload["edges"]),
-                                         "thumb": renderer.thumbnail_svg(payload)}
+                                         "thumb": shared("force_thumb", (self._config, payload),
+                                                         lambda: renderer.thumbnail_svg(payload))}
+            session = current_session()
+            if session is not None:
+                session.mark(f"forcegraph:{dest}")
         except Exception:
             logger.debug("Force-graph explorer skipped", exc_info=True)
             return None
@@ -889,11 +1021,13 @@ class readmenatorApplication:
                 str(dest), force_payload, home_href=home_href, explorer_href=explorer_href,
                 title=f"{brand} Edge Bundles" if brand else "Edge Bundles",
             )
-            bundle = renderer.build_payload(force_payload)
+            bundle = shared("bundle_payload", (self._config, force_payload),
+                            lambda: renderer.build_payload(force_payload))
             logger.info("Edge bundle explorer: %s", dest)
             communities = sum(1 for group in bundle["groups"] if group["k"] != UNASSIGNED_KEY)
             return {"files": len(bundle["nodes"]), "edges": len(bundle["edges"]),
-                    "groups": communities, "thumb": renderer.thumbnail_svg(force_payload)}
+                    "groups": communities, "thumb": shared("bundle_thumb", (self._config, force_payload),
+                                    lambda: renderer.thumbnail_svg(force_payload))}
         except Exception:
             logger.debug("Edge bundle explorer skipped", exc_info=True)
             return None
@@ -1009,10 +1143,7 @@ class readmenatorApplication:
             root = Path(project_root) if project_root else maps_dir.parent
             out_dir = root / self._config.COMPONENTS_OUTPUT_DIR
             builder = self._factory.components
-            document = builder.build(
-                nodes, edges, resolved, analysis, str(root), content_map
-            )
-            builder.write(document, out_dir, str(root))
+            document = self._write_components(out_dir, root, nodes, edges, resolved, analysis, content_map)
             # Site-local copy beside the gallery maps: the canonical page
             # lives outside the site, and a ../.. href would escape a
             # subpath deployment (GitHub project Pages), so the gallery
@@ -1047,6 +1178,54 @@ class readmenatorApplication:
             logger.debug("Component card skipped", exc_info=True)
             return None
 
+    def _component_document(
+        self,
+        root: Path,
+        nodes: List[Node],
+        edges: List[Edge],
+        resolved: Optional[List[Edge]],
+        analysis: Optional[AnalysisResult],
+        content_map: Optional[Dict[str, str]],
+    ) -> Dict[str, object]:
+        """Build the component analysis document, shared within a build session."""
+        return shared(
+            "components", (self._config, str(root), nodes, edges, resolved, analysis, content_map),
+            lambda: self._factory.components.build(nodes, edges, resolved, analysis, str(root), content_map),
+        )
+
+    def _write_components(
+        self,
+        out_dir: Path,
+        root: Path,
+        nodes: List[Node],
+        edges: List[Edge],
+        resolved: Optional[List[Edge]],
+        analysis: Optional[AnalysisResult],
+        content_map: Optional[Dict[str, str]],
+    ) -> Dict[str, object]:
+        """Write the component tree unless this build session already did.
+
+        Args:
+            out_dir: Component output directory.
+            root: Project root directory.
+            nodes: Scanned file nodes.
+            edges: Import edges.
+            resolved: Resolved-import edges.
+            analysis: Community analysis.
+            content_map: File contents for call-site lines.
+
+        Returns:
+            The component analysis document.
+        """
+        document = self._component_document(root, nodes, edges, resolved, analysis, content_map)
+        session = current_session()
+        step = f"components:{out_dir}"
+        if session is None or not session.is_done(step):
+            self._factory.components.write(document, out_dir, str(root))
+            if session is not None:
+                session.mark(step)
+        return document
+
     def export_forcegraph(self, target_dir: str, output_path: Optional[str] = None) -> str:
         """Export the force-graph explorer HTML document.
 
@@ -1059,8 +1238,8 @@ class readmenatorApplication:
         """
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._factory.security.scan(Path(target_dir).resolve()) if self._config.SECURITY_ENABLED else []
         dest = self._forcegraph_dest(target_dir, output_path)
         self._write_forcegraph(dest, nodes, edges, resolved, analysis, layers, findings, "index.html", content_map)
@@ -1078,8 +1257,8 @@ class readmenatorApplication:
         """
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._factory.security.scan(Path(target_dir).resolve()) if self._config.SECURITY_ENABLED else []
         root = Path(target_dir).resolve()
         if output_path is None:
@@ -1104,14 +1283,12 @@ class readmenatorApplication:
         """
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
+        analysis = self._analyze_graph(nodes, edges, resolved)
         root = Path(target_dir).resolve()
         dest = Path(output_dir) if output_dir else root / self._config.COMPONENTS_OUTPUT_DIR
         if not dest.is_absolute():
             dest = root / dest
-        document = self._factory.components.build(
-            nodes, edges, resolved, analysis, str(root), content_map
-        )
+        document = self._component_document(root, nodes, edges, resolved, analysis, content_map)
         written = self._factory.components.write(document, dest, str(root))
         logger.info(
             "Component diagrams: %d components, %d relations in %s",
@@ -1164,7 +1341,7 @@ class readmenatorApplication:
         lines: List[str] = []
         if self._config.ARCH_DIAGRAM_ENABLED:
             lines.extend(render_architecture_section(
-                self._config, nodes, resolved_edges, analysis, layers if layers is not None else LayerDetector().detect(nodes, edges),
+                self._config, nodes, resolved_edges, analysis, layers if layers is not None else self._detect_layers(nodes, edges),
             ))
         if self._config.FLOW_ENABLED:
             lines.extend(render_flows_section(self._config, nodes, edges, resolved_edges, content_map))
@@ -1180,9 +1357,10 @@ class readmenatorApplication:
         layers: Optional[Dict[str, str]],
     ) -> List[FlowGraph]:
         """Build and lay out the architecture and execution-flow diagrams."""
-        return build_flow_graphs(
-            self._config, nodes, edges, resolved_edges, content_map, analysis,
-            layers if layers is not None else LayerDetector().detect(nodes, edges),
+        found = layers if layers is not None else self._detect_layers(nodes, edges)
+        return shared(
+            "flow_graphs", (self._config, nodes, edges, resolved_edges, content_map, analysis, found),
+            lambda: build_flow_graphs(self._config, nodes, edges, resolved_edges, content_map, analysis, found),
         )
 
     def _write_flows_card(
@@ -1253,7 +1431,7 @@ class readmenatorApplication:
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
         reference = self._factory.apidocs.build(nodes, edges, resolved, content_map)
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
+        analysis = self._analyze_graph(nodes, edges, resolved)
         architecture = self._architecture_markdown(nodes, edges, resolved, content_map, analysis, None)
         graphs = self._flow_graphs(nodes, edges, resolved, content_map, analysis, None)
         written = self._factory.apidocs_writer.write(
@@ -1274,7 +1452,7 @@ class readmenatorApplication:
         root = Path(target_dir).resolve()
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
+        analysis = self._analyze_graph(nodes, edges, resolved)
         dest = root / self._config.DIAGRAM_OUTPUT_DIR
         card = self._write_flows_card(dest, nodes, edges, resolved, analysis, None, content_map)
         return str(dest / self._config.FLOWS_OUTPUT) if card else ""
@@ -1290,8 +1468,8 @@ class readmenatorApplication:
         """
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._factory.security.scan(Path(target_dir).resolve()) if self._config.SECURITY_ENABLED else []
         return build_state(self._config, nodes, edges, resolved, analysis, findings, layers, content_map)
 
@@ -1319,8 +1497,8 @@ class readmenatorApplication:
         """
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._factory.security.scan(Path(target_dir).resolve()) if self._config.SECURITY_ENABLED else []
         hotspots = self._factory.hotspots.analyze_hotspots(nodes, edges, resolved)
         return self._factory.analytics.build(nodes, edges, resolved, analysis, findings, layers, None, hotspots)
@@ -1390,7 +1568,7 @@ class readmenatorApplication:
 
     def export_graphml(self, target_dir: str, output_path: Optional[str] = None) -> str:
         nodes, edges = self._scan(target_dir)
-        analysis = self._factory.analyzer.analyze(nodes, edges, self._last_resolved_edges)
+        analysis = self._analyze_graph(nodes, edges, self._last_resolved_edges)
         data = self._factory.exporter.to_graphml(nodes, edges, self._last_resolved_edges, analysis)
         if output_path is None:
             root = Path(target_dir).resolve()
@@ -1402,7 +1580,7 @@ class readmenatorApplication:
     def export_cypher(self, target_dir: str, output_path: Optional[str] = None) -> str:
         nodes, edges = self._scan(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
+        analysis = self._analyze_graph(nodes, edges, resolved)
         findings = self._last_findings or []
         concepts = self._factory.concepts.extract(nodes, edges, resolved)
         data = self._factory.exporter.to_cypher(
@@ -1417,7 +1595,7 @@ class readmenatorApplication:
 
     def export_obsidian(self, target_dir: str, output_dir: Optional[str] = None) -> int:
         nodes, edges = self._scan(target_dir)
-        analysis = self._factory.analyzer.analyze(nodes, edges, self._last_resolved_edges)
+        analysis = self._analyze_graph(nodes, edges, self._last_resolved_edges)
         concepts = self._factory.concepts.extract(
             nodes, edges, self._last_resolved_edges
         )
@@ -1442,8 +1620,8 @@ class readmenatorApplication:
         """
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._factory.security.scan(Path(target_dir).resolve())
         analysis_v2 = self._deep_runner.run(nodes, edges, resolved, layers, content_map)
         out = self._factory.wiki.generate(
@@ -1488,11 +1666,14 @@ class readmenatorApplication:
         use_full = bool(full or self._config.DIAGRAM_FULL_MODE)
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._last_findings or []
-        maps = self._factory.diagram_builder.build_all(
-            nodes, edges, resolved, layers, findings, analysis, use_full
+        maps = shared(
+            "system_maps", (self._config, nodes, edges, resolved, layers, findings, analysis, use_full),
+            lambda: self._factory.diagram_builder.build_all(
+                nodes, edges, resolved, layers, findings, analysis, use_full,
+            ),
         )
         root = Path(target_dir).resolve()
         dest = Path(output_dir) if output_dir else root / self._config.DIAGRAM_OUTPUT_DIR
@@ -1558,8 +1739,8 @@ class readmenatorApplication:
         use_full = bool(full or self._config.DIAGRAM_FULL_MODE)
         nodes, edges = self._scan(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._last_findings or []
         normalized = kind if kind in self._factory.diagram_builder.supported_kinds() else "architecture"
         system_map = self._factory.diagram_builder.build(
@@ -1596,11 +1777,14 @@ class readmenatorApplication:
         use_full = bool(full or self._config.DIAGRAM_FULL_MODE)
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._last_findings or []
-        maps = self._factory.diagram_builder.build_all(
-            nodes, edges, resolved, layers, findings, analysis, use_full
+        maps = shared(
+            "system_maps", (self._config, nodes, edges, resolved, layers, findings, analysis, use_full),
+            lambda: self._factory.diagram_builder.build_all(
+                nodes, edges, resolved, layers, findings, analysis, use_full,
+            ),
         )
         root = Path(target_dir).resolve()
         dest = Path(output_dir) if output_dir else root / self._config.DIAGRAM_PAGES_DIR
@@ -1621,9 +1805,10 @@ class readmenatorApplication:
             maps, root.name, str(dest), stats, self._live_renderer(),
             project_root=str(root), extra_cards=extra_cards,
         )
+        docbranch = self._factory.docbranch
         base_url = (
-            self._config.PROJECT_PAGES_URL.strip()
-            or self._config.DOC_PAGES_URL.strip()
+            docbranch.pages_url(str(root)) if docbranch.active(str(root))
+            else self._config.PROJECT_PAGES_URL.strip() or self._config.DOC_PAGES_URL.strip()
         )
         for name in self._factory.pages.write_site_files(
             str(dest), base_url, self._config.PAGES_CUSTOM_DOMAIN,
@@ -1647,15 +1832,52 @@ class readmenatorApplication:
         """
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._factory.security.scan(Path(target_dir).resolve())
         analysis_v2 = self._deep_runner.run(nodes, edges, resolved, layers, content_map)
         root = Path(target_dir).resolve()
         return self._maybe_export_video(
             root, nodes, edges, resolved, analysis,
-            layers, findings, analysis_v2, content_map, output_path,
+            layers, findings, analysis_v2, content_map, output_path, reuse=False,
         )
+
+    @staticmethod
+    def _video_is_current(video: Path, state: Path, fingerprint: str) -> bool:
+        """Return whether *video* is the untouched render of *fingerprint*.
+
+        Args:
+            video: Existing video path.
+            state: Cache record written after the last render.
+            fingerprint: Fingerprint of the current scene payload.
+
+        Returns:
+            True when both the payload and the file on disk still match.
+        """
+        try:
+            record = json.loads(state.read_text(encoding="utf-8"))
+            return (record.get("fingerprint") == fingerprint
+                    and video.is_file() and record.get("size") == video.stat().st_size)
+        except (OSError, ValueError, AttributeError):
+            return False
+
+    @staticmethod
+    def _record_video(video: Path, state: Path, fingerprint: str) -> None:
+        """Remember which payload *video* was rendered from (never fatal).
+
+        Args:
+            video: Rendered video path.
+            state: Cache record to write.
+            fingerprint: Fingerprint of the rendered payload.
+        """
+        if state.is_symlink():
+            return
+        try:
+            state.parent.mkdir(parents=True, exist_ok=True)
+            record = {"fingerprint": fingerprint, "size": video.stat().st_size}
+            state.write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+        except OSError:
+            logger.debug("Video state not recorded", exc_info=True)
 
     def _maybe_export_video(
         self,
@@ -1669,8 +1891,13 @@ class readmenatorApplication:
         analysis_v2: Optional[AnalysisResultV2],
         content_map: Optional[Dict[str, str]] = None,
         output_path: Optional[str] = None,
+        reuse: bool = True,
     ) -> Optional[str]:
-        """Render video when enabled, skipping gracefully without deps."""
+        """Render video when enabled, skipping gracefully without deps.
+
+        With *reuse* an existing video whose fingerprint still matches the
+        project is kept instead of rendering the same frames again.
+        """
         if not self._config.VIDEO_ENABLED:
             return None
         try:
@@ -1690,7 +1917,13 @@ class readmenatorApplication:
                 findings or [], analysis_v2, root.name, content_map or {},
                 project_root=str(root),
             )
+            state = root / self._config.CACHE_DIR / self._config.VIDEO_STATE_FILENAME
+            fingerprint = self._factory.video.fingerprint(data)
+            if reuse and self._config.VIDEO_REUSE_UNCHANGED and self._video_is_current(out, state, fingerprint):
+                logger.info("Overview video unchanged, reusing %s", out)
+                return str(out)
             written = self._factory.video.render(data, str(out))
+            self._record_video(out, state, fingerprint)
             logger.info("Overview video: %s", written)
             return written
         except Exception:
@@ -1789,9 +2022,11 @@ class readmenatorApplication:
         if not self._config.FORCEGRAPH_ENABLED:
             return None
         dest = self._forcegraph_dest(str(root))
+        session = current_session()
+        if session is not None and session.is_done(f"forcegraph:{dest}"):
+            return str(dest)
         counts = self._write_forcegraph(dest, nodes, edges, resolved_edges, analysis, layers or {}, findings or [], "index.html", content_map)
         return str(dest) if counts else None
-
 
     def _maybe_write_graphrag(
         self,
@@ -1883,8 +2118,8 @@ class readmenatorApplication:
         if "## 1." not in text:
             nodes, edges, content_map = self._scan_with_content(target_dir)
             resolved = self._last_resolved_edges
-            analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-            layers = LayerDetector().detect(nodes, edges)
+            analysis = self._analyze_graph(nodes, edges, resolved)
+            layers = self._detect_layers(nodes, edges)
             analysis_v2 = self._deep_runner.run(nodes, edges, resolved, layers, content_map)
             findings = self._factory.security.scan(root) if self._config.SECURITY_ENABLED else []
             self._maybe_write_memory(root, nodes, analysis, analysis_v2, findings, content_map)
@@ -1930,7 +2165,9 @@ class readmenatorApplication:
             self.memory(str(root))
         return self._factory.hebbian.recall(str(root), query, top_k, reinforce_winners)
 
-    def publish_doc_branch(self, target_dir: str, push: bool = True, dry_run: bool = False) -> DocsBranchResult:
+    def publish_doc_branch(
+        self, target_dir: str, push: bool = True, dry_run: bool = False, enable_pages: bool = False,
+    ) -> DocsBranchResult:
         """Stage the static site into the dedicated docs branch.
 
         After a successful run with a known Pages URL the README injection
@@ -1942,13 +2179,21 @@ class readmenatorApplication:
             target_dir: Project root directory.
             push: Push the branch to the origin remote (ignored in dry runs).
             dry_run: Stage into DOC_DRY_RUN_DIR without git calls.
+            enable_pages: After a push, make GitHub Pages serve the branch.
 
         Returns:
             DocsBranchResult describing the outcome.
         """
         root = Path(target_dir).resolve()
+        if not dry_run:
+            self._factory.docbranch.ensure_gitattributes(str(root))
         result = self._factory.docbranch.publish(str(root), push=push, dry_run=dry_run)
-        url = result.pages_url
+        if result.committed:
+            self._migrate_docs(root)
+        if result.pushed and enable_pages:
+            _enabled, detail = self._factory.docbranch.enable_pages(str(root))
+            result.message += f"\n{detail}"
+        url = self._factory.docbranch.published_url(str(root)) if result.committed else ""
         if url:
             try:
                 self._factory.readme_injector.inject(str(root), url)
@@ -2044,8 +2289,8 @@ class readmenatorApplication:
         root = Path(target_dir).resolve()
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved)
+        layers = self._detect_layers(nodes, edges)
         findings = self._factory.security.scan(root) if self._config.SECURITY_ENABLED else []
         analysis_v2 = self._deep_runner.run(nodes, edges, resolved, layers, content_map)
         index = self._factory.graphrag.build(
@@ -2097,7 +2342,7 @@ class readmenatorApplication:
     def audit_deep(self, target_dir: str) -> AnalysisResultV2:
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved_edges = self._last_resolved_edges
-        layers = LayerDetector().detect(nodes, edges)
+        layers = self._detect_layers(nodes, edges)
         result = self._deep_runner.run(nodes, edges, resolved_edges, layers, content_map)
         if result.taint:
             logger.info("Taint paths: %d", len(result.taint.paths))
@@ -2148,7 +2393,7 @@ class readmenatorApplication:
     def lint(self, target_dir: str) -> List[LinterViolation]:
         nodes, edges, content_map = self._scan_with_content(target_dir)
         resolved_edges = self._last_resolved_edges
-        layers = LayerDetector().detect(nodes, edges)
+        layers = self._detect_layers(nodes, edges)
         linter = ArchitectureLinter(self._config)
         violations = linter.lint(nodes, edges, resolved_edges, layers, content_map)
         error_count = sum(1 for v in violations if v.severity == "error")
@@ -2171,8 +2416,8 @@ class readmenatorApplication:
     def generate_cursorrules(self, target_dir: str) -> str:
         nodes, edges = self._scan(target_dir)
         resolved_edges = self._last_resolved_edges
-        analysis = self._factory.analyzer.analyze(nodes, edges, resolved_edges)
-        layers = LayerDetector().detect(nodes, edges)
+        analysis = self._analyze_graph(nodes, edges, resolved_edges)
+        layers = self._detect_layers(nodes, edges)
         linter = ArchitectureLinter(self._config)
         violations = linter.lint(nodes, edges, resolved_edges, layers)
         generator = CursorRulesGenerator(self._config)

@@ -503,6 +503,10 @@ class Config:
     VIDEO_ENABLED: bool = True
 
     VIDEO_OUTPUT: str = "readmenator.mp4"
+    """Reuse the existing video on a rebuild when nothing it shows changed."""
+    VIDEO_REUSE_UNCHANGED: bool = True
+    """Cache record holding the fingerprint of the last rendered video."""
+    VIDEO_STATE_FILENAME: str = "video.json"
 
     VIDEO_WIDTH: int = 1280
 
@@ -853,6 +857,8 @@ class Config:
     VIDEO_HISTORY_MAX_FILES: int = 500
 
     VIDEO_HISTORY_TIMEOUT_S: int = 30
+    """Cache record of parsed historical file versions (empty = no cache)."""
+    VIDEO_HISTORY_CACHE_FILENAME: str = "history.json"
 
     VIDEO_GROWTH_BIRTH_S: float = 0.9
 
@@ -1514,6 +1520,31 @@ class Config:
     DOC_BRANCH_TIMEOUT_S: int = 120
 
     DOC_BRANCH_COMMIT_MESSAGE: str = "readmenator: publish documentation site"
+
+    """Commit the documentation to DOC_BRANCH_NAME on every rebuild of a git checkout."""
+    DOC_BRANCH_ON_REBUILD: bool = True
+
+    """On rebuild, push the branch once it exists on the remote (the first push is explicit)."""
+    DOC_BRANCH_AUTO_PUSH: bool = True
+
+    """Stop tracking generated documentation in the code branch (files stay on disk)."""
+    DOC_BRANCH_MIGRATE: bool = True
+
+    """Output folders published beside the site: (Config field, folder in the branch)."""
+    DOC_BRANCH_FOLDERS: Tuple[Tuple[str, str], ...] = (
+        ("APIDOCS_OUTPUT_DIR", "apidocs"),
+        ("COMPONENTS_OUTPUT_DIR", "diagrams"),
+        ("GRAPHRAG_OUTPUT_DIR", "graphrag"),
+    )
+
+    """Config fields naming the outputs that leave the code branch on migration."""
+    DOC_BRANCH_MOVED_OUTPUTS: Tuple[str, ...] = (
+        "APIDOCS_OUTPUT_DIR", "COMPONENTS_OUTPUT_DIR", "GRAPHRAG_OUTPUT_DIR",
+        "DIAGRAM_OUTPUT_DIR", "SITE_DIR", "CACHE_DIR", "DOC_DRY_RUN_DIR",
+        "GH_WIKI_DRY_RUN_DIR", "VIDEO_OUTPUT", "SITE_VIDEO_POSTER_FILENAME",
+    )
+
+    GITIGNORE_FILENAME: str = ".gitignore"
 
     DOC_PAGES_URL: str = ""
 

@@ -7,6 +7,7 @@ and know whether the knowledge base is stale before trusting it.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Dict, Optional
 
@@ -14,6 +15,22 @@ _REF_PREFIX = "ref: "
 _GITDIR_PREFIX = "gitdir: "
 _HEADS_PREFIX = "refs/heads/"
 _MAX_META_BYTES = 65536
+_GIT_ENV_KEYS = (
+    "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
+    "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+)
+
+
+def clean_git_env() -> Dict[str, str]:
+    """Return the environment for git calls without repository overrides.
+
+    An inherited ``GIT_DIR`` or ``GIT_INDEX_FILE`` (set inside hooks) could
+    otherwise point a command at another repository or index.
+
+    Returns:
+        Copy of the process environment, safe to pass to git.
+    """
+    return {key: value for key, value in os.environ.items() if key not in _GIT_ENV_KEYS}
 
 
 def _read_small(path: Path) -> str:

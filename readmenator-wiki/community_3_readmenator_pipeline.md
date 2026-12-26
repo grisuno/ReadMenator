@@ -1,14 +1,14 @@
 # readmenator: _pipeline
 
-*Community 3 | 25 files | cohesion 0.33*
+*Community 3 | 25 files | cohesion 0.35*
 
 ## Definition
 
-This community groups 25 file(s) rooted at `readmenator` with dominant language py (cohesion 0.33). Central symbols: `AgentOutputGenerator`, `AnalyzerFactory`, `ComponentDiagramBuilder`, `DeclaredRule`, `DeepAnalysisRunner`, `DocsIssue`, `DocsManifest`, `DocsQualityChecker`. Core file: `tests/test_security.py` (68 symbols). Documented purpose: Agent-friendly output generator for ReadMenator.  Generates grep-optimized, flat-markdown files in a dedicated output directory.  File names for per-subsystem f.
+This community groups 25 file(s) rooted at `readmenator` with dominant language py (cohesion 0.35). Central symbols: `AgentOutputGenerator`, `AnalyzerFactory`, `ComponentDiagramBuilder`, `DeclaredRule`, `DeepAnalysisRunner`, `DocsBranchPublisher`, `DocsBranchResult`, `DocsIssue`. Core file: `tests/test_agent_friendliness.py` (59 symbols). Documented purpose: Agent-friendly output generator for ReadMenator.  Generates grep-optimized, flat-markdown files in a dedicated output directory.  File names for per-subsystem f.
 
 ## Files
 
-### `readmenator` (17 files)
+### `readmenator` (20 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
@@ -16,27 +16,27 @@ This community groups 25 file(s) rooted at `readmenator` with dominant language 
 | `readmenator/_analyzer.py` | py | utility | 23 | yes |
 | `readmenator/_cache.py` | py | infrastructure | 14 | yes |
 | `readmenator/_components.py` | py | presentation | 25 | yes |
+| `readmenator/_docbranch.py` | py | utility | 28 | yes |
+| `readmenator/_docmigrate.py` | py | utility | 9 | yes |
 | `readmenator/_docscheck.py` | py | utility | 17 | yes |
 | `readmenator/_folder_readme.py` | py | utility | 7 | yes |
 | `readmenator/_gh_wiki.py` | py | utility | 18 | yes |
-| `readmenator/_gitmeta.py` | py | utility | 4 | yes |
+| `readmenator/_gitmeta.py` | py | utility | 5 | yes |
 | `readmenator/_hebbian.py` | py | utility | 12 | yes |
 | `readmenator/_layers.py` | py | utility | 7 | yes |
+| `readmenator/_markedblock.py` | py | utility | 1 | yes |
 | `readmenator/_memory.py` | py | utility | 31 | yes |
-| `readmenator/_ollama.py` | py | utility | 7 | yes |
+| `readmenator/_pages.py` | py | presentation | 19 | yes |
 
-### `tests` (8 files)
+### `tests` (5 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `tests/test_agent_friendliness.py` | py | testing | 59 | yes |
-| `tests/test_analyzer.py` | py | testing | 14 | yes |
+| `tests/test_docbranch.py` | py | testing | 57 | yes |
 | `tests/test_folder_readme.py` | py | testing | 20 | yes |
 | `tests/test_hebbian.py` | py | testing | 20 | yes |
 | `tests/test_memory.py` | py | testing | 17 | yes |
-| `tests/test_ollama.py` | py | testing | 4 | yes |
-| `tests/test_security.py` | py | testing | 68 | yes |
-| `tests/test_wiki.py` | py | testing | 30 | no |
 
 *... and 5 more files in this community.*
 
@@ -76,14 +76,14 @@ This community groups 25 file(s) rooted at `readmenator` with dominant language 
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 61
-- Cross-boundary resolved imports (EXTRACTED): 105
+- Internal resolved imports (EXTRACTED): 64
+- Cross-boundary resolved imports (EXTRACTED): 111
 
 ## Connections
 
-- [EXTRACTED] depends_on community 1 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_components.py.
+- [EXTRACTED] depends_on community 2 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_components.py.
 - [EXTRACTED] depends_on community 3 <-> 0 (strength 0.9): Extracted import edge crosses communities: readmenator/_agent_output.py imports readmenator/_config.py.
-- [EXTRACTED] depends_on community 3 <-> 2 (strength 0.9): Extracted import edge crosses communities: readmenator/_agent_output.py imports readmenator/_models.py.
+- [EXTRACTED] depends_on community 3 <-> 1 (strength 0.9): Extracted import edge crosses communities: readmenator/_agent_output.py imports readmenator/_models.py.
 - [EXTRACTED] depends_on community 3 <-> 6 (strength 0.9): Extracted import edge crosses communities: readmenator/_agent_output.py imports readmenator/_resolver.py.
 - [EXTRACTED] depends_on community 3 <-> 5 (strength 0.9): Extracted import edge crosses communities: readmenator/_components.py imports readmenator/_symindex.py.
 - [EXTRACTED] depends_on community 4 <-> 3 (strength 0.9): Extracted import edge crosses communities: readmenator/_diagrams.py imports readmenator/_folder_readme.py.
@@ -91,15 +91,26 @@ This community groups 25 file(s) rooted at `readmenator` with dominant language 
 ## Risks
 
 - [taint high] `readmenator/_diagrams.py` -> `readmenator/_folder_readme.py` via `subprocess` (1 hops)
+- [taint high] `readmenator/_docbranch.py` -> `readmenator/_docbranch.py` via `subprocess` (0 hops)
+- [taint high] `readmenator/_docbranch.py` -> `readmenator/_config.py` via `subprocess` (1 hops)
 - [taint high] `readmenator/_docbranch.py` -> `readmenator/_gitmeta.py` via `subprocess` (1 hops)
+- [taint high] `readmenator/_docbranch.py` -> `readmenator/_markedblock.py` via `subprocess` (1 hops)
+- [taint high] `readmenator/_docmigrate.py` -> `readmenator/_docmigrate.py` via `subprocess` (0 hops)
+- [taint high] `readmenator/_docmigrate.py` -> `readmenator/_config.py` via `subprocess` (1 hops)
+- [taint high] `readmenator/_docmigrate.py` -> `readmenator/_folder_readme.py` via `subprocess` (1 hops)
+- [taint high] `readmenator/_docmigrate.py` -> `readmenator/_gitmeta.py` via `subprocess` (1 hops)
+- [taint high] `readmenator/_docmigrate.py` -> `readmenator/_markedblock.py` via `subprocess` (1 hops)
+- [taint high] `readmenator/_docmigrate.py` -> `readmenator/_pages.py` via `subprocess` (1 hops)
 - [layer strict] `tests/test_components.py` (testing) -> `readmenator/_components.py` (presentation)
+- [layer strict] `tests/test_docbranch.py` (testing) -> `readmenator/_pages.py` (presentation)
 - [layer strict] `tests/test_folder_readme.py` (testing) -> `readmenator/_components.py` (presentation)
+- [layer strict] `tests/test_pages.py` (testing) -> `readmenator/_pages.py` (presentation)
 
 ## Open Questions
 
-- Why do 1 file(s) lack file-level docs (e.g. `tests/test_wiki.py`)? What purpose do they serve?
+- Is the dangerous import `subprocess` in `readmenator/_docbranch.py` still required, or can it be isolated?
 - What would break if the most connected file in readmenator: _pipeline changed?
-- Should readmenator: _pipeline be split, given cohesion 0.33?
+- Should readmenator: _pipeline be split, given cohesion 0.35?
 
 ## Sources
 
@@ -107,20 +118,20 @@ This community groups 25 file(s) rooted at `readmenator` with dominant language 
 - `readmenator/_analyzer.py`
 - `readmenator/_cache.py`
 - `readmenator/_components.py`
+- `readmenator/_docbranch.py`
+- `readmenator/_docmigrate.py`
 - `readmenator/_docscheck.py`
 - `readmenator/_folder_readme.py`
 - `readmenator/_gh_wiki.py`
 - `readmenator/_gitmeta.py`
 - `readmenator/_hebbian.py`
 - `readmenator/_layers.py`
+- `readmenator/_markedblock.py`
 - `readmenator/_memory.py`
-- `readmenator/_ollama.py`
+- `readmenator/_pages.py`
 - `readmenator/_pipeline.py`
 - `readmenator/_purpose.py`
 - `readmenator/_security.py`
 - `readmenator/_skill_installer.py`
 - `readmenator/_wiki.py`
-- `tests/test_agent_friendliness.py`
-- `tests/test_analyzer.py`
-- `tests/test_folder_readme.py`
 - *... and 5 more*

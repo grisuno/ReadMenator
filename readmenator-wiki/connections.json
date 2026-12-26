@@ -1,6 +1,6 @@
 [
   {
-    "community_a": 1,
+    "community_a": 2,
     "community_b": 0,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_config.py.",
@@ -8,7 +8,7 @@
     "confidence": "EXTRACTED"
   },
   {
-    "community_a": 1,
+    "community_a": 2,
     "community_b": 4,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_project_config.py.",
@@ -16,7 +16,7 @@
     "confidence": "EXTRACTED"
   },
   {
-    "community_a": 1,
+    "community_a": 2,
     "community_b": 3,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_components.py.",
@@ -24,7 +24,7 @@
     "confidence": "EXTRACTED"
   },
   {
-    "community_a": 1,
+    "community_a": 2,
     "community_b": 5,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_symindex.py.",
@@ -32,8 +32,8 @@
     "confidence": "EXTRACTED"
   },
   {
-    "community_a": 1,
-    "community_b": 2,
+    "community_a": 2,
+    "community_b": 1,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/__init__.py imports readmenator/_models.py.",
     "strength": 0.9,
@@ -49,7 +49,7 @@
   },
   {
     "community_a": 3,
-    "community_b": 2,
+    "community_b": 1,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/_agent_output.py imports readmenator/_models.py.",
     "strength": 0.9,
@@ -65,7 +65,7 @@
   },
   {
     "community_a": 0,
-    "community_b": 2,
+    "community_b": 1,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/_analytics.py imports readmenator/_models.py.",
     "strength": 0.9,
@@ -81,7 +81,7 @@
   },
   {
     "community_a": 5,
-    "community_b": 2,
+    "community_b": 1,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/_apidocs.py imports readmenator/_models.py.",
     "strength": 0.9,
@@ -96,7 +96,7 @@
     "confidence": "EXTRACTED"
   },
   {
-    "community_a": 1,
+    "community_a": 2,
     "community_b": 6,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/_app.py imports readmenator/_resolver.py.",
@@ -129,7 +129,7 @@
   },
   {
     "community_a": 4,
-    "community_b": 2,
+    "community_b": 1,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: readmenator/_diagrams.py imports readmenator/_models.py.",
     "strength": 0.9,
@@ -153,9 +153,9 @@
   },
   {
     "community_a": 6,
-    "community_b": 2,
+    "community_b": 1,
     "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: readmenator/_scanner.py imports readmenator/_models.py.",
+    "explanation": "Extracted import edge crosses communities: readmenator/_githistory.py imports readmenator/_models.py.",
     "strength": 0.9,
     "confidence": "EXTRACTED"
   }

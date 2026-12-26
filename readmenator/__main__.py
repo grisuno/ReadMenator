@@ -70,7 +70,7 @@ def build_parser() -> argparse.ArgumentParser:
             "  memory                  Print readmenator-agent/MEMORY.md (rules, workflow, session log)\n"
             "  remember \"<note>\"       Append to the MEMORY.md session log (--kind decision|business|... --sem \"syn1, syn2\")\n"
             "  recall \"<query>\"        Zero-inference recall over MEMORY.md notes (sem seeds + Hebbian co-activation)\n"
-            "  doc-branch              Stage docs/ into the docs git branch for GitHub Pages (--dry-run, --no-push)\n"
+            "  doc-branch              Publish the generated docs in their own git branch (--enable-pages, --dry-run, --no-push)\n"
             "  pages-gh                Deploy docs/ to GitHub Pages with gh (--enable, --watch, --domain D, --dry-run)\n"
             "  docs-check              Lint documentation links, anchors, staleness, placeholders (--authored, --site, --manifest, --strict)\n"
             "  skills [--target DIR]   Install agent skills (default .claude/skills)\n"
@@ -460,7 +460,9 @@ def main() -> None:
         elif command == "doc-branch":
             dry_run = "--dry-run" in sys.argv
             push = "--no-push" not in sys.argv
-            result = app.publish_doc_branch(target, push=push, dry_run=dry_run)
+            result = app.publish_doc_branch(
+                target, push=push, dry_run=dry_run, enable_pages="--enable-pages" in sys.argv,
+            )
             print(result.message)
             return
         elif command == "pages-gh":

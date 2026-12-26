@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -167,6 +167,9 @@ class ReadmeInjector:
         readme_developers_line: str = "",
         readme_regen_command: str = "",
         docs_branch: str = "docs",
+        flows_output: str = "flows.html",
+        maps_subdir: str = "maps",
+        site_video: str = "readmenator.mp4",
     ) -> None:
         """Initialise the injector with output locations.
 
@@ -194,6 +197,9 @@ class ReadmeInjector:
             readme_developers_line: Override for the closing developers line ("" = built-in).
             readme_regen_command: Override for the rebuild command ("" = built-in).
             docs_branch: Git branch the deployed docs site lives in.
+            flows_output: Execution flow page filename.
+            maps_subdir: Folder of the interactive pages inside the site.
+            site_video: Overview video filename inside the site.
         """
         self._kb_filename = kb_filename
         self._agent_output_dir = agent_output_dir
@@ -218,6 +224,9 @@ class ReadmeInjector:
         self._readme_developers_line = readme_developers_line
         self._readme_regen_command = readme_regen_command
         self._docs_branch = docs_branch
+        self._flows_output = flows_output
+        self._maps_subdir = maps_subdir.strip("/")
+        self._site_video = site_video
 
     def inject(self, project_root: str, docs_site_url: str = "") -> bool:
         """Inject or refresh the knowledge base section in the README.
@@ -367,6 +376,49 @@ class ReadmeInjector:
                 return path
         return None
 
+    def _live_pages(self, site_url: str) -> List[Tuple[str, str]]:
+        """Return the deployed pages worth a direct link.
+
+        Args:
+            site_url: Deployed site URL with a trailing slash.
+
+        Returns:
+            Pairs of (label, absolute URL).
+        """
+        maps = f"{site_url}{self._maps_subdir}/" if self._maps_subdir else site_url
+        return [
+            ("Gallery", site_url),
+            ("Force graph 2D/3D", maps + self._forcegraph_output),
+            ("Edge bundles", maps + self._bundlegraph_output),
+            ("Execution flows", maps + self._flows_output),
+            ("Architecture map", f"{maps}architecture.html"),
+            ("Components", f"{maps}components.html"),
+            ("API reference", f"{site_url}apidocs/index.html"),
+            ("Overview video", site_url + self._site_video),
+        ]
+
+    def _link_to_site(self, text: str, site_url: str) -> str:
+        """Point links of outputs that live in the docs branch at the deployed site.
+
+        Args:
+            text: Markdown injection block with repository-relative links.
+            site_url: Deployed site URL with a trailing slash.
+
+        Returns:
+            Block whose moved outputs open on the published site.
+        """
+        moved = {
+            f"{self._maps_output_dir}/": site_url,
+            f"{self._pages_dir}/": site_url,
+            f"{self._apidocs_output_dir}/": f"{site_url}apidocs/index.html",
+            f"{self._components_output_dir}/": f"{site_url}diagrams/index.html",
+            f"{self._graphrag_output_dir}/": f"{site_url}graphrag/index.json",
+            self._video_output: site_url + self._site_video,
+        }
+        for path, target in moved.items():
+            text = text.replace(f"](./{path})", f"]({target})")
+        return text
+
     def _build_injection(self, suffix: str, docs_site_url: str = "") -> str:
         """Build the injection text for a README suffix.
 
@@ -390,11 +442,12 @@ class ReadmeInjector:
             )
             bullet = ""
             if docs_site_url:
-                url = docs_site_url.replace("{", "{{").replace("}", "}}")
+                url = docs_site_url.rstrip("/") + "/"
                 bullet = (
                     f"- **Docs site**: `{url} <{url}>`_ -- Deployed documentation "
                     f"(GitHub Pages from the `{self._docs_branch}` branch): interactive maps, "
                     "API browser, video, and every document in the drawer.\n"
+                    + "".join(f"  `{label} <{link}>`__\n" for label, link in self._live_pages(url))
                 )
         else:
             intro = self._readme_intro.strip() or _README_INTRO_DEFAULT
@@ -408,11 +461,12 @@ class ReadmeInjector:
             )
             bullet = ""
             if docs_site_url:
-                url = docs_site_url.replace("{", "{{").replace("}", "}}")
+                url = docs_site_url.rstrip("/") + "/"
                 bullet = (
                     f"- **[Docs site]({url})** -- Deployed documentation (GitHub Pages from the "
                     f"`{self._docs_branch}` branch): interactive maps, API browser, video, and "
-                    "every document in the drawer.\n"
+                    "every document in the drawer.\n  "
+                    + " · ".join(f"[{label}]({link})" for label, link in self._live_pages(url)) + "\n"
                 )
         kwargs = dict(
             anchor_start=_ANCHOR_START,
@@ -446,4 +500,5 @@ class ReadmeInjector:
         )
         if is_rst:
             return _INJECTION_TEXT_RST.format(**kwargs)
-        return _INJECTION_TEXT_MD.format(**kwargs)
+        text = _INJECTION_TEXT_MD.format(**kwargs)
+        return self._link_to_site(text, docs_site_url.rstrip("/") + "/") if docs_site_url else text

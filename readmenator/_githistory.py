@@ -16,27 +16,25 @@ reachable history simply produce an empty timeline.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
-import os
 import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 from readmenator._config import Config
+from readmenator._gitmeta import clean_git_env
+from readmenator._models import Edge
 from readmenator._resolver import ImportResolver
 from readmenator._scanner import PolyglotScanner
 
 logger = logging.getLogger(__name__)
 
 _REF_FORMAT = "%(refname:short)\t%(objectname)\t%(*objectname)\t%(creatordate:short)\t%(subject)"
-
-_GIT_ENV_KEYS = (
-    "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
-    "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
-)
 
 
 @dataclass(frozen=True)
@@ -64,6 +62,18 @@ class HistoryRelease:
     links: Tuple[Tuple[str, str], ...]
 
 
+class ParsedBlob(NamedTuple):
+    """What the timeline needs from one parsed file version.
+
+    Attributes:
+        symbol_count: Symbols defined in the file.
+        imports: Raw import edges of the file.
+    """
+
+    symbol_count: int
+    imports: Tuple[Edge, ...]
+
+
 class GitHistoryReader:
     """Read release snapshots from a git repository (read-only).
 
@@ -77,6 +87,8 @@ class GitHistoryReader:
         """Initialise the reader with configuration and optional runner."""
         self._config = config
         self._runner = runner
+        self._parsed: Dict[Tuple[str, str], Optional[ParsedBlob]] = {}
+        self._used: Set[Tuple[str, str]] = set()
 
     def available(self, project_root: str) -> bool:
         """Return ``True`` when the target looks like a readable git checkout.
@@ -129,12 +141,85 @@ class GitHistoryReader:
                 step = (len(entries) - 1) / (limit - 1)
                 picked = [int(round(index * step)) for index in range(limit)]
                 entries = [entries[min(len(entries) - 1, picked_index)] for picked_index in picked]
+        cached = self._load_parsed(root)
         releases: List[HistoryRelease] = []
         for label, ref, commit, date in entries:
             release = self._snapshot(root, label, ref, commit, date)
             if release is not None:
                 releases.append(release)
+        if self._used - cached:
+            self._save_parsed(root)
         return releases
+
+    def _cache_path(self, root: Path) -> Optional[Path]:
+        """Return the parsed-version cache file, or None when disabled or unsafe."""
+        name = self._config.VIDEO_HISTORY_CACHE_FILENAME.strip()
+        if not name:
+            return None
+        path = root / self._config.CACHE_DIR / name
+        return None if path.is_symlink() or path.parent.is_symlink() else path
+
+    def _cache_key(self) -> str:
+        """Digest the settings and parser sources that shape a parsed version."""
+        cfg = self._config
+        digest = hashlib.sha256(repr((
+            cfg.PRIVACY_MODE, cfg.MAX_FILE_SIZE_MB, cfg.SCAN_MODE, sorted(cfg.IGNORE_DIRS),
+        )).encode("utf-8"))
+        package = Path(__file__).resolve().parent
+        for source in [package / "_scanner.py", *sorted((package / "parsers").glob("*.py"))]:
+            digest.update(source.read_bytes())
+        return digest.hexdigest()
+
+    def _load_parsed(self, root: Path) -> Set[Tuple[str, str]]:
+        """Load file versions parsed by earlier runs.
+
+        A blob never changes, so a cached version stays valid until the
+        parsers or the scan settings do. Any malformed record is ignored.
+
+        Args:
+            root: Repository root.
+
+        Returns:
+            Keys restored from the cache.
+        """
+        path = self._cache_path(root)
+        if path is None or not path.is_file():
+            return set()
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+            if record["key"] != self._cache_key():
+                return set()
+            restored: Dict[Tuple[str, str], Optional[ParsedBlob]] = {}
+            for sha, file_id, symbols, imports in record["versions"]:
+                restored[(sha, file_id)] = None if symbols is None else ParsedBlob(
+                    symbol_count=int(symbols),
+                    imports=tuple(Edge(file_id, str(target), "imports") for target in imports),
+                )
+        except (OSError, ValueError, KeyError, TypeError):
+            return set()
+        self._parsed.update(restored)
+        return set(restored)
+
+    def _save_parsed(self, root: Path) -> None:
+        """Persist the file versions this timeline used (never fatal).
+
+        Args:
+            root: Repository root.
+        """
+        path = self._cache_path(root)
+        if path is None:
+            return
+        versions = []
+        for sha, file_id in sorted(self._used):
+            blob = self._parsed[(sha, file_id)]
+            versions.append([sha, file_id, None, []] if blob is None else
+                            [sha, file_id, blob.symbol_count, [edge.target for edge in blob.imports]])
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"key": self._cache_key(), "versions": versions}, separators=(",", ":")),
+                            encoding="utf-8")
+        except OSError:
+            logger.debug("History cache not written", exc_info=True)
 
     def _entries(self, root: Path) -> List[Tuple[str, str, str, str]]:
         """Collect ``(label, ref, commit, date)`` points of the timeline."""
@@ -209,26 +294,45 @@ class GitHistoryReader:
         sources = self._source_files(tree)
         if not sources:
             return None
-        blobs = self._blobs(root, [sha for sha, _path in sources])
-        contents: Dict[str, str] = {}
-        max_bytes = int(self._config.MAX_FILE_SIZE_MB * 1024 * 1024)
-        for sha, path in sources:
-            blob = blobs.get(sha)
-            if blob is None or len(blob) > max_bytes:
-                continue
-            contents[path] = blob.decode("utf-8", "ignore")
-        if not contents:
+        self._parse_new(root, sources)
+        self._used.update(sources)
+        parsed = {path: self._parsed[(sha, path)] for sha, path in sources}
+        file_ids = sorted(path for path, blob in parsed.items() if blob is not None)
+        if not file_ids:
             return None
-        scanner = PolyglotScanner(self._config)
-        nodes, edges, _content = scanner.scan_contents(contents)
-        file_ids = sorted(contents)
+        edges = [edge for path in file_ids for edge in parsed[path].imports]
         links = self._resolve_links(file_ids, edges, root)
-        symbols = sum(len(node.symbols) for node in nodes)
+        symbols = sum(parsed[path].symbol_count for path in file_ids)
         return HistoryRelease(
             label=label, ref=ref, commit=commit, date=date,
             file_ids=tuple(file_ids), symbol_count=symbols,
             import_count=len(links), links=tuple(links),
         )
+
+    def _parse_new(self, root: Path, sources: Sequence[Tuple[str, str]]) -> None:
+        """Read and parse the file versions no earlier release contained.
+
+        Consecutive releases share almost every blob, so each version is
+        parsed once for the whole timeline instead of once per release.
+
+        Args:
+            root: Repository root.
+            sources: ``(blob_sha, path)`` pairs of one release.
+        """
+        missing = [item for item in sources if item not in self._parsed]
+        blobs = self._blobs(root, sorted({sha for sha, _path in missing}))
+        max_bytes = int(self._config.MAX_FILE_SIZE_MB * 1024 * 1024)
+        scanner = PolyglotScanner(self._config)
+        for sha, path in missing:
+            blob = blobs.get(sha)
+            if blob is None or len(blob) > max_bytes:
+                self._parsed[(sha, path)] = None
+                continue
+            nodes, edges, _content = scanner.scan_contents({path: blob.decode("utf-8", "ignore")})
+            self._parsed[(sha, path)] = ParsedBlob(
+                symbol_count=sum(len(node.symbols) for node in nodes),
+                imports=tuple(edge for edge in edges if edge.relation == "imports"),
+            )
 
     def _resolve_links(
         self, file_ids: Sequence[str], edges: Sequence[Any], root: Path,
@@ -324,18 +428,10 @@ class GitHistoryReader:
                 stdin=stdin_file if stdin_file is not None else subprocess.DEVNULL,
                 stdout=stdout_file if stdout_file is not None else subprocess.PIPE,
                 stderr=subprocess.PIPE, timeout=timeout, check=False,
-                env=self._git_env(),
+                env=clean_git_env(),
             )
         except (OSError, subprocess.SubprocessError):
             return None
-
-    @staticmethod
-    def _git_env() -> Dict[str, str]:
-        """Return the environment for git calls, without repository overrides."""
-        env = dict(os.environ)
-        for key in _GIT_ENV_KEYS:
-            env.pop(key, None)
-        return env
 
     @staticmethod
     def _version_label(ref: str) -> str:

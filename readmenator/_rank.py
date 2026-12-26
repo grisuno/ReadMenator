@@ -314,7 +314,7 @@ def build_seeds_from_query(
         return {}
 
     mass = 1.0 / len(matched)
-    return {nid: mass for nid in matched}
+    return {nid: mass for nid in sorted(matched)}
 
 
 def build_seeds_for_context(
@@ -347,7 +347,7 @@ def build_seeds_for_context(
         return {}
 
     mass = 1.0 / len(matched)
-    return {nid: mass for nid in matched}
+    return {nid: mass for nid in sorted(matched)}
 
 
 @dataclass

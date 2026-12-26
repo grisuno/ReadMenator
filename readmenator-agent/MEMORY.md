@@ -2,19 +2,19 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 173 files at commit `3c28c5cdb01a`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 177 files at commit `28025c3bbde9`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
 - What it is: A token-free, offline, production-grade polyglot codebase knowledge graph & architectural analyzer. (`README.md:7`)
-- Domain vocabulary (term, files): `readmenator` (118), `file` (105), `graph` (79), `files` (74), `project` (69), `node` (67), `config` (65), `one` (64), `edges` (63), `symbols` (62), `set` (61), `path` (59), `build` (58), `text` (58), `without` (57)
-- Subsystem `readmenator: _dataflow`: 35 files, core `readmenator/_dataflow.py`: Procedural intra-function dataflow analysis for readmenator.
-- Subsystem `readmenator: _app`: 30 files, core `readmenator/_app.py`: Application orchestrator: scan, resolve, analyze, and write every output.
+- Domain vocabulary (term, files): `readmenator` (122), `file` (108), `graph` (80), `files` (78), `project` (72), `node` (68), `one` (66), `config` (66), `edges` (63), `set` (63), `path` (62), `without` (62), `symbols` (62), `build` (59), `text` (59)
+- Subsystem `readmenator: _uml`: 39 files, core `readmenator/_uml.py`: UML class diagram renderer (Mermaid classDiagram) and 12-language stub generator.
 - Subsystem `readmenator/parsers`: 30 files, core `readmenator/_models.py`: Data model types for the readmenator knowledge graph.
+- Subsystem `readmenator: _app`: 28 files, core `readmenator/_app.py`: Application orchestrator: scan, resolve, analyze, and write every output.
 - Subsystem `readmenator: _pipeline`: 25 files, core `readmenator/_pipeline.py`: AnalyzerFactory (lazy component construction) and DeepAnalysisRunner.
 - Subsystem `readmenator: _diagrams`: 20 files, core `readmenator/_diagrams.py`: Self-contained interactive system maps for the knowledge graph.
-- Subsystem `readmenator: _flowcharts`: 16 files, core `readmenator/_flowcharts.py`: Architecture and execution-flow Mermaid diagrams from static structure.
-- Subsystem `readmenator: _video`: 13 files, core `readmenator/_video.py`: Cinematic codebase overview video, general purpose.
+- Subsystem `readmenator: _flowcharts`: 17 files, core `readmenator/_flowcharts.py`: Architecture and execution-flow Mermaid diagrams from static structure.
+- Subsystem `readmenator: _video`: 14 files, core `readmenator/_video.py`: Cinematic codebase overview video, general purpose.
 - Business rules that the code cannot show live in section 7: record them there.
 
 ## 2. Workflow
@@ -80,7 +80,7 @@ Declared:
 
 Measured baseline:
 - Security findings at medium or above: 0 (see `readmenator-agent/SECURITY.md`); do not add new ones.
-- Dependency cycles: 0; layer violations: 12 (see `readmenator-agent/GOTCHAS.md`).
+- Dependency cycles: 0; layer violations: 13 (see `readmenator-agent/GOTCHAS.md`).
 
 ## 4. Style norms
 
@@ -98,7 +98,7 @@ Declared:
 - Each module gets its own logger via `logger = logging.getLogger(__name__)` (`CLAUDE.md:956`)
 
 Measured baseline:
-- py: 171 files, 3467 symbols; docstrings on 57% of symbols; functions snake_case (96%); types PascalCase (100%); median file 224 lines, max 4258.
+- py: 175 files, 3547 symbols; docstrings on 58% of symbols; functions snake_case (96%); types PascalCase (100%); median file 208 lines, max 4258.
 - js: 1 files, 35 symbols; docstrings on 100% of symbols; functions snake_case (80%); types PascalCase (40%); median file 5 lines, max 5.
 - sh: 1 files, 1 symbols; docstrings on 100% of symbols; functions snake_case (100%); median file 42 lines, max 42.
 - Tests: 63 files under tests; follow the existing naming (e.g. `test_agent_friendliness.py`).
@@ -123,7 +123,7 @@ Declared:
 
 Measured baseline:
 - Tests pass: `python -m pytest -q`.
-- Docstring coverage stays at or above 58%.
+- Docstring coverage stays at or above 59%.
 - No new security findings at medium or above (current: 0).
 - No new dependency cycles (current: 0).
 - Files stay under 300 lines where possible (`readmenator . lint`).

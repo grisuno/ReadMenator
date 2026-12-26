@@ -1,6 +1,31 @@
 # Subsystem: tests (page 3 of 5)
 Previous: [KB_tests_p2.md](KB_tests_p2.md)
 
+## tests/test_htmlpack.py
+- Doc: Contract tests for embedded page payload compression (readmenator/_htmlpack.py).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_inline_scripts` (function, line 47) `def _inline_scripts(document)`
+  - `_build_site` (function, line 52) `def _build_site(root, config)`
+  - `TestPayloadScriptContract` (class, line 68) `class TestPayloadScriptContract(TestCase)`
+  - `TestCompressedPagesContract` (class, line 140) `class TestCompressedPagesContract(TestCase)`
+  - `setUp` (method, line 71) `def setUp(self)`
+  - `test_htmlpack_small_payload_stays_plain_and_escaped` (method, line 77) `def test_htmlpack_small_payload_stays_plain_and_escaped(self)`
+  - `test_htmlpack_large_payload_is_gzip_base64_and_round_trips` (method, line 83) `def test_htmlpack_large_payload_is_gzip_base64_and_round_trips(self)`
+  - `test_htmlpack_compression_is_deterministic` (method, line 90) `def test_htmlpack_compression_is_deterministic(self)`
+  - `test_htmlpack_threshold_and_disable_flag` (method, line 95) `def test_htmlpack_threshold_and_disable_flag(self)`
+  - `test_htmlpack_plain_format_matches_legacy_serialization` (method, line 101) `def test_htmlpack_plain_format_matches_legacy_serialization(self)`
+  - `test_htmlpack_missing_or_empty_element_reads_none` (method, line 107) `def test_htmlpack_missing_or_empty_element_reads_none(self)`
+  - `test_htmlpack_browser_loader_decodes_both_encodings` (method, line 112) `def test_htmlpack_browser_loader_decodes_both_encodings(self)`
+  - `setUpClass` (method, line 144) `def setUpClass(cls)`
+  - `tearDownClass` (method, line 152) `def tearDownClass(cls)`
+  - `test_htmlpack_pages_compress_every_payload_when_forced` (method, line 156) `def test_htmlpack_pages_compress_every_payload_when_forced(self)`
+  - `test_htmlpack_pages_decode_identical_payloads` (method, line 162) `def test_htmlpack_pages_decode_identical_payloads(self)`
+  - `test_htmlpack_pages_boot_through_the_shared_loader` (method, line 169) `def test_htmlpack_pages_boot_through_the_shared_loader(self)`
+  - `test_htmlpack_pages_inline_scripts_are_valid_javascript` (method, line 177) `def test_htmlpack_pages_inline_scripts_are_valid_javascript(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_htmlpack.py`
+
 ## tests/test_integration.py
 - Layer: testing
 - Language: py
@@ -446,40 +471,6 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `test_extracts_class_inheritance` (method, line 155) `def test_extracts_class_inheritance(self)`
   - `test_extracts_function_calls` (method, line 160) `def test_extracts_function_calls(self)`
 - Depends on: `readmenator/_config.py`, `readmenator/parsers/__init__.py`
-
-## tests/test_parsers_property.py
-- Doc: Property-based contract tests for all 19 language parsers.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `_generate_multiline_code` (function, line 105) `def _generate_multiline_code(lines, line_strategy)`
-  - `_create_parser` (function, line 142) `def _create_parser(ext)`
-  - `TestParserHypothesisContract` (class, line 155) `class TestParserHypothesisContract(TestCase)`
-  - `TestPythonParserProperty` (class, line 288) `class TestPythonParserProperty(TestCase)`
-  - `test_never_crashes_on_malformed_code` (method, line 162) `def test_never_crashes_on_malformed_code(self, ext, code)`
-  - `test_never_crashes_on_unicode_code` (method, line 180) `def test_never_crashes_on_unicode_code(self, ext, code)`
-  - `test_empty_code_returns_empty_or_valid` (method, line 198) `def test_empty_code_returns_empty_or_valid(self, ext)`
-  - `test_whitespace_code_returns_empty_or_valid` (method, line 208) `def test_whitespace_code_returns_empty_or_valid(self, ext)`
-  - `test_never_crashes_on_many_lines` (method, line 220) `def test_never_crashes_on_many_lines(self, ext, lines)`
-  - `test_repeated_keywords_no_crash` (method, line 238) `def test_repeated_keywords_no_crash(self, ext)`
-  - `test_parser_imports_is_list_of_strings` (method, line 257) `def test_parser_imports_is_list_of_strings(self, ext)`
-  - `test_unknown_extension_returns_none` (method, line 269) `def test_unknown_extension_returns_none(self)`
-  - `_assert_valid_symbols` (method, line 275) `def _assert_valid_symbols(self, symbols)`
-  - `setUp` (method, line 291) `def setUp(self)`
-  - `test_python_never_crashes_on_weird_ascii` (method, line 296) `def test_python_never_crashes_on_weird_ascii(self, code)`
-  - `test_python_never_crashes_on_any_text` (method, line 310) `def test_python_never_crashes_on_any_text(self, code)`
-  - `_StrategyPlaceholder` (class, line 45) `class _StrategyPlaceholder`
-  - `_UnavailableStrategies` (class, line 60) `class _UnavailableStrategies`
-  - `given` (function, line 69) `def given()`
-  - `settings` (function, line 75) `def settings()`
-  - `__or__` (method, line 48) `def __or__(self, other)`
-  - `__ror__` (method, line 52) `def __ror__(self, other)`
-  - `map` (method, line 56) `def map(self)`
-  - `__getattr__` (method, line 63) `def __getattr__(self, name)`
-  - `wrapper` (function, line 71) `def wrapper(fn)`
-  - `wrapper` (function, line 77) `def wrapper(fn)`
-  - `builder` (function, line 65) `def builder()`
-- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/parsers/_c.py`, `readmenator/parsers/_csharp.py`, `readmenator/parsers/_dart.py`, `readmenator/parsers/_elixir.py`, `readmenator/parsers/_gdscript.py`, `readmenator/parsers/_go.py`, `readmenator/parsers/_java.py`, `readmenator/parsers/_javascript.py`, `readmenator/parsers/_kotlin.py`, `readmenator/parsers/_lua.py`, `readmenator/parsers/_nim.py`, `readmenator/parsers/_php.py`, `readmenator/parsers/_python.py`, `readmenator/parsers/_ruby.py`, `readmenator/parsers/_rust.py`, `readmenator/parsers/_scala.py`, `readmenator/parsers/_shell.py`, `readmenator/parsers/_swift.py`
 
 
 Next: [KB_tests_p4.md](KB_tests_p4.md)

@@ -494,6 +494,7 @@ class GraphAnalyzer:
             src_community = community_map.get(source)
             if src_community is None:
                 continue
+            reached = self._reach_communities(source, adjacency, community_map)
             for target in file_ids:
                 if source >= target:
                     continue
@@ -504,41 +505,45 @@ class GraphAnalyzer:
                 if pair in processed:
                     continue
                 processed.add(pair)
-                path_communities, distance = self._shortest_path_communities(
-                    source, target, adjacency, community_map
-                )
-                if distance is not None and distance >= threshold:
+                if target not in reached:
+                    continue
+                path_communities, distance = reached[target]
+                if distance >= threshold:
                     surprising.append((source, target, distance, path_communities))
 
         surprising.sort(key=lambda x: x[2], reverse=True)
         return surprising[: self._config.SURPRISING_CONNECTION_TOP_N]
 
-    def _shortest_path_communities(
-        self,
+    @staticmethod
+    def _reach_communities(
         source: str,
-        target: str,
         adjacency: Dict[str, Set[str]],
         community_map: Dict[str, int],
-    ) -> Tuple[Set[int], Optional[int]]:
-        """Find the shortest path and communities traversed."""
+    ) -> Dict[str, Tuple[Set[int], int]]:
+        """Walk the graph once from *source* and describe every shortest path.
+
+        Args:
+            source: Start file.
+            adjacency: Undirected import adjacency.
+            community_map: File to community id.
+
+        Returns:
+            Reachable file to (communities traversed, hop distance).
+        """
+        reached: Dict[str, Tuple[Set[int], int]] = {}
         visited: Set[str] = {source}
         queue: deque = deque([(source, 0, set())])
-        src_comm = community_map.get(source, -1)
-        communities_seen: Set[int] = {src_comm} if src_comm >= 0 else set()
-
         while queue:
-            current, distance, comms = queue.popleft()
-            cur_comm = community_map.get(current, -1)
-            if cur_comm >= 0:
-                comms = comms | {cur_comm}
-            if current == target:
-                return comms, distance
+            current, distance, communities = queue.popleft()
+            community = community_map.get(current, -1)
+            if community >= 0 and community not in communities:
+                communities = communities | {community}
+            reached[current] = (communities, distance)
             for neighbor in sorted(adjacency.get(current, set())):
                 if neighbor not in visited:
                     visited.add(neighbor)
-                    queue.append((neighbor, distance + 1, comms))
-
-        return communities_seen, None
+                    queue.append((neighbor, distance + 1, communities))
+        return reached
 
     def _suggest_questions(
         self,
