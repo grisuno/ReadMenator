@@ -216,94 +216,97 @@ Previous: [KB_readmenator_p3.md](KB_readmenator_p3.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `AnalyzerFactory` (class, line 72) `class AnalyzerFactory`
-  - `DeepAnalysisRunner` (class, line 533) `class DeepAnalysisRunner`
-  - `__init__` (method, line 80) `def __init__(self, config)`
-  - `scanner` (method, line 135) `def scanner(self)`
-  - `generator` (method, line 141) `def generator(self)`
-  - `analyzer` (method, line 147) `def analyzer(self)`
-  - `security` (method, line 153) `def security(self)`
-  - `exporter` (method, line 159) `def exporter(self)`
-  - `taint` (method, line 165) `def taint(self)`
-  - `dataflow` (method, line 171) `def dataflow(self)`
-  - `hotspots` (method, line 178) `def hotspots(self)`
-  - `layer_rules` (method, line 184) `def layer_rules(self)`
-  - `rule_gen` (method, line 190) `def rule_gen(self)`
-  - `sarif` (method, line 196) `def sarif(self)`
-  - `cpg` (method, line 202) `def cpg(self)`
-  - `layer_detector` (method, line 211) `def layer_detector(self)`
-  - `uml` (method, line 217) `def uml(self)`
-  - `wiki` (method, line 223) `def wiki(self)`
-  - `readme_injector` (method, line 230) `def readme_injector(self)`
-  - `agent_injector` (method, line 263) `def agent_injector(self)`
-  - `gh_wiki` (method, line 276) `def gh_wiki(self)`
-  - `agent_output` (method, line 283) `def agent_output(self)`
-  - `diagram_builder` (method, line 289) `def diagram_builder(self)`
-  - `diagram_renderer` (method, line 296) `def diagram_renderer(self)`
-  - `diagram_validator` (method, line 303) `def diagram_validator(self)`
-  - `diagram_publisher` (method, line 310) `def diagram_publisher(self)`
-  - `vis_renderer` (method, line 317) `def vis_renderer(self)`
-  - `video` (method, line 324) `def video(self)`
-  - `concepts` (method, line 331) `def concepts(self)`
-  - `forcegraph` (method, line 338) `def forcegraph(self)`
-  - `bundlegraph` (method, line 345) `def bundlegraph(self)`
-  - `analytics` (method, line 352) `def analytics(self)`
-  - `scantext` (method, line 359) `def scantext(self)`
-  - `provenance` (method, line 366) `def provenance(self)`
-  - `exclusions` (method, line 373) `def exclusions(self)`
-  - `embedder` (method, line 380) `def embedder(self)`
-  - `graphrag` (method, line 387) `def graphrag(self)`
-  - `graphrag_store` (method, line 394) `def graphrag_store(self)`
-  - `memory` (method, line 401) `def memory(self)`
-  - `hebbian` (method, line 408) `def hebbian(self)`
-  - `docbranch` (method, line 415) `def docbranch(self)`
-  - `docmigrate` (method, line 422) `def docmigrate(self)`
-  - `pages` (method, line 429) `def pages(self)`
-  - `docscheck` (method, line 436) `def docscheck(self)`
-  - `skills` (method, line 443) `def skills(self)`
-  - `sourceview` (method, line 450) `def sourceview(self)`
-  - `symindex` (method, line 457) `def symindex(self)`
-  - `components` (method, line 464) `def components(self)`
-  - `folder_readme` (method, line 471) `def folder_readme(self)`
-  - `apidocs` (method, line 478) `def apidocs(self)`
-  - `apidocs_writer` (method, line 485) `def apidocs_writer(self)`
-  - `ollama` (method, line 492) `def ollama(self)`
-  - `build_typed_graph` (method, line 498) `def build_typed_graph(self, nodes, edges, resolved_edges)`
-  - `make_ranker` (method, line 508) `def make_ranker(self, typed_graph)`
-  - `last_category` (method, line 525) `def last_category(self)`
-  - `last_typed_graph` (method, line 529) `def last_typed_graph(self)`
-  - `__init__` (method, line 542) `def __init__(self, factory)`
-  - `run` (method, line 545) `def run(self, nodes, edges, resolved_edges, layers, content_map)`
-- Depends on: `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_bundlegraph.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_config.py`, `readmenator/_cpg.py`, `readmenator/_dataflow.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`, `readmenator/_docscheck.py`, `readmenator/_documentation.py`, `readmenator/_embed.py`, `readmenator/_exclusions.py`, `readmenator/_exporter.py`, `readmenator/_folder_readme.py`, `readmenator/_forcegraph.py`, `readmenator/_gh_wiki.py`, `readmenator/_graphrag.py`, `readmenator/_hebbian.py`, `readmenator/_hotspots.py`, `readmenator/_layer_rules.py`, `readmenator/_layers.py`, `readmenator/_memory.py`, `readmenator/_models.py`, `readmenator/_ollama.py`, `readmenator/_pages.py`, `readmenator/_provenance.py`, `readmenator/_rank.py`, `readmenator/_readme_injector.py`, `readmenator/_rule_gen.py`, `readmenator/_sarif.py`, `readmenator/_scanner.py`, `readmenator/_scantext.py`, `readmenator/_security.py`, `readmenator/_skill_installer.py`, `readmenator/_sourceview.py`, `readmenator/_symindex.py`, `readmenator/_taint.py`, `readmenator/_uml.py`, `readmenator/_video.py`, `readmenator/_wiki.py`
-- Imported by: `readmenator/_app.py`
+  - `AnalyzerFactory` (class, line 73) `class AnalyzerFactory`
+  - `DeepAnalysisRunner` (class, line 534) `class DeepAnalysisRunner`
+  - `__init__` (method, line 81) `def __init__(self, config)`
+  - `scanner` (method, line 136) `def scanner(self)`
+  - `generator` (method, line 142) `def generator(self)`
+  - `analyzer` (method, line 148) `def analyzer(self)`
+  - `security` (method, line 154) `def security(self)`
+  - `exporter` (method, line 160) `def exporter(self)`
+  - `taint` (method, line 166) `def taint(self)`
+  - `dataflow` (method, line 172) `def dataflow(self)`
+  - `hotspots` (method, line 179) `def hotspots(self)`
+  - `layer_rules` (method, line 185) `def layer_rules(self)`
+  - `rule_gen` (method, line 191) `def rule_gen(self)`
+  - `sarif` (method, line 197) `def sarif(self)`
+  - `cpg` (method, line 203) `def cpg(self)`
+  - `layer_detector` (method, line 212) `def layer_detector(self)`
+  - `uml` (method, line 218) `def uml(self)`
+  - `wiki` (method, line 224) `def wiki(self)`
+  - `readme_injector` (method, line 231) `def readme_injector(self)`
+  - `agent_injector` (method, line 264) `def agent_injector(self)`
+  - `gh_wiki` (method, line 277) `def gh_wiki(self)`
+  - `agent_output` (method, line 284) `def agent_output(self)`
+  - `diagram_builder` (method, line 290) `def diagram_builder(self)`
+  - `diagram_renderer` (method, line 297) `def diagram_renderer(self)`
+  - `diagram_validator` (method, line 304) `def diagram_validator(self)`
+  - `diagram_publisher` (method, line 311) `def diagram_publisher(self)`
+  - `vis_renderer` (method, line 318) `def vis_renderer(self)`
+  - `video` (method, line 325) `def video(self)`
+  - `concepts` (method, line 332) `def concepts(self)`
+  - `forcegraph` (method, line 339) `def forcegraph(self)`
+  - `bundlegraph` (method, line 346) `def bundlegraph(self)`
+  - `analytics` (method, line 353) `def analytics(self)`
+  - `scantext` (method, line 360) `def scantext(self)`
+  - `provenance` (method, line 367) `def provenance(self)`
+  - `exclusions` (method, line 374) `def exclusions(self)`
+  - `embedder` (method, line 381) `def embedder(self)`
+  - `graphrag` (method, line 388) `def graphrag(self)`
+  - `graphrag_store` (method, line 395) `def graphrag_store(self)`
+  - `memory` (method, line 402) `def memory(self)`
+  - `hebbian` (method, line 409) `def hebbian(self)`
+  - `docbranch` (method, line 416) `def docbranch(self)`
+  - `docmigrate` (method, line 423) `def docmigrate(self)`
+  - `pages` (method, line 430) `def pages(self)`
+  - `docscheck` (method, line 437) `def docscheck(self)`
+  - `skills` (method, line 444) `def skills(self)`
+  - `sourceview` (method, line 451) `def sourceview(self)`
+  - `symindex` (method, line 458) `def symindex(self)`
+  - `components` (method, line 465) `def components(self)`
+  - `folder_readme` (method, line 472) `def folder_readme(self)`
+  - `apidocs` (method, line 479) `def apidocs(self)`
+  - `apidocs_writer` (method, line 486) `def apidocs_writer(self)`
+  - `ollama` (method, line 493) `def ollama(self)`
+  - `build_typed_graph` (method, line 499) `def build_typed_graph(self, nodes, edges, resolved_edges)`
+  - `make_ranker` (method, line 509) `def make_ranker(self, typed_graph)`
+  - `last_category` (method, line 526) `def last_category(self)`
+  - `last_typed_graph` (method, line 530) `def last_typed_graph(self)`
+  - `__init__` (method, line 543) `def __init__(self, factory)`
+  - `run` (method, line 546) `def run(self, nodes, edges, resolved_edges, layers, content_map, progress)`
+  - `_step` (function, line 558) `def _step(fraction, label)`
+- Depends on: `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_bundlegraph.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_config.py`, `readmenator/_cpg.py`, `readmenator/_dataflow.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`, `readmenator/_docscheck.py`, `readmenator/_documentation.py`, `readmenator/_embed.py`, `readmenator/_exclusions.py`, `readmenator/_exporter.py`, `readmenator/_folder_readme.py`, `readmenator/_forcegraph.py`, `readmenator/_gh_wiki.py`, `readmenator/_graphrag.py`, `readmenator/_hebbian.py`, `readmenator/_hotspots.py`, `readmenator/_layer_rules.py`, `readmenator/_layers.py`, `readmenator/_memory.py`, `readmenator/_models.py`, `readmenator/_ollama.py`, `readmenator/_pages.py`, `readmenator/_progress.py`, `readmenator/_provenance.py`, `readmenator/_rank.py`, `readmenator/_readme_injector.py`, `readmenator/_rule_gen.py`, `readmenator/_sarif.py`, `readmenator/_scanner.py`, `readmenator/_scantext.py`, `readmenator/_security.py`, `readmenator/_skill_installer.py`, `readmenator/_sourceview.py`, `readmenator/_symindex.py`, `readmenator/_taint.py`, `readmenator/_uml.py`, `readmenator/_video.py`, `readmenator/_wiki.py`
+- Imported by: `readmenator/_app.py`, `tests/test_progress.py`
 
 ## readmenator/_progress.py
 - Doc: Single-line progress bar with percentage, elapsed time, and projected ETA.
 - Layer: utility
 - Language: py
 - Symbols:
-  - `format_duration` (function, line 15) `def format_duration(seconds)`
-  - `ProgressHandler` (class, line 32) `class ProgressHandler(StreamHandler)`
-  - `ProgressReporter` (class, line 52) `class ProgressReporter`
-  - `emit` (method, line 35) `def emit(self, record)`
-  - `__init__` (method, line 61) `def __init__(self, config, stream)`
-  - `__enter__` (method, line 82) `def __enter__(self)`
-  - `__exit__` (method, line 87) `def __exit__(self, exc_type, exc, tb)`
-  - `_attach` (method, line 94) `def _attach(self)`
-  - `_detach` (method, line 107) `def _detach(self)`
-  - `start` (method, line 118) `def start(self)`
-  - `_overall_fraction` (method, line 130) `def _overall_fraction(self)`
-  - `_eta_seconds` (method, line 138) `def _eta_seconds(self, elapsed, fraction)`
-  - `_render` (method, line 147) `def _render(self, final)`
-  - `_emit` (method, line 162) `def _emit(self, final, force)`
-  - `scan_total` (method, line 180) `def scan_total(self, total)`
-  - `scan_progress` (method, line 185) `def scan_progress(self, processed, scanned, total)`
-  - `set_stage` (method, line 200) `def set_stage(self, name, fraction)`
-  - `advance` (method, line 219) `def advance(self, name, fraction)`
-  - `finish` (method, line 233) `def finish(self)`
-  - `close` (method, line 245) `def close(self)`
+  - `format_duration` (function, line 16) `def format_duration(seconds)`
+  - `ProgressHandler` (class, line 33) `class ProgressHandler(StreamHandler)`
+  - `ProgressReporter` (class, line 53) `class ProgressReporter`
+  - `emit` (method, line 36) `def emit(self, record)`
+  - `__init__` (method, line 62) `def __init__(self, config, stream)`
+  - `__enter__` (method, line 86) `def __enter__(self)`
+  - `__exit__` (method, line 91) `def __exit__(self, exc_type, exc, tb)`
+  - `_attach` (method, line 98) `def _attach(self)`
+  - `_detach` (method, line 111) `def _detach(self)`
+  - `start` (method, line 122) `def start(self)`
+  - `_heartbeat` (method, line 141) `def _heartbeat(self)`
+  - `_stop_heartbeat` (method, line 148) `def _stop_heartbeat(self)`
+  - `_overall_fraction` (method, line 156) `def _overall_fraction(self)`
+  - `_eta_seconds` (method, line 164) `def _eta_seconds(self, elapsed, fraction)`
+  - `_render` (method, line 173) `def _render(self, final)`
+  - `_emit` (method, line 191) `def _emit(self, final, force)`
+  - `scan_total` (method, line 209) `def scan_total(self, total)`
+  - `scan_progress` (method, line 214) `def scan_progress(self, processed, scanned, total)`
+  - `set_stage` (method, line 229) `def set_stage(self, name, fraction, detail)`
+  - `advance` (method, line 251) `def advance(self, name, fraction, detail)`
+  - `finish` (method, line 273) `def finish(self)`
+  - `close` (method, line 286) `def close(self)`
 - Depends on: `readmenator/_config.py`
-- Imported by: `readmenator/_app.py`, `readmenator/_scanner.py`, `tests/test_progress.py`
+- Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `readmenator/_scanner.py`, `tests/test_progress.py`
 
 ## readmenator/_project_config.py
 - Doc: Per-project persistent configuration (readmenator.toml).

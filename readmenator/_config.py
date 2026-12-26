@@ -206,11 +206,16 @@ class Config:
 
     PROGRESS_ETA_SMOOTHING: float = 0.35
 
+    PROGRESS_HEARTBEAT_INTERVAL: float = 1.0
+
+    PROGRESS_SPINNER_FRAMES: Tuple[str, ...] = ("|", "/", "-", "\\")
+
     PROGRESS_STAGES: Tuple[Tuple[str, float], ...] = (
-        ("Scan", 0.35),
-        ("Resolve", 0.04),
-        ("Analyze", 0.06),
-        ("Outputs", 0.55),
+        ("Scan", 0.30),
+        ("Resolve", 0.03),
+        ("Analyze", 0.05),
+        ("Deep analysis", 0.22),
+        ("Outputs", 0.40),
     )
 
     SECURITY_ENABLED: bool = False

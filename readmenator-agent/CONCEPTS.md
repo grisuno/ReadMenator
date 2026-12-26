@@ -5,19 +5,19 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `readmenator` | files=123 | mentions=227 | `readmenator.py`, `readmenator/__init__.py`, `readmenator/__main__.py`, `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`
 - `returns` | files=117 | mentions=583 | `readmenator/_agent_injector.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_category.py`
 - `file` | files=108 | mentions=734 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_category.py`
-- `when` | files=81 | mentions=286 | `readmenator/_agent_injector.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_components.py`, `readmenator/_dataflow.py`, `readmenator/_diagrams.py`
+- `when` | files=82 | mentions=286 | `readmenator/_agent_injector.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_components.py`, `readmenator/_dataflow.py`, `readmenator/_diagrams.py`
 - `graph` | files=80 | mentions=381 | `readmenator/__init__.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_category.py`, `readmenator/_components.py`
 - `files` | files=80 | mentions=261 | `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_cache.py`
 - `args` | files=75 | mentions=473 | `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_category.py`, `readmenator/_components.py`
 - `project` | files=73 | mentions=417 | `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_cache.py`, `readmenator/_components.py`, `readmenator/_cursorrules_generator.py`
 - `return` | files=73 | mentions=351 | `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_cache.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`
-- `every` | files=71 | mentions=203 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`
+- `every` | files=72 | mentions=204 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`
 - `empty` | files=71 | mentions=155 | `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_diagrams.py`, `readmenator/_docmigrate.py`, `readmenator/_docscheck.py`, `readmenator/_docstrings.py`, `readmenator/_embed.py`
 - `node` | files=68 | mentions=281 | `readmenator/__init__.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_cpg.py`
 - `config` | files=67 | mentions=183 | `readmenator/__init__.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_components.py`, `readmenator/_config.py`
 - `one` | files=66 | mentions=240 | `deploy.sh`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_cache.py`, `readmenator/_components.py`
 - `set` | files=65 | mentions=135 | `readmenator/_analyzer.py`, `readmenator/_app.py`, `readmenator/_category.py`, `readmenator/_concepts.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_flowcharts.py`, `readmenator/_flowlayout.py`, `readmenator/_gitmeta.py`, `readmenator/_graphrag.py`
-- `contract` | files=64 | mentions=264 | `readmenator/_receipts.py`, `readmenator/_uncertainty.py`, `tests/test_agent_friendliness.py`, `tests/test_agent_injector.py`, `tests/test_agent_output.py`, `tests/test_analyzer.py`, `tests/test_apidocs.py`, `tests/test_bundlegraph.py`, `tests/test_cache.py`, `tests/test_components.py`
+- `contract` | files=64 | mentions=265 | `readmenator/_receipts.py`, `readmenator/_uncertainty.py`, `tests/test_agent_friendliness.py`, `tests/test_agent_injector.py`, `tests/test_agent_output.py`, `tests/test_analyzer.py`, `tests/test_apidocs.py`, `tests/test_bundlegraph.py`, `tests/test_cache.py`, `tests/test_components.py`
 - `without` | files=64 | mentions=130 | `readmenator/__init__.py`, `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_dataflow.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`
 - `edges` | files=63 | mentions=347 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_cpg.py`
 - `path` | files=62 | mentions=244 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`
@@ -44,13 +44,13 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `directory` | files=49 | mentions=234 | `deploy.sh`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_cache.py`, `readmenator/_components.py`, `readmenator/_config.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`
 - `list` | files=49 | mentions=106 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_cpg.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`, `readmenator/_docscheck.py`, `readmenator/_docstrings.py`
 - `output` | files=47 | mentions=177 | `readmenator/_agent_output.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_components.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`
+- `analysis` | files=46 | mentions=189 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_app.py`, `readmenator/_cache.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_config.py`, `readmenator/_cpg.py`, `readmenator/_cursorrules_generator.py`
 - `json` | files=46 | mentions=154 | `readmenator/_agent_output.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_cache.py`, `readmenator/_components.py`, `readmenator/_cpg.py`
-- `analysis` | files=45 | mentions=186 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_app.py`, `readmenator/_cache.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_config.py`, `readmenator/_cpg.py`, `readmenator/_cursorrules_generator.py`
 - `its` | files=44 | mentions=114 | `deploy.sh`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_components.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docstrings.py`, `readmenator/_explain.py`
 - `none` | files=44 | mentions=93 | `readmenator/_apidocs.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`, `readmenator/_docstrings.py`
 - `root` | files=43 | mentions=277 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_cache.py`, `readmenator/_components.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`
 - `index` | files=41 | mentions=170 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_category.py`, `readmenator/_components.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`
-- `render` | files=41 | mentions=167 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_components.py`, `readmenator/_diagrams.py`
+- `render` | files=41 | mentions=168 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_bundlegraph_page.py`, `readmenator/_components.py`, `readmenator/_diagrams.py`
 - `code` | files=41 | mentions=136 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_category.py`, `readmenator/_cpg.py`, `readmenator/_dataflow.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`
 
 ## Verb Edges
@@ -59,10 +59,12 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `graph` --depends_on--> `readmenator` (strength 0.97)
 - `readmenator` --depends_on--> `file` (strength 0.94)
 - `returns` --depends_on--> `readmenator` (strength 0.94)
+- `project` --depends_on--> `readmenator` (strength 0.90)
 - `graph` --depends_on--> `file` (strength 0.89)
-- `project` --depends_on--> `readmenator` (strength 0.89)
 - `return` --depends_on--> `readmenator` (strength 0.84)
+- `when` --depends_on--> `readmenator` (strength 0.84)
 - `build` --depends_on--> `readmenator` (strength 0.82)
+- `every` --depends_on--> `readmenator` (strength 0.82)
 - `project` --depends_on--> `file` (strength 0.82)
 - `files` --depends_on--> `readmenator` (strength 0.81)
 - `returns` --depends_on--> `file` (strength 0.81)
@@ -70,6 +72,7 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `readmenator` --depends_on--> `every` (strength 0.79)
 - `map` --depends_on--> `readmenator` (strength 0.78)
 - `file` --depends_on--> `every` (strength 0.77)
+- `every` --depends_on--> `file` (strength 0.76)
 - `graph` --depends_on--> `every` (strength 0.76)
 - `build` --depends_on--> `file` (strength 0.75)
 - `files` --depends_on--> `file` (strength 0.75)
@@ -82,8 +85,7 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `config` --depends_on--> `readmenator` (strength 0.71)
 - `returns` --depends_on--> `every` (strength 0.71)
 - `source` --depends_on--> `readmenator` (strength 0.71)
-- `when` --depends_on--> `readmenator` (strength 0.71)
-- `every` --depends_on--> `readmenator` (strength 0.70)
+- `when` --depends_on--> `file` (strength 0.71)
 - `file` --depends_on--> `source` (strength 0.70)
 - `node` --depends_on--> `readmenator` (strength 0.70)
 - `project` --depends_on--> `every` (strength 0.70)
@@ -102,14 +104,12 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `readmenator` --depends_on--> `import` (strength 0.66)
 - `build` --depends_on--> `every` (strength 0.65)
 - `contract` --depends_on--> `readmenator` (strength 0.65)
-- `every` --depends_on--> `file` (strength 0.65)
 - `files` --depends_on--> `every` (strength 0.65)
-- `never` --depends_on--> `readmenator` (strength 0.65)
 
 ## Dialectic
 
 - Thesis: `all` centralizes 56 files; Antithesis: `build` pulls 60 files with 29 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 56 files; Antithesis: `every` pulls 71 files with 31 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `all` centralizes 56 files; Antithesis: `every` pulls 72 files with 32 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `all` centralizes 56 files; Antithesis: `file` pulls 108 files with 45 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
 - Thesis: `all` centralizes 56 files; Antithesis: `files` pulls 80 files with 37 shared (Jaccard 0.37); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `all` centralizes 56 files; Antithesis: `graph` pulls 80 files with 33 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

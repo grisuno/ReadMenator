@@ -138,84 +138,87 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `url` | method | `readmenator/_pages.py:365` | `def url(self, project_root)` |
 | `workflow_path` | method | `readmenator/_pages.py:70` | `def workflow_path(self, project_root)` |
 | `write_site_files` | method | `readmenator/_pages.py:237` | `def write_site_files(self, site_dir, base_url, domain)` |
-| `AnalyzerFactory` | class | `readmenator/_pipeline.py:72` | `class AnalyzerFactory` |
-| `DeepAnalysisRunner` | class | `readmenator/_pipeline.py:533` | `class DeepAnalysisRunner` |
-| `__init__` | method | `readmenator/_pipeline.py:80` | `def __init__(self, config)` |
-| `__init__` | method | `readmenator/_pipeline.py:542` | `def __init__(self, factory)` |
-| `agent_injector` | method | `readmenator/_pipeline.py:263` | `def agent_injector(self)` |
-| `agent_output` | method | `readmenator/_pipeline.py:283` | `def agent_output(self)` |
-| `analytics` | method | `readmenator/_pipeline.py:352` | `def analytics(self)` |
-| `analyzer` | method | `readmenator/_pipeline.py:147` | `def analyzer(self)` |
-| `apidocs` | method | `readmenator/_pipeline.py:478` | `def apidocs(self)` |
-| `apidocs_writer` | method | `readmenator/_pipeline.py:485` | `def apidocs_writer(self)` |
-| `build_typed_graph` | method | `readmenator/_pipeline.py:498` | `def build_typed_graph(self, nodes, edges, resolved_edges)` |
-| `bundlegraph` | method | `readmenator/_pipeline.py:345` | `def bundlegraph(self)` |
-| `components` | method | `readmenator/_pipeline.py:464` | `def components(self)` |
-| `concepts` | method | `readmenator/_pipeline.py:331` | `def concepts(self)` |
-| `cpg` | method | `readmenator/_pipeline.py:202` | `def cpg(self)` |
-| `dataflow` | method | `readmenator/_pipeline.py:171` | `def dataflow(self)` |
-| `diagram_builder` | method | `readmenator/_pipeline.py:289` | `def diagram_builder(self)` |
-| `diagram_publisher` | method | `readmenator/_pipeline.py:310` | `def diagram_publisher(self)` |
-| `diagram_renderer` | method | `readmenator/_pipeline.py:296` | `def diagram_renderer(self)` |
-| `diagram_validator` | method | `readmenator/_pipeline.py:303` | `def diagram_validator(self)` |
-| `docbranch` | method | `readmenator/_pipeline.py:415` | `def docbranch(self)` |
-| `docmigrate` | method | `readmenator/_pipeline.py:422` | `def docmigrate(self)` |
-| `docscheck` | method | `readmenator/_pipeline.py:436` | `def docscheck(self)` |
-| `embedder` | method | `readmenator/_pipeline.py:380` | `def embedder(self)` |
-| `exclusions` | method | `readmenator/_pipeline.py:373` | `def exclusions(self)` |
-| `exporter` | method | `readmenator/_pipeline.py:159` | `def exporter(self)` |
-| `folder_readme` | method | `readmenator/_pipeline.py:471` | `def folder_readme(self)` |
-| `forcegraph` | method | `readmenator/_pipeline.py:338` | `def forcegraph(self)` |
-| `generator` | method | `readmenator/_pipeline.py:141` | `def generator(self)` |
-| `gh_wiki` | method | `readmenator/_pipeline.py:276` | `def gh_wiki(self)` |
-| `graphrag` | method | `readmenator/_pipeline.py:387` | `def graphrag(self)` |
-| `graphrag_store` | method | `readmenator/_pipeline.py:394` | `def graphrag_store(self)` |
-| `hebbian` | method | `readmenator/_pipeline.py:408` | `def hebbian(self)` |
-| `hotspots` | method | `readmenator/_pipeline.py:178` | `def hotspots(self)` |
-| `last_category` | method | `readmenator/_pipeline.py:525` | `def last_category(self)` |
-| `last_typed_graph` | method | `readmenator/_pipeline.py:529` | `def last_typed_graph(self)` |
-| `layer_detector` | method | `readmenator/_pipeline.py:211` | `def layer_detector(self)` |
-| `layer_rules` | method | `readmenator/_pipeline.py:184` | `def layer_rules(self)` |
-| `make_ranker` | method | `readmenator/_pipeline.py:508` | `def make_ranker(self, typed_graph)` |
-| `memory` | method | `readmenator/_pipeline.py:401` | `def memory(self)` |
-| `ollama` | method | `readmenator/_pipeline.py:492` | `def ollama(self)` |
-| `pages` | method | `readmenator/_pipeline.py:429` | `def pages(self)` |
-| `provenance` | method | `readmenator/_pipeline.py:366` | `def provenance(self)` |
-| `readme_injector` | method | `readmenator/_pipeline.py:230` | `def readme_injector(self)` |
-| `rule_gen` | method | `readmenator/_pipeline.py:190` | `def rule_gen(self)` |
-| `run` | method | `readmenator/_pipeline.py:545` | `def run(self, nodes, edges, resolved_edges, layers, content_map)` |
-| `sarif` | method | `readmenator/_pipeline.py:196` | `def sarif(self)` |
-| `scanner` | method | `readmenator/_pipeline.py:135` | `def scanner(self)` |
-| `scantext` | method | `readmenator/_pipeline.py:359` | `def scantext(self)` |
-| `security` | method | `readmenator/_pipeline.py:153` | `def security(self)` |
-| `skills` | method | `readmenator/_pipeline.py:443` | `def skills(self)` |
-| `sourceview` | method | `readmenator/_pipeline.py:450` | `def sourceview(self)` |
-| `symindex` | method | `readmenator/_pipeline.py:457` | `def symindex(self)` |
-| `taint` | method | `readmenator/_pipeline.py:165` | `def taint(self)` |
-| `uml` | method | `readmenator/_pipeline.py:217` | `def uml(self)` |
-| `video` | method | `readmenator/_pipeline.py:324` | `def video(self)` |
-| `vis_renderer` | method | `readmenator/_pipeline.py:317` | `def vis_renderer(self)` |
-| `wiki` | method | `readmenator/_pipeline.py:223` | `def wiki(self)` |
-| `ProgressHandler` | class | `readmenator/_progress.py:32` | `class ProgressHandler(StreamHandler)` |
-| `ProgressReporter` | class | `readmenator/_progress.py:52` | `class ProgressReporter` |
-| `__enter__` | method | `readmenator/_progress.py:82` | `def __enter__(self)` |
-| `__exit__` | method | `readmenator/_progress.py:87` | `def __exit__(self, exc_type, exc, tb)` |
-| `__init__` | method | `readmenator/_progress.py:61` | `def __init__(self, config, stream)` |
-| `_attach` | method | `readmenator/_progress.py:94` | `def _attach(self)` |
-| `_detach` | method | `readmenator/_progress.py:107` | `def _detach(self)` |
-| `_emit` | method | `readmenator/_progress.py:162` | `def _emit(self, final, force)` |
-| `_eta_seconds` | method | `readmenator/_progress.py:138` | `def _eta_seconds(self, elapsed, fraction)` |
-| `_overall_fraction` | method | `readmenator/_progress.py:130` | `def _overall_fraction(self)` |
-| `_render` | method | `readmenator/_progress.py:147` | `def _render(self, final)` |
-| `advance` | method | `readmenator/_progress.py:219` | `def advance(self, name, fraction)` |
-| `close` | method | `readmenator/_progress.py:245` | `def close(self)` |
-| `emit` | method | `readmenator/_progress.py:35` | `def emit(self, record)` |
-| `finish` | method | `readmenator/_progress.py:233` | `def finish(self)` |
-| `format_duration` | function | `readmenator/_progress.py:15` | `def format_duration(seconds)` |
-| `scan_progress` | method | `readmenator/_progress.py:185` | `def scan_progress(self, processed, scanned, total)` |
-| `scan_total` | method | `readmenator/_progress.py:180` | `def scan_total(self, total)` |
-| `set_stage` | method | `readmenator/_progress.py:200` | `def set_stage(self, name, fraction)` |
-| `start` | method | `readmenator/_progress.py:118` | `def start(self)` |
+| `AnalyzerFactory` | class | `readmenator/_pipeline.py:73` | `class AnalyzerFactory` |
+| `DeepAnalysisRunner` | class | `readmenator/_pipeline.py:534` | `class DeepAnalysisRunner` |
+| `__init__` | method | `readmenator/_pipeline.py:81` | `def __init__(self, config)` |
+| `__init__` | method | `readmenator/_pipeline.py:543` | `def __init__(self, factory)` |
+| `_step` | function | `readmenator/_pipeline.py:558` | `def _step(fraction, label)` |
+| `agent_injector` | method | `readmenator/_pipeline.py:264` | `def agent_injector(self)` |
+| `agent_output` | method | `readmenator/_pipeline.py:284` | `def agent_output(self)` |
+| `analytics` | method | `readmenator/_pipeline.py:353` | `def analytics(self)` |
+| `analyzer` | method | `readmenator/_pipeline.py:148` | `def analyzer(self)` |
+| `apidocs` | method | `readmenator/_pipeline.py:479` | `def apidocs(self)` |
+| `apidocs_writer` | method | `readmenator/_pipeline.py:486` | `def apidocs_writer(self)` |
+| `build_typed_graph` | method | `readmenator/_pipeline.py:499` | `def build_typed_graph(self, nodes, edges, resolved_edges)` |
+| `bundlegraph` | method | `readmenator/_pipeline.py:346` | `def bundlegraph(self)` |
+| `components` | method | `readmenator/_pipeline.py:465` | `def components(self)` |
+| `concepts` | method | `readmenator/_pipeline.py:332` | `def concepts(self)` |
+| `cpg` | method | `readmenator/_pipeline.py:203` | `def cpg(self)` |
+| `dataflow` | method | `readmenator/_pipeline.py:172` | `def dataflow(self)` |
+| `diagram_builder` | method | `readmenator/_pipeline.py:290` | `def diagram_builder(self)` |
+| `diagram_publisher` | method | `readmenator/_pipeline.py:311` | `def diagram_publisher(self)` |
+| `diagram_renderer` | method | `readmenator/_pipeline.py:297` | `def diagram_renderer(self)` |
+| `diagram_validator` | method | `readmenator/_pipeline.py:304` | `def diagram_validator(self)` |
+| `docbranch` | method | `readmenator/_pipeline.py:416` | `def docbranch(self)` |
+| `docmigrate` | method | `readmenator/_pipeline.py:423` | `def docmigrate(self)` |
+| `docscheck` | method | `readmenator/_pipeline.py:437` | `def docscheck(self)` |
+| `embedder` | method | `readmenator/_pipeline.py:381` | `def embedder(self)` |
+| `exclusions` | method | `readmenator/_pipeline.py:374` | `def exclusions(self)` |
+| `exporter` | method | `readmenator/_pipeline.py:160` | `def exporter(self)` |
+| `folder_readme` | method | `readmenator/_pipeline.py:472` | `def folder_readme(self)` |
+| `forcegraph` | method | `readmenator/_pipeline.py:339` | `def forcegraph(self)` |
+| `generator` | method | `readmenator/_pipeline.py:142` | `def generator(self)` |
+| `gh_wiki` | method | `readmenator/_pipeline.py:277` | `def gh_wiki(self)` |
+| `graphrag` | method | `readmenator/_pipeline.py:388` | `def graphrag(self)` |
+| `graphrag_store` | method | `readmenator/_pipeline.py:395` | `def graphrag_store(self)` |
+| `hebbian` | method | `readmenator/_pipeline.py:409` | `def hebbian(self)` |
+| `hotspots` | method | `readmenator/_pipeline.py:179` | `def hotspots(self)` |
+| `last_category` | method | `readmenator/_pipeline.py:526` | `def last_category(self)` |
+| `last_typed_graph` | method | `readmenator/_pipeline.py:530` | `def last_typed_graph(self)` |
+| `layer_detector` | method | `readmenator/_pipeline.py:212` | `def layer_detector(self)` |
+| `layer_rules` | method | `readmenator/_pipeline.py:185` | `def layer_rules(self)` |
+| `make_ranker` | method | `readmenator/_pipeline.py:509` | `def make_ranker(self, typed_graph)` |
+| `memory` | method | `readmenator/_pipeline.py:402` | `def memory(self)` |
+| `ollama` | method | `readmenator/_pipeline.py:493` | `def ollama(self)` |
+| `pages` | method | `readmenator/_pipeline.py:430` | `def pages(self)` |
+| `provenance` | method | `readmenator/_pipeline.py:367` | `def provenance(self)` |
+| `readme_injector` | method | `readmenator/_pipeline.py:231` | `def readme_injector(self)` |
+| `rule_gen` | method | `readmenator/_pipeline.py:191` | `def rule_gen(self)` |
+| `run` | method | `readmenator/_pipeline.py:546` | `def run(self, nodes, edges, resolved_edges, layers, content_map, progress)` |
+| `sarif` | method | `readmenator/_pipeline.py:197` | `def sarif(self)` |
+| `scanner` | method | `readmenator/_pipeline.py:136` | `def scanner(self)` |
+| `scantext` | method | `readmenator/_pipeline.py:360` | `def scantext(self)` |
+| `security` | method | `readmenator/_pipeline.py:154` | `def security(self)` |
+| `skills` | method | `readmenator/_pipeline.py:444` | `def skills(self)` |
+| `sourceview` | method | `readmenator/_pipeline.py:451` | `def sourceview(self)` |
+| `symindex` | method | `readmenator/_pipeline.py:458` | `def symindex(self)` |
+| `taint` | method | `readmenator/_pipeline.py:166` | `def taint(self)` |
+| `uml` | method | `readmenator/_pipeline.py:218` | `def uml(self)` |
+| `video` | method | `readmenator/_pipeline.py:325` | `def video(self)` |
+| `vis_renderer` | method | `readmenator/_pipeline.py:318` | `def vis_renderer(self)` |
+| `wiki` | method | `readmenator/_pipeline.py:224` | `def wiki(self)` |
+| `ProgressHandler` | class | `readmenator/_progress.py:33` | `class ProgressHandler(StreamHandler)` |
+| `ProgressReporter` | class | `readmenator/_progress.py:53` | `class ProgressReporter` |
+| `__enter__` | method | `readmenator/_progress.py:86` | `def __enter__(self)` |
+| `__exit__` | method | `readmenator/_progress.py:91` | `def __exit__(self, exc_type, exc, tb)` |
+| `__init__` | method | `readmenator/_progress.py:62` | `def __init__(self, config, stream)` |
+| `_attach` | method | `readmenator/_progress.py:98` | `def _attach(self)` |
+| `_detach` | method | `readmenator/_progress.py:111` | `def _detach(self)` |
+| `_emit` | method | `readmenator/_progress.py:191` | `def _emit(self, final, force)` |
+| `_eta_seconds` | method | `readmenator/_progress.py:164` | `def _eta_seconds(self, elapsed, fraction)` |
+| `_heartbeat` | method | `readmenator/_progress.py:141` | `def _heartbeat(self)` |
+| `_overall_fraction` | method | `readmenator/_progress.py:156` | `def _overall_fraction(self)` |
+| `_render` | method | `readmenator/_progress.py:173` | `def _render(self, final)` |
+| `_stop_heartbeat` | method | `readmenator/_progress.py:148` | `def _stop_heartbeat(self)` |
+| `advance` | method | `readmenator/_progress.py:251` | `def advance(self, name, fraction, detail)` |
+| `close` | method | `readmenator/_progress.py:286` | `def close(self)` |
+| `emit` | method | `readmenator/_progress.py:36` | `def emit(self, record)` |
+| `finish` | method | `readmenator/_progress.py:273` | `def finish(self)` |
+| `format_duration` | function | `readmenator/_progress.py:16` | `def format_duration(seconds)` |
+| `scan_progress` | method | `readmenator/_progress.py:214` | `def scan_progress(self, processed, scanned, total)` |
+| `scan_total` | method | `readmenator/_progress.py:209` | `def scan_total(self, total)` |
+| `set_stage` | method | `readmenator/_progress.py:229` | `def set_stage(self, name, fraction, detail)` |
+| `start` | method | `readmenator/_progress.py:122` | `def start(self)` |
 | `_coerce` | function | `readmenator/_project_config.py:515` | `def _coerce(field_name, value, default)` |
 | `_field_types` | function | `readmenator/_project_config.py:507` | `def _field_types()` |
 | `_mini_toml_parse` | function | `readmenator/_project_config.py:356` | `def _mini_toml_parse(text)` |
@@ -493,8 +496,5 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `stem_weight` | method | `readmenator/_soundtrack.py:93` | `def stem_weight(self, name, level)` |
 | `write` | method | `readmenator/_soundtrack.py:168` | `def write(self, path, scenes, total, release_times)` |
 | `SourceEntry` | class | `readmenator/_sourceview.py:20` | `class SourceEntry` |
-| `SourceViewBuilder` | class | `readmenator/_sourceview.py:36` | `class SourceViewBuilder` |
-| `__init__` | method | `readmenator/_sourceview.py:39` | `def __init__(self, config)` |
-| `_build` | method | `readmenator/_sourceview.py:89` | `def _build(self, nodes, content_map)` |
 
 Next: [SYMBOLS_p4.md](SYMBOLS_p4.md)

@@ -295,13 +295,13 @@ class readmenatorApplication:
         if run_analysis:
             analysis = self._analyze_graph(nodes, edges, resolved_edges)
 
-        def _tick(fraction: float) -> None:
-            """Advance the outputs stage when a progress reporter is active."""
+        def _tick(fraction: float, label: str) -> None:
+            """Advance the outputs stage with an activity label."""
             if progress is not None:
-                progress.advance("Outputs", fraction)
+                progress.advance("Outputs", fraction, label)
 
         if progress is not None:
-            progress.set_stage("Outputs")
+            progress.set_stage("Deep analysis")
 
         if run_security is None:
             run_security = self._config.SECURITY_ENABLED
@@ -318,8 +318,10 @@ class readmenatorApplication:
         analysis_v2: Optional[AnalysisResultV2] = None
         if run_v2_analysis:
             analysis_v2 = self._deep_runner.run(
-                nodes, edges, resolved_edges, layers, content_map
+                nodes, edges, resolved_edges, layers, content_map, progress
             )
+        if progress is not None:
+            progress.set_stage("Outputs", detail="Outputs: knowledge base")
 
         ranked: Optional[RankedResult] = None
         if self._config.RANKING_ENABLED:
@@ -371,7 +373,7 @@ class readmenatorApplication:
         })
 
         self._write_sidecar_outputs(root, findings, analysis_v2)
-        _tick(0.20)
+        _tick(0.20, "Outputs: agent docs")
 
         if self._config.AGENT_OUTPUT_ENABLED:
             self._factory.agent_output.generate(
@@ -389,16 +391,16 @@ class readmenatorApplication:
                 logger.debug("Agent wiki skipped", exc_info=True)
 
         self._maybe_write_memory(root, nodes, analysis, analysis_v2, findings, content_map)
-        _tick(0.30)
+        _tick(0.30, "Outputs: GraphRAG")
 
         self._maybe_write_graphrag(
             root, nodes, edges, resolved_edges, analysis,
             layers, findings, analysis_v2, content_map,
         )
-        _tick(0.40)
+        _tick(0.40, "Outputs: API reference")
 
         self._maybe_write_apidocs(root, nodes, edges, resolved_edges, content_map, analysis, layers)
-        _tick(0.55)
+        _tick(0.55, "Outputs: video")
 
         try:
             installed = self._factory.skills.maybe_install_on_run(str(root))
@@ -411,13 +413,14 @@ class readmenatorApplication:
             root, nodes, edges, resolved_edges, analysis,
             layers, findings, analysis_v2, content_map,
         )
+        _tick(0.60, "Outputs: diagrams")
 
         if self._config.DIAGRAM_ENABLED:
             try:
                 self.export_diagrams(str(root), full=True)
             except Exception:
                 logger.debug("Interactive maps skipped", exc_info=True)
-        _tick(0.70)
+        _tick(0.70, "Outputs: force graph")
 
         self._maybe_export_forcegraph(
             root, nodes, edges, resolved_edges, analysis, layers, findings, content_map
@@ -436,12 +439,13 @@ class readmenatorApplication:
         self._write_folder_readmes(root)
         self._inject_readme_link(root)
         self._inject_agent_files(root)
-        _tick(0.80)
+        _tick(0.80, "Outputs: pages")
         self._maybe_refresh_pages(root)
+        _tick(0.85, "Outputs: docs branch")
         self._maybe_update_docs_branch(root)
-        _tick(0.90)
+        _tick(0.92, "Outputs: GitHub wiki")
         self._maybe_publish_github_wiki(root)
-        _tick(0.98)
+        _tick(0.98, "Outputs: summary")
         self._log_summary(
             nodes, edges, root, resolved_edges, analysis, layer_summary, analysis_v2, findings,
         )

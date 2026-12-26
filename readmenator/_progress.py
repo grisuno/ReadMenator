@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import sys
+import threading
 import time
 from typing import List, Optional, TextIO, Tuple
 
@@ -78,6 +79,9 @@ class ProgressReporter:
         self._previous_propagate = True
         self._previous_level = logging.NOTSET
         self._active = False
+        self._stop = threading.Event()
+        self._thread: Optional[threading.Thread] = None
+        self._frame = 0
 
     def __enter__(self) -> ProgressReporter:
         """Start reporting and return this reporter."""
@@ -126,6 +130,28 @@ class ProgressReporter:
         self._start = time.monotonic()
         self._last_emit = self._start
         self._emit(final=False, force=True)
+        interval = self._config.PROGRESS_HEARTBEAT_INTERVAL
+        if interval > 0:
+            self._stop.clear()
+            self._thread = threading.Thread(
+                target=self._heartbeat, daemon=True, name="readmenator-progress"
+            )
+            self._thread.start()
+
+    def _heartbeat(self) -> None:
+        """Re-render the bar periodically so long steps show live activity."""
+        interval = self._config.PROGRESS_HEARTBEAT_INTERVAL
+        while not self._stop.wait(interval):
+            self._frame += 1
+            self._emit(force=True)
+
+    def _stop_heartbeat(self) -> None:
+        """Stop the heartbeat thread with a bounded join."""
+        self._stop.set()
+        thread = self._thread
+        if thread is not None and thread.is_alive():
+            thread.join(timeout=min(2.0, self._config.PROGRESS_HEARTBEAT_INTERVAL + 0.5))
+        self._thread = None
 
     def _overall_fraction(self) -> float:
         """Return the weighted completion ratio across all stages."""
@@ -152,7 +178,10 @@ class ProgressReporter:
         filled = int(width * fraction)
         bar = "#" * filled + "-" * (width - filled)
         elapsed = time.monotonic() - self._start if self._start else 0.0
-        parts = [f"[{bar}] {percent:3d}%", self._detail, f"elapsed {format_duration(elapsed)}"]
+        frames = self._config.PROGRESS_SPINNER_FRAMES
+        spinner = frames[self._frame % len(frames)] if (frames and not final) else ""
+        prefix = f"{spinner} " if spinner else ""
+        parts = [f"{prefix}[{bar}] {percent:3d}%", self._detail, f"elapsed {format_duration(elapsed)}"]
         if not final and self._start:
             eta = self._eta_seconds(elapsed, fraction)
             if eta is not None:
@@ -197,12 +226,15 @@ class ProgressReporter:
         self._detail = f"Scan {processed}/{total} ({scanned} parsed)"
         self._emit()
 
-    def set_stage(self, name: str, fraction: float = 0.0) -> None:
+    def set_stage(
+        self, name: str, fraction: float = 0.0, detail: Optional[str] = None
+    ) -> None:
         """Mark all earlier stages complete and activate *name*.
 
         Args:
             name: Label of the stage to activate.
             fraction: Initial completion of the activated stage.
+            detail: Optional activity label shown on the bar.
         """
         names = [stage_name for stage_name, _ in self._stages]
         if name not in names:
@@ -213,22 +245,30 @@ class ProgressReporter:
                 self._fractions[previous] = 1.0
             self._stage_index = index
         self._fractions[index] = max(self._fractions[index], min(1.0, max(0.0, fraction)))
-        self._detail = name
+        self._detail = detail or name
         self._emit(force=True)
 
-    def advance(self, name: str, fraction: float) -> None:
+    def advance(
+        self, name: str, fraction: float, detail: Optional[str] = None
+    ) -> None:
         """Advance the completion of *name* without changing the active stage.
 
         Args:
             name: Label of a stage.
             fraction: Completion ratio within that stage (0.0 to 1.0).
+            detail: Optional activity label shown on the bar.
         """
         names = [stage_name for stage_name, _ in self._stages]
         if name not in names:
             return
         index = names.index(name)
-        self._fractions[index] = max(self._fractions[index], min(1.0, max(0.0, fraction)))
-        self._emit()
+        previous = self._fractions[index]
+        self._fractions[index] = max(previous, min(1.0, max(0.0, fraction)))
+        if detail is not None:
+            self._detail = detail
+            self._emit(force=True)
+        elif self._fractions[index] > previous:
+            self._emit()
 
     def finish(self) -> None:
         """Render the final 100% bar and detach the handler."""
@@ -237,6 +277,7 @@ class ProgressReporter:
             return
         if not self._active:
             self.start()
+        self._stop_heartbeat()
         self._fractions = [1.0 for _ in self._stages]
         self._detail = "Done"
         self._emit(final=True, force=True)
@@ -244,6 +285,7 @@ class ProgressReporter:
 
     def close(self) -> None:
         """Terminate the in-place line on an interrupted run."""
+        self._stop_heartbeat()
         if self._active and self._config.PROGRESS_ENABLED:
             if bool(getattr(self._stream, "isatty", lambda: False)()):
                 self._stream.write("\n")

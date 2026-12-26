@@ -16,11 +16,11 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: How are the 37 files in 'readmenator: _dataflow' related to each other?
+### Q: How are the 51 files in 'readmenator: _pipeline' related to each other?
 
 - Status: unanswered
 
-### Q: Why are test_agent_injector.py and test_schemas.py connected through 6 hops across 3 communities?
+### Q: Why are test_agent_injector.py and test_schemas.py connected through 6 hops across 4 communities?
 
 - Status: unanswered
 

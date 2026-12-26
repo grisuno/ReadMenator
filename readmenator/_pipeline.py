@@ -56,6 +56,7 @@ from readmenator._rank import (
     RankConfig,
     RankedResult,
 )
+from readmenator._progress import ProgressReporter
 from readmenator._readme_injector import ReadmeInjector
 from readmenator._rule_gen import RuleGenerator
 from readmenator._sarif import SarifExporter
@@ -549,30 +550,41 @@ class DeepAnalysisRunner:
         resolved_edges: Optional[List[Edge]] = None,
         layers: Optional[Dict[str, str]] = None,
         content_map: Optional[Dict[str, str]] = None,
+        progress: Optional[ProgressReporter] = None,
     ) -> AnalysisResultV2:
+        """Run every deep analyzer, reporting sub-steps when progress is active."""
         config = self._factory._config
+
+        def _step(fraction: float, label: str) -> None:
+            """Advance the deep analysis stage with an activity label."""
+            if progress is not None:
+                progress.advance("Deep analysis", fraction, label)
 
         taint_result: Optional[TaintAnalysisResult] = None
         if config.TAINT_ENABLED:
             taint_result = self._factory.taint.analyze(nodes, edges, resolved_edges)
+        _step(0.12, "Deep analysis: taint")
 
         hotspots = (
             self._factory.hotspots.analyze_hotspots(nodes, edges, resolved_edges)
             if config.HOTSPOTS_ENABLED
             else []
         )
+        _step(0.28, "Deep analysis: hotspots")
 
         cycles = (
             self._factory.hotspots.detect_cycles(nodes, resolved_edges)
             if config.CYCLE_DETECTION_ENABLED
             else []
         )
+        _step(0.42, "Deep analysis: cycles")
 
         change_impacts = (
             self._factory.hotspots.analyze_change_impact(nodes, resolved_edges)
             if config.HOTSPOTS_ENABLED
             else []
         )
+        _step(0.52, "Deep analysis: change impact")
 
         layer_violations = (
             self._factory.layer_rules.detect_violations(
@@ -581,24 +593,28 @@ class DeepAnalysisRunner:
             if config.LAYER_VIOLATION_ENABLED
             else []
         )
+        _step(0.62, "Deep analysis: layers")
 
         suggested_rules = (
             self._factory.rule_gen.generate(nodes, content_map)
             if config.RULE_GEN_ENABLED
             else []
         )
+        _step(0.72, "Deep analysis: rules")
 
         dataflow_issues = (
             self._factory.dataflow.analyze(nodes, content_map)
             if config.DATAFLOW_ENABLED
             else []
         )
+        _step(0.82, "Deep analysis: dataflow")
 
         concept_graph = (
             self._factory.concepts.extract(nodes, edges, resolved_edges)
             if config.CONCEPT_ENABLED
             else None
         )
+        _step(0.95, "Deep analysis: concepts")
 
         return AnalysisResultV2(
             taint=taint_result,

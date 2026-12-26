@@ -295,8 +295,8 @@ tests/
 
 ### Progress Bar Contract
 - `readmenator/_progress.py` renders a single-line 0-100% bar via `logging.getLogger(__name__)` and a `ProgressHandler` (in-place on a TTY, plain lines when piped)
-- `ProgressReporter` tracks weighted `PROGRESS_STAGES` (Scan, Resolve, Analyze, Outputs); scan sub-progress counts processed candidate files (scanned and skipped), so large trees advance smoothly
-- Displays percentage, active stage detail, elapsed time, and a smoothed ETA projected from the overall rate (`PROGRESS_ETA_SMOOTHING`, hidden below `PROGRESS_ETA_MIN_FRACTION`)
+- `ProgressReporter` tracks weighted `PROGRESS_STAGES` (Scan, Resolve, Analyze, Deep analysis, Outputs); scan sub-progress counts processed candidate files (scanned and skipped), so large trees advance smoothly, and deep analyzers plus output writers emit labeled sub-step ticks
+- Displays a spinner, percentage, active sub-step label, elapsed time, and a smoothed ETA projected from the overall rate (`PROGRESS_ETA_SMOOTHING`, hidden below `PROGRESS_ETA_MIN_FRACTION`); a daemon heartbeat re-renders every `PROGRESS_HEARTBEAT_INTERVAL` seconds so long steps show live activity rather than appearing stuck
 - `rebuild()` wraps the whole run in `ProgressReporter`: first render is 0%, final render is 100% | Done; an interrupted run closes the line without claiming completion
 - All sizes, intervals, stage weights, and thresholds live in Config (`PROGRESS_*`)
 

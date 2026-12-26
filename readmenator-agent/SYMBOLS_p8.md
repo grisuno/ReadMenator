@@ -3,6 +3,13 @@ Previous: [SYMBOLS_p7.md](SYMBOLS_p7.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_video_sync_is_off_without_a_generated_score` | method | `tests/test_soundtrack.py:293` | `def test_video_sync_is_off_without_a_generated_score(self)` |
+| `test_video_user_music_wins_over_generated_score` | method | `tests/test_soundtrack.py:169` | `def test_video_user_music_wins_over_generated_score(self)` |
+| `TestSourceViewBuilderContract` | class | `tests/test_sourceview.py:21` | `class TestSourceViewBuilderContract(TestCase)` |
+| `TestSourceViewerRenderContract` | class | `tests/test_sourceview.py:51` | `class TestSourceViewerRenderContract(TestCase)` |
+| `_node` | function | `tests/test_sourceview.py:15` | `def _node(nid)` |
+| `setUp` | method | `tests/test_sourceview.py:54` | `def setUp(self)` |
+| `test_both_pages_ship_view_drawer` | method | `tests/test_sourceview.py:78` | `def test_both_pages_ship_view_drawer(self)` |
 | `test_budget_cut_files_say_so` | method | `tests/test_sourceview.py:143` | `def test_budget_cut_files_say_so(self)` |
 | `test_budget_cut_warns_on_console` | method | `tests/test_sourceview.py:170` | `def test_budget_cut_warns_on_console(self)` |
 | `test_build_sources_disabled_flag` | method | `tests/test_sourceview.py:45` | `def test_build_sources_disabled_flag(self)` |

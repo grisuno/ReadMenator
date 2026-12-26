@@ -2,19 +2,19 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 179 files at commit `54ef40d25062`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 179 files at commit `bd6c32ee43e3`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
 - What it is: A token-free, offline, production-grade polyglot codebase knowledge graph & architectural analyzer. (`README.md:7`)
 - Domain vocabulary (term, files): `readmenator` (123), `file` (108), `graph` (80), `files` (80), `project` (73), `node` (68), `config` (67), `one` (66), `set` (65), `without` (64), `edges` (63), `path` (62), `symbols` (62), `build` (60), `text` (59)
-- Subsystem `readmenator: _dataflow`: 37 files, core `readmenator/_dataflow.py`: Procedural intra-function dataflow analysis for readmenator.
-- Subsystem `readmenator/parsers`: 30 files, core `readmenator/_models.py`: Data model types for the readmenator knowledge graph.
-- Subsystem `readmenator: _app`: 28 files, core `readmenator/_app.py`: Application orchestrator: scan, resolve, analyze, and write every output.
-- Subsystem `readmenator: _pipeline`: 28 files, core `readmenator/_pipeline.py`: AnalyzerFactory (lazy component construction) and DeepAnalysisRunner.
+- Subsystem `readmenator: _pipeline`: 51 files, core `readmenator/_pipeline.py`: AnalyzerFactory (lazy component construction) and DeepAnalysisRunner.
+- Subsystem `readmenator: _app`: 34 files, core `readmenator/_app.py`: Application orchestrator: scan, resolve, analyze, and write every output.
+- Subsystem `readmenator/parsers`: 34 files, core `readmenator/_models.py`: Data model types for the readmenator knowledge graph.
 - Subsystem `readmenator: _diagrams`: 20 files, core `readmenator/_diagrams.py`: Self-contained interactive system maps for the knowledge graph.
-- Subsystem `readmenator: _flowcharts`: 17 files, core `readmenator/_flowcharts.py`: Architecture and execution-flow Mermaid diagrams from static structure.
-- Subsystem `readmenator: _video`: 15 files, core `readmenator/_video.py`: Cinematic codebase overview video, general purpose.
+- Subsystem `readmenator: _mcp_server`: 17 files, core `readmenator/_mcp_server.py`: MCP (Model Context Protocol) stdio server for ReadMenator.
+- Subsystem `readmenator: _flowcharts`: 15 files, core `readmenator/_flowcharts.py`: Architecture and execution-flow Mermaid diagrams from static structure.
+- Subsystem `readmenator: _video`: 4 files, core `readmenator/_video.py`: Cinematic codebase overview video, general purpose.
 - Business rules that the code cannot show live in section 7: record them there.
 
 ## 2. Workflow
@@ -97,7 +97,7 @@ Declared:
 - Each module gets its own logger via `logger = logging.getLogger(__name__)` (`CLAUDE.md:963`)
 
 Measured baseline:
-- py: 177 files, 3589 symbols; docstrings on 58% of symbols; functions snake_case (96%); types PascalCase (100%); median file 208 lines, max 4258.
+- py: 177 files, 3596 symbols; docstrings on 58% of symbols; functions snake_case (96%); types PascalCase (100%); median file 208 lines, max 4258.
 - js: 1 files, 35 symbols; docstrings on 100% of symbols; functions snake_case (80%); types PascalCase (40%); median file 5 lines, max 5.
 - sh: 1 files, 1 symbols; docstrings on 100% of symbols; functions snake_case (100%); median file 42 lines, max 42.
 - Tests: 64 files under tests; follow the existing naming (e.g. `test_agent_friendliness.py`).

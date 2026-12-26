@@ -247,6 +247,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `readmenator/_pipeline.py` -> `readmenator/_models.py`
 - `readmenator/_pipeline.py` -> `readmenator/_ollama.py`
 - `readmenator/_pipeline.py` -> `readmenator/_pages.py`
+- `readmenator/_pipeline.py` -> `readmenator/_progress.py`
 - `readmenator/_pipeline.py` -> `readmenator/_provenance.py`
 - `readmenator/_pipeline.py` -> `readmenator/_rank.py`
 - `readmenator/_pipeline.py` -> `readmenator/_readme_injector.py`
@@ -495,6 +496,5 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `tests/test_interactive_graph.py` -> `readmenator/_config.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_diagrams.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_embed.py`
-- `tests/test_interactive_graph.py` -> `readmenator/_exclusions.py`
 
 Next: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)

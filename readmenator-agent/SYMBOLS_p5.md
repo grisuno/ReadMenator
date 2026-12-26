@@ -3,6 +3,9 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_empty_findings` | method | `tests/test_agent_output.py:144` | `def test_empty_findings(self)` |
+| `test_empty_gotchas` | method | `tests/test_agent_output.py:224` | `def test_empty_gotchas(self)` |
+| `test_external_imports` | method | `tests/test_agent_output.py:258` | `def test_external_imports(self)` |
 | `test_findings_grouped_by_severity` | method | `tests/test_agent_output.py:150` | `def test_findings_grouped_by_severity(self)` |
 | `test_findings_include_fix_hint_and_scope` | method | `tests/test_agent_output.py:166` | `def test_findings_include_fix_hint_and_scope(self)` |
 | `test_flat_project_single_file` | method | `tests/test_agent_output.py:80` | `def test_flat_project_single_file(self)` |
@@ -493,8 +496,5 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 | `test_flowcharts_control_flow_switch_loop_try` | method | `tests/test_flowcharts.py:227` | `def test_flowcharts_control_flow_switch_loop_try(self)` |
 | `test_flowcharts_eades_lin_smyth_deterministic` | method | `tests/test_flowcharts.py:129` | `def test_flowcharts_eades_lin_smyth_deterministic(self)` |
 | `test_flowcharts_eades_lin_smyth_orders_by_weight` | method | `tests/test_flowcharts.py:124` | `def test_flowcharts_eades_lin_smyth_orders_by_weight(self)` |
-| `test_flowcharts_entry_points_scored` | method | `tests/test_flowcharts.py:204` | `def test_flowcharts_entry_points_scored(self)` |
-| `test_flowcharts_mermaid_text_escapes` | method | `tests/test_flowcharts.py:133` | `def test_flowcharts_mermaid_text_escapes(self)` |
-| `test_flowcharts_section_and_kb_integration` | method | `tests/test_flowcharts.py:247` | `def test_flowcharts_section_and_kb_integration(self)` |
 
 Next: [SYMBOLS_p6.md](SYMBOLS_p6.md)

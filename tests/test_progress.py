@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from readmenator._app import readmenatorApplication
 from readmenator._config import Config
+from readmenator._pipeline import AnalyzerFactory, DeepAnalysisRunner
 from readmenator._progress import ProgressReporter, format_duration
 from readmenator._scanner import PolyglotScanner
 
@@ -23,6 +24,7 @@ class TestProgressReporterContract(unittest.TestCase):
             Config(),
             PROGRESS_MIN_INTERVAL=0.0,
             PROGRESS_LINE_WIDTH=100,
+            PROGRESS_HEARTBEAT_INTERVAL=0.0,
         )
         self.stream = io.StringIO()
 
@@ -46,21 +48,23 @@ class TestProgressReporterContract(unittest.TestCase):
         reporter.scan_progress(100, 10, 200)
         reporter.scan_progress(200, 20, 200)
         lines = self.stream.getvalue().strip().splitlines()
-        self.assertIn("17% | Scan 100/200 (10 parsed)", lines[-2])
-        self.assertIn("35% | Scan 200/200 (20 parsed)", lines[-1])
+        self.assertIn("15% | Scan 100/200 (10 parsed)", lines[-2])
+        self.assertIn("30% | Scan 200/200 (20 parsed)", lines[-1])
 
     def test_progress_reporter_set_stage_uses_weighted_stages(self) -> None:
         reporter = ProgressReporter(self.config, self.stream)
         reporter.start()
         reporter.set_stage("Resolve")
         reporter.set_stage("Analyze")
+        reporter.set_stage("Deep analysis")
         reporter.set_stage("Outputs")
-        reporter.advance("Outputs", 0.5)
+        reporter.advance("Outputs", 0.5, "Outputs: GraphRAG")
         lines = self.stream.getvalue().strip().splitlines()
-        self.assertIn("35% | Resolve", lines[-4])
-        self.assertIn("39% | Analyze", lines[-3])
-        self.assertIn("45% | Outputs", lines[-2])
-        self.assertIn("72% | Outputs", lines[-1])
+        self.assertIn("30% | Resolve", lines[-5])
+        self.assertIn("33% | Analyze", lines[-4])
+        self.assertIn("38% | Deep analysis", lines[-3])
+        self.assertIn("60% | Outputs", lines[-2])
+        self.assertIn("80% | Outputs: GraphRAG", lines[-1])
 
     def test_progress_reporter_finish_renders_100_percent_without_eta(self) -> None:
         reporter = ProgressReporter(self.config, self.stream)
@@ -110,10 +114,50 @@ class TestProgressReporterContract(unittest.TestCase):
             reporter.scan_progress(10, 10, 10)
         self.assertEqual(self.stream.getvalue(), "")
 
+    def test_progress_reporter_heartbeat_renders_live_activity(self) -> None:
+        config = replace(
+            self.config,
+            PROGRESS_MIN_INTERVAL=1.0,
+            PROGRESS_HEARTBEAT_INTERVAL=0.02,
+        )
+        reporter = ProgressReporter(config, self.stream)
+        reporter.start()
+        reporter.set_stage("Outputs", detail="Outputs: knowledge base")
+        time.sleep(0.11)
+        reporter.finish()
+        lines = [line.strip() for line in self.stream.getvalue().splitlines() if "Outputs: knowledge base" in line]
+        spinners = {line[0] for line in lines}
+        self.assertGreaterEqual(len(lines), 3)
+        self.assertGreaterEqual(len(spinners), 2)
+        self.assertIsNone(reporter._thread)
+
+    def test_progress_reporter_heartbeat_stops_on_error(self) -> None:
+        config = replace(self.config, PROGRESS_HEARTBEAT_INTERVAL=0.02)
+        reporter = ProgressReporter(config, self.stream)
+        with self.assertRaises(ValueError):
+            with reporter:
+                raise ValueError("interrupted")
+        self.assertIsNone(reporter._thread)
+        self.assertFalse(reporter._active)
+
+
+class TestDeepAnalysisProgressContract(unittest.TestCase):
+    def test_deep_analysis_runner_reports_named_substeps(self) -> None:
+        config = replace(Config(), PROGRESS_MIN_INTERVAL=0.0, PROGRESS_HEARTBEAT_INTERVAL=0.0)
+        stream = io.StringIO()
+        reporter = ProgressReporter(config, stream)
+        reporter.start()
+        reporter.set_stage("Deep analysis")
+        DeepAnalysisRunner(AnalyzerFactory(config)).run([], [], None, {}, {}, reporter)
+        reporter.finish()
+        output = stream.getvalue()
+        self.assertIn("Deep analysis: taint", output)
+        self.assertIn("Deep analysis: concepts", output)
+
 
 class TestScannerProgressContract(unittest.TestCase):
     def setUp(self) -> None:
-        self.config = replace(Config(), PROGRESS_MIN_INTERVAL=0.0)
+        self.config = replace(Config(), PROGRESS_MIN_INTERVAL=0.0, PROGRESS_HEARTBEAT_INTERVAL=0.0)
         self.stream = io.StringIO()
         self.temp_dir = Path(tempfile.mkdtemp())
 

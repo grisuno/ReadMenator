@@ -3,6 +3,9 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_extracts_struct` | method | `tests/test_parsers.py:33` | `def test_extracts_struct(self)` |
+| `test_extracts_struct_and_interface` | method | `tests/test_parsers.py:188` | `def test_extracts_struct_and_interface(self)` |
+| `test_extracts_struct_and_trait_and_enum` | method | `tests/test_parsers.py:218` | `def test_extracts_struct_and_trait_and_enum(self)` |
 | `test_extracts_type` | method | `tests/test_parsers.py:441` | `def test_extracts_type(self)` |
 | `test_extracts_use` | method | `tests/test_parsers.py:231` | `def test_extracts_use(self)` |
 | `test_extracts_use_and_require` | method | `tests/test_parsers.py:379` | `def test_extracts_use_and_require(self)` |
@@ -80,27 +83,31 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 | `test_whitespace_code_returns_empty_or_valid` | method | `tests/test_parsers_property.py:208` | `def test_whitespace_code_returns_empty_or_valid(self, ext)` |
 | `wrapper` | function | `tests/test_parsers_property.py:71` | `def wrapper(fn)` |
 | `wrapper` | function | `tests/test_parsers_property.py:77` | `def wrapper(fn)` |
-| `TestProgressReporterContract` | class | `tests/test_progress.py:20` | `class TestProgressReporterContract(TestCase)` |
-| `TestRebuildProgressContract` | class | `tests/test_progress.py:144` | `class TestRebuildProgressContract(TestCase)` |
-| `TestScannerProgressContract` | class | `tests/test_progress.py:114` | `class TestScannerProgressContract(TestCase)` |
-| `_TtyStream` | class | `tests/test_progress.py:15` | `class _TtyStream(StringIO)` |
-| `isatty` | method | `tests/test_progress.py:16` | `def isatty(self)` |
-| `setUp` | method | `tests/test_progress.py:21` | `def setUp(self)` |
-| `setUp` | method | `tests/test_progress.py:115` | `def setUp(self)` |
-| `setUp` | method | `tests/test_progress.py:145` | `def setUp(self)` |
-| `tearDown` | method | `tests/test_progress.py:120` | `def tearDown(self)` |
-| `test_format_duration_formats_minutes_and_hours` | method | `tests/test_progress.py:29` | `def test_format_duration_formats_minutes_and_hours(self)` |
-| `test_progress_reporter_close_ends_line_without_claiming_done` | method | `tests/test_progress.py:87` | `def test_progress_reporter_close_ends_line_without_claiming_done(self)` |
-| `test_progress_reporter_disabled_emits_nothing` | method | `tests/test_progress.py:106` | `def test_progress_reporter_disabled_emits_nothing(self)` |
-| `test_progress_reporter_eta_projects_and_decreases` | method | `tests/test_progress.py:74` | `def test_progress_reporter_eta_projects_and_decreases(self)` |
-| `test_progress_reporter_finish_renders_100_percent_without_eta` | method | `tests/test_progress.py:65` | `def test_progress_reporter_finish_renders_100_percent_without_eta(self)` |
-| `test_progress_reporter_non_tty_omits_carriage_return` | method | `tests/test_progress.py:100` | `def test_progress_reporter_non_tty_omits_carriage_return(self)` |
-| `test_progress_reporter_scan_progress_advances_by_processed_files` | method | `tests/test_progress.py:42` | `def test_progress_reporter_scan_progress_advances_by_processed_files(self)` |
-| `test_progress_reporter_set_stage_uses_weighted_stages` | method | `tests/test_progress.py:52` | `def test_progress_reporter_set_stage_uses_weighted_stages(self)` |
-| `test_progress_reporter_starts_at_zero` | method | `tests/test_progress.py:34` | `def test_progress_reporter_starts_at_zero(self)` |
-| `test_rebuild_passes_reporter_and_finishes_at_100_percent` | method | `tests/test_progress.py:150` | `def test_rebuild_passes_reporter_and_finishes_at_100_percent(self)` |
-| `test_scanner_keeps_batch_logging_without_reporter` | method | `tests/test_progress.py:136` | `def test_scanner_keeps_batch_logging_without_reporter(self)` |
-| `test_scanner_reports_progress_over_scanned_and_skipped_files` | method | `tests/test_progress.py:124` | `def test_scanner_reports_progress_over_scanned_and_skipped_files(self)` |
+| `TestDeepAnalysisProgressContract` | class | `tests/test_progress.py:144` | `class TestDeepAnalysisProgressContract(TestCase)` |
+| `TestProgressReporterContract` | class | `tests/test_progress.py:21` | `class TestProgressReporterContract(TestCase)` |
+| `TestRebuildProgressContract` | class | `tests/test_progress.py:188` | `class TestRebuildProgressContract(TestCase)` |
+| `TestScannerProgressContract` | class | `tests/test_progress.py:158` | `class TestScannerProgressContract(TestCase)` |
+| `_TtyStream` | class | `tests/test_progress.py:16` | `class _TtyStream(StringIO)` |
+| `isatty` | method | `tests/test_progress.py:17` | `def isatty(self)` |
+| `setUp` | method | `tests/test_progress.py:22` | `def setUp(self)` |
+| `setUp` | method | `tests/test_progress.py:159` | `def setUp(self)` |
+| `setUp` | method | `tests/test_progress.py:189` | `def setUp(self)` |
+| `tearDown` | method | `tests/test_progress.py:164` | `def tearDown(self)` |
+| `test_deep_analysis_runner_reports_named_substeps` | method | `tests/test_progress.py:145` | `def test_deep_analysis_runner_reports_named_substeps(self)` |
+| `test_format_duration_formats_minutes_and_hours` | method | `tests/test_progress.py:31` | `def test_format_duration_formats_minutes_and_hours(self)` |
+| `test_progress_reporter_close_ends_line_without_claiming_done` | method | `tests/test_progress.py:91` | `def test_progress_reporter_close_ends_line_without_claiming_done(self)` |
+| `test_progress_reporter_disabled_emits_nothing` | method | `tests/test_progress.py:110` | `def test_progress_reporter_disabled_emits_nothing(self)` |
+| `test_progress_reporter_eta_projects_and_decreases` | method | `tests/test_progress.py:78` | `def test_progress_reporter_eta_projects_and_decreases(self)` |
+| `test_progress_reporter_finish_renders_100_percent_without_eta` | method | `tests/test_progress.py:69` | `def test_progress_reporter_finish_renders_100_percent_without_eta(self)` |
+| `test_progress_reporter_heartbeat_renders_live_activity` | method | `tests/test_progress.py:117` | `def test_progress_reporter_heartbeat_renders_live_activity(self)` |
+| `test_progress_reporter_heartbeat_stops_on_error` | method | `tests/test_progress.py:134` | `def test_progress_reporter_heartbeat_stops_on_error(self)` |
+| `test_progress_reporter_non_tty_omits_carriage_return` | method | `tests/test_progress.py:104` | `def test_progress_reporter_non_tty_omits_carriage_return(self)` |
+| `test_progress_reporter_scan_progress_advances_by_processed_files` | method | `tests/test_progress.py:44` | `def test_progress_reporter_scan_progress_advances_by_processed_files(self)` |
+| `test_progress_reporter_set_stage_uses_weighted_stages` | method | `tests/test_progress.py:54` | `def test_progress_reporter_set_stage_uses_weighted_stages(self)` |
+| `test_progress_reporter_starts_at_zero` | method | `tests/test_progress.py:36` | `def test_progress_reporter_starts_at_zero(self)` |
+| `test_rebuild_passes_reporter_and_finishes_at_100_percent` | method | `tests/test_progress.py:194` | `def test_rebuild_passes_reporter_and_finishes_at_100_percent(self)` |
+| `test_scanner_keeps_batch_logging_without_reporter` | method | `tests/test_progress.py:180` | `def test_scanner_keeps_batch_logging_without_reporter(self)` |
+| `test_scanner_reports_progress_over_scanned_and_skipped_files` | method | `tests/test_progress.py:168` | `def test_scanner_reports_progress_over_scanned_and_skipped_files(self)` |
 | `TestProjectConfigContract` | class | `tests/test_project_config.py:25` | `class TestProjectConfigContract(TestCase)` |
 | `TestViewerModalBehavior` | class | `tests/test_project_config.py:280` | `class TestViewerModalBehavior(TestCase)` |
 | `test_agent_injector_message_overrides` | method | `tests/test_project_config.py:246` | `def test_agent_injector_message_overrides(self)` |
@@ -489,12 +496,5 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 | `test_video_punch_decays_from_every_scored_cut` | method | `tests/test_soundtrack.py:282` | `def test_video_punch_decays_from_every_scored_cut(self)` |
 | `test_video_stars_behind_the_camera_are_culled` | method | `tests/test_soundtrack.py:332` | `def test_video_stars_behind_the_camera_are_culled(self)` |
 | `test_video_stars_turn_with_the_camera_and_stay_in_the_box` | method | `tests/test_soundtrack.py:316` | `def test_video_stars_turn_with_the_camera_and_stay_in_the_box(self)` |
-| `test_video_sync_is_off_without_a_generated_score` | method | `tests/test_soundtrack.py:293` | `def test_video_sync_is_off_without_a_generated_score(self)` |
-| `test_video_user_music_wins_over_generated_score` | method | `tests/test_soundtrack.py:169` | `def test_video_user_music_wins_over_generated_score(self)` |
-| `TestSourceViewBuilderContract` | class | `tests/test_sourceview.py:21` | `class TestSourceViewBuilderContract(TestCase)` |
-| `TestSourceViewerRenderContract` | class | `tests/test_sourceview.py:51` | `class TestSourceViewerRenderContract(TestCase)` |
-| `_node` | function | `tests/test_sourceview.py:15` | `def _node(nid)` |
-| `setUp` | method | `tests/test_sourceview.py:54` | `def setUp(self)` |
-| `test_both_pages_ship_view_drawer` | method | `tests/test_sourceview.py:78` | `def test_both_pages_ship_view_drawer(self)` |
 
 Next: [SYMBOLS_p8.md](SYMBOLS_p8.md)

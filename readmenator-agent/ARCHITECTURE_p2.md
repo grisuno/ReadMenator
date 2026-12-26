@@ -2,6 +2,7 @@
 Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Internal Dependencies (continued)
+- `tests/test_interactive_graph.py` -> `readmenator/_exclusions.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_explorer.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_exporter.py`
 - `tests/test_interactive_graph.py` -> `readmenator/_forcegraph.py`
@@ -63,6 +64,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `tests/test_parsers_property.py` -> `readmenator/parsers/_swift.py`
 - `tests/test_progress.py` -> `readmenator/_app.py`
 - `tests/test_progress.py` -> `readmenator/_config.py`
+- `tests/test_progress.py` -> `readmenator/_pipeline.py`
 - `tests/test_progress.py` -> `readmenator/_progress.py`
 - `tests/test_progress.py` -> `readmenator/_scanner.py`
 - `tests/test_project_config.py` -> `readmenator/_agent_injector.py`
@@ -196,7 +198,7 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `readmenator/_ollama.py` -> __future__, json, re, typing, urllib.request
 - `readmenator/_pages.py` -> __future__, dataclasses, json, logging, pathlib, re, subprocess, typing
 - `readmenator/_pipeline.py` -> __future__, typing
-- `readmenator/_progress.py` -> __future__, logging, sys, time, typing
+- `readmenator/_progress.py` -> __future__, logging, sys, threading, time, typing
 - `readmenator/_project_config.py` -> __future__, dataclasses, json, logging, pathlib, re, time, tomli, tomllib, typing
 - `readmenator/_projections.py` -> __future__, typing
 - `readmenator/_provenance.py` -> __future__, dataclasses, typing

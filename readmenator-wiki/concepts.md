@@ -7,19 +7,19 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `readmenator` | 123 | 227 | `readmenator.py`, `readmenator/__init__.py`, `readmenator/__main__.py`, `readmenator/_agent_injector.py`, `readmenator/_agent_output.py` |
 | `returns` | 117 | 583 | `readmenator/_agent_injector.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py` |
 | `file` | 108 | 734 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py` |
-| `when` | 81 | 286 | `readmenator/_agent_injector.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
+| `when` | 82 | 286 | `readmenator/_agent_injector.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
 | `graph` | 80 | 381 | `readmenator/__init__.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py` |
 | `files` | 80 | 261 | `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py` |
 | `args` | 75 | 473 | `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py` |
 | `project` | 73 | 417 | `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py` |
 | `return` | 73 | 351 | `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py` |
-| `every` | 71 | 203 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
+| `every` | 72 | 204 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
 | `empty` | 71 | 155 | `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_category.py`, `readmenator/_components.py` |
 | `node` | 68 | 281 | `readmenator/__init__.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py` |
 | `config` | 67 | 183 | `readmenator/__init__.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py` |
 | `one` | 66 | 240 | `deploy.sh`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py` |
 | `set` | 65 | 135 | `readmenator/_analyzer.py`, `readmenator/_app.py`, `readmenator/_category.py`, `readmenator/_concepts.py`, `readmenator/_diagrams.py` |
-| `contract` | 64 | 264 | `readmenator/_receipts.py`, `readmenator/_uncertainty.py`, `tests/test_agent_friendliness.py`, `tests/test_agent_injector.py`, `tests/test_agent_output.py` |
+| `contract` | 64 | 265 | `readmenator/_receipts.py`, `readmenator/_uncertainty.py`, `tests/test_agent_friendliness.py`, `tests/test_agent_injector.py`, `tests/test_agent_output.py` |
 | `without` | 64 | 130 | `readmenator/__init__.py`, `readmenator/_agent_injector.py`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py` |
 | `edges` | 63 | 347 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_app.py` |
 | `path` | 62 | 244 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
@@ -46,13 +46,13 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `directory` | 49 | 234 | `deploy.sh`, `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
 | `list` | 49 | 106 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
 | `output` | 47 | 177 | `readmenator/_agent_output.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py` |
+| `analysis` | 46 | 189 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_app.py`, `readmenator/_cache.py` |
 | `json` | 46 | 154 | `readmenator/_agent_output.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
-| `analysis` | 45 | 186 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_app.py`, `readmenator/_cache.py` |
 | `its` | 44 | 114 | `deploy.sh`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
 | `none` | 44 | 93 | `readmenator/_apidocs.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_category.py` |
 | `root` | 43 | 277 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_cache.py` |
 | `index` | 41 | 170 | `readmenator/_agent_output.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py` |
-| `render` | 41 | 167 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py` |
+| `render` | 41 | 168 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py` |
 | `code` | 41 | 136 | `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py` |
 
 ## Verb Edges
@@ -63,10 +63,12 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `graph` | `depends_on` | `readmenator` | 0.97 |
 | `readmenator` | `depends_on` | `file` | 0.94 |
 | `returns` | `depends_on` | `readmenator` | 0.94 |
+| `project` | `depends_on` | `readmenator` | 0.90 |
 | `graph` | `depends_on` | `file` | 0.89 |
-| `project` | `depends_on` | `readmenator` | 0.89 |
 | `return` | `depends_on` | `readmenator` | 0.84 |
+| `when` | `depends_on` | `readmenator` | 0.84 |
 | `build` | `depends_on` | `readmenator` | 0.82 |
+| `every` | `depends_on` | `readmenator` | 0.82 |
 | `project` | `depends_on` | `file` | 0.82 |
 | `files` | `depends_on` | `readmenator` | 0.81 |
 | `returns` | `depends_on` | `file` | 0.81 |
@@ -74,6 +76,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `readmenator` | `depends_on` | `every` | 0.79 |
 | `map` | `depends_on` | `readmenator` | 0.78 |
 | `file` | `depends_on` | `every` | 0.77 |
+| `every` | `depends_on` | `file` | 0.76 |
 | `graph` | `depends_on` | `every` | 0.76 |
 | `build` | `depends_on` | `file` | 0.75 |
 | `files` | `depends_on` | `file` | 0.75 |
@@ -86,8 +89,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `config` | `depends_on` | `readmenator` | 0.71 |
 | `returns` | `depends_on` | `every` | 0.71 |
 | `source` | `depends_on` | `readmenator` | 0.71 |
-| `when` | `depends_on` | `readmenator` | 0.71 |
-| `every` | `depends_on` | `readmenator` | 0.70 |
+| `when` | `depends_on` | `file` | 0.71 |
 | `file` | `depends_on` | `source` | 0.70 |
 | `node` | `depends_on` | `readmenator` | 0.70 |
 | `project` | `depends_on` | `every` | 0.70 |
@@ -106,14 +108,12 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `readmenator` | `depends_on` | `import` | 0.66 |
 | `build` | `depends_on` | `every` | 0.65 |
 | `contract` | `depends_on` | `readmenator` | 0.65 |
-| `every` | `depends_on` | `file` | 0.65 |
 | `files` | `depends_on` | `every` | 0.65 |
-| `never` | `depends_on` | `readmenator` | 0.65 |
 
 ## Dialectic Prompts
 
 - Thesis: `all` centralizes 56 files; Antithesis: `build` pulls 60 files with 29 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 56 files; Antithesis: `every` pulls 71 files with 31 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `all` centralizes 56 files; Antithesis: `every` pulls 72 files with 32 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `all` centralizes 56 files; Antithesis: `file` pulls 108 files with 45 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
 - Thesis: `all` centralizes 56 files; Antithesis: `files` pulls 80 files with 37 shared (Jaccard 0.37); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `all` centralizes 56 files; Antithesis: `graph` pulls 80 files with 33 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

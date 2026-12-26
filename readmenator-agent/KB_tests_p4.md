@@ -39,28 +39,32 @@ Previous: [KB_tests_p3.md](KB_tests_p3.md)
 - Layer: testing
 - Language: py
 - Symbols:
-  - `_TtyStream` (class, line 15) `class _TtyStream(StringIO)`
-  - `TestProgressReporterContract` (class, line 20) `class TestProgressReporterContract(TestCase)`
-  - `TestScannerProgressContract` (class, line 114) `class TestScannerProgressContract(TestCase)`
-  - `TestRebuildProgressContract` (class, line 144) `class TestRebuildProgressContract(TestCase)`
-  - `isatty` (method, line 16) `def isatty(self)`
-  - `setUp` (method, line 21) `def setUp(self)`
-  - `test_format_duration_formats_minutes_and_hours` (method, line 29) `def test_format_duration_formats_minutes_and_hours(self)`
-  - `test_progress_reporter_starts_at_zero` (method, line 34) `def test_progress_reporter_starts_at_zero(self)`
-  - `test_progress_reporter_scan_progress_advances_by_processed_files` (method, line 42) `def test_progress_reporter_scan_progress_advances_by_processed_files(self)`
-  - `test_progress_reporter_set_stage_uses_weighted_stages` (method, line 52) `def test_progress_reporter_set_stage_uses_weighted_stages(self)`
-  - `test_progress_reporter_finish_renders_100_percent_without_eta` (method, line 65) `def test_progress_reporter_finish_renders_100_percent_without_eta(self)`
-  - `test_progress_reporter_eta_projects_and_decreases` (method, line 74) `def test_progress_reporter_eta_projects_and_decreases(self)`
-  - `test_progress_reporter_close_ends_line_without_claiming_done` (method, line 87) `def test_progress_reporter_close_ends_line_without_claiming_done(self)`
-  - `test_progress_reporter_non_tty_omits_carriage_return` (method, line 100) `def test_progress_reporter_non_tty_omits_carriage_return(self)`
-  - `test_progress_reporter_disabled_emits_nothing` (method, line 106) `def test_progress_reporter_disabled_emits_nothing(self)`
-  - `setUp` (method, line 115) `def setUp(self)`
-  - `tearDown` (method, line 120) `def tearDown(self)`
-  - `test_scanner_reports_progress_over_scanned_and_skipped_files` (method, line 124) `def test_scanner_reports_progress_over_scanned_and_skipped_files(self)`
-  - `test_scanner_keeps_batch_logging_without_reporter` (method, line 136) `def test_scanner_keeps_batch_logging_without_reporter(self)`
-  - `setUp` (method, line 145) `def setUp(self)`
-  - `test_rebuild_passes_reporter_and_finishes_at_100_percent` (method, line 150) `def test_rebuild_passes_reporter_and_finishes_at_100_percent(self)`
-- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_progress.py`, `readmenator/_scanner.py`
+  - `_TtyStream` (class, line 16) `class _TtyStream(StringIO)`
+  - `TestProgressReporterContract` (class, line 21) `class TestProgressReporterContract(TestCase)`
+  - `TestDeepAnalysisProgressContract` (class, line 144) `class TestDeepAnalysisProgressContract(TestCase)`
+  - `TestScannerProgressContract` (class, line 158) `class TestScannerProgressContract(TestCase)`
+  - `TestRebuildProgressContract` (class, line 188) `class TestRebuildProgressContract(TestCase)`
+  - `isatty` (method, line 17) `def isatty(self)`
+  - `setUp` (method, line 22) `def setUp(self)`
+  - `test_format_duration_formats_minutes_and_hours` (method, line 31) `def test_format_duration_formats_minutes_and_hours(self)`
+  - `test_progress_reporter_starts_at_zero` (method, line 36) `def test_progress_reporter_starts_at_zero(self)`
+  - `test_progress_reporter_scan_progress_advances_by_processed_files` (method, line 44) `def test_progress_reporter_scan_progress_advances_by_processed_files(self)`
+  - `test_progress_reporter_set_stage_uses_weighted_stages` (method, line 54) `def test_progress_reporter_set_stage_uses_weighted_stages(self)`
+  - `test_progress_reporter_finish_renders_100_percent_without_eta` (method, line 69) `def test_progress_reporter_finish_renders_100_percent_without_eta(self)`
+  - `test_progress_reporter_eta_projects_and_decreases` (method, line 78) `def test_progress_reporter_eta_projects_and_decreases(self)`
+  - `test_progress_reporter_close_ends_line_without_claiming_done` (method, line 91) `def test_progress_reporter_close_ends_line_without_claiming_done(self)`
+  - `test_progress_reporter_non_tty_omits_carriage_return` (method, line 104) `def test_progress_reporter_non_tty_omits_carriage_return(self)`
+  - `test_progress_reporter_disabled_emits_nothing` (method, line 110) `def test_progress_reporter_disabled_emits_nothing(self)`
+  - `test_progress_reporter_heartbeat_renders_live_activity` (method, line 117) `def test_progress_reporter_heartbeat_renders_live_activity(self)`
+  - `test_progress_reporter_heartbeat_stops_on_error` (method, line 134) `def test_progress_reporter_heartbeat_stops_on_error(self)`
+  - `test_deep_analysis_runner_reports_named_substeps` (method, line 145) `def test_deep_analysis_runner_reports_named_substeps(self)`
+  - `setUp` (method, line 159) `def setUp(self)`
+  - `tearDown` (method, line 164) `def tearDown(self)`
+  - `test_scanner_reports_progress_over_scanned_and_skipped_files` (method, line 168) `def test_scanner_reports_progress_over_scanned_and_skipped_files(self)`
+  - `test_scanner_keeps_batch_logging_without_reporter` (method, line 180) `def test_scanner_keeps_batch_logging_without_reporter(self)`
+  - `setUp` (method, line 189) `def setUp(self)`
+  - `test_rebuild_passes_reporter_and_finishes_at_100_percent` (method, line 194) `def test_rebuild_passes_reporter_and_finishes_at_100_percent(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_pipeline.py`, `readmenator/_progress.py`, `readmenator/_scanner.py`
 
 ## tests/test_project_config.py
 - Doc: Contract tests for per-project readmenator.toml configuration.

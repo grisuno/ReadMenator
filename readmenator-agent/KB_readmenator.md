@@ -269,97 +269,97 @@ Pages: [KB_readmenator.md](KB_readmenator.md), [KB_readmenator_p2.md](KB_readmen
   - `_write_viewer_config` (method, line 227) `def _write_viewer_config(self, root)`
   - `run` (method, line 245) `def run(self, target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis, progress)`
   - `_run_outputs` (method, line 271) `def _run_outputs(self, target_dir, resolve_imports, run_analysis, run_security, run_v2_analysis, progress)`
-  - `check_freshness` (method, line 449) `def check_freshness(self, target_dir)`
-  - `_maybe_refresh_pages` (method, line 476) `def _maybe_refresh_pages(self, root)`
-  - `_maybe_update_docs_branch` (method, line 494) `def _maybe_update_docs_branch(self, root)`
-  - `_migrate_docs` (method, line 516) `def _migrate_docs(self, root)`
-  - `_maybe_publish_github_wiki` (method, line 530) `def _maybe_publish_github_wiki(self, root)`
-  - `publish_github_wiki` (method, line 548) `def publish_github_wiki(self, target_dir, dry_run)`
-  - `_write_sidecar_outputs` (method, line 564) `def _write_sidecar_outputs(self, root, findings, analysis_v2)`
-  - `_write_folder_readmes` (method, line 590) `def _write_folder_readmes(self, root)`
-  - `_inject_readme_link` (method, line 605) `def _inject_readme_link(self, root)`
-  - `_inject_agent_files` (method, line 615) `def _inject_agent_files(self, root)`
-  - `generate_uml_code` (method, line 623) `def generate_uml_code(self, target_dir, language, output_path)`
-  - `_log_summary` (method, line 635) `def _log_summary(self, nodes, edges, root, resolved_edges, analysis, layer_summary, analysis_v2, findings)`
-  - `update` (method, line 690) `def update(self, target_dir, run_security)`
-  - `_scan_for_cache` (method, line 806) `def _scan_for_cache(self, root, cache)`
-  - `query` (method, line 824) `def query(self, target_dir, question)`
-  - `explain` (method, line 829) `def explain(self, target_dir, symbol_name)`
-  - `find_path` (method, line 841) `def find_path(self, target_dir, symbol_a, symbol_b)`
-  - `summary` (method, line 854) `def summary(self, target_dir)`
-  - `rank_query` (method, line 859) `def rank_query(self, target_dir, query, top_n)`
-  - `rebuild` (method, line 889) `def rebuild(self, target_dir, run_security)`
-  - `analyze` (method, line 899) `def analyze(self, target_dir)`
-  - `export_json` (method, line 903) `def export_json(self, target_dir, output_path)`
-  - `export_html` (method, line 920) `def export_html(self, target_dir, output_path)`
-  - `export_svg` (method, line 931) `def export_svg(self, target_dir, output_path)`
-  - `export` (method, line 942) `def export(self, target_dir)`
-  - `_forcegraph_dest` (method, line 949) `def _forcegraph_dest(self, target_dir, output_path)`
-  - `_write_forcegraph` (method, line 964) `def _write_forcegraph(self, dest, nodes, edges, resolved, analysis, layers, findings, home_href, content_map)`
-  - `_write_bundlegraph` (method, line 1030) `def _write_bundlegraph(self, dest, force_payload, home_href, explorer_href)`
-  - `_explorer_cards` (method, line 1071) `def _explorer_cards(self, dest, href, home_href, nodes, edges, resolved, analysis, layers, findings, content_map...`
-  - `_write_components_card` (method, line 1143) `def _write_components_card(self, maps_dir, nodes, edges, resolved, analysis, content_map, project_root, gallery_dir)`
-  - `_component_document` (method, line 1217) `def _component_document(self, root, nodes, edges, resolved, analysis, content_map)`
-  - `_write_components` (method, line 1232) `def _write_components(self, out_dir, root, nodes, edges, resolved, analysis, content_map)`
-  - `export_forcegraph` (method, line 1265) `def export_forcegraph(self, target_dir, output_path)`
-  - `export_bundlegraph` (method, line 1284) `def export_bundlegraph(self, target_dir, output_path)`
-  - `export_components` (method, line 1310) `def export_components(self, target_dir, output_dir)`
-  - `_maybe_write_apidocs` (method, line 1336) `def _maybe_write_apidocs(self, root, nodes, edges, resolved_edges, content_map, analysis, layers)`
-  - `_architecture_markdown` (method, line 1367) `def _architecture_markdown(self, nodes, edges, resolved_edges, content_map, analysis, layers)`
-  - `_flow_graphs` (method, line 1386) `def _flow_graphs(self, nodes, edges, resolved_edges, content_map, analysis, layers)`
-  - `_write_flows_card` (method, line 1402) `def _write_flows_card(self, maps_dir, nodes, edges, resolved, analysis, layers, content_map)`
-  - `build_api_reference` (method, line 1445) `def build_api_reference(self, target_dir)`
-  - `export_apidocs` (method, line 1457) `def export_apidocs(self, target_dir)`
-  - `export_flows` (method, line 1479) `def export_flows(self, target_dir)`
-  - `explorer_state` (method, line 1496) `def explorer_state(self, target_dir)`
-  - `serve_explorer` (method, line 1512) `def serve_explorer(self, target_dir, open_browser)`
-  - `analytics` (method, line 1525) `def analytics(self, target_dir)`
-  - `scan_texts` (method, line 1542) `def scan_texts(self, target_dir)`
-  - `near` (method, line 1554) `def near(self, target_dir, query, top_k)`
-  - `audit_provenance` (method, line 1568) `def audit_provenance(self, target_dir)`
-  - `validate_yaralite` (method, line 1591) `def validate_yaralite(self, target_dir)`
-  - `export_graphml` (method, line 1605) `def export_graphml(self, target_dir, output_path)`
-  - `export_cypher` (method, line 1616) `def export_cypher(self, target_dir, output_path)`
-  - `export_obsidian` (method, line 1632) `def export_obsidian(self, target_dir, output_dir)`
-  - `export_wiki` (method, line 1647) `def export_wiki(self, target_dir, output_dir)`
-  - `lint_wiki` (method, line 1671) `def lint_wiki(self, target_dir)`
-  - `export_diagrams` (method, line 1689) `def export_diagrams(self, target_dir, output_dir, full)`
-  - `_site_stats` (method, line 1739) `def _site_stats(nodes, edges, analysis)`
-  - `_live_renderer` (method, line 1751) `def _live_renderer(self)`
-  - `export_diagram` (method, line 1761) `def export_diagram(self, target_dir, kind, output_path, full)`
-  - `export_pages` (method, line 1800) `def export_pages(self, target_dir, output_dir, full)`
-  - `export_video` (method, line 1857) `def export_video(self, target_dir, output_path)`
-  - `_video_is_current` (method, line 1882) `def _video_is_current(video, state, fingerprint)`
-  - `_record_video` (method, line 1901) `def _record_video(video, state, fingerprint)`
-  - `_maybe_export_video` (method, line 1918) `def _maybe_export_video(self, root, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2...`
-  - `_read_contents` (method, line 1969) `def _read_contents(self, root, nodes)`
-  - `_refresh_explorers` (method, line 1993) `def _refresh_explorers(self, root, nodes, edges, resolved_edges, analysis, layers, findings)`
-  - `_maybe_export_forcegraph` (method, line 2032) `def _maybe_export_forcegraph(self, root, nodes, edges, resolved_edges, analysis, layers, findings, content_map)`
-  - `_maybe_write_graphrag` (method, line 2067) `def _maybe_write_graphrag(self, root, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2...`
-  - `_memory_notes` (method, line 2103) `def _memory_notes(self, root)`
-  - `_maybe_write_memory` (method, line 2116) `def _maybe_write_memory(self, root, nodes, analysis, analysis_v2, findings, content_map)`
-  - `memory` (method, line 2142) `def memory(self, target_dir)`
-  - `remember` (method, line 2165) `def remember(self, target_dir, note, kind, sem)`
-  - `recall` (method, line 2183) `def recall(self, target_dir, query, top_k, reinforce_winners)`
-  - `publish_doc_branch` (method, line 2204) `def publish_doc_branch(self, target_dir, push, dry_run, enable_pages)`
-  - `publish_pages` (method, line 2240) `def publish_pages(self, target_dir, enable, watch, domain, dry_run)`
-  - `check_docs` (method, line 2265) `def check_docs(self, target_dir, include_generated, write_manifest, include_site)`
-  - `search_docs` (method, line 2291) `def search_docs(self, target_dir, query, limit)`
-  - `install_skills` (method, line 2304) `def install_skills(self, target_dir, target)`
-  - `build_graphrag` (method, line 2316) `def build_graphrag(self, target_dir)`
-  - `graphrag_search` (method, line 2340) `def graphrag_search(self, target_dir, query, mode, budget_tokens)`
-  - `watch` (method, line 2361) `def watch(self, target_dir)`
-  - `audit` (method, line 2371) `def audit(self, target_dir)`
-  - `audit_deep` (method, line 2378) `def audit_deep(self, target_dir)`
-  - `export_sarif` (method, line 2398) `def export_sarif(self, target_dir, output_path)`
-  - `export_rules` (method, line 2408) `def export_rules(self, target_dir, output_dir)`
-  - `detect_layers` (method, line 2419) `def detect_layers(self, target_dir)`
-  - `lint` (method, line 2429) `def lint(self, target_dir)`
-  - `strip_dead_code` (method, line 2442) `def strip_dead_code(self, target_dir)`
-  - `generate_cursorrules` (method, line 2452) `def generate_cursorrules(self, target_dir)`
-  - `refactor_monolith` (method, line 2467) `def refactor_monolith(self, target_dir)`
-  - `_tick` (function, line 298) `def _tick(fraction)`
-  - `on_change` (function, line 2365) `def on_change()`
+  - `check_freshness` (method, line 453) `def check_freshness(self, target_dir)`
+  - `_maybe_refresh_pages` (method, line 480) `def _maybe_refresh_pages(self, root)`
+  - `_maybe_update_docs_branch` (method, line 498) `def _maybe_update_docs_branch(self, root)`
+  - `_migrate_docs` (method, line 520) `def _migrate_docs(self, root)`
+  - `_maybe_publish_github_wiki` (method, line 534) `def _maybe_publish_github_wiki(self, root)`
+  - `publish_github_wiki` (method, line 552) `def publish_github_wiki(self, target_dir, dry_run)`
+  - `_write_sidecar_outputs` (method, line 568) `def _write_sidecar_outputs(self, root, findings, analysis_v2)`
+  - `_write_folder_readmes` (method, line 594) `def _write_folder_readmes(self, root)`
+  - `_inject_readme_link` (method, line 609) `def _inject_readme_link(self, root)`
+  - `_inject_agent_files` (method, line 619) `def _inject_agent_files(self, root)`
+  - `generate_uml_code` (method, line 627) `def generate_uml_code(self, target_dir, language, output_path)`
+  - `_log_summary` (method, line 639) `def _log_summary(self, nodes, edges, root, resolved_edges, analysis, layer_summary, analysis_v2, findings)`
+  - `update` (method, line 694) `def update(self, target_dir, run_security)`
+  - `_scan_for_cache` (method, line 810) `def _scan_for_cache(self, root, cache)`
+  - `query` (method, line 828) `def query(self, target_dir, question)`
+  - `explain` (method, line 833) `def explain(self, target_dir, symbol_name)`
+  - `find_path` (method, line 845) `def find_path(self, target_dir, symbol_a, symbol_b)`
+  - `summary` (method, line 858) `def summary(self, target_dir)`
+  - `rank_query` (method, line 863) `def rank_query(self, target_dir, query, top_n)`
+  - `rebuild` (method, line 893) `def rebuild(self, target_dir, run_security)`
+  - `analyze` (method, line 903) `def analyze(self, target_dir)`
+  - `export_json` (method, line 907) `def export_json(self, target_dir, output_path)`
+  - `export_html` (method, line 924) `def export_html(self, target_dir, output_path)`
+  - `export_svg` (method, line 935) `def export_svg(self, target_dir, output_path)`
+  - `export` (method, line 946) `def export(self, target_dir)`
+  - `_forcegraph_dest` (method, line 953) `def _forcegraph_dest(self, target_dir, output_path)`
+  - `_write_forcegraph` (method, line 968) `def _write_forcegraph(self, dest, nodes, edges, resolved, analysis, layers, findings, home_href, content_map)`
+  - `_write_bundlegraph` (method, line 1034) `def _write_bundlegraph(self, dest, force_payload, home_href, explorer_href)`
+  - `_explorer_cards` (method, line 1075) `def _explorer_cards(self, dest, href, home_href, nodes, edges, resolved, analysis, layers, findings, content_map...`
+  - `_write_components_card` (method, line 1147) `def _write_components_card(self, maps_dir, nodes, edges, resolved, analysis, content_map, project_root, gallery_dir)`
+  - `_component_document` (method, line 1221) `def _component_document(self, root, nodes, edges, resolved, analysis, content_map)`
+  - `_write_components` (method, line 1236) `def _write_components(self, out_dir, root, nodes, edges, resolved, analysis, content_map)`
+  - `export_forcegraph` (method, line 1269) `def export_forcegraph(self, target_dir, output_path)`
+  - `export_bundlegraph` (method, line 1288) `def export_bundlegraph(self, target_dir, output_path)`
+  - `export_components` (method, line 1314) `def export_components(self, target_dir, output_dir)`
+  - `_maybe_write_apidocs` (method, line 1340) `def _maybe_write_apidocs(self, root, nodes, edges, resolved_edges, content_map, analysis, layers)`
+  - `_architecture_markdown` (method, line 1371) `def _architecture_markdown(self, nodes, edges, resolved_edges, content_map, analysis, layers)`
+  - `_flow_graphs` (method, line 1390) `def _flow_graphs(self, nodes, edges, resolved_edges, content_map, analysis, layers)`
+  - `_write_flows_card` (method, line 1406) `def _write_flows_card(self, maps_dir, nodes, edges, resolved, analysis, layers, content_map)`
+  - `build_api_reference` (method, line 1449) `def build_api_reference(self, target_dir)`
+  - `export_apidocs` (method, line 1461) `def export_apidocs(self, target_dir)`
+  - `export_flows` (method, line 1483) `def export_flows(self, target_dir)`
+  - `explorer_state` (method, line 1500) `def explorer_state(self, target_dir)`
+  - `serve_explorer` (method, line 1516) `def serve_explorer(self, target_dir, open_browser)`
+  - `analytics` (method, line 1529) `def analytics(self, target_dir)`
+  - `scan_texts` (method, line 1546) `def scan_texts(self, target_dir)`
+  - `near` (method, line 1558) `def near(self, target_dir, query, top_k)`
+  - `audit_provenance` (method, line 1572) `def audit_provenance(self, target_dir)`
+  - `validate_yaralite` (method, line 1595) `def validate_yaralite(self, target_dir)`
+  - `export_graphml` (method, line 1609) `def export_graphml(self, target_dir, output_path)`
+  - `export_cypher` (method, line 1620) `def export_cypher(self, target_dir, output_path)`
+  - `export_obsidian` (method, line 1636) `def export_obsidian(self, target_dir, output_dir)`
+  - `export_wiki` (method, line 1651) `def export_wiki(self, target_dir, output_dir)`
+  - `lint_wiki` (method, line 1675) `def lint_wiki(self, target_dir)`
+  - `export_diagrams` (method, line 1693) `def export_diagrams(self, target_dir, output_dir, full)`
+  - `_site_stats` (method, line 1743) `def _site_stats(nodes, edges, analysis)`
+  - `_live_renderer` (method, line 1755) `def _live_renderer(self)`
+  - `export_diagram` (method, line 1765) `def export_diagram(self, target_dir, kind, output_path, full)`
+  - `export_pages` (method, line 1804) `def export_pages(self, target_dir, output_dir, full)`
+  - `export_video` (method, line 1861) `def export_video(self, target_dir, output_path)`
+  - `_video_is_current` (method, line 1886) `def _video_is_current(video, state, fingerprint)`
+  - `_record_video` (method, line 1905) `def _record_video(video, state, fingerprint)`
+  - `_maybe_export_video` (method, line 1922) `def _maybe_export_video(self, root, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2...`
+  - `_read_contents` (method, line 1973) `def _read_contents(self, root, nodes)`
+  - `_refresh_explorers` (method, line 1997) `def _refresh_explorers(self, root, nodes, edges, resolved_edges, analysis, layers, findings)`
+  - `_maybe_export_forcegraph` (method, line 2036) `def _maybe_export_forcegraph(self, root, nodes, edges, resolved_edges, analysis, layers, findings, content_map)`
+  - `_maybe_write_graphrag` (method, line 2071) `def _maybe_write_graphrag(self, root, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2...`
+  - `_memory_notes` (method, line 2107) `def _memory_notes(self, root)`
+  - `_maybe_write_memory` (method, line 2120) `def _maybe_write_memory(self, root, nodes, analysis, analysis_v2, findings, content_map)`
+  - `memory` (method, line 2146) `def memory(self, target_dir)`
+  - `remember` (method, line 2169) `def remember(self, target_dir, note, kind, sem)`
+  - `recall` (method, line 2187) `def recall(self, target_dir, query, top_k, reinforce_winners)`
+  - `publish_doc_branch` (method, line 2208) `def publish_doc_branch(self, target_dir, push, dry_run, enable_pages)`
+  - `publish_pages` (method, line 2244) `def publish_pages(self, target_dir, enable, watch, domain, dry_run)`
+  - `check_docs` (method, line 2269) `def check_docs(self, target_dir, include_generated, write_manifest, include_site)`
+  - `search_docs` (method, line 2295) `def search_docs(self, target_dir, query, limit)`
+  - `install_skills` (method, line 2308) `def install_skills(self, target_dir, target)`
+  - `build_graphrag` (method, line 2320) `def build_graphrag(self, target_dir)`
+  - `graphrag_search` (method, line 2344) `def graphrag_search(self, target_dir, query, mode, budget_tokens)`
+  - `watch` (method, line 2365) `def watch(self, target_dir)`
+  - `audit` (method, line 2375) `def audit(self, target_dir)`
+  - `audit_deep` (method, line 2382) `def audit_deep(self, target_dir)`
+  - `export_sarif` (method, line 2402) `def export_sarif(self, target_dir, output_path)`
+  - `export_rules` (method, line 2412) `def export_rules(self, target_dir, output_dir)`
+  - `detect_layers` (method, line 2423) `def detect_layers(self, target_dir)`
+  - `lint` (method, line 2433) `def lint(self, target_dir)`
+  - `strip_dead_code` (method, line 2446) `def strip_dead_code(self, target_dir)`
+  - `generate_cursorrules` (method, line 2456) `def generate_cursorrules(self, target_dir)`
+  - `refactor_monolith` (method, line 2471) `def refactor_monolith(self, target_dir)`
+  - `_tick` (function, line 298) `def _tick(fraction, label)`
+  - `on_change` (function, line 2369) `def on_change()`
 - Depends on: `readmenator/_apidocs.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_config.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docscheck.py`, `readmenator/_explorer.py`, `readmenator/_flowcharts.py`, `readmenator/_flowlayout.py`, `readmenator/_flowpage.py`, `readmenator/_gh_wiki.py`, `readmenator/_gitmeta.py`, `readmenator/_graphrag.py`, `readmenator/_hebbian.py`, `readmenator/_layers.py`, `readmenator/_linter.py`, `readmenator/_models.py`, `readmenator/_pages.py`, `readmenator/_pipeline.py`, `readmenator/_progress.py`, `readmenator/_project_config.py`, `readmenator/_query.py`, `readmenator/_rank.py`, `readmenator/_receipts.py`, `readmenator/_refactorizer.py`, `readmenator/_resolver.py`, `readmenator/_session.py`, `readmenator/_uncertainty.py`, `readmenator/_video.py`, `readmenator/_watcher.py`, `readmenator/_yaralite.py`
 - Imported by: `readmenator/__init__.py`, `readmenator/__main__.py`, `readmenator/_mcp_server.py`, `tests/test_agent_friendliness.py`, `tests/test_apidocs.py`, `tests/test_bundlegraph.py`, `tests/test_components.py`, `tests/test_diagrams.py`, `tests/test_docbranch.py`, `tests/test_folder_readme.py`, `tests/test_gh_wiki.py`, `tests/test_htmlpack.py`, `tests/test_integration.py`, `tests/test_interactive_graph.py`, `tests/test_mcp_server.py`, `tests/test_progress.py`, `tests/test_sourceview.py`, `tests/test_video.py`
 

@@ -3,6 +3,9 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `SourceViewBuilder` | class | `readmenator/_sourceview.py:36` | `class SourceViewBuilder` |
+| `__init__` | method | `readmenator/_sourceview.py:39` | `def __init__(self, config)` |
+| `_build` | method | `readmenator/_sourceview.py:89` | `def _build(self, nodes, content_map)` |
 | `build_reasons` | method | `readmenator/_sourceview.py:70` | `def build_reasons(self, nodes, content_map)` |
 | `build_sources` | method | `readmenator/_sourceview.py:55` | `def build_sources(self, nodes, content_map)` |
 | `enabled` | method | `readmenator/_sourceview.py:47` | `def enabled(self)` |
@@ -493,8 +496,5 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `test_config_immutable` | method | `tests/test_agent_output.py:56` | `def test_config_immutable(self)` |
 | `test_cycle_loop_closed` | method | `tests/test_agent_output.py:230` | `def test_cycle_loop_closed(self)` |
 | `test_cycles_section` | method | `tests/test_agent_output.py:207` | `def test_cycles_section(self)` |
-| `test_empty_findings` | method | `tests/test_agent_output.py:144` | `def test_empty_findings(self)` |
-| `test_empty_gotchas` | method | `tests/test_agent_output.py:224` | `def test_empty_gotchas(self)` |
-| `test_external_imports` | method | `tests/test_agent_output.py:258` | `def test_external_imports(self)` |
 
 Next: [SYMBOLS_p5.md](SYMBOLS_p5.md)

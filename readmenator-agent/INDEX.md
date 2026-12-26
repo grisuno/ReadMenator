@@ -61,8 +61,8 @@
 | `readmenator/_models.py` | Data model types for the readmenator knowledge graph. | readmenator | 23 | 102 |
 | `readmenator/_ollama.py` | Local Ollama client for optional LLM enrichment. | readmenator | 7 | 4 |
 | `readmenator/_pages.py` | GitHub Pages publisher driven by the ``gh`` CLI. | readmenator | 19 | 5 |
-| `readmenator/_pipeline.py` | AnalyzerFactory (lazy component construction) and DeepAnalysisRunner. | readmenator | 58 | 1 |
-| `readmenator/_progress.py` | Single-line progress bar with percentage, elapsed time, and projected ETA. | readmenator | 20 | 3 |
+| `readmenator/_pipeline.py` | AnalyzerFactory (lazy component construction) and DeepAnalysisRunner. | readmenator | 59 | 2 |
+| `readmenator/_progress.py` | Single-line progress bar with percentage, elapsed time, and projected ETA. | readmenator | 22 | 4 |
 | `readmenator/_project_config.py` | Per-project persistent configuration (readmenator.toml). | readmenator | 18 | 9 |
 | `readmenator/_projections.py` | Functors and projections for the readmenator code category. | readmenator | 15 | 1 |
 | `readmenator/_provenance.py` | Evidence-provenance audit for readmenator security findings. | readmenator | 10 | 2 |
@@ -160,7 +160,7 @@
 | `tests/test_parsers.py` | - | tests | 87 | 0 |
 | `tests/test_parsers_new.py` | Contract tests for the 6 new language parsers. | tests | 36 | 0 |
 | `tests/test_parsers_property.py` | Property-based contract tests for all 19 language parsers. | tests | 27 | 0 |
-| `tests/test_progress.py` | - | tests | 21 | 0 |
+| `tests/test_progress.py` | - | tests | 25 | 0 |
 | `tests/test_project_config.py` | Contract tests for per-project readmenator.toml configuration. | tests | 33 | 0 |
 | `tests/test_query.py` | - | tests | 18 | 0 |
 | `tests/test_ranking.py` | Contract tests for the category theory and ranking system. | tests | 72 | 0 |

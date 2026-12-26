@@ -3,6 +3,9 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_flowcharts_entry_points_scored` | method | `tests/test_flowcharts.py:204` | `def test_flowcharts_entry_points_scored(self)` |
+| `test_flowcharts_mermaid_text_escapes` | method | `tests/test_flowcharts.py:133` | `def test_flowcharts_mermaid_text_escapes(self)` |
+| `test_flowcharts_section_and_kb_integration` | method | `tests/test_flowcharts.py:247` | `def test_flowcharts_section_and_kb_integration(self)` |
 | `test_flowcharts_sequence_crosses_files` | method | `tests/test_flowcharts.py:239` | `def test_flowcharts_sequence_crosses_files(self)` |
 | `test_flowcharts_tarjan_finds_cycles` | method | `tests/test_flowcharts.py:116` | `def test_flowcharts_tarjan_finds_cycles(self)` |
 | `test_flowcharts_transitive_reduction_drops_implied` | method | `tests/test_flowcharts.py:120` | `def test_flowcharts_transitive_reduction_drops_implied(self)` |
@@ -493,8 +496,5 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 | `test_extracts_pub_function` | method | `tests/test_parsers.py:211` | `def test_extracts_pub_function(self)` |
 | `test_extracts_signature_with_params` | method | `tests/test_parsers.py:139` | `def test_extracts_signature_with_params(self)` |
 | `test_extracts_single_import` | method | `tests/test_parsers.py:182` | `def test_extracts_single_import(self)` |
-| `test_extracts_struct` | method | `tests/test_parsers.py:33` | `def test_extracts_struct(self)` |
-| `test_extracts_struct_and_interface` | method | `tests/test_parsers.py:188` | `def test_extracts_struct_and_interface(self)` |
-| `test_extracts_struct_and_trait_and_enum` | method | `tests/test_parsers.py:218` | `def test_extracts_struct_and_trait_and_enum(self)` |
 
 Next: [SYMBOLS_p7.md](SYMBOLS_p7.md)
