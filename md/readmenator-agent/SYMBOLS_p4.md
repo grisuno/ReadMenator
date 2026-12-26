@@ -1,0 +1,500 @@
+# Symbols (page 4 of 8)
+Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
+
+| Symbol | Kind | File:Line | Signature |
+|--------|------|-----------|-----------|
+| `_bass` | method | `readmenator/_soundtrack.py:292` | `def _bass(self)` |
+| `_bed` | method | `readmenator/_soundtrack.py:186` | `def _bed(self, scenes, frames)` |
+| `_chords` | method | `readmenator/_soundtrack.py:272` | `def _chords(self)` |
+| `_clamp_pcm` | function | `readmenator/_soundtrack.py:58` | `def _clamp_pcm(value)` |
+| `_drums` | method | `readmenator/_soundtrack.py:310` | `def _drums(self, noise)` |
+| `_event` | method | `readmenator/_soundtrack.py:345` | `def _event(self, cue)` |
+| `_fade` | method | `readmenator/_soundtrack.py:416` | `def _fade(self, track, frames)` |
+| `_impact` | method | `readmenator/_soundtrack.py:353` | `def _impact(self, cue)` |
+| `_loop` | method | `readmenator/_soundtrack.py:238` | `def _loop(self, level)` |
+| `_normalized` | function | `readmenator/_soundtrack.py:63` | `def _normalized(samples)` |
+| `_overlay` | method | `readmenator/_soundtrack.py:402` | `def _overlay(self, track, start, samples)` |
+| `_pad` | method | `readmenator/_soundtrack.py:277` | `def _pad(self)` |
+| `_ping` | method | `readmenator/_soundtrack.py:387` | `def _ping(self, cue)` |
+| `_riser` | method | `readmenator/_soundtrack.py:369` | `def _riser(self, cue)` |
+| `_semitone` | function | `readmenator/_soundtrack.py:53` | `def _semitone(base, offset)` |
+| `_tile` | method | `readmenator/_soundtrack.py:224` | `def _tile(loop, phase, frames)` |
+| `beat_seconds` | method | `readmenator/_soundtrack.py:89` | `def beat_seconds(self)` |
+| `compose` | method | `readmenator/_soundtrack.py:139` | `def compose(self, scenes, total, release_times)` |
+| `cues` | method | `readmenator/_soundtrack.py:105` | `def cues(self, scenes, release_times)` |
+| `level` | method | `readmenator/_soundtrack.py:99` | `def level(self, kind)` |
+| `stem_weight` | method | `readmenator/_soundtrack.py:93` | `def stem_weight(self, name, level)` |
+| `write` | method | `readmenator/_soundtrack.py:168` | `def write(self, path, scenes, total, release_times)` |
+| `SourceEntry` | class | `readmenator/_sourceview.py:20` | `class SourceEntry` |
+| `SourceViewBuilder` | class | `readmenator/_sourceview.py:36` | `class SourceViewBuilder` |
+| `__init__` | method | `readmenator/_sourceview.py:39` | `def __init__(self, config)` |
+| `_build` | method | `readmenator/_sourceview.py:89` | `def _build(self, nodes, content_map)` |
+| `build_reasons` | method | `readmenator/_sourceview.py:70` | `def build_reasons(self, nodes, content_map)` |
+| `build_sources` | method | `readmenator/_sourceview.py:55` | `def build_sources(self, nodes, content_map)` |
+| `enabled` | method | `readmenator/_sourceview.py:47` | `def enabled(self)` |
+| `to_payload` | method | `readmenator/_sourceview.py:149` | `def to_payload(self, sources)` |
+| `CallSite` | class | `readmenator/_symindex.py:82` | `class CallSite` |
+| `ResolvedCall` | class | `readmenator/_symindex.py:103` | `class ResolvedCall` |
+| `SymbolDef` | class | `readmenator/_symindex.py:57` | `class SymbolDef` |
+| `SymbolIndex` | class | `readmenator/_symindex.py:133` | `class SymbolIndex` |
+| `_Visitor` | class | `readmenator/_symindex.py:366` | `class _Visitor(NodeVisitor)` |
+| `__init__` | method | `readmenator/_symindex.py:136` | `def __init__(self, config)` |
+| `_edge_call_sites` | method | `readmenator/_symindex.py:332` | `def _edge_call_sites(self, edges)` |
+| `_kind_to_node_type` | function | `readmenator/_symindex.py:123` | `def _kind_to_node_type(kind)` |
+| `_pop` | method | `readmenator/_symindex.py:375` | `def _pop(self, node)` |
+| `_push` | method | `readmenator/_symindex.py:369` | `def _push(self, node)` |
+| `_python_call_sites` | method | `readmenator/_symindex.py:349` | `def _python_call_sites(self, file_id, content)` |
+| `_receiver_text` | function | `readmenator/_symindex.py:43` | `def _receiver_text(node)` |
+| `_regex_call_sites` | method | `readmenator/_symindex.py:423` | `def _regex_call_sites(self, file_id, content, symbols)` |
+| `_resolve_one` | method | `readmenator/_symindex.py:287` | `def _resolve_one(self, site, by_name, imports_of)` |
+| `build` | method | `readmenator/_symindex.py:145` | `def build(self, nodes, content_map)` |
+| `extract_call_sites` | method | `readmenator/_symindex.py:213` | `def extract_call_sites(self, file_id, content, language, symbols)` |
+| `methods_index` | method | `readmenator/_symindex.py:185` | `def methods_index(self, index)` |
+| `resolve` | method | `readmenator/_symindex.py:238` | `def resolve(self, nodes, edges, resolved_edges, content_map)` |
+| `visit_AsyncFunctionDef` | method | `readmenator/_symindex.py:392` | `def visit_AsyncFunctionDef(self, node)` |
+| `visit_Call` | method | `readmenator/_symindex.py:398` | `def visit_Call(self, node)` |
+| `visit_ClassDef` | method | `readmenator/_symindex.py:380` | `def visit_ClassDef(self, node)` |
+| `visit_FunctionDef` | method | `readmenator/_symindex.py:386` | `def visit_FunctionDef(self, node)` |
+| `TaintAnalyzer` | class | `readmenator/_taint.py:12` | `class TaintAnalyzer` |
+| `__init__` | method | `readmenator/_taint.py:73` | `def __init__(self, config)` |
+| `_build_forward_graph` | method | `readmenator/_taint.py:213` | `def _build_forward_graph(nodes, resolved_edges)` |
+| `_find_direct_sources` | method | `readmenator/_taint.py:136` | `def _find_direct_sources(self, nodes, edges)` |
+| `_propagate` | method | `readmenator/_taint.py:162` | `def _propagate(self, source_node_id, danger_import, adj, nodes, max_depth)` |
+| `analyze` | method | `readmenator/_taint.py:77` | `def analyze(self, nodes, edges, resolved_edges)` |
+| `UmlGenerator` | class | `readmenator/_uml.py:34` | `class UmlGenerator` |
+| `__init__` | method | `readmenator/_uml.py:36` | `def __init__(self, config)` |
+| `_cpp_params` | function | `readmenator/_uml.py:259` | `def _cpp_params(params)` |
+| `_cs_params` | function | `readmenator/_uml.py:345` | `def _cs_params(params)` |
+| `_extract_params` | function | `readmenator/_uml.py:592` | `def _extract_params(signature)` |
+| `_find_node` | method | `readmenator/_uml.py:165` | `def _find_node(nodes, node_id)` |
+| `_generate_cpp` | function | `readmenator/_uml.py:233` | `def _generate_cpp(class_symbols, nodes, edges)` |
+| `_generate_csharp` | function | `readmenator/_uml.py:316` | `def _generate_csharp(class_symbols, nodes, edges)` |
+| `_generate_dart` | function | `readmenator/_uml.py:547` | `def _generate_dart(class_symbols, nodes, edges)` |
+| `_generate_go` | function | `readmenator/_uml.py:395` | `def _generate_go(class_symbols, nodes, edges)` |
+| `_generate_java` | function | `readmenator/_uml.py:274` | `def _generate_java(class_symbols, nodes, edges)` |
+| `_generate_kotlin` | function | `readmenator/_uml.py:476` | `def _generate_kotlin(class_symbols, nodes, edges)` |
+| `_generate_php` | function | `readmenator/_uml.py:448` | `def _generate_php(class_symbols, nodes, edges)` |
+| `_generate_python` | function | `readmenator/_uml.py:360` | `def _generate_python(class_symbols, nodes, edges)` |
+| `_generate_ruby` | function | `readmenator/_uml.py:567` | `def _generate_ruby(class_symbols, nodes, edges)` |
+| `_generate_rust` | function | `readmenator/_uml.py:422` | `def _generate_rust(class_symbols, nodes, edges)` |
+| `_generate_scala` | function | `readmenator/_uml.py:496` | `def _generate_scala(class_symbols, nodes, edges)` |
+| `_generate_swift` | function | `readmenator/_uml.py:518` | `def _generate_swift(class_symbols, nodes, edges)` |
+| `_get_code_generator` | function | `readmenator/_uml.py:172` | `def _get_code_generator(language)` |
+| `_java_params` | function | `readmenator/_uml.py:301` | `def _java_params(params)` |
+| `_safe_name` | function | `readmenator/_uml.py:588` | `def _safe_name(name)` |
+| `_sanitize_id` | method | `readmenator/_uml.py:153` | `def _sanitize_id(raw)` |
+| `_type_map_py_to_target` | function | `readmenator/_uml.py:190` | `def _type_map_py_to_target(target, py_type_hint)` |
+| `generate_code` | method | `readmenator/_uml.py:129` | `def generate_code(self, nodes, edges, target_language)` |
+| `render_mermaid_class_diagram` | method | `readmenator/_uml.py:39` | `def render_mermaid_class_diagram(self, nodes, edges)` |
+| `HeuristicScorer` | class | `readmenator/_uncertainty.py:101` | `class HeuristicScorer` |
+| `RandomForestScorer` | class | `readmenator/_uncertainty.py:138` | `class RandomForestScorer` |
+| `UncertaintyPrediction` | class | `readmenator/_uncertainty.py:93` | `class UncertaintyPrediction` |
+| `__init__` | method | `readmenator/_uncertainty.py:143` | `def __init__(self, n_estimators, random_state)` |
+| `_bucket_evidence` | function | `readmenator/_uncertainty.py:50` | `def _bucket_evidence(evidence)` |
+| `_bucket_target` | function | `readmenator/_uncertainty.py:67` | `def _bucket_target(callee)` |
+| `_sigmoid` | function | `readmenator/_uncertainty.py:180` | `def _sigmoid(x)` |
+| `available` | method | `readmenator/_uncertainty.py:149` | `def available()` |
+| `featurize` | function | `readmenator/_uncertainty.py:83` | `def featurize(edge, known_observed)` |
+| `fit` | method | `readmenator/_uncertainty.py:156` | `def fit(self, x, y)` |
+| `predict_uncertain_edges` | function | `readmenator/_uncertainty.py:187` | `def predict_uncertain_edges(candidate_edges, known_observed, config, min_confidence, scorer)` |
+| `prediction_edges` | function | `readmenator/_uncertainty.py:214` | `def prediction_edges(predictions, provenance_version)` |
+| `score` | method | `readmenator/_uncertainty.py:129` | `def score(self, features)` |
+| `score` | method | `readmenator/_uncertainty.py:171` | `def score(self, features)` |
+| `Fe` | class | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `Ha` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `Ia` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `La` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `Lo` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `Na` | class | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `Sr` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `_` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `_n` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `as` | class | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `as` | class | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `b` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `cr` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `e` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `e` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `e` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `f` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `h` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `h` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `i` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `i` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `l` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `n` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `n` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `n` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `n` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `o` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `r` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `s` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `s` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `t` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `u` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `wa` | class | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `xo` | function | `readmenator/_vendor/force-graph.min.js:5` | `` |
+| `y` | function | `readmenator/_vendor/force-graph.min.js:2` | `` |
+| `Backdrop` | class | `readmenator/_video.py:842` | `class Backdrop` |
+| `CinematicVideoRenderer` | class | `readmenator/_video.py:1070` | `class CinematicVideoRenderer` |
+| `__init__` | method | `readmenator/_video.py:845` | `def __init__(self, width, height)` |
+| `_bezier` | function | `readmenator/_video.py:3061` | `def _bezier(points, t)` |
+| `_build_dep_tree` | method | `readmenator/_video.py:1323` | `def _build_dep_tree(self, node_by_id, link_set, god_names)` |
+| `_build_growth` | method | `readmenator/_video.py:1268` | `def _build_growth(self, project_root, graph_nodes, graph_links)` |
+| `_camera_track` | function | `readmenator/_video.py:263` | `def _camera_track(keys, f)` |
+| `_caption_y` | function | `readmenator/_video.py:160` | `def _caption_y(cfg)` |
+| `_clipped` | function | `readmenator/_video.py:373` | `def _clipped(img, box, paint)` |
+| `_cloud_core` | function | `readmenator/_video.py:440` | `def _cloud_core(d, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)` |
+| `_cloud_fog` | function | `readmenator/_video.py:540` | `def _cloud_fog(data, proj, birth, lit_nodes, cfg, scale, grow)` |
+| `_code_tint` | function | `readmenator/_video.py:778` | `def _code_tint(line)` |
+| `_depth_alpha` | function | `readmenator/_video.py:239` | `def _depth_alpha(z, fade)` |
+| `_dna_boxes` | function | `readmenator/_video.py:174` | `def _dna_boxes(cfg)` |
+| `_draw_flow_edge` | function | `readmenator/_video.py:3069` | `def _draw_flow_edge(d, pts, col, a, width, upto, dashed)` |
+| `_draw_flow_node` | function | `readmenator/_video.py:3088` | `def _draw_flow_node(d, node, tf, fonts, col, a, glow, lines)` |
+| `_draw_frame` | function | `readmenator/_video.py:2113` | `def _draw_frame(fi)` |
+| `_encode_command` | method | `readmenator/_video.py:1751` | `def _encode_command(self, data, scenes, total, output_path, workdir, encoder)` |
+| `_ffmeta_escape` | function | `readmenator/_video.py:1902` | `def _ffmeta_escape(text)` |
+| `_find` | function | `readmenator/_video.py:807` | `def _find(style)` |
+| `_flow_graph` | function | `readmenator/_video.py:3053` | `def _flow_graph(kind)` |
+| `_graph_boxes` | function | `readmenator/_video.py:165` | `def _graph_boxes(cfg)` |
+| `_growth_frame` | function | `readmenator/_video.py:2739` | `def _growth_frame(data, cfg, local_t, phase_dur)` |
+| `_growth_pulse` | function | `readmenator/_video.py:578` | `def _growth_pulse(d, data, proj, cfg)` |
+| `_growth_pulse_anchor` | function | `readmenator/_video.py:2800` | `def _growth_pulse_anchor(releases, factor, rank)` |
+| `_growth_ticker` | function | `readmenator/_video.py:2825` | `def _growth_ticker(d, side, meta, releases, fonts)` |
+| `_img` | function | `readmenator/_video.py:898` | `def _img()` |
+| `_img_draw` | function | `readmenator/_video.py:3283` | `def _img_draw(img)` |
+| `_language_color` | function | `readmenator/_video.py:244` | `def _language_color(language)` |
+| `_lerp3` | function | `readmenator/_video.py:258` | `def _lerp3(a, b, t)` |
+| `_motion_blurred` | function | `readmenator/_video.py:1983` | `def _motion_blurred(index, lt)` |
+| `_orbit_plan` | function | `readmenator/_video.py:2557` | `def _orbit_plan(dur)` |
+| `_outgoing_frame` | function | `readmenator/_video.py:1998` | `def _outgoing_frame(index)` |
+| `_packet_offset` | function | `readmenator/_video.py:788` | `def _packet_offset(a, b, k)` |
+| `_paint_scene` | function | `readmenator/_video.py:1962` | `def _paint_scene(index, lt)` |
+| `_panel` | function | `readmenator/_video.py:155` | `def _panel(cfg)` |
+| `_place_label` | function | `readmenator/_video.py:274` | `def _place_label(d, placed, x, y, text, font, col, a)` |
+| `_polyline_point` | function | `readmenator/_video.py:199` | `def _polyline_point(points, f)` |
+| `_prepare_growth` | method | `readmenator/_video.py:1597` | `def _prepare_growth(self, data)` |
+| `_prepare_layouts` | method | `readmenator/_video.py:1582` | `def _prepare_layouts(self, data)` |
+| `_render_frame_bytes` | function | `readmenator/_video.py:1946` | `def _render_frame_bytes(fi)` |
+| `_resolve_encoder` | method | `readmenator/_video.py:1705` | `def _resolve_encoder(self)` |
+| `_scan_cursor` | function | `readmenator/_video.py:769` | `def _scan_cursor(d, box, progress, col)` |
+| `_scene_bundle` | function | `readmenator/_video.py:2469` | `def _scene_bundle(img, d, lt, gt, sc)` |
+| `_scene_card` | function | `readmenator/_video.py:2179` | `def _scene_card(img, d, lt, gt, sc)` |
+| `_scene_communities` | function | `readmenator/_video.py:2337` | `def _scene_communities(img, d, lt, gt, sc)` |
+| `_scene_dna` | function | `readmenator/_video.py:2964` | `def _scene_dna(img, d, lt, gt, sc)` |
+| `_scene_flow` | function | `readmenator/_video.py:3190` | `def _scene_flow(img, d, lt, gt, sc)` |
+| `_scene_gods` | function | `readmenator/_video.py:2219` | `def _scene_gods(img, d, lt, gt, sc)` |
+| `_scene_graph` | function | `readmenator/_video.py:2381` | `def _scene_graph(img, d, lt, gt, sc)` |
+| `_scene_growth` | function | `readmenator/_video.py:2861` | `def _scene_growth(img, d, lt, gt, sc)` |
+| `_scene_hook` | function | `readmenator/_video.py:2083` | `def _scene_hook(img, d, lt, gt, sc)` |
+| `_scene_index` | function | `readmenator/_video.py:1954` | `def _scene_index(gt)` |
+| `_scene_invite` | function | `readmenator/_video.py:2917` | `def _scene_invite(img, d, lt, gt, sc)` |
+| `_scene_layers` | function | `readmenator/_video.py:2194` | `def _scene_layers(img, d, lt, gt, sc)` |
+| `_scene_orbit` | function | `readmenator/_video.py:2562` | `def _scene_orbit(img, d, lt, gt, sc)` |
+| `_scene_outro` | function | `readmenator/_video.py:3023` | `def _scene_outro(img, d, lt, gt, sc)` |
+| `_scene_sphere` | function | `readmenator/_video.py:2678` | `def _scene_sphere(img, d, lt, gt, sc)` |
+| `_scene_tiers` | function | `readmenator/_video.py:3111` | `def _scene_tiers(img, d, lt, gt, sc)` |
+| `_scene_title` | function | `readmenator/_video.py:2144` | `def _scene_title(img, d, lt, gt, sc)` |
+| `_scene_tree` | function | `readmenator/_video.py:2262` | `def _scene_tree(img, d, lt, gt, sc)` |
+| `_sphere_core` | function | `readmenator/_video.py:653` | `def _sphere_core(d, data, layout, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)` |
+| `_split_boxes` | function | `readmenator/_video.py:183` | `def _split_boxes(cfg)` |
+| `_stream_encoding` | method | `readmenator/_video.py:1714` | `def _stream_encoding(self, cmd, n_frames, jobs)` |
+| `_sun` | method | `readmenator/_video.py:883` | `def _sun(self, r)` |
+| `_verdict_badge` | function | `readmenator/_video.py:754` | `def _verdict_badge(d, box, text, fonts, lt, dur, col)` |
+| `alpha` | function | `readmenator/_video.py:133` | `def alpha(c, a)` |
+| `apply_glow` | function | `readmenator/_video.py:331` | `def apply_glow(img, emitters, cfg)` |
+| `audio_track` | method | `readmenator/_video.py:1827` | `def audio_track(self, data, scenes, total, workdir)` |
+| `build_scenes` | method | `readmenator/_video.py:1374` | `def build_scenes(self, data)` |
+| `bundle_groups` | method | `readmenator/_video.py:1513` | `def bundle_groups(self, data)` |
+| `bundle_layout` | method | `readmenator/_video.py:1538` | `def bundle_layout(self, data, box)` |
+| `chapter_metadata` | function | `readmenator/_video.py:1910` | `def chapter_metadata(scenes, total, cfg, project)` |
+| `chroma_text` | function | `readmenator/_video.py:984` | `def chroma_text(img, xy, text, font, col, spread, anchor)` |
+| `collect` | method | `readmenator/_video.py:1075` | `def collect(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, project_name, content_map...` |
+| `community_color` | function | `readmenator/_video.py:192` | `def community_color(index)` |
+| `dependencies_available` | function | `readmenator/_video.py:794` | `def dependencies_available()` |
+| `draw_caption` | function | `readmenator/_video.py:1054` | `def draw_caption(d, text, lt, dur, fonts, width, y)` |
+| `draw_cloud3d` | function | `readmenator/_video.py:396` | `def draw_cloud3d(img, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)` |
+| `draw_grid` | function | `readmenator/_video.py:905` | `def draw_grid(img, t, strength, bd)` |
+| `draw_header` | function | `readmenator/_video.py:1040` | `def draw_header(img, d, gt, total, project, act_label, fonts, width)` |
+| `draw_orb` | function | `readmenator/_video.py:310` | `def draw_orb(d, x, y, r, col, a, glow)` |
+| `draw_sphere3d` | function | `readmenator/_video.py:612` | `def draw_sphere3d(img, data, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)` |
+| `draw_stars` | function | `readmenator/_video.py:2048` | `def draw_stars(d, box, yaw, pitch, gt, count)` |
+| `draw_sun` | function | `readmenator/_video.py:925` | `def draw_sun(img, a, bd, cy)` |
+| `ease` | function | `readmenator/_video.py:112` | `def ease(x)` |
+| `emergence_frames` | method | `readmenator/_video.py:1502` | `def emergence_frames(self, data, box)` |
+| `emit_beam` | function | `readmenator/_video.py:304` | `def emit_beam(points, col, a, width)` |
+| `emit_orb` | function | `readmenator/_video.py:289` | `def emit_orb(x, y, r, col, a, fog)` |
+| `factor` | function | `readmenator/_video.py:2768` | `def factor(born)` |
+| `fingerprint` | method | `readmenator/_video.py:1789` | `def fingerprint(self, data)` |
+| `fmt_int` | function | `readmenator/_video.py:123` | `def fmt_int(n)` |
+| `glitch_fx` | function | `readmenator/_video.py:961` | `def glitch_fx(img, amount, seed)` |
+| `graph_positions` | method | `readmenator/_video.py:1412` | `def graph_positions(self, data, box)` |
+| `growth_release_times` | function | `readmenator/_video.py:1884` | `def growth_release_times(scenes, data, cfg)` |
+| `hash_color` | function | `readmenator/_video.py:138` | `def hash_color(digest)` |
+| `hook_lines` | function | `readmenator/_video.py:1851` | `def hook_lines(data)` |
+| `hud_panel` | function | `readmenator/_video.py:1027` | `def hud_panel(d, box, title, fonts, col)` |
+| `impact_punch` | function | `readmenator/_video.py:2036` | `def impact_punch(img, punch, cfg)` |
+| `kinetic_text` | function | `readmenator/_video.py:995` | `def kinetic_text(img, xy, text, font, col, spread, progress)` |
+| `mix` | function | `readmenator/_video.py:128` | `def mix(a, b, t)` |
+| `mode_color` | function | `readmenator/_video.py:249` | `def mode_color(data, nid, mode)` |
+| `orbit_positions` | method | `readmenator/_video.py:1547` | `def orbit_positions(self, data)` |
+| `orbit_stops` | method | `readmenator/_video.py:1567` | `def orbit_stops(self, data, positions)` |
+| `ordered_groups` | method | `readmenator/_video.py:1528` | `def ordered_groups(self, data)` |
+| `plain` | function | `readmenator/_video.py:1801` | `def plain(value)` |
+| `post` | function | `readmenator/_video.py:942` | `def post(img, glitch, seed, boost)` |
+| `pr` | function | `readmenator/_video.py:682` | `def pr(p)` |
+| `project3d` | function | `readmenator/_video.py:210` | `def project3d(p, yaw, pitch, target, scale, center, perspective)` |
+| `render` | method | `readmenator/_video.py:1666` | `def render(self, data, output_path)` |
+| `render_single_frame` | method | `readmenator/_video.py:1651` | `def render_single_frame(self, data, frame_index)` |
+| `resolve_fonts` | function | `readmenator/_video.py:803` | `def resolve_fonts()` |
+| `score_ping_times` | function | `readmenator/_video.py:1874` | `def score_ping_times(scenes, data, cfg)` |
+| `score_sync` | function | `readmenator/_video.py:2007` | `def score_sync(scenes, index, lt, cfg, composer)` |
+| `short_label` | function | `readmenator/_video.py:147` | `def short_label(text, limit)` |
+| `sphere_layout` | method | `readmenator/_video.py:1558` | `def sphere_layout(self, data)` |
+| `tf` | function | `readmenator/_video.py:3131` | `def tf(x, y)` |
+| `tf` | function | `readmenator/_video.py:3229` | `def tf(x, y)` |
+| `tree_positions` | method | `readmenator/_video.py:1459` | `def tree_positions(self, data, box)` |
+| `branding_style` | function | `readmenator/_viewer_ui.py:318` | `def branding_style(config)` |
+| `config_button_markup` | function | `readmenator/_viewer_ui.py:419` | `def config_button_markup()` |
+| `home_anchor` | function | `readmenator/_viewer_ui.py:333` | `def home_anchor(config)` |
+| `modal_html` | function | `readmenator/_viewer_ui.py:380` | `def modal_html()` |
+| `modal_script` | function | `readmenator/_viewer_ui.py:403` | `def modal_script(config)` |
+| `project_links` | function | `readmenator/_viewer_ui.py:356` | `def project_links(config)` |
+| `viewer_json` | function | `readmenator/_viewer_ui.py:272` | `def viewer_json(config)` |
+| `walk_files` | function | `readmenator/_walk.py:16` | `def walk_files(root, ignored_names, skip_directory)` |
+| `DirectoryWatcher` | class | `readmenator/_watcher.py:21` | `class DirectoryWatcher` |
+| `__init__` | method | `readmenator/_watcher.py:29` | `def __init__(self, root, config, callback, interval_seconds)` |
+| `_compute_snapshot` | method | `readmenator/_watcher.py:51` | `def _compute_snapshot(self)` |
+| `start` | method | `readmenator/_watcher.py:80` | `def start(self)` |
+| `stop` | method | `readmenator/_watcher.py:97` | `def stop(self)` |
+| `WikiGenerator` | class | `readmenator/_wiki.py:86` | `class WikiGenerator` |
+| `__init__` | method | `readmenator/_wiki.py:89` | `def __init__(self, config)` |
+| `_build_community_page` | method | `readmenator/_wiki.py:550` | `def _build_community_page(self, community, node_map, resolved, analysis, layers, findings, analysis_v2, connections)` |
+| `_build_connections` | method | `readmenator/_wiki.py:277` | `def _build_connections(self, communities, resolved, analysis, node_map, layers)` |
+| `_build_connections_json` | method | `readmenator/_wiki.py:454` | `def _build_connections_json(self, connections)` |
+| `_build_grouped_files` | method | `readmenator/_wiki.py:501` | `def _build_grouped_files(self, members, node_map, layers, max_files)` |
+| `_build_index` | method | `readmenator/_wiki.py:754` | `def _build_index(self, nodes, resolved, analysis, layers, findings, analysis_v2, communities, pages, connections...` |
+| `_build_queries` | method | `readmenator/_wiki.py:936` | `def _build_queries(self, analysis)` |
+| `_build_report` | method | `readmenator/_wiki.py:961` | `def _build_report(self, nodes, edges, resolved, analysis, layers, findings, analysis_v2, communities, project_name...` |
+| `_community_of` | method | `readmenator/_wiki.py:268` | `def _community_of(self, node_id, communities)` |
+| `_connective_paragraph` | method | `readmenator/_wiki.py:899` | `def _connective_paragraph(self, communities, connections)` |
+| `_definition_for` | method | `readmenator/_wiki.py:458` | `def _definition_for(self, community, node_map)` |
+| `_display_names` | function | `readmenator/_wiki.py:72` | `def _display_names(communities)` |
+| `_duplicate_links` | method | `readmenator/_wiki.py:342` | `def _duplicate_links(communities, node_map, skip_pairs)` |
+| `_estimate_tokens` | method | `readmenator/_wiki.py:1033` | `def _estimate_tokens(self, nodes, connections)` |
+| `_file_row` | method | `readmenator/_wiki.py:487` | `def _file_row(self, fid, node_map, layers)` |
+| `_is_garbage_purpose` | function | `readmenator/_wiki.py:47` | `def _is_garbage_purpose(text)` |
+| `_large_files` | method | `readmenator/_wiki.py:741` | `def _large_files(self, nodes, project_root)` |
+| `_overview_paragraph` | method | `readmenator/_wiki.py:866` | `def _overview_paragraph(self, nodes, analysis, layers, findings, analysis_v2, communities)` |
+| `_prune_stale_pages` | method | `readmenator/_wiki.py:210` | `def _prune_stale_pages(self, out_dir, current)` |
+| `_questions_for` | method | `readmenator/_wiki.py:703` | `def _questions_for(self, community, node_map, member_set, analysis_v2)` |
+| `_questions_paragraph` | method | `readmenator/_wiki.py:920` | `def _questions_paragraph(self, analysis, findings, analysis_v2, coverage)` |
+| `_resolve_communities` | method | `readmenator/_wiki.py:242` | `def _resolve_communities(self, nodes, analysis, resolved)` |
+| `_shared_context` | method | `readmenator/_wiki.py:421` | `def _shared_context(first, second, node_map, layers)` |
+| `_shared_context_links` | method | `readmenator/_wiki.py:385` | `def _shared_context_links(self, communities, existing, node_map, layers)` |
+| `_slug` | function | `readmenator/_wiki.py:55` | `def _slug(text)` |
+| `_write` | method | `readmenator/_wiki.py:1044` | `def _write(path, content)` |
+| `_write_concepts` | method | `readmenator/_wiki.py:143` | `def _write_concepts(self, out_dir, analysis_v2)` |
+| `dominant` | function | `readmenator/_wiki.py:428` | `def dominant(ids, key)` |
+| `existing_ids` | function | `readmenator/_wiki.py:62` | `def existing_ids(connections)` |
+| `generate` | method | `readmenator/_wiki.py:94` | `def generate(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, project_root)` |
+| `lint` | method | `readmenator/_wiki.py:219` | `def lint(self, project_root)` |
+| `YaraLiteHit` | class | `readmenator/_yaralite.py:56` | `class YaraLiteHit` |
+| `YaraLiteMatch` | class | `readmenator/_yaralite.py:66` | `class YaraLiteMatch` |
+| `YaraLiteRule` | class | `readmenator/_yaralite.py:33` | `class YaraLiteRule` |
+| `YaraLiteString` | class | `readmenator/_yaralite.py:24` | `class YaraLiteString` |
+| `_condition_matches` | function | `readmenator/_yaralite.py:265` | `def _condition_matches(condition, hits)` |
+| `_confidence` | function | `readmenator/_yaralite.py:305` | `def _confidence(value)` |
+| `_decode_yara_string` | function | `readmenator/_yaralite.py:238` | `def _decode_yara_string(value)` |
+| `_excerpt` | function | `readmenator/_yaralite.py:322` | `def _excerpt(text, offset, length)` |
+| `_parse_meta` | function | `readmenator/_yaralite.py:196` | `def _parse_meta(meta_body)` |
+| `_parse_strings` | function | `readmenator/_yaralite.py:215` | `def _parse_strings(strings_body)` |
+| `_rule_blocks` | function | `readmenator/_yaralite.py:161` | `def _rule_blocks(rules_text)` |
+| `_section` | function | `readmenator/_yaralite.py:182` | `def _section(body, start_marker, end_marker)` |
+| `_string_hits` | function | `readmenator/_yaralite.py:243` | `def _string_hits(text, rule)` |
+| `_strip_comments` | function | `readmenator/_yaralite.py:233` | `def _strip_comments(text)` |
+| `parse_yaralite_rules` | function | `readmenator/_yaralite.py:76` | `def parse_yaralite_rules(rules_text)` |
+| `replace_group` | function | `readmenator/_yaralite.py:270` | `def replace_group(match)` |
+| `replace_identifier` | function | `readmenator/_yaralite.py:292` | `def replace_identifier(match)` |
+| `run_yaralite_rules` | function | `readmenator/_yaralite.py:112` | `def run_yaralite_rules(text, rules)` |
+| `tier` | method | `readmenator/_yaralite.py:42` | `def tier(self)` |
+| `validate_yaralite_rules` | function | `readmenator/_yaralite.py:139` | `def validate_yaralite_rules(rules_text)` |
+| `_init_parser_map` | function | `readmenator/parsers/__init__.py:34` | `def _init_parser_map()` |
+| `create_parser` | function | `readmenator/parsers/__init__.py:70` | `def create_parser(extension, filename, config)` |
+| `AssemblyParser` | class | `readmenator/parsers/_assembly.py:11` | `class AssemblyParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_assembly.py:19` | `def _extract_specifics(self, content)` |
+| `LanguageParser` | class | `readmenator/parsers/_base.py:12` | `class LanguageParser` |
+| `__init__` | method | `readmenator/parsers/_base.py:21` | `def __init__(self, filename, config)` |
+| `_extract_docstring` | method | `readmenator/parsers/_base.py:49` | `def _extract_docstring(self, line_num)` |
+| `_extract_signature` | method | `readmenator/parsers/_base.py:91` | `def _extract_signature(self, content, match_start, pattern)` |
+| `_extract_specifics` | method | `readmenator/parsers/_base.py:45` | `def _extract_specifics(self, content)` |
+| `parse` | method | `readmenator/parsers/_base.py:36` | `def parse(self, content)` |
+| `CParser` | class | `readmenator/parsers/_c.py:30` | `class CParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_c.py:37` | `def _extract_specifics(self, content)` |
+| `_has_type_prefix` | function | `readmenator/parsers/_c.py:18` | `def _has_type_prefix(prefix)` |
+| `CSharpParser` | class | `readmenator/parsers/_csharp.py:11` | `class CSharpParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_csharp.py:18` | `def _extract_specifics(self, content)` |
+| `DartParser` | class | `readmenator/parsers/_dart.py:11` | `class DartParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_dart.py:18` | `def _extract_specifics(self, content)` |
+| `ElixirParser` | class | `readmenator/parsers/_elixir.py:11` | `class ElixirParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_elixir.py:18` | `def _extract_specifics(self, content)` |
+| `GDScriptParser` | class | `readmenator/parsers/_gdscript.py:11` | `class GDScriptParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_gdscript.py:18` | `def _extract_specifics(self, content)` |
+| `GoParser` | class | `readmenator/parsers/_go.py:11` | `class GoParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_go.py:18` | `def _extract_specifics(self, content)` |
+| `JavaParser` | class | `readmenator/parsers/_java.py:11` | `class JavaParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_java.py:18` | `def _extract_specifics(self, content)` |
+| `JavaScriptParser` | class | `readmenator/parsers/_javascript.py:11` | `class JavaScriptParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_javascript.py:19` | `def _extract_specifics(self, content)` |
+| `KotlinParser` | class | `readmenator/parsers/_kotlin.py:11` | `class KotlinParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_kotlin.py:18` | `def _extract_specifics(self, content)` |
+| `LuaParser` | class | `readmenator/parsers/_lua.py:11` | `class LuaParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_lua.py:18` | `def _extract_specifics(self, content)` |
+| `NimParser` | class | `readmenator/parsers/_nim.py:11` | `class NimParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_nim.py:18` | `def _extract_specifics(self, content)` |
+| `PHPParser` | class | `readmenator/parsers/_php.py:11` | `class PHPParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_php.py:18` | `def _extract_specifics(self, content)` |
+| `PythonParser` | class | `readmenator/parsers/_python.py:12` | `class PythonParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_python.py:19` | `def _extract_specifics(self, content)` |
+| `RubyParser` | class | `readmenator/parsers/_ruby.py:11` | `class RubyParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_ruby.py:18` | `def _extract_specifics(self, content)` |
+| `RustParser` | class | `readmenator/parsers/_rust.py:11` | `class RustParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_rust.py:18` | `def _extract_specifics(self, content)` |
+| `ScalaParser` | class | `readmenator/parsers/_scala.py:11` | `class ScalaParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_scala.py:18` | `def _extract_specifics(self, content)` |
+| `ShellParser` | class | `readmenator/parsers/_shell.py:11` | `class ShellParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_shell.py:18` | `def _extract_specifics(self, content)` |
+| `SwiftParser` | class | `readmenator/parsers/_swift.py:11` | `class SwiftParser(LanguageParser)` |
+| `_extract_specifics` | method | `readmenator/parsers/_swift.py:18` | `def _extract_specifics(self, content)` |
+| `Config` | class | `readmenator_orchestrator.py:21` | `class Config` |
+| `GitHubClient` | class | `readmenator_orchestrator.py:83` | `class GitHubClient` |
+| `Orchestrator` | class | `readmenator_orchestrator.py:366` | `class Orchestrator` |
+| `RepositoryProcessor` | class | `readmenator_orchestrator.py:197` | `class RepositoryProcessor` |
+| `TestOrchestrator` | class | `readmenator_orchestrator.py:421` | `class TestOrchestrator(TestCase)` |
+| `__init__` | method | `readmenator_orchestrator.py:84` | `def __init__(self, config)` |
+| `__init__` | method | `readmenator_orchestrator.py:198` | `def __init__(self, config, github_client)` |
+| `__init__` | method | `readmenator_orchestrator.py:367` | `def __init__(self, config)` |
+| `_build_readmenator_command` | method | `readmenator_orchestrator.py:283` | `def _build_readmenator_command(self, repo_dir)` |
+| `_cleanup_temp_dir` | method | `readmenator_orchestrator.py:361` | `def _cleanup_temp_dir(temp_dir)` |
+| `_clone_repository` | method | `readmenator_orchestrator.py:247` | `def _clone_repository(self, repo)` |
+| `_commit_and_push` | method | `readmenator_orchestrator.py:313` | `def _commit_and_push(self, repo_dir, repo)` |
+| `_copy_to_docs_dir` | method | `readmenator_orchestrator.py:293` | `def _copy_to_docs_dir(self, repo_dir, generated_file)` |
+| `_get_default_branch` | method | `readmenator_orchestrator.py:231` | `def _get_default_branch(self, repo)` |
+| `_resolve_user` | method | `readmenator_orchestrator.py:89` | `def _resolve_user(self)` |
+| `_run_readmenator` | method | `readmenator_orchestrator.py:263` | `def _run_readmenator(self, repo_dir)` |
+| `_safe_env` | function | `readmenator_orchestrator.py:68` | `def _safe_env()` |
+| `_setup_git_auth` | method | `readmenator_orchestrator.py:110` | `def _setup_git_auth(self)` |
+| `_validate_branch_name` | function | `readmenator_orchestrator.py:62` | `def _validate_branch_name(name)` |
+| `_validate_repo_name` | function | `readmenator_orchestrator.py:56` | `def _validate_repo_name(name)` |
+| `close_existing_prs` | method | `readmenator_orchestrator.py:136` | `def close_existing_prs(self, repo)` |
+| `create_pr` | method | `readmenator_orchestrator.py:176` | `def create_pr(self, repo, default_branch, timestamp)` |
+| `delete_remote_branch` | method | `readmenator_orchestrator.py:164` | `def delete_remote_branch(self, repo)` |
+| `list_repos` | method | `readmenator_orchestrator.py:124` | `def list_repos(self)` |
+| `main` | function | `readmenator_orchestrator.py:498` | `def main()` |
+| `parse_arguments` | function | `readmenator_orchestrator.py:481` | `def parse_arguments()` |
+| `process` | method | `readmenator_orchestrator.py:202` | `def process(self, repo)` |
+| `run` | method | `readmenator_orchestrator.py:372` | `def run(self, dry_run, only_repo)` |
+| `setUp` | method | `readmenator_orchestrator.py:422` | `def setUp(self)` |
+| `tearDown` | method | `readmenator_orchestrator.py:426` | `def tearDown(self)` |
+| `test_branch_name_validation` | method | `readmenator_orchestrator.py:472` | `def test_branch_name_validation(self)` |
+| `test_config_defaults` | method | `readmenator_orchestrator.py:433` | `def test_config_defaults(self)` |
+| `test_config_immutability` | method | `readmenator_orchestrator.py:429` | `def test_config_immutability(self)` |
+| `test_pr_body_mentions_concept_layer` | method | `readmenator_orchestrator.py:452` | `def test_pr_body_mentions_concept_layer(self)` |
+| `test_rebuild_command_includes_full_concept_layer` | method | `readmenator_orchestrator.py:441` | `def test_rebuild_command_includes_full_concept_layer(self)` |
+| `test_repo_name_validation` | method | `readmenator_orchestrator.py:462` | `def test_repo_name_validation(self)` |
+| `test_skip_repos_logic` | method | `readmenator_orchestrator.py:458` | `def test_skip_repos_logic(self)` |
+| `TestAgentOutputBudget` | class | `tests/test_agent_friendliness.py:55` | `class TestAgentOutputBudget(TestCase)` |
+| `TestAgentOutputSignal` | class | `tests/test_agent_friendliness.py:110` | `class TestAgentOutputSignal(TestCase)` |
+| `TestCommunityHubDamping` | class | `tests/test_agent_friendliness.py:308` | `class TestCommunityHubDamping(TestCase)` |
+| `TestCommunityShaping` | class | `tests/test_agent_friendliness.py:363` | `class TestCommunityShaping(TestCase)` |
+| `TestGalleryIndex` | class | `tests/test_agent_friendliness.py:456` | `class TestGalleryIndex(TestCase)` |
+| `TestLiveMapCommunities` | class | `tests/test_agent_friendliness.py:514` | `class TestLiveMapCommunities(TestCase)` |
+| `TestLlmsTxt` | class | `tests/test_agent_friendliness.py:281` | `class TestLlmsTxt(TestCase)` |
+| `TestLouvainCommunities` | class | `tests/test_agent_friendliness.py:411` | `class TestLouvainCommunities(TestCase)` |
+| `TestManifestFreshness` | class | `tests/test_agent_friendliness.py:199` | `class TestManifestFreshness(TestCase)` |
+| `TestNoiseReduction` | class | `tests/test_agent_friendliness.py:244` | `class TestNoiseReduction(TestCase)` |
+| `TestPurposeExtraction` | class | `tests/test_agent_friendliness.py:176` | `class TestPurposeExtraction(TestCase)` |
+| `TestSiteDocsPruning` | class | `tests/test_agent_friendliness.py:394` | `class TestSiteDocsPruning(TestCase)` |
+| `TestSourceFreshness` | class | `tests/test_agent_friendliness.py:329` | `class TestSourceFreshness(TestCase)` |
+| `_big_project` | function | `tests/test_agent_friendliness.py:34` | `def _big_project(files, symbols_per_file)` |
+| `_edge` | function | `tests/test_agent_friendliness.py:29` | `def _edge(source, target, relation)` |
+| `_entries` | method | `tests/test_agent_friendliness.py:459` | `def _entries(self)` |
+| `_git_repo` | method | `tests/test_agent_friendliness.py:202` | `def _git_repo(self, root, packed)` |
+| `_inputs` | method | `tests/test_agent_friendliness.py:517` | `def _inputs(self)` |
+| `_node` | function | `tests/test_agent_friendliness.py:21` | `def _node(node_id, doc, symbols)` |
+| `_two_cliques` | method | `tests/test_agent_friendliness.py:414` | `def _two_cliques(self)` |
+| `test_agent_output_pages_repeat_table_header_and_link_next` | method | `tests/test_agent_friendliness.py:84` | `def test_agent_output_pages_repeat_table_header_and_link_next(self)` |
+| `test_agent_output_pages_respect_line_cap_on_large_projects` | method | `tests/test_agent_friendliness.py:58` | `def test_agent_output_pages_respect_line_cap_on_large_projects(self)` |
+| `test_agent_output_pagination_keeps_every_symbol_greppable` | method | `tests/test_agent_friendliness.py:71` | `def test_agent_output_pagination_keeps_every_symbol_greppable(self)` |
+| `test_agent_output_prunes_stale_pages` | method | `tests/test_agent_friendliness.py:96` | `def test_agent_output_prunes_stale_pages(self)` |
+| `test_api_qualifies_methods_with_owner_class` | method | `tests/test_agent_friendliness.py:136` | `def test_api_qualifies_methods_with_owner_class(self)` |
+| `test_api_skips_private_helpers_and_test_layer` | method | `tests/test_agent_friendliness.py:122` | `def test_api_skips_private_helpers_and_test_layer(self)` |
+| `test_api_states_dependencies_once_per_file` | method | `tests/test_agent_friendliness.py:113` | `def test_api_states_dependencies_once_per_file(self)` |
+| `test_architecture_external_excludes_internally_resolved_imports` | method | `tests/test_agent_friendliness.py:144` | `def test_architecture_external_excludes_internally_resolved_imports(self)` |
+| `test_built_maps_carry_community_and_core_role` | method | `tests/test_agent_friendliness.py:533` | `def test_built_maps_carry_community_and_core_role(self)` |
+| `test_check_freshness_detects_source_edits` | method | `tests/test_agent_friendliness.py:343` | `def test_check_freshness_detects_source_edits(self)` |
+| `test_communities_survive_a_shared_hub` | method | `tests/test_agent_friendliness.py:311` | `def test_communities_survive_a_shared_hub(self)` |
+| `test_community_label_ignores_test_directory` | method | `tests/test_agent_friendliness.py:446` | `def test_community_label_ignores_test_directory(self)` |
+| `test_doc_preview_skips_markdown_syntax` | method | `tests/test_agent_friendliness.py:507` | `def test_doc_preview_skips_markdown_syntax(self)` |
+| `test_fingerprint_changes_with_content_not_with_order` | method | `tests/test_agent_friendliness.py:332` | `def test_fingerprint_changes_with_content_not_with_order(self)` |
+| `test_gallery_footer_links_github_and_pypi` | method | `tests/test_agent_friendliness.py:497` | `def test_gallery_footer_links_github_and_pypi(self)` |
+| `test_gallery_groups_docs_and_collapses_pages` | method | `tests/test_agent_friendliness.py:470` | `def test_gallery_groups_docs_and_collapses_pages(self)` |
+| `test_gallery_has_no_external_resources_and_escapes_titles` | method | `tests/test_agent_friendliness.py:486` | `def test_gallery_has_no_external_resources_and_escapes_titles(self)` |
+| `test_gallery_video_has_poster_and_start_here` | method | `tests/test_agent_friendliness.py:480` | `def test_gallery_video_has_poster_and_start_here(self)` |
+| `test_gitmeta_outside_repository_is_empty` | method | `tests/test_agent_friendliness.py:220` | `def test_gitmeta_outside_repository_is_empty(self)` |
+| `test_gitmeta_reads_loose_and_packed_refs` | method | `tests/test_agent_friendliness.py:214` | `def test_gitmeta_reads_loose_and_packed_refs(self)` |
+| `test_gotchas_exclude_test_layer_and_report_blast_radius` | method | `tests/test_agent_friendliness.py:161` | `def test_gotchas_exclude_test_layer_and_report_blast_radius(self)` |
+| `test_index_reports_used_by_count_and_escapes_pipes` | method | `tests/test_agent_friendliness.py:153` | `def test_index_reports_used_by_count_and_escapes_pipes(self)` |
+| `test_layers_match_whole_words_not_substrings` | method | `tests/test_agent_friendliness.py:264` | `def test_layers_match_whole_words_not_substrings(self)` |
+| `test_layers_test_framework_import_needs_test_path` | method | `tests/test_agent_friendliness.py:272` | `def test_layers_test_framework_import_needs_test_path(self)` |
+| `test_llms_txt_lists_wiki_before_agent_docs` | method | `tests/test_agent_friendliness.py:284` | `def test_llms_txt_lists_wiki_before_agent_docs(self)` |
+| `test_louvain_is_deterministic_and_numbered_by_size` | method | `tests/test_agent_friendliness.py:435` | `def test_louvain_is_deterministic_and_numbered_by_size(self)` |
+| `test_louvain_splits_bridged_cliques` | method | `tests/test_agent_friendliness.py:426` | `def test_louvain_splits_bridged_cliques(self)` |
+| `test_manifest_has_commit_relative_root_and_inventory` | method | `tests/test_agent_friendliness.py:224` | `def test_manifest_has_commit_relative_root_and_inventory(self)` |
+| `test_publish_assets_prunes_stale_markdown` | method | `tests/test_agent_friendliness.py:397` | `def test_publish_assets_prunes_stale_markdown(self)` |
+| `test_publish_writes_llms_txt` | method | `tests/test_agent_friendliness.py:296` | `def test_publish_writes_llms_txt(self)` |
+| `test_purpose_falls_back_to_primary_public_symbol` | method | `tests/test_agent_friendliness.py:185` | `def test_purpose_falls_back_to_primary_public_symbol(self)` |
+| `test_purpose_skips_banners_and_spdx` | method | `tests/test_agent_friendliness.py:182` | `def test_purpose_skips_banners_and_spdx(self)` |
+| `test_purpose_takes_first_sentence` | method | `tests/test_agent_friendliness.py:179` | `def test_purpose_takes_first_sentence(self)` |
+| `test_purpose_truncates_on_word_boundary` | method | `tests/test_agent_friendliness.py:192` | `def test_purpose_truncates_on_word_boundary(self)` |
+| `test_resolver_prefers_root_package_over_launcher_shim` | method | `tests/test_agent_friendliness.py:260` | `def test_resolver_prefers_root_package_over_launcher_shim(self)` |
+| `test_scanner_skips_own_generated_outputs` | method | `tests/test_agent_friendliness.py:247` | `def test_scanner_skips_own_generated_outputs(self)` |
+| `test_shared_directory_labels_use_core_file` | method | `tests/test_agent_friendliness.py:380` | `def test_shared_directory_labels_use_core_file(self)` |
+| `test_small_community_merges_into_best_connected_neighbor` | method | `tests/test_agent_friendliness.py:366` | `def test_small_community_merges_into_best_connected_neighbor(self)` |
+| `test_vis_render_includes_legend_and_dot_scaling` | method | `tests/test_agent_friendliness.py:542` | `def test_vis_render_includes_legend_and_dot_scaling(self)` |
+| `TestAgentInjectorEdgeCases` | class | `tests/test_agent_injector.py:241` | `class TestAgentInjectorEdgeCases(TestCase)` |
+| `TestAgentInjectorFindFiles` | class | `tests/test_agent_injector.py:204` | `class TestAgentInjectorFindFiles(TestCase)` |
+| `TestAgentInjectorInjectBehavior` | class | `tests/test_agent_injector.py:19` | `class TestAgentInjectorInjectBehavior(TestCase)` |
+| `TestAgentInjectorRemoveBehavior` | class | `tests/test_agent_injector.py:161` | `class TestAgentInjectorRemoveBehavior(TestCase)` |
+| `setUp` | method | `tests/test_agent_injector.py:22` | `def setUp(self)` |
+| `setUp` | method | `tests/test_agent_injector.py:164` | `def setUp(self)` |
+| `setUp` | method | `tests/test_agent_injector.py:207` | `def setUp(self)` |
+| `setUp` | method | `tests/test_agent_injector.py:244` | `def setUp(self)` |
+| `tearDown` | method | `tests/test_agent_injector.py:27` | `def tearDown(self)` |
+| `tearDown` | method | `tests/test_agent_injector.py:169` | `def tearDown(self)` |
+| `tearDown` | method | `tests/test_agent_injector.py:211` | `def tearDown(self)` |
+| `tearDown` | method | `tests/test_agent_injector.py:249` | `def tearDown(self)` |
+| `test_custom_kb_filename_works` | method | `tests/test_agent_injector.py:138` | `def test_custom_kb_filename_works(self)` |
+| `test_finds_agents_md` | method | `tests/test_agent_injector.py:214` | `def test_finds_agents_md(self)` |
+| `test_finds_all_listed_files` | method | `tests/test_agent_injector.py:220` | `def test_finds_all_listed_files(self)` |
+| `test_finds_cursor_rules_glob` | method | `tests/test_agent_injector.py:227` | `def test_finds_cursor_rules_glob(self)` |
+| `test_inject_does_not_execute_commands` | method | `tests/test_agent_injector.py:153` | `def test_inject_does_not_execute_commands(self)` |
+| `test_inject_does_not_touch_unlisted_files` | method | `tests/test_agent_injector.py:268` | `def test_inject_does_not_touch_unlisted_files(self)` |
+| `test_inject_into_agents_md_adds_kb_link` | method | `tests/test_agent_injector.py:30` | `def test_inject_into_agents_md_adds_kb_link(self)` |
+| `test_inject_into_claude_md_adds_kb_link` | method | `tests/test_agent_injector.py:39` | `def test_inject_into_claude_md_adds_kb_link(self)` |
+| `test_inject_into_cursor_rules_mdc_glob` | method | `tests/test_agent_injector.py:89` | `def test_inject_into_cursor_rules_mdc_glob(self)` |
+| `test_inject_into_cursorrules_adds_kb_link` | method | `tests/test_agent_injector.py:49` | `def test_inject_into_cursorrules_adds_kb_link(self)` |
+| `test_inject_into_empty_file` | method | `tests/test_agent_injector.py:252` | `def test_inject_into_empty_file(self)` |
+| `test_inject_into_github_copilot_instructions` | method | `tests/test_agent_injector.py:57` | `def test_inject_into_github_copilot_instructions(self)` |
+| `test_inject_is_idempotent_does_not_duplicate` | method | `tests/test_agent_injector.py:99` | `def test_inject_is_idempotent_does_not_duplicate(self)` |
+| `test_inject_multiple_agent_files` | method | `tests/test_agent_injector.py:122` | `def test_inject_multiple_agent_files(self)` |
+| `test_inject_no_agent_files_returns_zero` | method | `tests/test_agent_injector.py:110` | `def test_inject_no_agent_files_returns_zero(self)` |
+| `test_inject_plain_text_format_for_yaml` | method | `tests/test_agent_injector.py:129` | `def test_inject_plain_text_format_for_yaml(self)` |
+| `test_inject_preserves_existing_content` | method | `tests/test_agent_injector.py:114` | `def test_inject_preserves_existing_content(self)` |
+| `test_inject_replaces_old_injection_without_regen_command` | method | `tests/test_agent_injector.py:67` | `def test_inject_replaces_old_injection_without_regen_command(self)` |
+| `test_inject_respects_custom_agent_files_list` | method | `tests/test_agent_injector.py:260` | `def test_inject_respects_custom_agent_files_list(self)` |
+| `test_inject_skips_when_already_up_to_date` | method | `tests/test_agent_injector.py:82` | `def test_inject_skips_when_already_up_to_date(self)` |
+| `test_injection_includes_regeneration_command` | method | `tests/test_agent_injector.py:146` | `def test_injection_includes_regeneration_command(self)` |
+| `test_remove_no_files_returns_zero` | method | `tests/test_agent_injector.py:189` | `def test_remove_no_files_returns_zero(self)` |
+
+Next: [SYMBOLS_p5.md](SYMBOLS_p5.md)

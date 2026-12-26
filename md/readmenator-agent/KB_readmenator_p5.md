@@ -1,0 +1,495 @@
+# Subsystem: readmenator (page 5 of 6)
+Previous: [KB_readmenator_p4.md](KB_readmenator_p4.md)
+
+## readmenator/_receipts.py
+- Doc: Release receipts ingest contract: deploys as first-class evidence.  deploynator writes...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `ReleaseReceiptRecord` (class, line 43) `class ReleaseReceiptRecord`
+  - `EdgeInfo` (class, line 91) `class EdgeInfo`
+  - `_now_iso` (function, line 109) `def _now_iso()`
+  - `ReceiptIngestor` (class, line 113) `class ReceiptIngestor`
+  - `_edge_from_command` (function, line 201) `def _edge_from_command(raw, provenance)`
+  - `_caller_from_stage` (function, line 247) `def _caller_from_stage(stage, default)`
+  - `_dedupe` (function, line 257) `def _dedupe(edges)`
+  - `ReceiptsReconciler` (class, line 269) `class ReceiptsReconciler`
+  - `_receipt_title` (function, line 346) `def _receipt_title(receipt)`
+  - `_format_receipt` (function, line 354) `def _format_receipt(receipt)`
+  - `_opt` (function, line 370) `def _opt(value)`
+  - `_edges_section` (function, line 376) `def _edges_section(edges, title)`
+  - `from_dict` (method, line 64) `def from_dict(cls, data, source_path)`
+  - `to_dict` (method, line 101) `def to_dict(self)`
+  - `__init__` (method, line 116) `def __init__(self, config)`
+  - `load_file` (method, line 121) `def load_file(self, path)`
+  - `load_dir` (method, line 134) `def load_dir(self, receipts_dir)`
+  - `observed_edges` (method, line 156) `def observed_edges(self, records)`
+  - `candidate_edges` (method, line 169) `def candidate_edges(self, records)`
+  - `_explicit_edges` (method, line 185) `def _explicit_edges(self, records)`
+  - `__init__` (method, line 272) `def __init__(self, config)`
+  - `reconcile` (method, line 276) `def reconcile(self, records, candidate_edges, predicted_edges)`
+  - `releases_markdown` (method, line 307) `def releases_markdown(self, report)`
+  - `write_pages` (method, line 330) `def write_pages(self, report, target_dir, out_dirname)`
+- Depends on: `readmenator/_config.py`
+- Imported by: `readmenator/_app.py`, `readmenator/_hypotheses.py`, `readmenator/_uncertainty.py`, `tests/test_receipts.py`
+
+## readmenator/_refactorizer.py
+- Doc: Monolithic file refactoring planner for the readmenator knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `MonolithRefactorizer` (class, line 24) `class MonolithRefactorizer`
+  - `__init__` (method, line 32) `def __init__(self, config)`
+  - `analyze` (method, line 35) `def analyze(self, nodes, edges, resolved_edges, content_map)`
+  - `_get_line_count` (method, line 70) `def _get_line_count(self, file_id, content_map)`
+  - `_plan_refactoring` (method, line 82) `def _plan_refactoring(self, node, edges, resolved_edges, content_map)`
+  - `_group_symbols_by_kind` (method, line 126) `def _group_symbols_by_kind(self, symbols)`
+  - `_suggest_target_file` (method, line 132) `def _suggest_target_file(self, source_file, kind)`
+  - `_estimate_impact` (method, line 147) `def _estimate_impact(self, file_id, resolved_edges)`
+  - `generate_script` (method, line 156) `def generate_script(self, plan, project_root)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+- Imported by: `readmenator/_app.py`, `tests/test_refactorizer.py`
+
+## readmenator/_resolver.py
+- Doc: Import path resolver for the readmenator knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `ImportResolver` (class, line 18) `class ImportResolver`
+  - `__init__` (method, line 61) `def __init__(self, file_ids, root, extensions, include_dirs)`
+  - `_build_stem_index` (method, line 87) `def _build_stem_index(self, file_ids)`
+  - `_build_dir_index` (method, line 97) `def _build_dir_index(self, file_ids)`
+  - `resolve` (method, line 114) `def resolve(self, import_str, source_file)`
+  - `_resolve_uncached` (method, line 131) `def _resolve_uncached(self, import_str, source_file)`
+  - `resolve_all` (method, line 184) `def resolve_all(self, import_str, source_file)`
+  - `_resolve_include_dirs` (method, line 200) `def _resolve_include_dirs(self, import_str)`
+  - `_resolve_relative` (method, line 220) `def _resolve_relative(self, import_str, source_file)`
+  - `_resolve_verbatim` (method, line 238) `def _resolve_verbatim(self, import_str, source_file)`
+  - `_resolve_extensionless` (method, line 256) `def _resolve_extensionless(self, import_str, source_file)`
+  - `_resolve_directory_init` (method, line 265) `def _resolve_directory_init(self, import_str, source_file)`
+  - `_resolve_root_package` (method, line 275) `def _resolve_root_package(self, import_str)`
+  - `_resolve_module_dotpath` (method, line 290) `def _resolve_module_dotpath(self, import_str)`
+  - `_resolve_suffix_match` (method, line 312) `def _resolve_suffix_match(self, import_str)`
+  - `_resolve_basename_match` (method, line 328) `def _resolve_basename_match(self, import_str)`
+  - `_resolve_stem_match` (method, line 344) `def _resolve_stem_match(self, import_str)`
+  - `_strip_extension` (method, line 353) `def _strip_extension(self, name)`
+- Depends on: `readmenator/_config.py`
+- Imported by: `readmenator/_agent_output.py`, `readmenator/_app.py`, `readmenator/_forcegraph.py`, `readmenator/_githistory.py`, `readmenator/_graphrag.py`, `tests/test_agent_friendliness.py`, `tests/test_resolver.py`, `tests/test_taint_bdd.py`
+
+## readmenator/_rule_gen.py
+- Doc: Suggested linting rule generator producing Semgrep YAML from detected antipatterns.
+- Layer: business_logic
+- Language: py
+- Symbols:
+  - `RuleGenerator` (class, line 14) `class RuleGenerator`
+  - `__init__` (method, line 90) `def __init__(self, config)`
+  - `generate` (method, line 94) `def generate(self, nodes, content_map)`
+  - `write_rules` (method, line 122) `def write_rules(self, rules, output_dir)`
+  - `_group_by_language` (method, line 161) `def _group_by_language(self, nodes)`
+  - `_analyze_language` (method, line 171) `def _analyze_language(self, lang, nodes, content_map)`
+  - `_detect_antipatterns` (method, line 204) `def _detect_antipatterns(self, nodes, content_map)`
+  - `_infer_language_for_rule` (method, line 250) `def _infer_language_for_rule(rule_id)`
+  - `_next_rule_id` (method, line 260) `def _next_rule_id(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_rule_gen.py`
+
+## readmenator/_sarif.py
+- Doc: SARIF v2.1.0 exporter for security findings (GitHub Code Scanning compatible).
+- Layer: utility
+- Language: py
+- Symbols:
+  - `SarifExporter` (class, line 11) `class SarifExporter`
+  - `__init__` (method, line 30) `def __init__(self, privacy_mode)`
+  - `export` (method, line 33) `def export(self, findings, project_name)`
+  - `_build_rule` (method, line 82) `def _build_rule(self, finding)`
+  - `_build_result` (method, line 106) `def _build_result(self, finding, rule_index)`
+- Depends on: `readmenator/_models.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_sarif.py`
+
+## readmenator/_scanner.py
+- Doc: Secure polyglot directory traversal and file analysis.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `PolyglotScanner` (class, line 32) `class PolyglotScanner`
+  - `__init__` (method, line 43) `def __init__(self, config)`
+  - `_ignored_names` (method, line 54) `def _ignored_names(self)`
+  - `_is_ignored` (method, line 60) `def _is_ignored(self, path)`
+  - `is_generated` (method, line 65) `def is_generated(self, rel_path)`
+  - `_load_gitignore` (method, line 92) `def _load_gitignore(self, root)`
+  - `_gitignore_glob_to_regex` (method, line 114) `def _gitignore_glob_to_regex(pattern)`
+  - `_is_gitignored` (method, line 155) `def _is_gitignored(self, rel_path)`
+  - `_validate_path_security` (method, line 164) `def _validate_path_security(self, path)`
+  - `_check_directory_depth` (method, line 177) `def _check_directory_depth(self, path, root)`
+  - `_extract_file_doc` (method, line 185) `def _extract_file_doc(self, content)`
+  - `_emit_progress` (method, line 261) `def _emit_progress(self, processed, scanned, total, progress)`
+  - `scan` (method, line 280) `def scan(self, root)`
+  - `scan_with_content` (method, line 294) `def scan_with_content(self, root, progress)`
+  - `_parse_source` (method, line 309) `def _parse_source(self, rel_path_str, content, label, privacy)`
+  - `scan_contents` (method, line 382) `def scan_contents(self, contents)`
+  - `_scan_impl` (method, line 419) `def _scan_impl(self, root, progress)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_progress.py`, `readmenator/_walk.py`, `readmenator/parsers/__init__.py`
+- Imported by: `readmenator/_githistory.py`, `readmenator/_pipeline.py`, `tests/test_agent_friendliness.py`, `tests/test_progress.py`, `tests/test_scanner.py`, `tests/test_taint_bdd.py`
+
+## readmenator/_scantext.py
+- Doc: Synthesized scan-text builder for the readmenator knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `ScanTextBuilder` (class, line 16) `class ScanTextBuilder`
+  - `__init__` (method, line 19) `def __init__(self, config)`
+  - `build_for_node` (method, line 27) `def build_for_node(self, node, content, imports)`
+  - `build_corpus` (method, line 67) `def build_corpus(self, nodes, content_map, edges)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_interactive_graph.py`
+
+## readmenator/_security.py
+- Doc: Pattern-based static security analysis for the readmenator knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `SecurityRule` (class, line 25) `class SecurityRule`
+  - `_parse_minimal_yaml` (function, line 47) `def _parse_minimal_yaml(text)`
+  - `_unquote` (function, line 122) `def _unquote(s)`
+  - `_load_rules_from_yaml` (function, line 129) `def _load_rules_from_yaml(yaml_path)`
+  - `_compile` (function, line 149) `def _compile()`
+  - `_python_rules` (function, line 154) `def _python_rules()`
+  - `_javascript_rules` (function, line 183) `def _javascript_rules()`
+  - `_c_rules` (function, line 202) `def _c_rules()`
+  - `_java_rules` (function, line 223) `def _java_rules()`
+  - `_go_rules` (function, line 238) `def _go_rules()`
+  - `_ruby_rules` (function, line 251) `def _ruby_rules()`
+  - `_php_rules` (function, line 268) `def _php_rules()`
+  - `_shell_rules` (function, line 285) `def _shell_rules()`
+  - `_csharp_rules` (function, line 298) `def _csharp_rules()`
+  - `_kotlin_rules` (function, line 311) `def _kotlin_rules()`
+  - `_swift_rules` (function, line 322) `def _swift_rules()`
+  - `_scala_rules` (function, line 333) `def _scala_rules()`
+  - `_lua_rules` (function, line 344) `def _lua_rules()`
+  - `_dart_rules` (function, line 355) `def _dart_rules()`
+  - `_rust_rules` (function, line 366) `def _rust_rules()`
+  - `_nim_rules` (function, line 377) `def _nim_rules()`
+  - `_gdscript_rules` (function, line 388) `def _gdscript_rules()`
+  - `_elixir_rules` (function, line 399) `def _elixir_rules()`
+  - `_build_rules_from_yaml` (function, line 448) `def _build_rules_from_yaml(yaml_path)`
+  - `SecurityAnalyzer` (class, line 487) `class SecurityAnalyzer`
+  - `fix_hint_for` (function, line 622) `def fix_hint_for(finding)`
+  - `__init__` (method, line 497) `def __init__(self, config)`
+  - `_resolve_rules` (method, line 501) `def _resolve_rules(self)`
+  - `_meets_threshold` (method, line 510) `def _meets_threshold(self, severity)`
+  - `scan` (method, line 514) `def scan(self, root)`
+  - `_validate_path` (method, line 557) `def _validate_path(self, path, root)`
+  - `summary` (method, line 574) `def summary(self, findings)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_walk.py`
+- Imported by: `readmenator/_agent_output.py`, `readmenator/_pipeline.py`, `readmenator/_wiki.py`, `tests/test_security.py`
+
+## readmenator/_session.py
+- Doc: Build session: compute every shared intermediate result once per run.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_key_of` (function, line 27) `def _key_of(value)`
+  - `BuildSession` (class, line 46) `class BuildSession`
+  - `current_session` (function, line 100) `def current_session()`
+  - `build_session` (function, line 106) `def build_session(root)`
+  - `shared` (function, line 130) `def shared(name, inputs, build)`
+  - `__init__` (method, line 49) `def __init__(self, root)`
+  - `recall` (method, line 60) `def recall(self, name, inputs, build)`
+  - `mark` (method, line 77) `def mark(self, step)`
+  - `is_done` (method, line 85) `def is_done(self, step)`
+- Imported by: `readmenator/_app.py`, `readmenator/_flowcharts.py`, `readmenator/_symindex.py`
+
+## readmenator/_skill_installer.py
+- Doc: Installs the packaged ReadMenator agent skills into a project.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `SkillInstaller` (class, line 22) `class SkillInstaller`
+  - `__init__` (method, line 25) `def __init__(self, config)`
+  - `source_dir` (method, line 34) `def source_dir()`
+  - `available` (method, line 38) `def available(self)`
+  - `target_dir` (method, line 48) `def target_dir(self, project_root, target)`
+  - `install` (method, line 61) `def install(self, project_root, target)`
+  - `maybe_install_on_run` (method, line 87) `def maybe_install_on_run(self, project_root)`
+- Depends on: `readmenator/_config.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_memory.py`
+
+## readmenator/_soundtrack.py
+- Doc: Procedural synthwave soundtrack for the overview video.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `AudioCue` (class, line 39) `class AudioCue`
+  - `_semitone` (function, line 53) `def _semitone(base, offset)`
+  - `_clamp_pcm` (function, line 58) `def _clamp_pcm(value)`
+  - `_normalized` (function, line 63) `def _normalized(samples)`
+  - `SoundtrackComposer` (class, line 71) `class SoundtrackComposer`
+  - `__init__` (method, line 78) `def __init__(self, config)`
+  - `beat_seconds` (method, line 89) `def beat_seconds(self)`
+  - `stem_weight` (method, line 93) `def stem_weight(self, name, level)`
+  - `level` (method, line 99) `def level(self, kind)`
+  - `cues` (method, line 105) `def cues(self, scenes, release_times)`
+  - `compose` (method, line 139) `def compose(self, scenes, total, release_times)`
+  - `write` (method, line 168) `def write(self, path, scenes, total, release_times)`
+  - `_bed` (method, line 186) `def _bed(self, scenes, frames)`
+  - `_tile` (method, line 224) `def _tile(loop, phase, frames)`
+  - `_loop` (method, line 238) `def _loop(self, level)`
+  - `_all_stems` (method, line 260) `def _all_stems(self)`
+  - `_chords` (method, line 272) `def _chords(self)`
+  - `_pad` (method, line 277) `def _pad(self)`
+  - `_bass` (method, line 292) `def _bass(self)`
+  - `_drums` (method, line 310) `def _drums(self, noise)`
+  - `_arp` (method, line 331) `def _arp(self)`
+  - `_event` (method, line 345) `def _event(self, cue)`
+  - `_impact` (method, line 353) `def _impact(self, cue)`
+  - `_riser` (method, line 369) `def _riser(self, cue)`
+  - `_ping` (method, line 387) `def _ping(self, cue)`
+  - `_overlay` (method, line 402) `def _overlay(self, track, start, samples)`
+  - `_fade` (method, line 416) `def _fade(self, track, frames)`
+- Depends on: `readmenator/_config.py`
+- Imported by: `readmenator/_video.py`, `tests/test_soundtrack.py`
+
+## readmenator/_sourceview.py
+- Doc: Source viewer payload builder for the graph explorers.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `SourceEntry` (class, line 20) `class SourceEntry`
+  - `SourceViewBuilder` (class, line 36) `class SourceViewBuilder`
+  - `__init__` (method, line 39) `def __init__(self, config)`
+  - `enabled` (method, line 47) `def enabled(self)`
+  - `build_sources` (method, line 55) `def build_sources(self, nodes, content_map)`
+  - `build_reasons` (method, line 70) `def build_reasons(self, nodes, content_map)`
+  - `_build` (method, line 89) `def _build(self, nodes, content_map)`
+  - `to_payload` (method, line 149) `def to_payload(self, sources)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+- Imported by: `readmenator/_explorer.py`, `readmenator/_forcegraph.py`, `readmenator/_pipeline.py`, `tests/test_sourceview.py`
+
+## readmenator/_symindex.py
+- Doc: Deterministic symbol index with call-site resolution.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_receiver_text` (function, line 43) `def _receiver_text(node)`
+  - `SymbolDef` (class, line 57) `class SymbolDef`
+  - `CallSite` (class, line 82) `class CallSite`
+  - `ResolvedCall` (class, line 103) `class ResolvedCall`
+  - `_kind_to_node_type` (function, line 123) `def _kind_to_node_type(kind)`
+  - `SymbolIndex` (class, line 133) `class SymbolIndex`
+  - `__init__` (method, line 136) `def __init__(self, config)`
+  - `build` (method, line 145) `def build(self, nodes, content_map)`
+  - `methods_index` (method, line 185) `def methods_index(self, index)`
+  - `extract_call_sites` (method, line 213) `def extract_call_sites(self, file_id, content, language, symbols)`
+  - `resolve` (method, line 238) `def resolve(self, nodes, edges, resolved_edges, content_map)`
+  - `_resolve_one` (method, line 287) `def _resolve_one(self, site, by_name, imports_of)`
+  - `_edge_call_sites` (method, line 332) `def _edge_call_sites(self, edges)`
+  - `_python_call_sites` (method, line 349) `def _python_call_sites(self, file_id, content)`
+  - `_regex_call_sites` (method, line 423) `def _regex_call_sites(self, file_id, content, symbols)`
+  - `_Visitor` (class, line 366) `class _Visitor(NodeVisitor)`
+  - `_push` (method, line 369) `def _push(self, node)`
+  - `_pop` (method, line 375) `def _pop(self, node)`
+  - `visit_ClassDef` (method, line 380) `def visit_ClassDef(self, node)`
+  - `visit_FunctionDef` (method, line 386) `def visit_FunctionDef(self, node)`
+  - `visit_AsyncFunctionDef` (method, line 392) `def visit_AsyncFunctionDef(self, node)`
+  - `visit_Call` (method, line 398) `def visit_Call(self, node)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_session.py`
+- Imported by: `readmenator/__init__.py`, `readmenator/_apidocs.py`, `readmenator/_components.py`, `readmenator/_flowcharts.py`, `readmenator/_linter.py`, `readmenator/_pipeline.py`, `tests/test_symindex.py`
+
+## readmenator/_taint.py
+- Doc: Taint propagation analysis of dangerous imports through the resolved import graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `TaintAnalyzer` (class, line 12) `class TaintAnalyzer`
+  - `__init__` (method, line 73) `def __init__(self, config)`
+  - `analyze` (method, line 77) `def analyze(self, nodes, edges, resolved_edges)`
+  - `_find_direct_sources` (method, line 136) `def _find_direct_sources(self, nodes, edges)`
+  - `_propagate` (method, line 162) `def _propagate(self, source_node_id, danger_import, adj, nodes, max_depth)`
+  - `_build_forward_graph` (method, line 213) `def _build_forward_graph(nodes, resolved_edges)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_taint.py`, `tests/test_taint_bdd.py`
+
+## readmenator/_uml.py
+- Doc: UML class diagram renderer (Mermaid classDiagram) and 12-language stub generator.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `UmlGenerator` (class, line 34) `class UmlGenerator`
+  - `_get_code_generator` (function, line 172) `def _get_code_generator(language)`
+  - `_type_map_py_to_target` (function, line 190) `def _type_map_py_to_target(target, py_type_hint)`
+  - `_generate_cpp` (function, line 233) `def _generate_cpp(class_symbols, nodes, edges)`
+  - `_cpp_params` (function, line 259) `def _cpp_params(params)`
+  - `_generate_java` (function, line 274) `def _generate_java(class_symbols, nodes, edges)`
+  - `_java_params` (function, line 301) `def _java_params(params)`
+  - `_generate_csharp` (function, line 316) `def _generate_csharp(class_symbols, nodes, edges)`
+  - `_cs_params` (function, line 345) `def _cs_params(params)`
+  - `_generate_python` (function, line 360) `def _generate_python(class_symbols, nodes, edges)`
+  - `_generate_go` (function, line 395) `def _generate_go(class_symbols, nodes, edges)`
+  - `_generate_rust` (function, line 422) `def _generate_rust(class_symbols, nodes, edges)`
+  - `_generate_php` (function, line 448) `def _generate_php(class_symbols, nodes, edges)`
+  - `_generate_kotlin` (function, line 476) `def _generate_kotlin(class_symbols, nodes, edges)`
+  - `_generate_scala` (function, line 496) `def _generate_scala(class_symbols, nodes, edges)`
+  - `_generate_swift` (function, line 518) `def _generate_swift(class_symbols, nodes, edges)`
+  - `_generate_dart` (function, line 547) `def _generate_dart(class_symbols, nodes, edges)`
+  - `_generate_ruby` (function, line 567) `def _generate_ruby(class_symbols, nodes, edges)`
+  - `_safe_name` (function, line 588) `def _safe_name(name)`
+  - `_extract_params` (function, line 592) `def _extract_params(signature)`
+  - `__init__` (method, line 36) `def __init__(self, config)`
+  - `render_mermaid_class_diagram` (method, line 39) `def render_mermaid_class_diagram(self, nodes, edges)`
+  - `generate_code` (method, line 129) `def generate_code(self, nodes, edges, target_language)`
+  - `_sanitize_id` (method, line 153) `def _sanitize_id(raw)`
+  - `_find_node` (method, line 165) `def _find_node(nodes, node_id)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+- Imported by: `readmenator/__init__.py`, `readmenator/_documentation.py`, `readmenator/_pipeline.py`, `tests/test_uml.py`
+
+## readmenator/_uncertainty.py
+- Doc: Uncertainty engine: classify candidate edges, never invent facts.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_bucket_evidence` (function, line 50) `def _bucket_evidence(evidence)`
+  - `_bucket_target` (function, line 67) `def _bucket_target(callee)`
+  - `featurize` (function, line 83) `def featurize(edge, known_observed)`
+  - `UncertaintyPrediction` (class, line 93) `class UncertaintyPrediction`
+  - `HeuristicScorer` (class, line 101) `class HeuristicScorer`
+  - `RandomForestScorer` (class, line 138) `class RandomForestScorer`
+  - `_sigmoid` (function, line 180) `def _sigmoid(x)`
+  - `predict_uncertain_edges` (function, line 187) `def predict_uncertain_edges(candidate_edges, known_observed, config, min_confidence, scorer)`
+  - `prediction_edges` (function, line 214) `def prediction_edges(predictions, provenance_version)`
+  - `score` (method, line 129) `def score(self, features)`
+  - `__init__` (method, line 143) `def __init__(self, n_estimators, random_state)`
+  - `available` (method, line 149) `def available()`
+  - `fit` (method, line 156) `def fit(self, x, y)`
+  - `score` (method, line 171) `def score(self, features)`
+- Depends on: `readmenator/_config.py`, `readmenator/_receipts.py`
+- Imported by: `readmenator/_app.py`, `tests/test_receipts.py`
+
+## readmenator/_video.py
+- Doc: Cinematic codebase overview video, general purpose.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `ease` (function, line 112) `def ease(x)`
+  - `fmt_int` (function, line 123) `def fmt_int(n)`
+  - `mix` (function, line 128) `def mix(a, b, t)`
+  - `alpha` (function, line 133) `def alpha(c, a)`
+  - `hash_color` (function, line 138) `def hash_color(digest)`
+  - `short_label` (function, line 147) `def short_label(text, limit)`
+  - `_panel` (function, line 155) `def _panel(cfg)`
+  - `_caption_y` (function, line 160) `def _caption_y(cfg)`
+  - `_graph_boxes` (function, line 165) `def _graph_boxes(cfg)`
+  - `_dna_boxes` (function, line 174) `def _dna_boxes(cfg)`
+  - `_split_boxes` (function, line 183) `def _split_boxes(cfg)`
+  - `community_color` (function, line 192) `def community_color(index)`
+  - `_polyline_point` (function, line 199) `def _polyline_point(points, f)`
+  - `project3d` (function, line 210) `def project3d(p, yaw, pitch, target, scale, center, perspective)`
+  - `_depth_alpha` (function, line 239) `def _depth_alpha(z, fade)`
+  - `_language_color` (function, line 244) `def _language_color(language)`
+  - `mode_color` (function, line 249) `def mode_color(data, nid, mode)`
+  - `_lerp3` (function, line 258) `def _lerp3(a, b, t)`
+  - `_camera_track` (function, line 263) `def _camera_track(keys, f)`
+  - `_place_label` (function, line 274) `def _place_label(d, placed, x, y, text, font, col, a)`
+  - `emit_orb` (function, line 289) `def emit_orb(x, y, r, col, a, fog)`
+  - `emit_beam` (function, line 304) `def emit_beam(points, col, a, width)`
+  - `draw_orb` (function, line 310) `def draw_orb(d, x, y, r, col, a, glow)`
+  - `apply_glow` (function, line 331) `def apply_glow(img, emitters, cfg)`
+  - `_clipped` (function, line 373) `def _clipped(img, box, paint)`
+  - `draw_cloud3d` (function, line 396) `def draw_cloud3d(img, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)`
+  - `_cloud_core` (function, line 440) `def _cloud_core(d, data, box, cfg, yaw, pitch, target, zoom, mode, lit_nodes, edge_lit, gt, fonts, appear, labels)`
+  - `_cloud_fog` (function, line 540) `def _cloud_fog(data, proj, birth, lit_nodes, cfg, scale, grow)`
+  - `_growth_pulse` (function, line 578) `def _growth_pulse(d, data, proj, cfg)`
+  - `draw_sphere3d` (function, line 612) `def draw_sphere3d(img, data, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)`
+  - `_sphere_core` (function, line 653) `def _sphere_core(d, data, layout, box, cfg, yaw, pitch, morph, reveal, spot, gt, fonts, group_labels, zoom)`
+  - `_verdict_badge` (function, line 754) `def _verdict_badge(d, box, text, fonts, lt, dur, col)`
+  - `_scan_cursor` (function, line 769) `def _scan_cursor(d, box, progress, col)`
+  - `_code_tint` (function, line 778) `def _code_tint(line)`
+  - `_packet_offset` (function, line 788) `def _packet_offset(a, b, k)`
+  - `dependencies_available` (function, line 794) `def dependencies_available()`
+  - `resolve_fonts` (function, line 803) `def resolve_fonts()`
+  - `Backdrop` (class, line 842) `class Backdrop`
+  - `_img` (function, line 898) `def _img()`
+  - `draw_grid` (function, line 905) `def draw_grid(img, t, strength, bd)`
+  - `draw_sun` (function, line 925) `def draw_sun(img, a, bd, cy)`
+  - `post` (function, line 942) `def post(img, glitch, seed, boost)`
+  - `glitch_fx` (function, line 961) `def glitch_fx(img, amount, seed)`
+  - `chroma_text` (function, line 984) `def chroma_text(img, xy, text, font, col, spread, anchor)`
+  - `kinetic_text` (function, line 995) `def kinetic_text(img, xy, text, font, col, spread, progress)`
+  - `hud_panel` (function, line 1027) `def hud_panel(d, box, title, fonts, col)`
+  - `draw_header` (function, line 1040) `def draw_header(img, d, gt, total, project, act_label, fonts, width)`
+  - `draw_caption` (function, line 1054) `def draw_caption(d, text, lt, dur, fonts, width, y)`
+  - `CinematicVideoRenderer` (class, line 1070) `class CinematicVideoRenderer`
+  - `hook_lines` (function, line 1851) `def hook_lines(data)`
+  - `score_ping_times` (function, line 1874) `def score_ping_times(scenes, data, cfg)`
+  - `growth_release_times` (function, line 1884) `def growth_release_times(scenes, data, cfg)`
+  - `_ffmeta_escape` (function, line 1902) `def _ffmeta_escape(text)`
+  - `chapter_metadata` (function, line 1910) `def chapter_metadata(scenes, total, cfg, project)`
+  - `_render_frame_bytes` (function, line 1946) `def _render_frame_bytes(fi)`
+  - `_scene_index` (function, line 1954) `def _scene_index(gt)`
+  - `_paint_scene` (function, line 1962) `def _paint_scene(index, lt)`
+  - `_motion_blurred` (function, line 1983) `def _motion_blurred(index, lt)`
+  - `_outgoing_frame` (function, line 1998) `def _outgoing_frame(index)`
+  - `score_sync` (function, line 2007) `def score_sync(scenes, index, lt, cfg, composer)`
+  - `impact_punch` (function, line 2036) `def impact_punch(img, punch, cfg)`
+  - `draw_stars` (function, line 2048) `def draw_stars(d, box, yaw, pitch, gt, count)`
+  - `_scene_hook` (function, line 2083) `def _scene_hook(img, d, lt, gt, sc)`
+  - `_draw_frame` (function, line 2113) `def _draw_frame(fi)`
+  - `_scene_title` (function, line 2144) `def _scene_title(img, d, lt, gt, sc)`
+  - `_scene_card` (function, line 2179) `def _scene_card(img, d, lt, gt, sc)`
+  - `_scene_layers` (function, line 2194) `def _scene_layers(img, d, lt, gt, sc)`
+  - `_scene_gods` (function, line 2219) `def _scene_gods(img, d, lt, gt, sc)`
+  - `_scene_tree` (function, line 2262) `def _scene_tree(img, d, lt, gt, sc)`
+  - `_scene_communities` (function, line 2337) `def _scene_communities(img, d, lt, gt, sc)`
+  - `_scene_graph` (function, line 2381) `def _scene_graph(img, d, lt, gt, sc)`
+  - `_scene_bundle` (function, line 2469) `def _scene_bundle(img, d, lt, gt, sc)`
+  - `_orbit_plan` (function, line 2557) `def _orbit_plan(dur)`
+  - `_scene_orbit` (function, line 2562) `def _scene_orbit(img, d, lt, gt, sc)`
+  - `_scene_sphere` (function, line 2678) `def _scene_sphere(img, d, lt, gt, sc)`
+  - `_growth_frame` (function, line 2739) `def _growth_frame(data, cfg, local_t, phase_dur)`
+  - `_growth_pulse_anchor` (function, line 2800) `def _growth_pulse_anchor(releases, factor, rank)`
+  - `_growth_ticker` (function, line 2825) `def _growth_ticker(d, side, meta, releases, fonts)`
+  - `_scene_growth` (function, line 2861) `def _scene_growth(img, d, lt, gt, sc)`
+  - `_scene_invite` (function, line 2917) `def _scene_invite(img, d, lt, gt, sc)`
+  - `_scene_dna` (function, line 2964) `def _scene_dna(img, d, lt, gt, sc)`
+  - `_scene_outro` (function, line 3023) `def _scene_outro(img, d, lt, gt, sc)`
+  - `_flow_graph` (function, line 3053) `def _flow_graph(kind)`
+  - `_bezier` (function, line 3061) `def _bezier(points, t)`
+  - `_draw_flow_edge` (function, line 3069) `def _draw_flow_edge(d, pts, col, a, width, upto, dashed)`
+  - `_draw_flow_node` (function, line 3088) `def _draw_flow_node(d, node, tf, fonts, col, a, glow, lines)`
+  - `_scene_tiers` (function, line 3111) `def _scene_tiers(img, d, lt, gt, sc)`
+  - `_scene_flow` (function, line 3190) `def _scene_flow(img, d, lt, gt, sc)`
+  - `_img_draw` (function, line 3283) `def _img_draw(img)`
+  - `pr` (function, line 682) `def pr(p)`
+  - `_find` (function, line 807) `def _find(style)`
+  - `__init__` (method, line 845) `def __init__(self, width, height)`
+  - `_sun` (method, line 883) `def _sun(self, r)`
+  - `collect` (method, line 1075) `def collect(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, project_name, content_map...`
+  - `_build_growth` (method, line 1268) `def _build_growth(self, project_root, graph_nodes, graph_links)`
+  - `_build_dep_tree` (method, line 1323) `def _build_dep_tree(self, node_by_id, link_set, god_names)`
+  - `build_scenes` (method, line 1374) `def build_scenes(self, data)`
+  - `graph_positions` (method, line 1412) `def graph_positions(self, data, box)`
+  - `tree_positions` (method, line 1459) `def tree_positions(self, data, box)`
+  - `emergence_frames` (method, line 1502) `def emergence_frames(self, data, box)`
+  - `bundle_groups` (method, line 1513) `def bundle_groups(self, data)`
+  - `ordered_groups` (method, line 1528) `def ordered_groups(self, data)`
+  - `bundle_layout` (method, line 1538) `def bundle_layout(self, data, box)`
+  - `orbit_positions` (method, line 1547) `def orbit_positions(self, data)`
+  - `sphere_layout` (method, line 1558) `def sphere_layout(self, data)`
+  - `orbit_stops` (method, line 1567) `def orbit_stops(self, data, positions)`
+  - `_prepare_layouts` (method, line 1582) `def _prepare_layouts(self, data)`
+  - `_prepare_growth` (method, line 1597) `def _prepare_growth(self, data)`
+  - `render_single_frame` (method, line 1651) `def render_single_frame(self, data, frame_index)`
+  - `render` (method, line 1666) `def render(self, data, output_path)`
+  - `_resolve_encoder` (method, line 1705) `def _resolve_encoder(self)`
+  - `_stream_encoding` (method, line 1714) `def _stream_encoding(self, cmd, n_frames, jobs)`
+  - `_encode_command` (method, line 1751) `def _encode_command(self, data, scenes, total, output_path, workdir, encoder)`
+  - `fingerprint` (method, line 1789) `def fingerprint(self, data)`
+  - `audio_track` (method, line 1827) `def audio_track(self, data, scenes, total, workdir)`
+  - `factor` (function, line 2768) `def factor(born)`
+  - `tf` (function, line 3131) `def tf(x, y)`
+  - `tf` (function, line 3229) `def tf(x, y)`
+  - `plain` (function, line 1801) `def plain(value)`
+- Depends on: `readmenator/_config.py`, `readmenator/_flowcharts.py`, `readmenator/_githistory.py`, `readmenator/_gpu.py`, `readmenator/_graphlayout.py`, `readmenator/_models.py`, `readmenator/_rank.py`, `readmenator/_soundtrack.py`
+- Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_gpu.py`, `tests/test_soundtrack.py`, `tests/test_video.py`
+
+
+Next: [KB_readmenator_p6.md](KB_readmenator_p6.md)

@@ -1,0 +1,288 @@
+# Subsystem: tests (page 5 of 5)
+Previous: [KB_tests_p4.md](KB_tests_p4.md)
+
+## tests/test_soundtrack.py
+- Doc: Contract tests for the procedural video soundtrack and chapter marks.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_config` (function, line 32) `def _config()`
+  - `_scenes` (function, line 39) `def _scenes()`
+  - `_frames` (function, line 49) `def _frames(blob)`
+  - `_rms` (function, line 57) `def _rms(samples, rate, start, end)`
+  - `TestSoundtrackContract` (class, line 63) `class TestSoundtrackContract(TestCase)`
+  - `TestVideoAudioWiringContract` (class, line 152) `class TestVideoAudioWiringContract(TestCase)`
+  - `_hook_data` (function, line 211) `def _hook_data()`
+  - `TestVideoColdOpenContract` (class, line 220) `class TestVideoColdOpenContract(TestCase)`
+  - `TestVideoScoreSyncContract` (class, line 263) `class TestVideoScoreSyncContract(TestCase)`
+  - `TestVideoImpactFramesContract` (class, line 305) `class TestVideoImpactFramesContract(TestCase)`
+  - `TestVideoGlowContract` (class, line 344) `class TestVideoGlowContract(TestCase)`
+  - `test_soundtrack_wav_shape_matches_video_duration` (method, line 64) `def test_soundtrack_wav_shape_matches_video_duration(self)`
+  - `test_soundtrack_is_deterministic` (method, line 72) `def test_soundtrack_is_deterministic(self)`
+  - `test_soundtrack_seed_changes_noise` (method, line 77) `def test_soundtrack_seed_changes_noise(self)`
+  - `test_soundtrack_acts_are_louder_than_cards` (method, line 82) `def test_soundtrack_acts_are_louder_than_cards(self)`
+  - `test_soundtrack_never_clips_past_pcm_range` (method, line 90) `def test_soundtrack_never_clips_past_pcm_range(self)`
+  - `test_soundtrack_master_fades_reach_silence` (method, line 96) `def test_soundtrack_master_fades_reach_silence(self)`
+  - `test_soundtrack_cues_follow_scene_cuts` (method, line 103) `def test_soundtrack_cues_follow_scene_cuts(self)`
+  - `test_soundtrack_pings_rise_along_the_scale` (method, line 113) `def test_soundtrack_pings_rise_along_the_scale(self)`
+  - `test_soundtrack_impact_adds_energy_on_the_cut` (method, line 120) `def test_soundtrack_impact_adds_energy_on_the_cut(self)`
+  - `test_soundtrack_beat_restarts_on_every_act` (method, line 128) `def test_soundtrack_beat_restarts_on_every_act(self)`
+  - `test_soundtrack_empty_timeline_is_valid_silence` (method, line 135) `def test_soundtrack_empty_timeline_is_valid_silence(self)`
+  - `test_soundtrack_unknown_cue_is_ignored` (method, line 140) `def test_soundtrack_unknown_cue_is_ignored(self)`
+  - `test_soundtrack_level_is_clamped` (method, line 144) `def test_soundtrack_level_is_clamped(self)`
+  - `test_video_audio_track_composes_score_in_workdir` (method, line 153) `def test_video_audio_track_composes_score_in_workdir(self)`
+  - `test_video_audio_disabled_yields_silent_video` (method, line 161) `def test_video_audio_disabled_yields_silent_video(self)`
+  - `test_video_user_music_wins_over_generated_score` (method, line 169) `def test_video_user_music_wins_over_generated_score(self)`
+  - `test_video_encode_command_maps_audio_and_chapters` (method, line 177) `def test_video_encode_command_maps_audio_and_chapters(self)`
+  - `test_video_chapters_cover_the_timeline_from_each_card` (method, line 188) `def test_video_chapters_cover_the_timeline_from_each_card(self)`
+  - `test_video_chapter_titles_escape_metadata_syntax` (method, line 198) `def test_video_chapter_titles_escape_metadata_syntax(self)`
+  - `test_video_growth_release_times_span_the_growing_phase` (method, line 202) `def test_video_growth_release_times_span_the_growing_phase(self)`
+  - `test_video_hook_lines_state_measured_facts` (method, line 221) `def test_video_hook_lines_state_measured_facts(self)`
+  - `test_video_hook_lines_skip_missing_facts` (method, line 228) `def test_video_hook_lines_skip_missing_facts(self)`
+  - `test_video_hook_scene_opens_the_timeline_with_accents` (method, line 233) `def test_video_hook_scene_opens_the_timeline_with_accents(self)`
+  - `test_video_hook_disabled_or_empty_starts_on_title` (method, line 243) `def test_video_hook_disabled_or_empty_starts_on_title(self)`
+  - `test_video_ping_times_cover_hook_lines_then_releases` (method, line 249) `def test_video_ping_times_cover_hook_lines_then_releases(self)`
+  - `test_video_chapters_fold_the_hook_into_the_overview` (method, line 256) `def test_video_chapters_fold_the_hook_into_the_overview(self)`
+  - `setUp` (method, line 264) `def setUp(self)`
+  - `test_video_beat_peaks_on_the_downbeat_of_an_act` (method, line 269) `def test_video_beat_peaks_on_the_downbeat_of_an_act(self)`
+  - `test_video_beat_is_silent_where_the_drums_are` (method, line 278) `def test_video_beat_is_silent_where_the_drums_are(self)`
+  - `test_video_punch_decays_from_every_scored_cut` (method, line 282) `def test_video_punch_decays_from_every_scored_cut(self)`
+  - `test_video_sync_is_off_without_a_generated_score` (method, line 293) `def test_video_sync_is_off_without_a_generated_score(self)`
+  - `test_soundtrack_stem_weight_follows_thresholds` (method, line 298) `def test_soundtrack_stem_weight_follows_thresholds(self)`
+  - `test_video_impact_punch_keeps_size_and_brightens` (method, line 306) `def test_video_impact_punch_keeps_size_and_brightens(self)`
+  - `test_video_stars_turn_with_the_camera_and_stay_in_the_box` (method, line 316) `def test_video_stars_turn_with_the_camera_and_stay_in_the_box(self)`
+  - `test_video_stars_behind_the_camera_are_culled` (method, line 332) `def test_video_stars_behind_the_camera_are_culled(self)`
+  - `test_video_glow_adds_light_around_an_emitter_only` (method, line 345) `def test_video_glow_adds_light_around_an_emitter_only(self)`
+  - `test_video_glow_draws_beams_and_fog` (method, line 355) `def test_video_glow_draws_beams_and_fog(self)`
+  - `test_video_glow_disabled_or_empty_returns_the_frame` (method, line 365) `def test_video_glow_disabled_or_empty_returns_the_frame(self)`
+  - `test_video_emitters_record_only_inside_a_glow_pass` (method, line 373) `def test_video_emitters_record_only_inside_a_glow_pass(self)`
+  - `field` (function, line 319) `def field(yaw)`
+- Depends on: `readmenator/_config.py`, `readmenator/_soundtrack.py`, `readmenator/_video.py`
+
+## tests/test_sourceview.py
+- Doc: Contract tests for the source viewer (View drawer in explorers).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_node` (function, line 15) `def _node(nid)`
+  - `TestSourceViewBuilderContract` (class, line 21) `class TestSourceViewBuilderContract(TestCase)`
+  - `TestSourceViewerRenderContract` (class, line 51) `class TestSourceViewerRenderContract(TestCase)`
+  - `test_build_sources_embeds_truncated_text` (method, line 24) `def test_build_sources_embeds_truncated_text(self)`
+  - `test_build_sources_respects_caps` (method, line 33) `def test_build_sources_respects_caps(self)`
+  - `test_build_sources_empty_in_privacy_mode` (method, line 40) `def test_build_sources_empty_in_privacy_mode(self)`
+  - `test_build_sources_disabled_flag` (method, line 45) `def test_build_sources_disabled_flag(self)`
+  - `setUp` (method, line 54) `def setUp(self)`
+  - `test_forcegraph_embeds_src_fields` (method, line 64) `def test_forcegraph_embeds_src_fields(self)`
+  - `test_bundlegraph_propagates_src_and_syms` (method, line 71) `def test_bundlegraph_propagates_src_and_syms(self)`
+  - `test_both_pages_ship_view_drawer` (method, line 78) `def test_both_pages_ship_view_drawer(self)`
+  - `test_settings_carry_src_budgets` (method, line 89) `def test_settings_carry_src_budgets(self)`
+  - `test_no_network_requests` (method, line 94) `def test_no_network_requests(self)`
+  - `test_theme_tokens_for_both_modes` (method, line 102) `def test_theme_tokens_for_both_modes(self)`
+  - `test_privacy_mode_strips_viewer` (method, line 108) `def test_privacy_mode_strips_viewer(self)`
+  - `test_untrusted_source_cannot_break_script` (method, line 120) `def test_untrusted_source_cannot_break_script(self)`
+  - `test_missing_source_falls_back_to_live_api` (method, line 127) `def test_missing_source_falls_back_to_live_api(self)`
+  - `test_static_pages_never_probe_the_api` (method, line 136) `def test_static_pages_never_probe_the_api(self)`
+  - `test_budget_cut_files_say_so` (method, line 143) `def test_budget_cut_files_say_so(self)`
+  - `test_empty_files_say_so` (method, line 158) `def test_empty_files_say_so(self)`
+  - `test_default_budgets_cover_mid_size_projects` (method, line 165) `def test_default_budgets_cover_mid_size_projects(self)`
+  - `test_budget_cut_warns_on_console` (method, line 170) `def test_budget_cut_warns_on_console(self)`
+  - `test_update_refreshes_explorer_sources` (method, line 179) `def test_update_refreshes_explorer_sources(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_config.py`, `readmenator/_forcegraph.py`, `readmenator/_models.py`, `readmenator/_sourceview.py`
+
+## tests/test_symindex.py
+- Doc: Contract tests for the deterministic symbol index.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_node` (function, line 12) `def _node(nid)`
+  - `TestSymbolIndexContract` (class, line 20) `class TestSymbolIndexContract(TestCase)`
+  - `setUp` (method, line 23) `def setUp(self)`
+  - `test_build_assigns_spans` (method, line 33) `def test_build_assigns_spans(self)`
+  - `test_python_call_sites_carry_lines` (method, line 40) `def test_python_call_sites_carry_lines(self)`
+  - `test_resolve_prefers_same_file` (method, line 46) `def test_resolve_prefers_same_file(self)`
+  - `test_resolve_follows_imports` (method, line 54) `def test_resolve_follows_imports(self)`
+  - `test_unresolved_and_builtin_tiers` (method, line 62) `def test_unresolved_and_builtin_tiers(self)`
+  - `test_methods_index_matches_pipe_keys` (method, line 71) `def test_methods_index_matches_pipe_keys(self)`
+  - `test_edge_fallback_without_content` (method, line 81) `def test_edge_fallback_without_content(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_symindex.py`
+
+## tests/test_taint.py
+- Doc: TestTaintAnalyzerContract: Contract: TaintAnalyzer discovers taint propagation paths.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestTaintAnalyzerContract` (class, line 10) `class TestTaintAnalyzerContract(TestCase)`
+  - `setUp` (method, line 13) `def setUp(self)`
+  - `_make_node` (method, line 17) `def _make_node(self, nid, label)`
+  - `test_empty_graph_returns_empty_result` (method, line 20) `def test_empty_graph_returns_empty_result(self)`
+  - `test_no_dangerous_imports_returns_empty` (method, line 25) `def test_no_dangerous_imports_returns_empty(self)`
+  - `test_direct_dangerous_import_found` (method, line 31) `def test_direct_dangerous_import_found(self)`
+  - `test_taint_propagates_through_resolved_edges` (method, line 38) `def test_taint_propagates_through_resolved_edges(self)`
+  - `test_dangerous_import_by_language` (method, line 62) `def test_dangerous_import_by_language(self)`
+  - `test_taint_path_has_severity` (method, line 70) `def test_taint_path_has_severity(self)`
+  - `test_max_depth_limits_propagation` (method, line 77) `def test_max_depth_limits_propagation(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_taint.py`
+
+## tests/test_taint_bdd.py
+- Doc: BDD-style contract tests for taint propagation analysis.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_build_project_files` (function, line 29) `def _build_project_files(project, root)`
+  - `_scan_project` (function, line 36) `def _scan_project(root, cfg)`
+  - `_run_taint` (function, line 54) `def _run_taint(files, cfg)`
+  - `test_direct_dangerous_import` (function, line 71) `def test_direct_dangerous_import()`
+  - `test_taint_propagates_chain` (function, line 75) `def test_taint_propagates_chain()`
+  - `test_taint_max_depth` (function, line 79) `def test_taint_max_depth()`
+  - `test_cross_language_taint` (function, line 83) `def test_cross_language_taint()`
+  - `test_bdd_skipped` (function, line 87) `def test_bdd_skipped()`
+  - `_bkg` (function, line 112) `def _bkg()`
+  - `_direct_given` (function, line 117) `def _direct_given()`
+  - `_direct_when` (function, line 121) `def _direct_when(_taint_result)`
+  - `_check_has_path` (function, line 125) `def _check_has_path(_taint_result)`
+  - `_check_direct_path` (function, line 130) `def _check_direct_path(_taint_result)`
+  - `_check_src` (function, line 135) `def _check_src(_taint_result)`
+  - `_check_sink` (function, line 139) `def _check_sink(_taint_result)`
+  - `_chain_given` (function, line 144) `def _chain_given()`
+  - `_chain_when` (function, line 148) `def _chain_when(_taint_result)`
+  - `_check_long_path` (function, line 152) `def _check_long_path(_taint_result)`
+  - `_shallow_cfg` (function, line 159) `def _shallow_cfg()`
+  - `_chain_given2` (function, line 163) `def _chain_given2()`
+  - `_run_shallow` (function, line 167) `def _run_shallow(_shallow_cfg)`
+  - `_check_shallow` (function, line 171) `def _check_shallow(_taint_result)`
+  - `_js_given` (function, line 178) `def _js_given()`
+  - `_js_when` (function, line 182) `def _js_when(_taint_result)`
+  - `_check_js_dangerous` (function, line 186) `def _check_js_dangerous(_taint_result)`
+  - `_check_js_source` (function, line 192) `def _check_js_source(_taint_result)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_resolver.py`, `readmenator/_scanner.py`, `readmenator/_taint.py`
+
+## tests/test_uml.py
+- Doc: Contract tests for UML class diagram generation and language code generation.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestUmlMermaidDiagram` (class, line 16) `class TestUmlMermaidDiagram(TestCase)`
+  - `TestUmlSanitizeId` (class, line 157) `class TestUmlSanitizeId(TestCase)`
+  - `TestUmlCodeGenerationCpp` (class, line 181) `class TestUmlCodeGenerationCpp(TestCase)`
+  - `TestUmlCodeGenerationJava` (class, line 239) `class TestUmlCodeGenerationJava(TestCase)`
+  - `TestUmlCodeGenerationCSharp` (class, line 281) `class TestUmlCodeGenerationCSharp(TestCase)`
+  - `TestUmlCodeGenerationGo` (class, line 306) `class TestUmlCodeGenerationGo(TestCase)`
+  - `TestUmlCodeGenerationRust` (class, line 347) `class TestUmlCodeGenerationRust(TestCase)`
+  - `TestUmlCodeGenerationPhp` (class, line 387) `class TestUmlCodeGenerationPhp(TestCase)`
+  - `TestUmlCodeGenerationKotlinScalaSwiftDartRuby` (class, line 427) `class TestUmlCodeGenerationKotlinScalaSwiftDartRuby(TestCase)`
+  - `setUp` (method, line 19) `def setUp(self)`
+  - `test_render_empty_nodes_returns_empty_string` (method, line 23) `def test_render_empty_nodes_returns_empty_string(self)`
+  - `test_render_no_class_symbols_returns_empty_string` (method, line 27) `def test_render_no_class_symbols_returns_empty_string(self)`
+  - `test_render_single_class_produces_mermaid_class_diagram` (method, line 42) `def test_render_single_class_produces_mermaid_class_diagram(self)`
+  - `test_render_multiple_classes_from_different_files` (method, line 62) `def test_render_multiple_classes_from_different_files(self)`
+  - `test_render_with_import_edges_produces_relationships` (method, line 90) `def test_render_with_import_edges_produces_relationships(self)`
+  - `test_render_respects_max_classes_limit` (method, line 119) `def test_render_respects_max_classes_limit(self)`
+  - `test_render_with_structs_interfaces_traits` (method, line 137) `def test_render_with_structs_interfaces_traits(self)`
+  - `setUp` (method, line 160) `def setUp(self)`
+  - `test_sanitize_preserves_alphanumeric` (method, line 164) `def test_sanitize_preserves_alphanumeric(self)`
+  - `test_sanitize_replaces_special_chars` (method, line 168) `def test_sanitize_replaces_special_chars(self)`
+  - `test_sanitize_prefixes_digit_start` (method, line 172) `def test_sanitize_prefixes_digit_start(self)`
+  - `test_sanitize_handles_empty_string` (method, line 176) `def test_sanitize_handles_empty_string(self)`
+  - `setUp` (method, line 184) `def setUp(self)`
+  - `test_generate_cpp_produces_valid_code` (method, line 188) `def test_generate_cpp_produces_valid_code(self)`
+  - `test_generate_cpp_with_empty_classes` (method, line 208) `def test_generate_cpp_with_empty_classes(self)`
+  - `test_generate_cpp_unknown_language_returns_error_message` (method, line 223) `def test_generate_cpp_unknown_language_returns_error_message(self)`
+  - `setUp` (method, line 242) `def setUp(self)`
+  - `test_generate_java_class_produces_valid_code` (method, line 246) `def test_generate_java_class_produces_valid_code(self)`
+  - `test_generate_java_interface_produces_interface` (method, line 265) `def test_generate_java_interface_produces_interface(self)`
+  - `setUp` (method, line 284) `def setUp(self)`
+  - `test_generate_csharp_produces_valid_code` (method, line 288) `def test_generate_csharp_produces_valid_code(self)`
+  - `setUp` (method, line 309) `def setUp(self)`
+  - `test_generate_go_struct_produces_valid_code` (method, line 313) `def test_generate_go_struct_produces_valid_code(self)`
+  - `test_generate_go_interface_produces_valid_code` (method, line 330) `def test_generate_go_interface_produces_valid_code(self)`
+  - `setUp` (method, line 350) `def setUp(self)`
+  - `test_generate_rust_struct_produces_valid_code` (method, line 354) `def test_generate_rust_struct_produces_valid_code(self)`
+  - `test_generate_rust_trait_produces_valid_code` (method, line 370) `def test_generate_rust_trait_produces_valid_code(self)`
+  - `setUp` (method, line 390) `def setUp(self)`
+  - `test_generate_php_class_produces_valid_code` (method, line 394) `def test_generate_php_class_produces_valid_code(self)`
+  - `test_generate_php_interface_produces_valid_code` (method, line 411) `def test_generate_php_interface_produces_valid_code(self)`
+  - `setUp` (method, line 430) `def setUp(self)`
+  - `_make_class_node` (method, line 434) `def _make_class_node(self, name, lang, kind)`
+  - `test_generate_kotlin_produces_valid_code` (method, line 446) `def test_generate_kotlin_produces_valid_code(self)`
+  - `test_generate_scala_produces_valid_code` (method, line 452) `def test_generate_scala_produces_valid_code(self)`
+  - `test_generate_scala_trait_produces_valid_code` (method, line 458) `def test_generate_scala_trait_produces_valid_code(self)`
+  - `test_generate_swift_produces_valid_code` (method, line 463) `def test_generate_swift_produces_valid_code(self)`
+  - `test_generate_swift_protocol_produces_valid_code` (method, line 469) `def test_generate_swift_protocol_produces_valid_code(self)`
+  - `test_generate_dart_produces_valid_code` (method, line 474) `def test_generate_dart_produces_valid_code(self)`
+  - `test_generate_ruby_produces_valid_code` (method, line 480) `def test_generate_ruby_produces_valid_code(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_uml.py`
+
+## tests/test_video.py
+- Doc: Contract tests for the cinematic overview video renderer.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_nodes` (function, line 18) `def _nodes()`
+  - `_analysis` (function, line 26) `def _analysis()`
+  - `TestVideoContract` (class, line 38) `class TestVideoContract(TestCase)`
+  - `_growth_payload` (function, line 240) `def _growth_payload()`
+  - `_growth_data` (function, line 266) `def _growth_data(renderer, config)`
+  - `TestVideoGrowthAct` (class, line 277) `class TestVideoGrowthAct(TestCase)`
+  - `TestVideoFlowActs` (class, line 396) `class TestVideoFlowActs(TestCase)`
+  - `test_video_collect_counts` (method, line 39) `def test_video_collect_counts(self)`
+  - `test_video_collect_empty_project` (method, line 51) `def test_video_collect_empty_project(self)`
+  - `test_video_collect_enriched_fields` (method, line 61) `def test_video_collect_enriched_fields(self)`
+  - `test_video_build_scenes_durations` (method, line 81) `def test_video_build_scenes_durations(self)`
+  - `test_video_all_scenes_render_small_canvas` (method, line 93) `def test_video_all_scenes_render_small_canvas(self)`
+  - `test_video_new_scenes_render_every_phase` (method, line 114) `def test_video_new_scenes_render_every_phase(self)`
+  - `test_video_zero_duration_act_skips_its_card` (method, line 135) `def test_video_zero_duration_act_skips_its_card(self)`
+  - `test_video_orbit_layout_is_normalized_and_stable` (method, line 146) `def test_video_orbit_layout_is_normalized_and_stable(self)`
+  - `test_video_project3d_centers_target` (method, line 164) `def test_video_project3d_centers_target(self)`
+  - `test_video_graph_positions_deterministic` (method, line 173) `def test_video_graph_positions_deterministic(self)`
+  - `test_video_single_frame_bytes` (method, line 184) `def test_video_single_frame_bytes(self)`
+  - `test_video_kinetic_text_reveals_progressively` (method, line 201) `def test_video_kinetic_text_reveals_progressively(self)`
+  - `test_video_hash_color_deterministic` (method, line 214) `def test_video_hash_color_deterministic(self)`
+  - `test_video_short_label_truncates` (method, line 220) `def test_video_short_label_truncates(self)`
+  - `test_video_dependencies_returns_bool` (method, line 225) `def test_video_dependencies_returns_bool(self)`
+  - `test_video_disabled_skips_without_render` (method, line 228) `def test_video_disabled_skips_without_render(self)`
+  - `test_video_growth_act_scheduled_with_history` (method, line 280) `def test_video_growth_act_scheduled_with_history(self)`
+  - `test_video_growth_act_absent_without_history` (method, line 288) `def test_video_growth_act_absent_without_history(self)`
+  - `test_video_growth_act_can_be_dropped` (method, line 299) `def test_video_growth_act_can_be_dropped(self)`
+  - `test_video_growth_act_renders_every_phase` (method, line 307) `def test_video_growth_act_renders_every_phase(self)`
+  - `test_video_growth_timeline_grows_release_by_release` (method, line 320) `def test_video_growth_timeline_grows_release_by_release(self)`
+  - `test_video_growth_pulse_marks_the_landing_release` (method, line 338) `def test_video_growth_pulse_marks_the_landing_release(self)`
+  - `test_video_growth_history_read_from_project_root` (method, line 357) `def test_video_growth_history_read_from_project_root(self)`
+  - `test_video_flow_acts_scheduled_and_drawn` (method, line 399) `def test_video_flow_acts_scheduled_and_drawn(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_video.py`
+
+## tests/test_wiki.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_make_node` (function, line 12) `def _make_node(node_id, doc, symbols, language)`
+  - `_make_symbol` (function, line 23) `def _make_symbol(name, kind, line, doc)`
+  - `_make_analysis` (function, line 27) `def _make_analysis()`
+  - `_make_nodes` (function, line 41) `def _make_nodes()`
+  - `TestWikiConfigContract` (class, line 49) `class TestWikiConfigContract(TestCase)`
+  - `TestWikiGenerationContract` (class, line 65) `class TestWikiGenerationContract(TestCase)`
+  - `test_config_defaults` (method, line 50) `def test_config_defaults(self)`
+  - `test_config_immutable` (method, line 58) `def test_config_immutable(self)`
+  - `test_generate_writes_all_files` (method, line 66) `def test_generate_writes_all_files(self)`
+  - `test_community_page_sections` (method, line 81) `def test_community_page_sections(self)`
+  - `test_connections_typed_with_confidence` (method, line 95) `def test_connections_typed_with_confidence(self)`
+  - `test_fallback_single_community_without_analysis` (method, line 115) `def test_fallback_single_community_without_analysis(self)`
+  - `test_report_honest_audit_sections` (method, line 125) `def test_report_honest_audit_sections(self)`
+  - `test_index_entry_point` (method, line 139) `def test_index_entry_point(self)`
+  - `test_lint_healthy_after_generate` (method, line 152) `def test_lint_healthy_after_generate(self)`
+  - `test_deterministic_connections` (method, line 161) `def test_deterministic_connections(self)`
+  - `test_privacy_mode_strips_docs` (method, line 174) `def test_privacy_mode_strips_docs(self)`
+  - `test_leftover_files_covered_by_orphans_community` (method, line 184) `def test_leftover_files_covered_by_orphans_community(self)`
+  - `test_shared_context_link_for_disconnected_communities` (method, line 194) `def test_shared_context_link_for_disconnected_communities(self)`
+  - `test_garbage_doc_filtered_from_definition` (method, line 210) `def test_garbage_doc_filtered_from_definition(self)`
+  - `test_definition_names_core_file` (method, line 217) `def test_definition_names_core_file(self)`
+  - `test_duplicate_community_labels_disambiguated` (method, line 240) `def test_duplicate_community_labels_disambiguated(self)`
+  - `test_duplicate_god_basenames_disambiguated` (method, line 259) `def test_duplicate_god_basenames_disambiguated(self)`
+  - `test_oversized_community_grouped_by_directory` (method, line 278) `def test_oversized_community_grouped_by_directory(self)`
+  - `test_large_files_flagged_in_index_and_report` (method, line 302) `def test_large_files_flagged_in_index_and_report(self)`
+  - `test_stale_pages_pruned_on_regenerate` (method, line 323) `def test_stale_pages_pruned_on_regenerate(self)`
+  - `test_risks_carry_fix_hint_scope_and_closed_cycle` (method, line 335) `def test_risks_carry_fix_hint_scope_and_closed_cycle(self)`
+  - `test_duplicate_symbol_scope_detected` (method, line 365) `def test_duplicate_symbol_scope_detected(self)`
+  - `test_no_duplicate_link_for_disjoint_scopes` (method, line 388) `def test_no_duplicate_link_for_disjoint_scopes(self)`
+  - `test_garbage_purpose_filtered` (method, line 408) `def test_garbage_purpose_filtered(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`, `readmenator/_wiki.py`
+

@@ -1,0 +1,440 @@
+# Subsystem: readmenator (page 2 of 6)
+Previous: [KB_readmenator.md](KB_readmenator.md)
+
+## readmenator/_config.py
+- Doc: Immutable configuration dataclass for readmenator.
+- Layer: infrastructure
+- Language: py
+- Symbols:
+  - `Config` (class, line 15) `class Config`
+- Imported by: `readmenator/__init__.py`, `readmenator/__main__.py`, `readmenator/_agent_output.py`, `readmenator/_analytics.py`, `readmenator/_analyzer.py`, `readmenator/_apidocs.py`, `readmenator/_apidocs_page.py`, `readmenator/_apidocs_render.py`, `readmenator/_app.py`, `readmenator/_bundlegraph.py`, `readmenator/_cache.py`, `readmenator/_components.py`, `readmenator/_concepts.py`, `readmenator/_cursorrules_generator.py`, `readmenator/_dataflow.py`, `readmenator/_dead_code.py`, `readmenator/_diagrams.py`, `readmenator/_docbranch.py`, `readmenator/_docmigrate.py`, `readmenator/_docscheck.py`, `readmenator/_documentation.py`, `readmenator/_embed.py`, `readmenator/_exclusions.py`, `readmenator/_explorer.py`, `readmenator/_exporter.py`, `readmenator/_flowcharts.py`, `readmenator/_flowpage.py`, `readmenator/_folder_readme.py`, `readmenator/_forcegraph.py`, `readmenator/_gh_wiki.py`, `readmenator/_githistory.py`, `readmenator/_graphrag.py`, `readmenator/_hebbian.py`, `readmenator/_hotspots.py`, `readmenator/_htmlpack.py`, `readmenator/_layer_rules.py`, `readmenator/_linter.py`, `readmenator/_mcp_server.py`, `readmenator/_memory.py`, `readmenator/_ollama.py`, `readmenator/_pages.py`, `readmenator/_pipeline.py`, `readmenator/_progress.py`, `readmenator/_project_config.py`, `readmenator/_provenance.py`, `readmenator/_receipts.py`, `readmenator/_refactorizer.py`, `readmenator/_resolver.py`, `readmenator/_rule_gen.py`, `readmenator/_scanner.py`, `readmenator/_scantext.py`, `readmenator/_security.py`, `readmenator/_skill_installer.py`, `readmenator/_soundtrack.py`, `readmenator/_sourceview.py`, `readmenator/_symindex.py`, `readmenator/_taint.py`, `readmenator/_uml.py`, `readmenator/_uncertainty.py`, `readmenator/_video.py`, `readmenator/_watcher.py`, `readmenator/_wiki.py`, `readmenator/parsers/__init__.py`, `readmenator/parsers/_base.py`, `tests/test_agent_friendliness.py`, `tests/test_agent_output.py`, `tests/test_analyzer.py`, `tests/test_apidocs.py`, `tests/test_bundlegraph.py`, `tests/test_cache.py`, `tests/test_components.py`, `tests/test_concepts.py`, `tests/test_config.py`, `tests/test_cpg.py`, `tests/test_cursorrules.py`, `tests/test_dataflow.py`, `tests/test_dead_code.py`, `tests/test_diagrams.py`, `tests/test_docbranch.py`, `tests/test_docscheck.py`, `tests/test_documentation.py`, `tests/test_exporter.py`, `tests/test_flowcharts.py`, `tests/test_folder_readme.py`, `tests/test_gh_wiki.py`, `tests/test_githistory.py`, `tests/test_gpu.py`, `tests/test_graphrag.py`, `tests/test_hebbian.py`, `tests/test_hotspots.py`, `tests/test_htmlpack.py`, `tests/test_integration.py`, `tests/test_interactive_graph.py`, `tests/test_layer_rules.py`, `tests/test_layout_quality.py`, `tests/test_linter.py`, `tests/test_mcp_server.py`, `tests/test_memory.py`, `tests/test_ollama.py`, `tests/test_pages.py`, `tests/test_parsers.py`, `tests/test_parsers_new.py`, `tests/test_parsers_property.py`, `tests/test_progress.py`, `tests/test_project_config.py`, `tests/test_refactorizer.py`, `tests/test_rule_gen.py`, `tests/test_sarif.py`, `tests/test_scanner.py`, `tests/test_security.py`, `tests/test_soundtrack.py`, `tests/test_sourceview.py`, `tests/test_symindex.py`, `tests/test_taint.py`, `tests/test_taint_bdd.py`, `tests/test_uml.py`, `tests/test_video.py`, `tests/test_wiki.py`
+
+## readmenator/_cpg.py
+- Doc: Code Property Graph (CPG) generator emitting JSON-LD for AI agents.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `CodePropertyGraph` (class, line 16) `class CodePropertyGraph`
+  - `__init__` (method, line 26) `def __init__(self, privacy_mode, cpg_context)`
+  - `generate` (method, line 30) `def generate(self, nodes, edges, resolved_edges, analysis, findings)`
+  - `_severity_counts` (method, line 147) `def _severity_counts(self, findings)`
+  - `_build_symbol_list` (method, line 153) `def _build_symbol_list(self, node)`
+  - `_compute_node_hash` (method, line 169) `def _compute_node_hash(node)`
+- Depends on: `readmenator/_models.py`
+- Imported by: `readmenator/_documentation.py`, `readmenator/_pipeline.py`, `tests/test_cpg.py`
+
+## readmenator/_cursorrules_generator.py
+- Doc: Dynamic .cursorrules generator for the readmenator knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `CursorRulesGenerator` (class, line 18) `class CursorRulesGenerator`
+  - `__init__` (method, line 25) `def __init__(self, config)`
+  - `generate` (method, line 28) `def generate(self, nodes, edges, analysis, layers, violations, project_root)`
+  - `_build_base_rules` (method, line 63) `def _build_base_rules(self)`
+  - `_extract_layer_constraints` (method, line 81) `def _extract_layer_constraints(self, layers)`
+  - `_extract_analysis_constraints` (method, line 92) `def _extract_analysis_constraints(self, analysis)`
+  - `_extract_violation_rules` (method, line 107) `def _extract_violation_rules(self, violations)`
+  - `_write_file` (method, line 115) `def _write_file(self, project_root, content)`
+- Depends on: `readmenator/_config.py`, `readmenator/_layers.py`, `readmenator/_models.py`
+- Imported by: `readmenator/_app.py`, `tests/test_cursorrules.py`
+
+## readmenator/_dataflow.py
+- Doc: Procedural intra-function dataflow analysis for readmenator.
+- Layer: data_access
+- Language: py
+- Symbols:
+  - `_strip_noise` (function, line 96) `def _strip_noise(line)`
+  - `_strip_block_comments` (function, line 107) `def _strip_block_comments(content)`
+  - `_strip_sizeof` (function, line 116) `def _strip_sizeof(line)`
+  - `DataflowAnalyzer` (class, line 122) `class DataflowAnalyzer`
+  - `_blank` (function, line 110) `def _blank(match)`
+  - `__init__` (method, line 125) `def __init__(self, config)`
+  - `analyze` (method, line 129) `def analyze(self, nodes, content_map)`
+  - `_brace_depths` (method, line 153) `def _brace_depths(lines)`
+  - `_function_spans` (method, line 164) `def _function_spans(self, node, total_lines, depths)`
+  - `_analyze_function` (method, line 191) `def _analyze_function(self, file_id, func, lines, start, end)`
+  - `_scan_reads` (method, line 403) `def _scan_reads(text, lineno, reads, assigned, declared_names)`
+  - `_scan_inline_aliases` (method, line 427) `def _scan_inline_aliases(line, lineno, arrays, derived_alias, deriv_reads)`
+  - `_scan_out_params` (method, line 450) `def _scan_out_params(line, lineno, assigned)`
+  - `_scan_array_args` (method, line 461) `def _scan_array_args(line, lineno, arrays, assigned)`
+  - `_params_of` (method, line 474) `def _params_of(signature_line)`
+  - `_track_call_continuation` (method, line 494) `def _track_call_continuation(line, call_open, paren_balance)`
+  - `_mentions_param` (method, line 513) `def _mentions_param(text, params)`
+  - `_is_member` (method, line 521) `def _is_member(line, pos)`
+  - `_member_base` (method, line 527) `def _member_base(line, pos)`
+  - `_is_prototype` (method, line 535) `def _is_prototype(line)`
+  - `_null_checked` (method, line 540) `def _null_checked(body_text, name)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_dataflow.py`
+
+## readmenator/_dead_code.py
+- Doc: Dead code detection for the readmenator knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `DeadCodeStripper` (class, line 17) `class DeadCodeStripper`
+  - `__init__` (method, line 25) `def __init__(self, config)`
+  - `identify` (method, line 28) `def identify(self, nodes, edges, resolved_edges)`
+  - `_build_in_degree_map` (method, line 64) `def _build_in_degree_map(self, nodes, resolved_edges)`
+  - `_classify_recommendation` (method, line 88) `def _classify_recommendation(self, symbol)`
+- Depends on: `readmenator/_config.py`, `readmenator/_models.py`
+- Imported by: `readmenator/_app.py`, `tests/test_dead_code.py`
+
+## readmenator/_diagrams.py
+- Doc: Self-contained interactive system maps for the knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_escape_markup` (function, line 33) `def _escape_markup(value)`
+  - `_json_payload` (function, line 45) `def _json_payload(payload)`
+  - `_fill_template` (function, line 57) `def _fill_template(template, values)`
+  - `_role_color` (function, line 76) `def _role_color(role, config)`
+  - `MapNode` (class, line 90) `class MapNode`
+  - `MapEdge` (class, line 123) `class MapEdge`
+  - `MapView` (class, line 140) `class MapView`
+  - `SystemMap` (class, line 157) `class SystemMap`
+  - `MapDiagnostic` (class, line 178) `class MapDiagnostic`
+  - `MapReceipt` (class, line 195) `class MapReceipt`
+  - `MapDelta` (class, line 212) `class MapDelta`
+  - `SystemMapValidator` (class, line 232) `class SystemMapValidator`
+  - `SystemMapBuilder` (class, line 456) `class SystemMapBuilder`
+  - `InteractiveMapRenderer` (class, line 1522) `class InteractiveMapRenderer`
+  - `VisNetworkRenderer` (class, line 2233) `class VisNetworkRenderer`
+  - `DocsSitePublisher` (class, line 3236) `class DocsSitePublisher`
+  - `__init__` (method, line 235) `def __init__(self, config)`
+  - `_effective_canvas` (method, line 243) `def _effective_canvas(self, system_map)`
+  - `validate` (method, line 264) `def validate(self, system_map)`
+  - `__init__` (method, line 485) `def __init__(self, config)`
+  - `supported_kinds` (method, line 494) `def supported_kinds(self)`
+  - `_is_full` (method, line 502) `def _is_full(self, full)`
+  - `build` (method, line 515) `def build(self, nodes, edges, resolved_edges, layers, findings, analysis, kind, full)`
+  - `_annotate_communities` (method, line 557) `def _annotate_communities(system_map, analysis)`
+  - `build_all` (method, line 574) `def build_all(self, nodes, edges, resolved_edges, layers, findings, analysis, full)`
+  - `compare` (method, line 605) `def compare(self, base, head)`
+  - `_title_for` (method, line 644) `def _title_for(self, kind)`
+  - `_role_for` (method, line 658) `def _role_for(self, group, sensitive)`
+  - `_sensitive_files` (method, line 675) `def _sensitive_files(self, findings)`
+  - `_ranked_file_ids` (method, line 692) `def _ranked_file_ids(self, nodes, links, analysis)`
+  - `_select_primary` (method, line 727) `def _select_primary(self, nodes, links, analysis, full)`
+  - `_internal_links` (method, line 753) `def _internal_links(self, edges, selected, full)`
+  - `_symbol_records` (method, line 776) `def _symbol_records(self, node)`
+  - `_short_label` (method, line 798) `def _short_label(self, value)`
+  - `_layout_columns` (method, line 813) `def _layout_columns(self, items, kind, full)`
+  - `_lanes_that_fit` (method, line 861) `def _lanes_that_fit(self, lanes)`
+  - `_fitted_gap` (method, line 878) `def _fitted_gap(self, count, item, gap, total, margin)`
+  - `_lane_capacity` (method, line 902) `def _lane_capacity(self)`
+  - `_cap_lane_scope` (method, line 916) `def _cap_lane_scope(self, ranked, layer_of)`
+  - `_layout_sequence` (method, line 940) `def _layout_sequence(self, ordered, full)`
+  - `_sequence_capacity` (method, line 977) `def _sequence_capacity(self)`
+  - `_place` (method, line 991) `def _place(self, ranked, layer_of, kind, full)`
+  - `_canvas_for` (method, line 1011) `def _canvas_for(self, positions, full)`
+  - `_meta_for` (method, line 1029) `def _meta_for(self, kind, placed, links, total, positions, full)`
+  - `_make_views` (method, line 1052) `def _make_views(self, kind, primary, links)`
+  - `_build_architecture` (method, line 1124) `def _build_architecture(self, nodes, links, layers, findings, analysis, full)`
+  - `_build_workflow` (method, line 1184) `def _build_workflow(self, nodes, links, layers, findings, full)`
+  - `_build_sequence` (method, line 1264) `def _build_sequence(self, nodes, links, layers, analysis, full)`
+  - `_build_dataflow` (method, line 1346) `def _build_dataflow(self, nodes, links, layers, findings, full)`
+  - `_build_lifecycle` (method, line 1429) `def _build_lifecycle(self, nodes, links, layers, findings, full)`
+  - `__init__` (method, line 1525) `def __init__(self, config)`
+  - `_canvas_size` (method, line 1533) `def _canvas_size(self, system_map)`
+  - `render` (method, line 1554) `def render(self, system_map)`
+  - `write` (method, line 1649) `def write(self, system_map, output_path)`
+  - `_safe_json` (method, line 1668) `def _safe_json(self, payload)`
+  - `_escape` (method, line 1679) `def _escape(self, value)`
+  - `_role_color` (method, line 1690) `def _role_color(self, role)`
+  - `_edge_path` (method, line 1701) `def _edge_path(self, x1, y1, x2, y2)`
+  - `_nodes_svg` (method, line 1737) `def _nodes_svg(self, system_map)`
+  - `_edges_svg` (method, line 1785) `def _edges_svg(self, system_map)`
+  - `_template` (method, line 1832) `def _template(self)`
+  - `__init__` (method, line 2241) `def __init__(self, config)`
+  - `render` (method, line 2249) `def render(self, system_map)`
+  - `_community_legend` (method, line 2355) `def _community_legend(self, system_map)`
+  - `write` (method, line 2375) `def write(self, system_map, output_path)`
+  - `_tooltip` (method, line 2392) `def _tooltip(self, node)`
+  - `_template` (method, line 2423) `def _template(self)`
+  - `__init__` (method, line 3253) `def __init__(self, config)`
+  - `description_for` (method, line 3263) `def description_for(self, kind)`
+  - `publish` (method, line 3277) `def publish(self, maps, project_name, output_dir, stats, renderer, project_root, video_rel, doc_entries, extra_cards)`
+  - `collect_doc_sources` (method, line 3378) `def collect_doc_sources(self, project_root)`
+  - `publish_assets` (method, line 3405) `def publish_assets(self, project_root, output_dir)`
+  - `_render_poster` (method, line 3474) `def _render_poster(self, video, site_root)`
+  - `_doc_title` (method, line 3512) `def _doc_title(text)`
+  - `_doc_preview` (method, line 3521) `def _doc_preview(self, text)`
+  - `_prune_stale_docs` (method, line 3557) `def _prune_stale_docs(docs_root, keep)`
+  - `render_llms_txt` (method, line 3574) `def render_llms_txt(self, project_name, maps, stats, href_prefix, doc_entries)`
+  - `render_llms_full_txt` (method, line 3653) `def render_llms_full_txt(self, project_name, doc_entries, site_root)`
+  - `render_index` (method, line 3710) `def render_index(self, project_name, maps, stats, href_prefix, video_rel, doc_entries, poster_rel, extra_cards)`
+  - `_brand_block` (method, line 3788) `def _brand_block(self)`
+  - `_project_pills` (method, line 3815) `def _project_pills(self)`
+  - `_footer` (method, line 3844) `def _footer(self)`
+  - `_stat_tiles` (method, line 3908) `def _stat_tiles(self, stats)`
+  - `_start_here` (method, line 3928) `def _start_here(self, entries, video_rel)`
+  - `_video_section` (method, line 3968) `def _video_section(self, video_rel, poster_rel)`
+  - `_doc_group` (method, line 3995) `def _doc_group(self, name)`
+  - `_docs_section` (method, line 4007) `def _docs_section(self, doc_entries)`
+  - `_href_prefix` (method, line 4089) `def _href_prefix(self)`
+  - `_viewer_modal` (method, line 4100) `def _viewer_modal(self)`
+  - `_viewer_script` (method, line 4106) `def _viewer_script(self)`
+  - `_viewer_css` (method, line 4119) `def _viewer_css(self)`
+  - `_glyph` (method, line 4145) `def _glyph(self, kind)`
+  - `_card` (method, line 4163) `def _card(self, kind, system_map, href_prefix)`
+  - `_extra_card` (method, line 4204) `def _extra_card(self, entry)`
+  - `_stats_line` (method, line 4235) `def _stats_line(self, stats)`
+  - `_escape` (method, line 4249) `def _escape(self, value)`
+  - `order` (function, line 3625) `def order(entry)`
+  - `doc_order` (function, line 4033) `def doc_order(base)`
+- Depends on: `readmenator/_config.py`, `readmenator/_folder_readme.py`, `readmenator/_htmlpack.py`, `readmenator/_models.py`, `readmenator/_project_config.py`, `readmenator/_viewer_ui.py`
+- Imported by: `readmenator/__init__.py`, `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_agent_friendliness.py`, `tests/test_components.py`, `tests/test_diagrams.py`, `tests/test_folder_readme.py`, `tests/test_interactive_graph.py`, `tests/test_project_config.py`
+
+## readmenator/_docbranch.py
+- Doc: Documentation branch publisher: generated docs live in their own git branch.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `DocsBranchResult` (class, line 55) `class DocsBranchResult`
+  - `DocsBranchPublisher` (class, line 81) `class DocsBranchPublisher`
+  - `__init__` (method, line 84) `def __init__(self, config, runner)`
+  - `_generated_dirs` (method, line 94) `def _generated_dirs(self)`
+  - `_generated_files` (method, line 105) `def _generated_files(self)`
+  - `generated_paths` (method, line 110) `def generated_paths(self)`
+  - `ensure_gitattributes` (method, line 114) `def ensure_gitattributes(self, project_root)`
+  - `origin` (method, line 131) `def origin(self, project_root)`
+  - `_has_origin` (method, line 136) `def _has_origin(self, project_root)`
+  - `pages_url` (method, line 140) `def pages_url(self, project_root)`
+  - `published_url` (method, line 148) `def published_url(self, project_root)`
+  - `active` (method, line 168) `def active(self, project_root)`
+  - `infer_pages_url` (method, line 177) `def infer_pages_url(remote)`
+  - `site_dir` (method, line 197) `def site_dir(self, project_root)`
+  - `_call` (method, line 217) `def _call(self, command, cwd, stdin, extra_env)`
+  - `_collect` (method, line 234) `def _collect(self, root, site)`
+  - `_local_tip` (method, line 261) `def _local_tip(self, root)`
+  - `_remote_tip` (method, line 265) `def _remote_tip(self, root)`
+  - `_rev` (method, line 269) `def _rev(self, root, ref)`
+  - `_owned` (method, line 273) `def _owned(self, root, commit)`
+  - `_branch_problem` (method, line 278) `def _branch_problem(self, root)`
+  - `commit` (method, line 298) `def commit(self, project_root)`
+  - `_write_tree` (method, line 346) `def _write_tree(self, root, files)`
+  - `push` (method, line 376) `def push(self, project_root)`
+  - `publish` (method, line 409) `def publish(self, project_root, push, dry_run)`
+  - `refresh` (method, line 436) `def refresh(self, project_root)`
+  - `_dry_run` (method, line 448) `def _dry_run(self, root)`
+  - `enable_pages` (method, line 480) `def enable_pages(self, project_root)`
+- Depends on: `readmenator/_config.py`, `readmenator/_gitmeta.py`, `readmenator/_markedblock.py`
+- Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_docbranch.py`
+
+## readmenator/_docmigrate.py
+- Doc: Moves tracked generated documentation out of the code branch.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `MigrationResult` (class, line 32) `class MigrationResult`
+  - `DocsMigrator` (class, line 48) `class DocsMigrator`
+  - `__init__` (method, line 51) `def __init__(self, config, runner)`
+  - `moved_paths` (method, line 61) `def moved_paths(self)`
+  - `migrate` (method, line 88) `def migrate(self, project_root)`
+  - `_moved_here` (method, line 128) `def _moved_here(self, root)`
+  - `_hand_written` (method, line 136) `def _hand_written(self, root, path)`
+  - `_retire_workflow` (method, line 144) `def _retire_workflow(self, root)`
+  - `_call` (method, line 170) `def _call(self, command, root, stdin)`
+- Depends on: `readmenator/_config.py`, `readmenator/_folder_readme.py`, `readmenator/_gitmeta.py`, `readmenator/_markedblock.py`, `readmenator/_pages.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_docbranch.py`
+
+## readmenator/_docscheck.py
+- Doc: Documentation quality checks for humans and agents.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `DocsIssue` (class, line 44) `class DocsIssue`
+  - `DocsManifest` (class, line 72) `class DocsManifest`
+  - `DocsQualityChecker` (class, line 99) `class DocsQualityChecker`
+  - `line_text` (method, line 61) `def line_text(self)`
+  - `to_dict` (method, line 85) `def to_dict(self)`
+  - `__init__` (method, line 102) `def __init__(self, config)`
+  - `roots` (method, line 110) `def roots(self, project_root, include_generated, include_site)`
+  - `check` (method, line 159) `def check(self, project_root, include_generated, include_site)`
+  - `_check_file` (method, line 185) `def _check_file(self, path, base)`
+  - `_check_link` (method, line 215) `def _check_link(self, target, path, rel, line, anchors_cache)`
+  - `_anchors` (method, line 247) `def _anchors(lines)`
+  - `_check_staleness` (method, line 266) `def _check_staleness(self, base)`
+  - `_check_llms` (method, line 283) `def _check_llms(self, base)`
+  - `build_manifest` (method, line 317) `def build_manifest(self, project_root)`
+  - `write_manifest` (method, line 351) `def write_manifest(self, project_root)`
+  - `search` (method, line 376) `def search(self, project_root, query, limit)`
+  - `_rel` (method, line 405) `def _rel(path, base)`
+- Depends on: `readmenator/_config.py`, `readmenator/_folder_readme.py`, `readmenator/_gitmeta.py`
+- Imported by: `readmenator/_app.py`, `readmenator/_pipeline.py`, `tests/test_docscheck.py`
+
+## readmenator/_docstrings.py
+- Doc: Multi-style docstring parser for the deterministic API reference.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `DocField` (class, line 135) `class DocField`
+  - `DocComment` (class, line 161) `class DocComment`
+  - `clean_text` (function, line 230) `def clean_text(text)`
+  - `detect_style` (function, line 254) `def detect_style(text)`
+  - `split_summary` (function, line 293) `def split_summary(text)`
+  - `_indent` (function, line 321) `def _indent(line)`
+  - `_join_block` (function, line 326) `def _join_block(lines)`
+  - `_section_key` (function, line 331) `def _section_key(header)`
+  - `_apply_section` (function, line 336) `def _apply_section(doc, key, body, item_mode)`
+  - `_strip_fence` (function, line 372) `def _strip_fence(text)`
+  - `_split_refs` (function, line 382) `def _split_refs(text)`
+  - `_parse_items` (function, line 393) `def _parse_items(body, mode, allow_bare)`
+  - `_parse_return` (function, line 480) `def _parse_return(body, mode)`
+  - `_parse_sections` (function, line 498) `def _parse_sections(text, mode)`
+  - `_parse_rest` (function, line 551) `def _parse_rest(text)`
+  - `_extract_doctests` (function, line 642) `def _extract_doctests(text)`
+  - `_parse_jsdoc_param` (function, line 664) `def _parse_jsdoc_param(rest)`
+  - `_parse_tags` (function, line 690) `def _parse_tags(text)`
+  - `_xml_inline` (function, line 767) `def _xml_inline(text)`
+  - `_parse_xml` (function, line 778) `def _parse_xml(text)`
+  - `parse_docstring` (function, line 809) `def parse_docstring(text)`
+  - `_strip_line_prefix` (function, line 874) `def _strip_line_prefix(line, prefixes)`
+  - `_elixir_doc` (function, line 888) `def _elixir_doc(lines, index, lookback)`
+  - `recover_comment` (function, line 910) `def recover_comment(content_lines, line, language, lookback)`
+  - `to_dict` (method, line 150) `def to_dict(self)`
+  - `is_empty` (method, line 195) `def is_empty(self)`
+  - `param` (method, line 203) `def param(self, name)`
+  - `to_dict` (method, line 211) `def to_dict(self)`
+  - `flush` (function, line 413) `def flush()`
+  - `grab` (function, line 782) `def grab(tag)`
+- Imported by: `readmenator/_apidocs.py`, `readmenator/_apidocs_render.py`, `tests/test_apidocs.py`
+
+## readmenator/_documentation.py
+- Doc: KNOWLEDGE_BASE.md generator: the human-facing architecture reference.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `DocumentationGenerator` (class, line 37) `class DocumentationGenerator`
+  - `__init__` (method, line 49) `def __init__(self, config)`
+  - `_ranking_version` (method, line 72) `def _ranking_version(self)`
+  - `_get_git_commit` (method, line 90) `def _get_git_commit()`
+  - `generate` (method, line 100) `def generate(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2, ranked, content_map)`
+  - `_apply_context_budget` (method, line 218) `def _apply_context_budget(self, content, nodes, edges, resolved_edges, analysis, analysis_v2, findings)`
+  - `_build_toc` (method, line 356) `def _build_toc(self, nodes, analysis, layers, findings, analysis_v2, is_truncated, ranked, extra_sections)`
+  - `_build_layers` (method, line 459) `def _build_layers(self, layers, nodes)`
+  - `_build_dashboard` (method, line 493) `def _build_dashboard(self, nodes, edges, resolved_edges)`
+  - `_build_god_nodes` (method, line 573) `def _build_god_nodes(self, analysis, ranked)`
+  - `_build_community_analysis` (method, line 601) `def _build_community_analysis(self, analysis, nodes)`
+  - `_build_surprising_connections` (method, line 634) `def _build_surprising_connections(self, analysis, nodes)`
+  - `_build_suggested_questions` (method, line 659) `def _build_suggested_questions(self, analysis)`
+  - `_build_forcegraph_section` (method, line 675) `def _build_forcegraph_section(self, nodes, edges, resolved_edges, analysis, layers, findings)`
+  - `_build_analytics_section` (method, line 713) `def _build_analytics_section(self, nodes, edges, resolved_edges, analysis, layers, findings, analysis_v2)`
+  - `_build_ranked_context` (method, line 748) `def _build_ranked_context(self, ranked)`
+  - `_build_orphans` (method, line 794) `def _build_orphans(self, nodes, analysis_v2, ranked)`
+  - `_build_query_recipes` (method, line 844) `def _build_query_recipes(self)`
+  - `_build_taint_analysis` (method, line 886) `def _build_taint_analysis(self, analysis_v2)`
+  - `_build_hotspots` (method, line 921) `def _build_hotspots(self, analysis_v2, ranked)`
+  - `_build_dataflow_analysis` (method, line 959) `def _build_dataflow_analysis(self, analysis_v2)`
+  - `_build_concept_graph` (method, line 990) `def _build_concept_graph(self, analysis_v2)`
+  - `_build_dependency_cycles` (method, line 1037) `def _build_dependency_cycles(self, analysis_v2)`
+  - `_build_change_impact` (method, line 1058) `def _build_change_impact(self, analysis_v2)`
+  - `_build_layer_violations` (method, line 1083) `def _build_layer_violations(self, analysis_v2)`
+  - `_build_suggested_rules` (method, line 1111) `def _build_suggested_rules(self, analysis_v2)`
+  - `_build_security_findings` (method, line 1136) `def _build_security_findings(self, findings)`
+  - `_build_mermaid_section` (method, line 1183) `def _build_mermaid_section(self, graph_output, is_truncated)`
+  - `_build_uml_diagram` (method, line 1206) `def _build_uml_diagram(self, nodes, edges)`
+  - `_build_cpg_block` (method, line 1251) `def _build_cpg_block(self, nodes, edges, resolved_edges, analysis)`
+  - `_build_architecture_reference` (method, line 1277) `def _build_architecture_reference(self, nodes, edges)`
+- Depends on: `readmenator/_analytics.py`, `readmenator/_config.py`, `readmenator/_cpg.py`, `readmenator/_flowcharts.py`, `readmenator/_forcegraph.py`, `readmenator/_mermaid.py`, `readmenator/_models.py`, `readmenator/_rank.py`, `readmenator/_uml.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_documentation.py`, `tests/test_flowcharts.py`
+
+## readmenator/_embed.py
+- Doc: Optional semantic embeddings for the readmenator knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_tokens` (function, line 23) `def _tokens(text)`
+  - `_jaccard` (function, line 28) `def _jaccard(left, right)`
+  - `Embedder` (class, line 40) `class Embedder`
+  - `__init__` (method, line 43) `def __init__(self, config)`
+  - `dependencies_available` (method, line 51) `def dependencies_available(self)`
+  - `encode` (method, line 59) `def encode(self, texts)`
+  - `near_jaccard` (method, line 85) `def near_jaccard(self, query, corpus, top_k)`
+  - `cluster_jaccard` (method, line 109) `def cluster_jaccard(self, corpus, threshold)`
+  - `project_jaccard` (method, line 148) `def project_jaccard(self, corpus)`
+  - `find` (function, line 125) `def find(item)`
+  - `union` (function, line 132) `def union(left, right)`
+- Depends on: `readmenator/_config.py`, `readmenator/_gpu.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_interactive_graph.py`
+
+## readmenator/_exclusions.py
+- Doc: False-positive exclusion list for readmenator findings.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `ExclusionEntry` (class, line 19) `class ExclusionEntry`
+  - `ExclusionList` (class, line 44) `class ExclusionList`
+  - `parse_exclusions` (function, line 114) `def parse_exclusions(text)`
+  - `_to_entry` (function, line 146) `def _to_entry(data)`
+  - `_unquote` (function, line 157) `def _unquote(value)`
+  - `matches` (method, line 27) `def matches(self, file_path, rule_id)`
+  - `__init__` (method, line 47) `def __init__(self, config)`
+  - `entries` (method, line 58) `def entries(self)`
+  - `load` (method, line 62) `def load(self, project_root)`
+  - `is_excluded` (method, line 86) `def is_excluded(self, file_path, rule_id)`
+  - `filter_findings` (method, line 98) `def filter_findings(self, findings)`
+- Depends on: `readmenator/_config.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_interactive_graph.py`
+
+## readmenator/_explain.py
+- Doc: Score explanation and path decomposition for the ranking system.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `explain_rank` (function, line 16) `def explain_rank(node_id, ranked, category)`
+  - `rank_summary` (function, line 140) `def rank_summary(ranked, top_n)`
+  - `_find_item` (function, line 163) `def _find_item(node_id, items)`
+- Depends on: `readmenator/_category.py`, `readmenator/_rank.py`
+- Imported by: `tests/test_ranking.py`
+
+## readmenator/_explorer.py
+- Doc: Stdlib explorer HTTP server for the readmenator knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `ExplorerState` (class, line 23) `class ExplorerState`
+  - `_Handler` (class, line 105) `class _Handler(BaseHTTPRequestHandler)`
+  - `find_free_port` (function, line 169) `def find_free_port(preferred)`
+  - `serve` (function, line 188) `def serve(state, host, port, open_browser)`
+  - `build_state` (function, line 221) `def build_state(config, nodes, edges, resolved_edges, analysis, findings, layers, content_map)`
+  - `write_static` (function, line 249) `def write_static(state, output_dir, filename)`
+  - `__init__` (method, line 26) `def __init__(self, config, nodes, edges, resolved_edges, analysis, findings, layers, content_map)`
+  - `samples` (method, line 64) `def samples(self)`
+  - `source` (method, line 80) `def source(self, file_id)`
+  - `log_message` (method, line 108) `def log_message(self, fmt)`
+  - `do_GET` (method, line 112) `def do_GET(self)`
+  - `_serve_html` (method, line 135) `def _serve_html(self)`
+  - `_serve_vendor` (method, line 144) `def _serve_vendor(self)`
+  - `_serve_json` (method, line 158) `def _serve_json(self, payload)`
+- Depends on: `readmenator/_analytics.py`, `readmenator/_config.py`, `readmenator/_forcegraph.py`, `readmenator/_models.py`, `readmenator/_sourceview.py`
+- Imported by: `readmenator/_app.py`, `tests/test_interactive_graph.py`
+
+## readmenator/_exporter.py
+- Doc: Multi-format exporter for the readmenator knowledge graph.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `GraphExporter` (class, line 28) `class GraphExporter`
+  - `__init__` (method, line 36) `def __init__(self, config)`
+  - `to_json` (method, line 44) `def to_json(self, nodes, edges, resolved_edges, analysis, findings, concept_graph)`
+  - `to_html` (method, line 183) `def to_html(self, nodes, edges, resolved_edges, analysis, findings)`
+  - `_community_color_map` (method, line 272) `def _community_color_map(self, analysis)`
+  - `_lighten` (method, line 290) `def _lighten(hex_color)`
+  - `_render_html` (method, line 298) `def _render_html(self, vis_nodes, vis_edges, analysis, findings)`
+  - `to_svg` (method, line 482) `def to_svg(self, nodes, edges, resolved_edges, analysis)`
+  - `_render_truncated_svg` (method, line 600) `def _render_truncated_svg(self, total_nodes)`
+  - `_layout_spring` (method, line 615) `def _layout_spring(self, nodes, edges, node_map)`
+  - `to_graphml` (method, line 696) `def to_graphml(self, nodes, edges, resolved_edges, analysis)`
+  - `to_cypher` (method, line 773) `def to_cypher(self, nodes, edges, resolved_edges, analysis, findings, concept_graph)`
+  - `to_obsidian` (method, line 895) `def to_obsidian(self, nodes, edges, output_dir, analysis, concept_graph)`
+  - `to_forcegraph` (method, line 1020) `def to_forcegraph(self, nodes, edges, resolved_edges, analysis, layers, findings, analytics)`
+  - `_project` (function, line 544) `def _project(pos)`
+  - `_sev_span` (function, line 370) `def _sev_span(sev, count)`
+- Depends on: `readmenator/_analytics.py`, `readmenator/_config.py`, `readmenator/_forcegraph.py`, `readmenator/_models.py`
+- Imported by: `readmenator/_pipeline.py`, `tests/test_exporter.py`, `tests/test_interactive_graph.py`
+
+
+Next: [KB_readmenator_p3.md](KB_readmenator_p3.md)

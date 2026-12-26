@@ -1,0 +1,476 @@
+# Subsystem: tests (page 3 of 5)
+Previous: [KB_tests_p2.md](KB_tests_p2.md)
+
+## tests/test_htmlpack.py
+- Doc: Contract tests for embedded page payload compression (readmenator/_htmlpack.py).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_inline_scripts` (function, line 47) `def _inline_scripts(document)`
+  - `_build_site` (function, line 52) `def _build_site(root, config)`
+  - `TestPayloadScriptContract` (class, line 68) `class TestPayloadScriptContract(TestCase)`
+  - `TestCompressedPagesContract` (class, line 140) `class TestCompressedPagesContract(TestCase)`
+  - `setUp` (method, line 71) `def setUp(self)`
+  - `test_htmlpack_small_payload_stays_plain_and_escaped` (method, line 77) `def test_htmlpack_small_payload_stays_plain_and_escaped(self)`
+  - `test_htmlpack_large_payload_is_gzip_base64_and_round_trips` (method, line 83) `def test_htmlpack_large_payload_is_gzip_base64_and_round_trips(self)`
+  - `test_htmlpack_compression_is_deterministic` (method, line 90) `def test_htmlpack_compression_is_deterministic(self)`
+  - `test_htmlpack_threshold_and_disable_flag` (method, line 95) `def test_htmlpack_threshold_and_disable_flag(self)`
+  - `test_htmlpack_plain_format_matches_legacy_serialization` (method, line 101) `def test_htmlpack_plain_format_matches_legacy_serialization(self)`
+  - `test_htmlpack_missing_or_empty_element_reads_none` (method, line 107) `def test_htmlpack_missing_or_empty_element_reads_none(self)`
+  - `test_htmlpack_browser_loader_decodes_both_encodings` (method, line 112) `def test_htmlpack_browser_loader_decodes_both_encodings(self)`
+  - `setUpClass` (method, line 144) `def setUpClass(cls)`
+  - `tearDownClass` (method, line 152) `def tearDownClass(cls)`
+  - `test_htmlpack_pages_compress_every_payload_when_forced` (method, line 156) `def test_htmlpack_pages_compress_every_payload_when_forced(self)`
+  - `test_htmlpack_pages_decode_identical_payloads` (method, line 162) `def test_htmlpack_pages_decode_identical_payloads(self)`
+  - `test_htmlpack_pages_boot_through_the_shared_loader` (method, line 169) `def test_htmlpack_pages_boot_through_the_shared_loader(self)`
+  - `test_htmlpack_pages_inline_scripts_are_valid_javascript` (method, line 177) `def test_htmlpack_pages_inline_scripts_are_valid_javascript(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_htmlpack.py`
+
+## tests/test_integration.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestEndToEndContract` (class, line 9) `class TestEndToEndContract(TestCase)`
+  - `setUp` (method, line 10) `def setUp(self)`
+  - `tearDown` (method, line 15) `def tearDown(self)`
+  - `_write` (method, line 19) `def _write(self, path, content)`
+  - `test_full_pipeline_generates_knowledge_base` (method, line 24) `def test_full_pipeline_generates_knowledge_base(self)`
+  - `test_knowledge_base_contains_mermaid` (method, line 40) `def test_knowledge_base_contains_mermaid(self)`
+  - `test_query_subcommand_works` (method, line 48) `def test_query_subcommand_works(self)`
+  - `test_explain_subcommand_works` (method, line 53) `def test_explain_subcommand_works(self)`
+  - `test_path_subcommand_works` (method, line 59) `def test_path_subcommand_works(self)`
+  - `test_summary_works` (method, line 65) `def test_summary_works(self)`
+  - `test_rebuild` (method, line 71) `def test_rebuild(self)`
+  - `test_knowledge_base_contains_cpg` (method, line 81) `def test_knowledge_base_contains_cpg(self)`
+  - `test_knowledge_base_contains_statistics_dashboard` (method, line 89) `def test_knowledge_base_contains_statistics_dashboard(self)`
+  - `test_audit_deep_returns_analysis` (method, line 98) `def test_audit_deep_returns_analysis(self)`
+  - `test_privacy_mode_works` (method, line 105) `def test_privacy_mode_works(self)`
+  - `test_export_sarif_produces_file` (method, line 114) `def test_export_sarif_produces_file(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_config.py`
+
+## tests/test_interactive_graph.py
+- Doc: Contract tests for the interactive explorer modules.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_node` (function, line 41) `def _node(nid, symbols)`
+  - `TestForceGraphContract` (class, line 53) `class TestForceGraphContract(TestCase)`
+  - `TestScanTextContract` (class, line 134) `class TestScanTextContract(TestCase)`
+  - `self_nodes` (function, line 154) `def self_nodes()`
+  - `TestYaraLiteContract` (class, line 159) `class TestYaraLiteContract(TestCase)`
+  - `TestProvenanceContract` (class, line 212) `class TestProvenanceContract(TestCase)`
+  - `TestExclusionsContract` (class, line 235) `class TestExclusionsContract(TestCase)`
+  - `TestAnalyticsContract` (class, line 255) `class TestAnalyticsContract(TestCase)`
+  - `TestExplorerContract` (class, line 276) `class TestExplorerContract(TestCase)`
+  - `TestEmbedContract` (class, line 291) `class TestEmbedContract(TestCase)`
+  - `TestRebuildContract` (class, line 318) `class TestRebuildContract(TestCase)`
+  - `TestGalleryCardContract` (class, line 370) `class TestGalleryCardContract(TestCase)`
+  - `TestForceGraphInspectorPayload` (class, line 427) `class TestForceGraphInspectorPayload(TestCase)`
+  - `_inline_script` (function, line 491) `def _inline_script(html)`
+  - `_const_json` (function, line 500) `def _const_json(html, name)`
+  - `TestForceGraphExplorerInteraction` (class, line 511) `class TestForceGraphExplorerInteraction(TestCase)`
+  - `setUp` (method, line 56) `def setUp(self)`
+  - `test_family_color_is_deterministic` (method, line 62) `def test_family_color_is_deterministic(self)`
+  - `test_node_value_dampens_large_files` (method, line 67) `def test_node_value_dampens_large_files(self)`
+  - `test_build_payload_has_heterogeneous_nodes` (method, line 75) `def test_build_payload_has_heterogeneous_nodes(self)`
+  - `test_build_payload_maps_communities` (method, line 83) `def test_build_payload_maps_communities(self)`
+  - `test_render_produces_standalone_html` (method, line 95) `def test_render_produces_standalone_html(self)`
+  - `test_render_uses_supported_cdn_fallback` (method, line 107) `def test_render_uses_supported_cdn_fallback(self)`
+  - `test_write_copies_vendor_engine` (method, line 113) `def test_write_copies_vendor_engine(self)`
+  - `test_exporter_delegates_to_forcegraph` (method, line 128) `def test_exporter_delegates_to_forcegraph(self)`
+  - `test_build_for_node_includes_sections` (method, line 137) `def test_build_for_node_includes_sections(self)`
+  - `test_build_corpus_maps_every_node` (method, line 147) `def test_build_corpus_maps_every_node(self)`
+  - `test_parse_reports_tiers` (method, line 185) `def test_parse_reports_tiers(self)`
+  - `test_run_matches_any_of_them` (method, line 191) `def test_run_matches_any_of_them(self)`
+  - `test_run_requires_cooccurrence` (method, line 197) `def test_run_requires_cooccurrence(self)`
+  - `test_validate_counts_rules` (method, line 204) `def test_validate_counts_rules(self)`
+  - `test_audit_flags_snippetless_findings` (method, line 215) `def test_audit_flags_snippetless_findings(self)`
+  - `test_summary_counts_classes` (method, line 227) `def test_summary_counts_classes(self)`
+  - `test_parse_and_match_glob` (method, line 238) `def test_parse_and_match_glob(self)`
+  - `test_filter_findings_removes_excluded` (method, line 244) `def test_filter_findings_removes_excluded(self)`
+  - `test_build_has_all_sections` (method, line 258) `def test_build_has_all_sections(self)`
+  - `test_build_state_serves_apis` (method, line 279) `def test_build_state_serves_apis(self)`
+  - `test_near_jaccard_prefers_shared_terms` (method, line 294) `def test_near_jaccard_prefers_shared_terms(self)`
+  - `test_cluster_groups_similar_files` (method, line 305) `def test_cluster_groups_similar_files(self)`
+  - `_run_app` (method, line 321) `def _run_app(self, tmp)`
+  - `test_run_writes_forcegraph_html` (method, line 336) `def test_run_writes_forcegraph_html(self)`
+  - `test_run_skips_forcegraph_when_disabled` (method, line 348) `def test_run_skips_forcegraph_when_disabled(self)`
+  - `test_publish_appends_extra_card` (method, line 373) `def test_publish_appends_extra_card(self)`
+  - `test_export_diagrams_writes_forcegraph_and_card` (method, line 400) `def test_export_diagrams_writes_forcegraph_and_card(self)`
+  - `setUp` (method, line 430) `def setUp(self)`
+  - `test_forcegraph_file_nodes_carry_inspector_fields` (method, line 442) `def test_forcegraph_file_nodes_carry_inspector_fields(self)`
+  - `test_forcegraph_externals_exclude_calls_and_internal_imports` (method, line 450) `def test_forcegraph_externals_exclude_calls_and_internal_imports(self)`
+  - `test_forcegraph_privacy_mode_strips_docs` (method, line 455) `def test_forcegraph_privacy_mode_strips_docs(self)`
+  - `test_forcegraph_thumbnail_escapes_colors` (method, line 463) `def test_forcegraph_thumbnail_escapes_colors(self)`
+  - `test_forcegraph_thumbnail_respects_budget` (method, line 471) `def test_forcegraph_thumbnail_respects_budget(self)`
+  - `test_forcegraph_render_has_inspector_and_layouts` (method, line 484) `def test_forcegraph_render_has_inspector_and_layouts(self)`
+  - `setUp` (method, line 514) `def setUp(self)`
+  - `test_explorer_hit_tests_against_live_positions` (method, line 528) `def test_explorer_hit_tests_against_live_positions(self)`
+  - `test_explorer_3d_draws_flat_glyphs_on_overlay` (method, line 533) `def test_explorer_3d_draws_flat_glyphs_on_overlay(self)`
+  - `test_explorer_3d_engine_is_pinned` (method, line 538) `def test_explorer_3d_engine_is_pinned(self)`
+  - `test_explorer_ships_edge_path_and_lens_actions` (method, line 544) `def test_explorer_ships_edge_path_and_lens_actions(self)`
+  - `test_explorer_ships_guided_tour` (method, line 549) `def test_explorer_ships_guided_tour(self)`
+  - `test_explorer_tour_settings_come_from_config` (method, line 554) `def test_explorer_tour_settings_come_from_config(self)`
+  - `test_explorer_tour_honors_reduced_motion` (method, line 566) `def test_explorer_tour_honors_reduced_motion(self)`
+  - `test_explorer_ships_minimap_layout_morph_and_tour_chips` (method, line 572) `def test_explorer_ships_minimap_layout_morph_and_tour_chips(self)`
+  - `test_explorer_motion_preference_is_live_and_persisted` (method, line 594) `def test_explorer_motion_preference_is_live_and_persisted(self)`
+  - `test_explorer_ships_cinema_mode` (method, line 601) `def test_explorer_ships_cinema_mode(self)`
+  - `test_explorer_cinema_settings_come_from_config` (method, line 606) `def test_explorer_cinema_settings_come_from_config(self)`
+  - `test_explorer_overlay_paints_once_per_scene_render` (method, line 618) `def test_explorer_overlay_paints_once_per_scene_render(self)`
+  - `test_explorer_ships_motion_effects` (method, line 622) `def test_explorer_ships_motion_effects(self)`
+  - `test_explorer_motion_effects_honor_reduced_motion` (method, line 632) `def test_explorer_motion_effects_honor_reduced_motion(self)`
+  - `test_explorer_glows_and_flows_by_default` (method, line 638) `def test_explorer_glows_and_flows_by_default(self)`
+  - `test_explorer_ambient_motion_honors_reduced_motion` (method, line 653) `def test_explorer_ambient_motion_honors_reduced_motion(self)`
+  - `test_explorer_settings_come_from_config` (method, line 658) `def test_explorer_settings_come_from_config(self)`
+  - `test_explorer_structural_edges_use_their_own_colors` (method, line 669) `def test_explorer_structural_edges_use_their_own_colors(self)`
+  - `test_explorer_placeholders_inside_data_are_left_alone` (method, line 676) `def test_explorer_placeholders_inside_data_are_left_alone(self)`
+  - `test_explorer_data_cannot_close_the_script` (method, line 686) `def test_explorer_data_cannot_close_the_script(self)`
+  - `test_explorer_script_is_valid_javascript` (method, line 694) `def test_explorer_script_is_valid_javascript(self)`
+- Depends on: `readmenator/_analytics.py`, `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_diagrams.py`, `readmenator/_embed.py`, `readmenator/_exclusions.py`, `readmenator/_explorer.py`, `readmenator/_exporter.py`, `readmenator/_forcegraph.py`, `readmenator/_htmlpack.py`, `readmenator/_models.py`, `readmenator/_provenance.py`, `readmenator/_scantext.py`, `readmenator/_yaralite.py`
+
+## tests/test_layer_rules.py
+- Doc: TestLayerRuleEngineContract: Contract: LayerRuleEngine detects architectural layer violations.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestLayerRuleEngineContract` (class, line 10) `class TestLayerRuleEngineContract(TestCase)`
+  - `setUp` (method, line 13) `def setUp(self)`
+  - `_make_node` (method, line 17) `def _make_node(self, nid, label)`
+  - `test_empty_graph_returns_empty_violations` (method, line 20) `def test_empty_graph_returns_empty_violations(self)`
+  - `test_no_layers_returns_empty_violations` (method, line 24) `def test_no_layers_returns_empty_violations(self)`
+  - `test_same_layer_no_violation` (method, line 29) `def test_same_layer_no_violation(self)`
+  - `test_forbidden_edge_detected` (method, line 36) `def test_forbidden_edge_detected(self)`
+  - `test_allowed_testing_edges_no_violation` (method, line 46) `def test_allowed_testing_edges_no_violation(self)`
+  - `test_multiple_violations` (method, line 57) `def test_multiple_violations(self)`
+  - `test_utility_layer_ignored` (method, line 75) `def test_utility_layer_ignored(self)`
+  - `test_violation_summary` (method, line 82) `def test_violation_summary(self)`
+  - `test_resolved_edges_also_checked` (method, line 104) `def test_resolved_edges_also_checked(self)`
+  - `test_presentation_to_data_access_forbidden` (method, line 115) `def test_presentation_to_data_access_forbidden(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_layer_rules.py`, `readmenator/_models.py`
+
+## tests/test_layout_quality.py
+- Doc: Contract tests for bundle crossing reduction and seeded explorer layouts.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_clustered` (function, line 23) `def _clustered()`
+  - `_chords` (function, line 37) `def _chords(layout, edges)`
+  - `TestBundleOrdering` (class, line 42) `class TestBundleOrdering(TestCase)`
+  - `_force_payload_inputs` (function, line 100) `def _force_payload_inputs()`
+  - `TestSeededExplorer` (class, line 116) `class TestSeededExplorer(TestCase)`
+  - `test_layout_order_reduces_angular_cost` (method, line 45) `def test_layout_order_reduces_angular_cost(self)`
+  - `test_layout_order_keeps_members_and_first_group` (method, line 50) `def test_layout_order_keeps_members_and_first_group(self)`
+  - `test_layout_order_deterministic_and_never_worse` (method, line 56) `def test_layout_order_deterministic_and_never_worse(self)`
+  - `test_layout_more_sweeps_never_increase_cost` (method, line 63) `def test_layout_more_sweeps_never_increase_cost(self)`
+  - `test_layout_center_out_puts_hub_mid_arc` (method, line 77) `def test_layout_center_out_puts_hub_mid_arc(self)`
+  - `test_layout_sphere_refinement_shortens_chords` (method, line 82) `def test_layout_sphere_refinement_shortens_chords(self)`
+  - `test_layout_sphere_refine_in_bundling_call` (method, line 92) `def test_layout_sphere_refine_in_bundling_call(self)`
+  - `test_layout_seed_positions_present_and_scaled` (method, line 119) `def test_layout_seed_positions_present_and_scaled(self)`
+  - `test_layout_seed_deterministic_and_disableable` (method, line 132) `def test_layout_seed_deterministic_and_disableable(self)`
+  - `test_layout_seed_page_wiring` (method, line 142) `def test_layout_seed_page_wiring(self)`
+  - `test_layout_bundle_payload_uses_optimized_order` (method, line 150) `def test_layout_bundle_payload_uses_optimized_order(self)`
+- Depends on: `readmenator/_bundlegraph.py`, `readmenator/_config.py`, `readmenator/_forcegraph.py`, `readmenator/_forcegraph_page.py`, `readmenator/_graphlayout.py`, `readmenator/_models.py`
+
+## tests/test_linter.py
+- Doc: Contract tests for the ArchitectureLinter.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestArchitectureLinterContract` (class, line 16) `class TestArchitectureLinterContract(TestCase)`
+  - `setUp` (method, line 19) `def setUp(self)`
+  - `_make_node` (method, line 23) `def _make_node(self, nid, label, lang)`
+  - `_make_edge` (method, line 26) `def _make_edge(self, src, tgt, rel)`
+  - `test_lint_empty_graph_returns_no_violations` (method, line 29) `def test_lint_empty_graph_returns_no_violations(self)`
+  - `test_lint_returns_empty_for_files_under_threshold` (method, line 33) `def test_lint_returns_empty_for_files_under_threshold(self)`
+  - `test_lint_detects_file_exceeding_max_lines` (method, line 40) `def test_lint_detects_file_exceeding_max_lines(self)`
+  - `test_lint_detects_cross_layer_violation` (method, line 49) `def test_lint_detects_cross_layer_violation(self)`
+  - `test_lint_allows_same_layer_imports` (method, line 61) `def test_lint_allows_same_layer_imports(self)`
+  - `test_lint_allows_testing_to_business_logic` (method, line 72) `def test_lint_allows_testing_to_business_logic(self)`
+  - `test_lint_ignores_utility_layer` (method, line 83) `def test_lint_ignores_utility_layer(self)`
+  - `test_lint_detects_circular_dependencies` (method, line 94) `def test_lint_detects_circular_dependencies(self)`
+  - `test_violations_sorted_by_severity` (method, line 108) `def test_violations_sorted_by_severity(self)`
+  - `test_lint_returns_empty_when_disabled` (method, line 121) `def test_lint_returns_empty_when_disabled(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_linter.py`, `readmenator/_models.py`
+
+## tests/test_mcp_server.py
+- Doc: Contract tests for the MCP server protocol and tool dispatch.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestMCPProtocol` (class, line 21) `class TestMCPProtocol(TestCase)`
+  - `setUp` (method, line 24) `def setUp(self)`
+  - `tearDown` (method, line 33) `def tearDown(self)`
+  - `_make_request` (method, line 36) `def _make_request(self, method, params, msg_id)`
+  - `_call` (method, line 42) `def _call(self, req)`
+  - `test_initialize_exchanges_protocol_version` (method, line 49) `def test_initialize_exchanges_protocol_version(self)`
+  - `test_notifications_initialized_returns_no_response` (method, line 62) `def test_notifications_initialized_returns_no_response(self)`
+  - `test_unknown_method_returns_error` (method, line 67) `def test_unknown_method_returns_error(self)`
+  - `test_uninitialized_request_returns_error` (method, line 75) `def test_uninitialized_request_returns_error(self)`
+  - `test_list_tools_returns_all_tool_definitions` (method, line 85) `def test_list_tools_returns_all_tool_definitions(self)`
+  - `test_call_tool_without_initialize_returns_error` (method, line 115) `def test_call_tool_without_initialize_returns_error(self)`
+  - `test_call_tool_unknown_tool_returns_method_not_found` (method, line 123) `def test_call_tool_unknown_tool_returns_method_not_found(self)`
+  - `test_call_summary_tool_returns_content` (method, line 132) `def test_call_summary_tool_returns_content(self)`
+  - `test_call_query_tool_with_text_returns_results` (method, line 145) `def test_call_query_tool_with_text_returns_results(self)`
+  - `test_call_query_tool_missing_required_param_raises` (method, line 154) `def test_call_query_tool_missing_required_param_raises(self)`
+  - `test_list_resources_returns_resource_definitions` (method, line 168) `def test_list_resources_returns_resource_definitions(self)`
+  - `test_prompts_list_and_get` (method, line 186) `def test_prompts_list_and_get(self)`
+  - `test_read_resource_summary_returns_json` (method, line 208) `def test_read_resource_summary_returns_json(self)`
+  - `test_read_resource_unknown_uri_returns_error` (method, line 219) `def test_read_resource_unknown_uri_returns_error(self)`
+  - `test_read_resource_kb_returns_markdown` (method, line 227) `def test_read_resource_kb_returns_markdown(self)`
+  - `_get_tool_def` (method, line 241) `def _get_tool_def(self, name)`
+  - `test_query_tool_requires_text_param` (method, line 248) `def test_query_tool_requires_text_param(self)`
+  - `test_explain_tool_requires_name_param` (method, line 252) `def test_explain_tool_requires_name_param(self)`
+  - `test_path_tool_requires_two_params` (method, line 256) `def test_path_tool_requires_two_params(self)`
+  - `test_docs_tool_requires_query` (method, line 261) `def test_docs_tool_requires_query(self)`
+  - `test_schemas_resource_lists_packaged_schemas` (method, line 267) `def test_schemas_resource_lists_packaged_schemas(self)`
+  - `test_parse_error_for_invalid_json` (method, line 282) `def test_parse_error_for_invalid_json(self)`
+  - `test_call_tool_returns_text_content_list` (method, line 290) `def test_call_tool_returns_text_content_list(self)`
+  - `test_call_recall_tool_matches_sem_seeded_note` (method, line 300) `def test_call_recall_tool_matches_sem_seeded_note(self)`
+  - `test_tools_list_includes_recall` (method, line 317) `def test_tools_list_includes_recall(self)`
+- Depends on: `readmenator/_app.py`, `readmenator/_config.py`, `readmenator/_mcp_server.py`
+
+## tests/test_memory.py
+- Doc: Contract tests for project memory, the session log, and agent skills.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_project` (function, line 17) `def _project(root)`
+  - `TestProjectMemoryContract` (class, line 40) `class TestProjectMemoryContract(TestCase)`
+  - `TestSkillInstallerContract` (class, line 115) `class TestSkillInstallerContract(TestCase)`
+  - `setUp` (method, line 43) `def setUp(self)`
+  - `tearDown` (method, line 50) `def tearDown(self)`
+  - `test_memory_extracts_declared_rules_with_citations` (method, line 54) `def test_memory_extracts_declared_rules_with_citations(self)`
+  - `test_memory_skips_contract_headings_and_injected_blocks` (method, line 61) `def test_memory_skips_contract_headings_and_injected_blocks(self)`
+  - `test_memory_build_has_all_sections` (method, line 67) `def test_memory_build_has_all_sections(self)`
+  - `test_memory_remember_then_rebuild_preserves_log` (method, line 76) `def test_memory_remember_then_rebuild_preserves_log(self)`
+  - `test_memory_remember_rejects_unknown_kind_and_empty` (method, line 86) `def test_memory_remember_rejects_unknown_kind_and_empty(self)`
+  - `test_memory_note_cannot_break_markers` (method, line 93) `def test_memory_note_cannot_break_markers(self)`
+  - `test_memory_sanitize_truncates` (method, line 101) `def test_memory_sanitize_truncates(self)`
+  - `test_memory_notes_feed_graphrag` (method, line 105) `def test_memory_notes_feed_graphrag(self)`
+  - `test_skills_are_packaged_with_frontmatter` (method, line 118) `def test_skills_are_packaged_with_frontmatter(self)`
+  - `test_skills_install_is_idempotent` (method, line 129) `def test_skills_install_is_idempotent(self)`
+  - `test_skills_install_on_run_requires_existing_parent` (method, line 137) `def test_skills_install_on_run_requires_existing_parent(self)`
+  - `test_skills_install_on_run_respects_flag` (method, line 145) `def test_skills_install_on_run_respects_flag(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_graphrag.py`, `readmenator/_memory.py`, `readmenator/_models.py`, `readmenator/_skill_installer.py`
+
+## tests/test_mermaid.py
+- Doc: TestMermaidEdgeBudget: Contract: the structural map never exceeds Mermaid's 500-edge render limit.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestMermaidRendererContract` (class, line 7) `class TestMermaidRendererContract(TestCase)`
+  - `TestMermaidEdgeBudget` (class, line 92) `class TestMermaidEdgeBudget(TestCase)`
+  - `setUp` (method, line 8) `def setUp(self)`
+  - `test_renders_graph_header` (method, line 11) `def test_renders_graph_header(self)`
+  - `test_renders_module_node` (method, line 19) `def test_renders_module_node(self)`
+  - `test_renders_symbol_subnodes` (method, line 27) `def test_renders_symbol_subnodes(self)`
+  - `test_class_symbol_gets_cls_style` (method, line 36) `def test_class_symbol_gets_cls_style(self)`
+  - `test_function_symbol_gets_fn_style` (method, line 45) `def test_function_symbol_gets_fn_style(self)`
+  - `test_external_import_edge_is_dashed` (method, line 54) `def test_external_import_edge_is_dashed(self)`
+  - `test_truncation_when_over_limit` (method, line 62) `def test_truncation_when_over_limit(self)`
+  - `test_limits_symbols_to_five_per_node` (method, line 72) `def test_limits_symbols_to_five_per_node(self)`
+  - `test_handles_special_characters_in_ids` (method, line 82) `def test_handles_special_characters_in_ids(self)`
+  - `test_mermaid_edge_budget_truncates` (method, line 95) `def test_mermaid_edge_budget_truncates(self)`
+- Depends on: `readmenator/_mermaid.py`, `readmenator/_models.py`
+
+## tests/test_models.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestSymbolContract` (class, line 6) `class TestSymbolContract(TestCase)`
+  - `TestNodeContract` (class, line 20) `class TestNodeContract(TestCase)`
+  - `TestEdgeContract` (class, line 48) `class TestEdgeContract(TestCase)`
+  - `TestPluralizeContract` (class, line 56) `class TestPluralizeContract(TestCase)`
+  - `test_symbol_creation` (method, line 7) `def test_symbol_creation(self)`
+  - `test_symbol_with_signature` (method, line 15) `def test_symbol_with_signature(self)`
+  - `test_node_creation` (method, line 21) `def test_node_creation(self)`
+  - `test_node_with_symbols` (method, line 35) `def test_node_with_symbols(self)`
+  - `test_edge_creation` (method, line 49) `def test_edge_creation(self)`
+  - `test_pluralize_class` (method, line 57) `def test_pluralize_class(self)`
+  - `test_pluralize_unknown_appends_s` (method, line 62) `def test_pluralize_unknown_appends_s(self)`
+- Depends on: `readmenator/_models.py`
+
+## tests/test_ollama.py
+- Doc: Contract tests for the local Ollama client.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestOllamaContract` (class, line 11) `class TestOllamaContract(TestCase)`
+  - `test_disabled_client_returns_empty` (method, line 14) `def test_disabled_client_returns_empty(self)`
+  - `test_unreachable_daemon_returns_empty` (method, line 20) `def test_unreachable_daemon_returns_empty(self)`
+  - `test_strip_thinking_removes_reasoning_blocks` (method, line 30) `def test_strip_thinking_removes_reasoning_blocks(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_ollama.py`
+
+## tests/test_pages.py
+- Doc: Contract tests for the gh-driven GitHub Pages publisher.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_FakeGh` (class, line 15) `class _FakeGh`
+  - `TestPagesWorkflow` (class, line 36) `class TestPagesWorkflow(TestCase)`
+  - `TestPagesSiteFiles` (class, line 85) `class TestPagesSiteFiles(TestCase)`
+  - `TestPagesGh` (class, line 146) `class TestPagesGh(TestCase)`
+  - `__init__` (method, line 18) `def __init__(self, responses, fail)`
+  - `__call__` (method, line 23) `def __call__(self, command, cwd)`
+  - `setUp` (method, line 39) `def setUp(self)`
+  - `tearDown` (method, line 45) `def tearDown(self)`
+  - `test_renders_marked_workflow_for_pages_path` (method, line 49) `def test_renders_marked_workflow_for_pages_path(self)`
+  - `test_writes_then_is_idempotent` (method, line 58) `def test_writes_then_is_idempotent(self)`
+  - `test_never_overwrites_user_owned_workflow` (method, line 66) `def test_never_overwrites_user_owned_workflow(self)`
+  - `test_refuses_symlinked_workflow` (method, line 74) `def test_refuses_symlinked_workflow(self)`
+  - `setUp` (method, line 88) `def setUp(self)`
+  - `tearDown` (method, line 97) `def tearDown(self)`
+  - `test_writes_nojekyll_robots_404_and_sorted_sitemap` (method, line 101) `def test_writes_nojekyll_robots_404_and_sorted_sitemap(self)`
+  - `test_without_base_url_no_sitemap` (method, line 118) `def test_without_base_url_no_sitemap(self)`
+  - `test_keeps_hand_written_404` (method, line 124) `def test_keeps_hand_written_404(self)`
+  - `test_domain_writes_cname` (method, line 131) `def test_domain_writes_cname(self)`
+  - `test_404_escapes_project_branding` (method, line 136) `def test_404_escapes_project_branding(self)`
+  - `setUp` (method, line 149) `def setUp(self)`
+  - `tearDown` (method, line 156) `def tearDown(self)`
+  - `test_dry_run_touches_nothing` (method, line 160) `def test_dry_run_touches_nothing(self)`
+  - `test_publish_without_site_asks_for_pages` (method, line 169) `def test_publish_without_site_asks_for_pages(self)`
+  - `test_enable_uses_post_then_put` (method, line 177) `def test_enable_uses_post_then_put(self)`
+  - `test_deploy_triggers_and_watches_latest_run` (method, line 195) `def test_deploy_triggers_and_watches_latest_run(self)`
+  - `test_falls_back_to_origin_when_gh_fails` (method, line 207) `def test_falls_back_to_origin_when_gh_fails(self)`
+  - `test_missing_gh_reports_actionable_message` (method, line 213) `def test_missing_gh_reports_actionable_message(self)`
+  - `test_commands_are_argument_lists_never_shell` (method, line 220) `def test_commands_are_argument_lists_never_shell(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/_pages.py`
+
+## tests/test_parsers.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestCParserContract` (class, line 22) `class TestCParserContract(TestCase)`
+  - `TestPythonParserContract` (class, line 88) `class TestPythonParserContract(TestCase)`
+  - `TestGoParserContract` (class, line 157) `class TestGoParserContract(TestCase)`
+  - `TestRustParserContract` (class, line 200) `class TestRustParserContract(TestCase)`
+  - `TestJavaScriptParserContract` (class, line 238) `class TestJavaScriptParserContract(TestCase)`
+  - `TestJavaParserContract` (class, line 277) `class TestJavaParserContract(TestCase)`
+  - `TestCSharpParserContract` (class, line 309) `class TestCSharpParserContract(TestCase)`
+  - `TestShellParserContract` (class, line 342) `class TestShellParserContract(TestCase)`
+  - `TestPHPParserContract` (class, line 361) `class TestPHPParserContract(TestCase)`
+  - `TestDartParserContract` (class, line 387) `class TestDartParserContract(TestCase)`
+  - `TestGDScriptParserContract` (class, line 412) `class TestGDScriptParserContract(TestCase)`
+  - `TestNimParserContract` (class, line 430) `class TestNimParserContract(TestCase)`
+  - `TestAssemblyParserContract` (class, line 456) `class TestAssemblyParserContract(TestCase)`
+  - `TestParserFactoryContract` (class, line 483) `class TestParserFactoryContract(TestCase)`
+  - `setUp` (method, line 23) `def setUp(self)`
+  - `test_extracts_function` (method, line 26) `def test_extracts_function(self)`
+  - `test_extracts_struct` (method, line 33) `def test_extracts_struct(self)`
+  - `test_extracts_include` (method, line 40) `def test_extracts_include(self)`
+  - `test_extracts_define` (method, line 47) `def test_extracts_define(self)`
+  - `test_skips_reserved_words` (method, line 54) `def test_skips_reserved_words(self)`
+  - `test_function_line_points_at_definition` (method, line 64) `def test_function_line_points_at_definition(self)`
+  - `test_calls_are_not_prototypes` (method, line 71) `def test_calls_are_not_prototypes(self)`
+  - `test_class_with_inheritance` (method, line 80) `def test_class_with_inheritance(self)`
+  - `setUp` (method, line 89) `def setUp(self)`
+  - `test_extracts_function` (method, line 92) `def test_extracts_function(self)`
+  - `test_extracts_class` (method, line 99) `def test_extracts_class(self)`
+  - `test_extracts_imports` (method, line 106) `def test_extracts_imports(self)`
+  - `test_extracts_async_function` (method, line 114) `def test_extracts_async_function(self)`
+  - `test_handles_syntax_error_gracefully` (method, line 121) `def test_handles_syntax_error_gracefully(self)`
+  - `test_suppresses_syntax_warnings` (method, line 127) `def test_suppresses_syntax_warnings(self)`
+  - `test_extracts_signature_with_params` (method, line 139) `def test_extracts_signature_with_params(self)`
+  - `test_extracts_class_with_bases` (method, line 147) `def test_extracts_class_with_bases(self)`
+  - `setUp` (method, line 158) `def setUp(self)`
+  - `test_extracts_function` (method, line 161) `def test_extracts_function(self)`
+  - `test_extracts_method_receiver` (method, line 168) `def test_extracts_method_receiver(self)`
+  - `test_extracts_import_block` (method, line 175) `def test_extracts_import_block(self)`
+  - `test_extracts_single_import` (method, line 182) `def test_extracts_single_import(self)`
+  - `test_extracts_struct_and_interface` (method, line 188) `def test_extracts_struct_and_interface(self)`
+  - `setUp` (method, line 201) `def setUp(self)`
+  - `test_extracts_function` (method, line 204) `def test_extracts_function(self)`
+  - `test_extracts_pub_function` (method, line 211) `def test_extracts_pub_function(self)`
+  - `test_extracts_struct_and_trait_and_enum` (method, line 218) `def test_extracts_struct_and_trait_and_enum(self)`
+  - `test_extracts_use` (method, line 231) `def test_extracts_use(self)`
+  - `setUp` (method, line 239) `def setUp(self)`
+  - `test_extracts_function` (method, line 242) `def test_extracts_function(self)`
+  - `test_extracts_arrow_function` (method, line 249) `def test_extracts_arrow_function(self)`
+  - `test_extracts_class` (method, line 256) `def test_extracts_class(self)`
+  - `test_extracts_import_and_require` (method, line 263) `def test_extracts_import_and_require(self)`
+  - `test_skips_reserved_words` (method, line 270) `def test_skips_reserved_words(self)`
+  - `setUp` (method, line 278) `def setUp(self)`
+  - `test_extracts_class` (method, line 281) `def test_extracts_class(self)`
+  - `test_extracts_method` (method, line 288) `def test_extracts_method(self)`
+  - `test_extracts_import` (method, line 295) `def test_extracts_import(self)`
+  - `test_abstract_class` (method, line 301) `def test_abstract_class(self)`
+  - `setUp` (method, line 310) `def setUp(self)`
+  - `test_extracts_class` (method, line 313) `def test_extracts_class(self)`
+  - `test_extracts_method` (method, line 320) `def test_extracts_method(self)`
+  - `test_extracts_using` (method, line 327) `def test_extracts_using(self)`
+  - `test_record_and_interface` (method, line 333) `def test_record_and_interface(self)`
+  - `setUp` (method, line 343) `def setUp(self)`
+  - `test_extracts_function_with_parentheses` (method, line 346) `def test_extracts_function_with_parentheses(self)`
+  - `test_extracts_function_keyword` (method, line 353) `def test_extracts_function_keyword(self)`
+  - `setUp` (method, line 362) `def setUp(self)`
+  - `test_extracts_function` (method, line 365) `def test_extracts_function(self)`
+  - `test_extracts_class` (method, line 372) `def test_extracts_class(self)`
+  - `test_extracts_use_and_require` (method, line 379) `def test_extracts_use_and_require(self)`
+  - `setUp` (method, line 388) `def setUp(self)`
+  - `test_extracts_class` (method, line 391) `def test_extracts_class(self)`
+  - `test_extracts_function` (method, line 398) `def test_extracts_function(self)`
+  - `test_extracts_import` (method, line 405) `def test_extracts_import(self)`
+  - `setUp` (method, line 413) `def setUp(self)`
+  - `test_extracts_function` (method, line 416) `def test_extracts_function(self)`
+  - `test_extracts_extends` (method, line 423) `def test_extracts_extends(self)`
+  - `setUp` (method, line 431) `def setUp(self)`
+  - `test_extracts_proc` (method, line 434) `def test_extracts_proc(self)`
+  - `test_extracts_type` (method, line 441) `def test_extracts_type(self)`
+  - `test_extracts_import` (method, line 448) `def test_extracts_import(self)`
+  - `setUp` (method, line 457) `def setUp(self)`
+  - `test_extracts_label` (method, line 460) `def test_extracts_label(self)`
+  - `test_extracts_multiple_labels` (method, line 467) `def test_extracts_multiple_labels(self)`
+  - `test_extracts_includes` (method, line 475) `def test_extracts_includes(self)`
+  - `setUp` (method, line 484) `def setUp(self)`
+  - `test_returns_c_parser_for_c_extensions` (method, line 487) `def test_returns_c_parser_for_c_extensions(self)`
+  - `test_returns_python_parser_for_py` (method, line 493) `def test_returns_python_parser_for_py(self)`
+  - `test_returns_none_for_unknown_extension` (method, line 498) `def test_returns_none_for_unknown_extension(self)`
+  - `test_returns_rust_parser_for_rs` (method, line 502) `def test_returns_rust_parser_for_rs(self)`
+  - `test_case_insensitive_extension` (method, line 507) `def test_case_insensitive_extension(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/parsers/__init__.py`
+
+## tests/test_parsers_new.py
+- Doc: Contract tests for the 6 new language parsers.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestRubyParserContract` (class, line 15) `class TestRubyParserContract(TestCase)`
+  - `TestSwiftParserContract` (class, line 45) `class TestSwiftParserContract(TestCase)`
+  - `TestKotlinParserContract` (class, line 68) `class TestKotlinParserContract(TestCase)`
+  - `TestScalaParserContract` (class, line 85) `class TestScalaParserContract(TestCase)`
+  - `TestLuaParserContract` (class, line 102) `class TestLuaParserContract(TestCase)`
+  - `TestElixirParserContract` (class, line 117) `class TestElixirParserContract(TestCase)`
+  - `TestNewParserFactoryContract` (class, line 134) `class TestNewParserFactoryContract(TestCase)`
+  - `TestPythonCallExtractionContract` (class, line 151) `class TestPythonCallExtractionContract(TestCase)`
+  - `setUp` (method, line 16) `def setUp(self)`
+  - `test_extracts_class_with_inheritance` (method, line 19) `def test_extracts_class_with_inheritance(self)`
+  - `test_extracts_module` (method, line 27) `def test_extracts_module(self)`
+  - `test_extracts_method` (method, line 33) `def test_extracts_method(self)`
+  - `test_extracts_require` (method, line 39) `def test_extracts_require(self)`
+  - `setUp` (method, line 46) `def setUp(self)`
+  - `test_extracts_class` (method, line 49) `def test_extracts_class(self)`
+  - `test_extracts_function` (method, line 55) `def test_extracts_function(self)`
+  - `test_extracts_protocol` (method, line 61) `def test_extracts_protocol(self)`
+  - `setUp` (method, line 69) `def setUp(self)`
+  - `test_extracts_class` (method, line 72) `def test_extracts_class(self)`
+  - `test_extracts_fun` (method, line 78) `def test_extracts_fun(self)`
+  - `setUp` (method, line 86) `def setUp(self)`
+  - `test_extracts_object` (method, line 89) `def test_extracts_object(self)`
+  - `test_extracts_def` (method, line 95) `def test_extracts_def(self)`
+  - `setUp` (method, line 103) `def setUp(self)`
+  - `test_extracts_function` (method, line 106) `def test_extracts_function(self)`
+  - `test_extracts_require` (method, line 111) `def test_extracts_require(self)`
+  - `setUp` (method, line 118) `def setUp(self)`
+  - `test_extracts_defmodule` (method, line 121) `def test_extracts_defmodule(self)`
+  - `test_extracts_function` (method, line 127) `def test_extracts_function(self)`
+  - `setUp` (method, line 135) `def setUp(self)`
+  - `test_ruby_extension_maps_correctly` (method, line 138) `def test_ruby_extension_maps_correctly(self)`
+  - `test_swift_extension_maps_correctly` (method, line 142) `def test_swift_extension_maps_correctly(self)`
+  - `test_kotlin_extension_maps_correctly` (method, line 146) `def test_kotlin_extension_maps_correctly(self)`
+  - `setUp` (method, line 152) `def setUp(self)`
+  - `test_extracts_class_inheritance` (method, line 155) `def test_extracts_class_inheritance(self)`
+  - `test_extracts_function_calls` (method, line 160) `def test_extracts_function_calls(self)`
+- Depends on: `readmenator/_config.py`, `readmenator/parsers/__init__.py`
+
+
+Next: [KB_tests_p4.md](KB_tests_p4.md)
